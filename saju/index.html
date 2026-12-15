@@ -2427,6 +2427,7 @@ window.SajuCinema = (function () {
       var cp = castPos(act, p, t);
       var walking = act.theme === "spring" || act.theme === "city" || act.theme === "rain";
       var zoom = 1 + 0.055 * smooth(clamp(p / 0.9, 0, 1));
+      zoom *= 1 + (TS - 1) * 0.42;   /* 좁은 화면에서는 조금 더 들어간다 */
       var pan = walking ? (cp.x - W * 0.30) * 0.52 : Math.sin(t * 0.11) * 9 - 4;
       if (phase === "outro") zoom = 1.03 + 0.05 * smooth(p);
       return { zoom: zoom, pan: pan, camY: 0 };
