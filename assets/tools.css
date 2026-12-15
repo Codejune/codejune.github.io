@@ -692,3 +692,10 @@ details ul { margin: 0 0 var(--s3); padding-left: 20px; font-size: 0.875rem; col
 .official-links span{font-size:.7rem;font-weight:700;color:var(--text-4)}
 .official-links a{font-size:.78rem;font-weight:600;color:var(--accent);text-decoration:none}
 .official-links a:hover{text-decoration:underline}
+
+/* ── 읽기 편한 본문 (2026-12) ─────────────────────────────── */
+.card > p, .panel > p, .tool-card > p, .prose p { line-height: 1.72; }
+.card > p, .prose p { max-width: 66ch; }
+@media (max-width: 640px) {
+  .card > p, .prose p { max-width: none; }
+}
