@@ -1,0 +1,453 @@
+/* ==========================================================================
+   머니셈 공통 셸 (site.css) — 모든 페이지가 공유하는 토큰·상단바·추천바·푸터·모션
+   참고: Anthropic frontend-design, emil-design-eng, ui-ux-pro-max,
+        Vercel web-interface-guidelines
+   원칙
+   1. 선은 1px 헤어라인, 그림자는 1단, 그라데이션 장식 없음
+   2. 색은 각 페이지 토큰을 이어받는다 (var 체인) → 같은 골격, 다른 종이색
+   3. 모션은 300ms 이하 · 인터럽트 가능 · prefers-reduced-motion 존중
+   ========================================================================== */
+
+/* ---------- 1. 토큰 ---------- */
+:root {
+  --ms-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ms-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ms-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --ms-canvas: var(--canvas, var(--bg, #f5f6f8));
+  --ms-surface: var(--surface, #ffffff);
+  --ms-surface-2: var(--surface-2, var(--bg-accent, #f0f2f5));
+  --ms-line: var(--border, var(--line, #e3e6eb));
+  --ms-line-strong: var(--border-strong, var(--line-2, var(--line2, #cfd4dc)));
+  --ms-ink: var(--text, var(--ink, #111720));
+  --ms-ink-2: var(--text-2, var(--ink-2, var(--ink2, #47505e)));
+  --ms-ink-3: var(--text-3, var(--ink-3, var(--ink3, #6e7787)));
+  --ms-ink-4: var(--text-4, var(--ink-4, var(--ink3, #6b7480)));
+  --ms-accent: var(--accent, #0b7268);
+  --ms-accent-soft: var(--accent-soft, #e7f3f0);
+  --ms-radius: 12px;
+  --ms-radius-sm: 8px;
+  --ms-header-h: 58px;
+  --ms-maxw: var(--maxw, 1040px);
+  --ms-gutter: var(--gutter, 20px);
+  --ms-tap: 44px;
+
+  interpolate-size: allow-keywords;
+}
+
+/* ---------- 2. 기본 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--ms-header-h) + 12px); }
+
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
+
+button, [type="button"], [type="submit"], summary, a, label[for] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img, svg, canvas, video { max-width: 100%; }
+
+::selection { background: color-mix(in srgb, var(--ms-accent) 22%, transparent); color: var(--ms-ink); }
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 제목 줄바꿈 균형 */
+h1, h2, .ms-balance { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
+.ms-sr {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 120;
+  padding: 10px 16px; border-radius: 0 0 8px 0;
+  background: var(--ms-accent); color: #fff;
+  font-size: 0.875rem; font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { left: 0; color: #fff; }
+
+/* ---------- 3. 상단바 ---------- */
+.ms-header {
+  position: sticky; top: 0; z-index: 60;
+  background: color-mix(in srgb, var(--ms-canvas) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--ms-line);
+  transition: box-shadow 160ms var(--ms-ease-out), background-color 160ms var(--ms-ease-out);
+}
+.ms-header.is-scrolled { box-shadow: 0 1px 0 var(--ms-line), 0 6px 18px -14px rgba(17, 23, 32, 0.28); }
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .ms-header { background: var(--ms-canvas); }
+}
+
+.ms-inner {
+  max-width: var(--ms-maxw);
+  margin: 0 auto;
+  padding: 0 var(--ms-gutter);
+}
+
+.ms-header .ms-inner {
+  display: flex; align-items: center; gap: 8px;
+  min-height: var(--ms-header-h);
+}
+
+.ms-brand {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.03em;
+  color: var(--ms-ink); text-decoration: none; white-space: nowrap;
+  min-height: 40px; padding-right: 4px;
+}
+.ms-brand:hover { color: var(--ms-ink); text-decoration: none; }
+.ms-mark {
+  display: grid; place-items: center; width: 22px; height: 22px; flex: none;
+  color: var(--ms-accent);
+}
+.ms-mark svg { width: 19px; height: 19px; display: block; }
+
+/* 도구 레일 */
+.ms-rail {
+  position: relative; min-width: 0; flex: 1 1 auto;
+  margin: 0 2px;
+}
+.ms-rail-list {
+  position: relative; display: flex; align-items: center; gap: 2px;
+  margin: 0; padding: 3px; list-style: none;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -ms-overflow-style: none;
+  scroll-behavior: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 24px), transparent 100%);
+  scroll-padding-inline: 12px;
+}
+.ms-rail-list::-webkit-scrollbar { display: none; }
+.ms-rail-list > li { flex: 0 0 auto; display: flex; }
+
+.ms-rail a {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center;
+  padding: 6px 10px; border-radius: 999px;
+  font-size: 0.875rem; font-weight: 500; letter-spacing: -0.01em;
+  color: var(--ms-ink-2); text-decoration: none; white-space: nowrap;
+  transition: color 140ms var(--ms-ease-out), background-color 140ms var(--ms-ease-out);
+}
+.ms-rail a:hover { color: var(--ms-ink); text-decoration: none; }
+.ms-rail a[aria-current="page"] { color: var(--ms-ink); font-weight: 600; }
+
+/* 활성 알약(슬라이딩 인디케이터) — JS가 위치를 잡는다 */
+.ms-ind {
+  position: absolute; z-index: 0; top: 50%; left: 0;
+  height: 30px; width: 0; border-radius: 999px;
+  background: var(--ms-surface); border: 1px solid var(--ms-line);
+  box-shadow: 0 1px 2px rgba(17, 23, 32, 0.06);
+  opacity: 0; pointer-events: none;
+  transform: translate3d(0, -50%, 0);
+  transition: transform 220ms var(--ms-ease-out), width 220ms var(--ms-ease-out),
+              opacity 160ms var(--ms-ease-out);
+}
+.ms-ind.is-ready { opacity: 1; }
+html.ms-js .ms-rail a[aria-current="page"] { background: transparent; }
+
+/* 테마 토글 */
+.ms-theme {
+  flex: none; display: grid; place-items: center;
+  width: var(--ms-tap); height: var(--ms-tap); margin-left: auto;
+  border: 1px solid transparent; border-radius: 999px;
+  background: transparent; color: var(--ms-ink-3); cursor: pointer;
+  transition: color 140ms var(--ms-ease-out), background-color 140ms var(--ms-ease-out),
+              border-color 140ms var(--ms-ease-out), transform 140ms var(--ms-ease-out);
+}
+.ms-theme:hover { color: var(--ms-ink); background: var(--ms-surface); border-color: var(--ms-line); }
+.ms-theme:active { transform: scale(0.94); }
+.ms-theme svg { width: 18px; height: 18px; display: block; }
+.ms-theme .i-moon { display: none; }
+:root[data-theme="dark"] .ms-theme .i-moon { display: block; }
+:root[data-theme="dark"] .ms-theme .i-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ms-theme .i-moon { display: block; }
+  :root:not([data-theme="light"]) .ms-theme .i-sun { display: none; }
+}
+
+/* 페이지 안에서 쓰는 보조 내비(브레드크럼 자리) */
+.ms-crumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin: 18px 0 0; padding: 0; list-style: none;
+  font-size: 0.8125rem; color: var(--ms-ink-4);
+}
+.ms-crumb a { color: var(--ms-ink-3); text-decoration: none; }
+.ms-crumb a:hover { color: var(--ms-accent); }
+.ms-crumb li + li::before { content: "/"; margin-right: 6px; color: var(--ms-ink-4); opacity: 0.6; }
+
+/* 페이지 안 추가 액션(내 정보 · 다른 대화 등) */
+.ms-action {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  min-height: 32px; padding: 0 11px;
+  border: 1px solid var(--ms-line); border-radius: 999px;
+  background: var(--ms-surface); color: var(--ms-ink-2);
+  font-family: inherit; font-size: 0.8125rem; font-weight: 600; letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: border-color 140ms var(--ms-ease-out), color 140ms var(--ms-ease-out),
+              background-color 140ms var(--ms-ease-out), transform 140ms var(--ms-ease-out);
+}
+.ms-action:hover { border-color: var(--ms-line-strong); color: var(--ms-ink); text-decoration: none; }
+.ms-action[hidden] { display: none; }
+
+/* ---------- 4. 다음에 많이 쓰는 도구 ---------- */
+.ms-next {
+  margin: 56px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--ms-line);
+}
+.ms-next-title {
+  margin: 0 0 14px; font-size: 0.8125rem; font-weight: 600;
+  letter-spacing: -0.01em; color: var(--ms-ink-3);
+}
+.ms-next-list {
+  display: grid; gap: 0; margin: 0; padding: 0; list-style: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ms-line);
+}
+.ms-next-list > li { min-width: 0; border-bottom: 1px solid var(--ms-line); }
+.ms-next-list > li + li { border-left: 1px solid var(--ms-line); }
+.ms-next-list a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 16px 16px 0; min-height: 64px;
+  color: var(--ms-ink); text-decoration: none;
+  transition: background-color 140ms var(--ms-ease-out), padding-left 180ms var(--ms-ease-out);
+}
+.ms-next-list > li + li a { padding-left: 16px; }
+.ms-next-list a:hover { background: color-mix(in srgb, var(--ms-surface) 70%, transparent); text-decoration: none; }
+.ms-next-name {
+  display: block; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em;
+}
+.ms-next-desc {
+  display: block; margin-top: 2px;
+  font-size: 0.8125rem; font-weight: 400; color: var(--ms-ink-3);
+}
+.ms-next-go {
+  margin-left: auto; flex: none; color: var(--ms-ink-4);
+  transition: transform 180ms var(--ms-ease-out), color 140ms var(--ms-ease-out);
+}
+.ms-next-go svg { width: 16px; height: 16px; display: block; }
+.ms-next-list a:hover .ms-next-go { color: var(--ms-accent); transform: translateX(2px); }
+
+/* ---------- 5. 푸터 ---------- */
+.ms-footer {
+  margin-top: 64px;
+  border-top: 1px solid var(--ms-line);
+  font-size: 0.8125rem; color: var(--ms-ink-3);
+}
+.ms-footer .ms-inner { padding-top: 28px; padding-bottom: 40px; }
+.ms-foot-top {
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  justify-content: space-between; gap: 20px 40px;
+}
+.ms-foot-brand {
+  font-size: 0.875rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ms-ink);
+}
+.ms-foot-brand span {
+  display: block; margin-top: 4px;
+  font-size: 0.8125rem; font-weight: 400; color: var(--ms-ink-3);
+}
+.ms-foot-links {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0;
+  list-style: none;
+}
+.ms-foot-links a { color: var(--ms-ink-2); text-decoration: none; }
+.ms-foot-links a:hover { color: var(--ms-accent); text-decoration: underline; }
+.ms-foot-legal {
+  margin: 22px 0 0; padding-top: 16px;
+  border-top: 1px solid var(--ms-line);
+  display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between;
+  font-size: 0.75rem; line-height: 1.7; color: var(--ms-ink-3);
+}
+.ms-foot-legal p { margin: 0; }
+.ms-foot-legal a { color: var(--ms-ink-3); }
+
+/* ---------- 6. 공용 마이크로 컴포넌트 ---------- */
+.ms-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 0 12px;
+  border: 1px solid var(--ms-line); border-radius: 999px;
+  background: var(--ms-surface); color: var(--ms-ink-2);
+  font-family: inherit; font-size: 0.8125rem; font-weight: 500;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: border-color 140ms var(--ms-ease-out), color 140ms var(--ms-ease-out),
+              background-color 140ms var(--ms-ease-out), transform 140ms var(--ms-ease-out);
+}
+.ms-chip:hover { border-color: var(--ms-line-strong); color: var(--ms-ink); text-decoration: none; }
+.ms-chip[aria-pressed="true"], .ms-chip.is-on {
+  background: var(--ms-accent-soft); border-color: color-mix(in srgb, var(--ms-accent) 30%, transparent);
+  color: var(--ms-accent); font-weight: 600;
+}
+
+/* 눌림 피드백 — 누를 수 있는 것은 전부 */
+:where(.btn, button, [role="button"], summary, .ms-chip, .tile, .tool-card, .ms-press) {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 140ms;
+  transition-timing-function: var(--ms-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.btn, button, [role="button"], .ms-chip, .tile, .tool-card, .ms-press):active {
+    transform: scale(0.97);
+  }
+}
+@media (hover: none) {
+  :where(.btn, button, [role="button"], .ms-chip, .tile, .tool-card, .ms-press, .ms-rail a, .ms-next-list a):active {
+    transform: scale(0.97);
+    transition-duration: 90ms;
+  }
+}
+
+/* 세그먼트·탭 슬라이딩 인디케이터 (site.js가 위치를 잡는다) */
+.ms-slide-ind {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  width: 0; height: 0; border-radius: 9px;
+  background: var(--ms-surface); border: 1px solid var(--ms-line);
+  box-shadow: 0 1px 2px rgba(17, 23, 32, 0.06);
+  opacity: 0; pointer-events: none;
+  transition: transform 200ms var(--ms-ease-out), width 200ms var(--ms-ease-out),
+              height 200ms var(--ms-ease-out), opacity 140ms linear;
+}
+
+/* 금융 계산기 하위 내비 (밑줄 인디케이터) */
+.ms-subnav {
+  position: relative;
+  border-bottom: 1px solid var(--ms-line);
+}
+.ms-subnav .ms-inner { display: flex; }
+.ms-subnav ul {
+  display: flex; gap: 2px; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; scrollbar-width: none;
+}
+.ms-subnav ul::-webkit-scrollbar { display: none; }
+.ms-subnav a {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center;
+  min-height: 42px; padding: 0 12px;
+  font-size: 0.875rem; font-weight: 500; letter-spacing: -0.01em;
+  color: var(--ms-ink-3); text-decoration: none; white-space: nowrap;
+  transition: color 140ms var(--ms-ease-out);
+}
+.ms-subnav a:hover { color: var(--ms-ink); text-decoration: none; }
+.ms-subnav a[aria-current="page"] { color: var(--ms-ink); font-weight: 600; }
+.ms-subnav .ms-slide-ind {
+  background: var(--ms-accent); border: 0; box-shadow: none; border-radius: 2px;
+}
+
+/* 첫 진입 스태거 — 그룹 안에서만, 비균일 지연 */
+[data-enter]:nth-child(2), .ms-enter-group > *:nth-child(2) { --enter-delay: 40ms; }
+[data-enter]:nth-child(3), .ms-enter-group > *:nth-child(3) { --enter-delay: 70ms; }
+[data-enter]:nth-child(4), .ms-enter-group > *:nth-child(4) { --enter-delay: 95ms; }
+[data-enter]:nth-child(5), .ms-enter-group > *:nth-child(5) { --enter-delay: 115ms; }
+[data-enter]:nth-child(6), .ms-enter-group > *:nth-child(6) { --enter-delay: 132ms; }
+[data-enter]:nth-child(7) { --enter-delay: 146ms; }
+[data-enter]:nth-child(n+8) { --enter-delay: 158ms; }
+
+/* 토스트 */
+.ms-toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 200; transform: translate(-50%, 12px) scale(0.96);
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px; border-radius: 999px;
+  background: var(--ms-ink); color: var(--ms-canvas);
+  font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em;
+  box-shadow: 0 10px 30px -12px rgba(17, 23, 32, 0.45);
+  opacity: 0; pointer-events: none;
+  transition: opacity 220ms var(--ms-ease-out), transform 320ms var(--ms-ease-drawer);
+}
+.ms-toast.is-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.ms-toast svg { width: 15px; height: 15px; flex: none; }
+
+/* ---------- 7. 진입 모션 (페이지당 한 번) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] {
+    animation: ms-enter 320ms var(--ms-ease-out) backwards;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+  /* 한 페이지에 한 번, 컨테이너 단위로만 (섹션마다 반복하지 않음) */
+  .ms-enter-group > * {
+    animation: ms-enter 320ms var(--ms-ease-out) backwards;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+  @keyframes ms-enter {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}
+
+/* ---------- 8. 아코디언 부드럽게 ---------- */
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 240ms var(--ms-ease-out), content-visibility 240ms allow-discrete;
+}
+details[open]::details-content { block-size: auto; }
+
+/* ---------- 9. 페이지 전환(view transition) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ms-ease-out);
+}
+::view-transition-old(root) { animation-name: ms-vt-out; }
+::view-transition-new(root) { animation-name: ms-vt-in; }
+@keyframes ms-vt-out { to { opacity: 0; } }
+@keyframes ms-vt-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* ---------- 10. 반응형 ---------- */
+@media (max-width: 720px) {
+  :root { --ms-header-h: 54px; }
+  .ms-action { min-height: 30px; padding: 0 9px; font-size: 0.75rem; }
+  .ms-header .ms-inner { gap: 4px; }
+  .ms-rail { margin: 0; }
+  .ms-rail a { padding: 6px 9px; font-size: 0.8438rem; }
+  .ms-next { margin-top: 44px; }
+  .ms-next-list { grid-template-columns: minmax(0, 1fr); }
+  .ms-next-list > li + li { border-left: 0; }
+  .ms-next-list a, .ms-next-list > li + li a { padding: 14px 0; min-height: 0; }
+  .ms-next-list a:hover { background: transparent; }
+  .ms-foot-legal { display: block; }
+  .ms-foot-legal p + p { margin-top: 4px; }
+}
+
+@media (max-width: 400px) {
+  .ms-brand { font-size: 0.875rem; }
+  .ms-mark { width: 24px; height: 24px; }
+}
+
+/* ---------- 11. 접근성: 모션 최소화 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+  [data-enter] { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+@media print {
+  .ms-header, .ms-footer, .ms-next, .ms-toast { display: none !important; }
+}
