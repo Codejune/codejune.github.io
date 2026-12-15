@@ -180,13 +180,13 @@ p, li, dd { text-wrap: pretty; }
 .ms-pop ul { margin: 0; padding: 0; list-style: none; }
 .ms-pop li + li { border-top: 1px solid var(--ms-line); }
 .ms-pop a {
-  display: block; padding: 10px 12px; border-radius: 9px;
+  display: block; padding: 12px 14px; border-radius: 9px;
   color: var(--ms-ink); text-decoration: none;
   transition: background-color 120ms var(--ms-ease-out), color 120ms var(--ms-ease-out);
 }
 .ms-pop a:hover { background: var(--ms-surface-2); text-decoration: none; }
-.ms-pop a b { display: block; font-size: 0.875rem; font-weight: 600; letter-spacing: -0.02em; }
-.ms-pop a span { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--ms-ink-3); }
+.ms-pop a b { display: block; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em; }
+.ms-pop a span { display: block; margin-top: 3px; font-size: 0.8125rem; line-height: 1.45; color: var(--ms-ink-3); }
 .ms-pop .ms-pop-all {
   display: flex; align-items: center; justify-content: space-between;
   margin: 6px 4px 2px; padding: 9px 10px;
@@ -267,8 +267,8 @@ p, li, dd { text-wrap: pretty; }
 .ms-drawer ul { margin: 0; padding: 0; list-style: none; }
 .ms-drawer li a {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 10px; border-radius: 10px;
-  font-size: 0.9375rem; font-weight: 500; color: var(--ms-ink); text-decoration: none;
+  padding: 14px 12px; border-radius: 10px;
+  font-size: 1rem; font-weight: 500; color: var(--ms-ink); text-decoration: none;
 }
 .ms-drawer li a:hover { background: var(--ms-surface-2); text-decoration: none; }
 .ms-drawer li a small { font-size: 0.75rem; color: var(--ms-ink-3); }
@@ -300,12 +300,12 @@ p, li, dd { text-wrap: pretty; }
 
 /* ---------- 4. 다음에 많이 쓰는 도구 ---------- */
 .ms-next {
-  margin: 56px 0 0;
-  padding: 22px 0 0;
+  margin: 64px 0 0;
+  padding: 28px 0 0;
   border-top: 1px solid var(--ms-line);
 }
 .ms-next-title {
-  margin: 0 0 14px; font-size: 0.8125rem; font-weight: 600;
+  margin: 0 0 16px; font-size: 0.875rem; font-weight: 600;
   letter-spacing: -0.01em; color: var(--ms-ink-3);
 }
 .ms-next-list {
@@ -317,18 +317,18 @@ p, li, dd { text-wrap: pretty; }
 .ms-next-list > li + li { border-left: 1px solid var(--ms-line); }
 .ms-next-list a {
   display: flex; align-items: center; gap: 10px;
-  padding: 16px 16px 16px 0; min-height: 64px;
+  padding: 20px 18px 20px 0; min-height: 76px;
   color: var(--ms-ink); text-decoration: none;
   transition: background-color 140ms var(--ms-ease-out), padding-left 180ms var(--ms-ease-out);
 }
 .ms-next-list > li + li a { padding-left: 16px; }
 .ms-next-list a:hover { background: color-mix(in srgb, var(--ms-surface) 70%, transparent); text-decoration: none; }
 .ms-next-name {
-  display: block; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em;
+  display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.025em;
 }
 .ms-next-desc {
-  display: block; margin-top: 2px;
-  font-size: 0.8125rem; font-weight: 400; color: var(--ms-ink-3);
+  display: block; margin-top: 4px;
+  font-size: 0.9375rem; line-height: 1.5; font-weight: 400; color: var(--ms-ink-3);
 }
 .ms-next-go {
   margin-left: auto; flex: none; color: var(--ms-ink-4);
@@ -361,11 +361,11 @@ p, li, dd { text-wrap: pretty; }
 
 /* ---------- 5. 푸터 ---------- */
 .ms-footer {
-  margin-top: 64px;
+  margin-top: 80px;
   border-top: 1px solid var(--ms-line);
   font-size: 0.8125rem; color: var(--ms-ink-3);
 }
-.ms-footer .ms-inner { padding-top: 28px; padding-bottom: 40px; }
+.ms-footer .ms-inner { padding-top: 32px; padding-bottom: 48px; }
 .ms-foot-top {
   display: flex; flex-wrap: wrap; align-items: flex-start;
   justify-content: space-between; gap: 20px 40px;

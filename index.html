@@ -41,13 +41,13 @@
     align-items: center;
   }
   @media (min-width: 900px) {
-    .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 48px; padding: 56px 0 52px; }
+    .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 48px; padding: 56px 0 24px; }
   }
   .home-hero h1 {
     margin: 10px 0 0; max-width: 18ch;
     font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.14; letter-spacing: -0.045em;
   }
-  .home-hero .lead { margin: 16px 0 0; max-width: 40ch; font-size: 1.0625rem; line-height: 1.6; color: var(--text-2); }
+  .home-hero .lead { margin: 18px 0 0; max-width: 42ch; font-size: 1.0625rem; line-height: 1.7; color: var(--text-2); }
   .home-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .home-cta .ms-btn { min-height: 46px; padding: 0 18px; font-size: 0.9375rem; }
   .home-hero-art { margin: 0; }
@@ -66,7 +66,7 @@
 
   .sec-head {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-    gap: 6px 16px; margin: 8px 0 16px; padding-top: 32px;
+    gap: 6px 16px; margin: 0 0 20px; padding-top: 36px;
     border-top: 1px solid var(--border);
   }
   .sec-head h2 { margin: 0; font-size: 1.125rem; letter-spacing: -0.03em; }
@@ -94,9 +94,9 @@
     transform: scale(1.05);
     transition: transform 420ms var(--ms-ease-out);
   }
-  .cat-body { display: block; padding: 16px 18px 18px; }
-  .cat-title { display: block; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.025em; }
-  .cat-desc { display: block; margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--text-3); }
+  .cat-body { display: block; padding: 20px 22px 22px; }
+  .cat-title { display: block; font-size: 1.125rem; font-weight: 650; letter-spacing: -0.025em; }
+  .cat-desc { display: block; margin-top: 6px; font-size: 0.9375rem; line-height: 1.6; color: var(--text-3); }
   .cat-foot {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     margin-top: 12px; font-size: 0.8125rem; font-weight: 600; color: var(--accent);
@@ -232,20 +232,6 @@
           </span>
         </a>
       </div>
-    </section>
-
-    <section class="ms-ext" aria-labelledby="ms-ext-title">
-      <h2 class="ms-ext-title" id="ms-ext-title">공식 사이트 바로가기</h2>
-      <ul class="ms-ext-list">
-        <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">홈택스</span><span class="ms-ext-host">hometax.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-        <li><a href="https://www.work24.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">고용24</span><span class="ms-ext-host">work24.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-        <li><a href="https://fine.fss.or.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">금융감독원 파인</span><span class="ms-ext-host">fine.fss.or.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-        <li><a href="https://www.applyhome.co.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">청약홈</span><span class="ms-ext-host">applyhome.co.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-        <li><a href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">국토부 실거래가</span><span class="ms-ext-host">rt.molit.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-        <li><a href="https://www.khug.or.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">HUG 전세보증</span><span class="ms-ext-host">khug.or.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-        <li><a href="https://www.minimumwage.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">최저임금위원회</span><span class="ms-ext-host">minimumwage.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-        <li><a href="https://map.kakao.com" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">카카오맵</span><span class="ms-ext-host">map.kakao.com</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
-      </ul>
     </section>
 
     <div class="more-block">

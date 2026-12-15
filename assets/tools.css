@@ -122,7 +122,7 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
   letter-spacing: -0.006em;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -232,8 +232,8 @@ h3 { margin: 0; font-size: 1rem; line-height: 1.45; font-weight: 650; letter-spa
 .page-head { padding: var(--s5) 0 var(--s5); }
 .page-head h1 { margin: 6px 0 0; }
 .lead {
-  margin: 10px 0 0; max-width: 54ch;
-  font-size: 0.9688rem; line-height: 1.6; color: var(--text-3);
+  margin: 12px 0 0; max-width: 64ch;
+  font-size: 1.0625rem; line-height: 1.7; color: var(--text-2);
 }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 6px;
@@ -251,7 +251,7 @@ h3 { margin: 0; font-size: 1rem; line-height: 1.45; font-weight: 650; letter-spa
 }
 .section-head p { margin: 0; font-size: 0.875rem; color: var(--text-3); }
 .section-head a { font-size: 0.8125rem; font-weight: 600; text-decoration: none; }
-section { padding: var(--s6) 0 0; }
+section { padding: 56px 0 0; }
 
 /* ------------------------------------------------------------------ tiles */
 
@@ -460,6 +460,20 @@ textarea { min-height: 200px; resize: vertical; }
 .note.warn { background: var(--warn-soft); color: var(--warn); }
 .note strong { color: var(--text-2); }
 
+/* 결과 아래 '다음 행동' 외부 링크 */
+.nextstep {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  color: var(--text); text-decoration: none;
+  transition: border-color 140ms var(--ms-ease-out, ease), background-color 140ms var(--ms-ease-out, ease);
+}
+.nextstep:hover { border-color: var(--border-strong); background: var(--surface-2); text-decoration: none; }
+.nextstep b { display: block; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+.nextstep span span { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--text-3); }
+.nextstep svg { width: 15px; height: 15px; flex: none; color: var(--text-3); }
+.nextstep:hover svg { color: var(--accent); }
+
 /* ------------------------------------------------------------------ tables */
 
 .table-wrap { overflow-x: auto; margin-top: var(--s4); -webkit-overflow-scrolling: touch; }
@@ -481,6 +495,8 @@ tfoot td { font-weight: 650; border-top: 1px solid var(--border); }
 /* ------------------------------------------------------------------ prose */
 
 .prose { max-width: 70ch; }
+.prose p, .prose li { line-height: 1.75; }
+.details-body { font-size: 1rem; line-height: 1.75; }
 .prose p { margin: 0 0 var(--s3); color: var(--text-2); font-size: 0.9375rem; line-height: 1.7; }
 .prose p:last-child { margin-bottom: 0; }
 .prose ul, .prose ol { margin: 0 0 var(--s3); padding-left: 20px; color: var(--text-2); font-size: 0.9375rem; }
@@ -520,7 +536,7 @@ details > summary::after {
 details[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
 details[open] > summary { border-bottom: 1px solid var(--border); }
 details[open] > summary::after { color: var(--accent); }
-details .details-body { padding: var(--s4) 18px var(--s5); }
+details .details-body { padding: 20px 22px 30px; }
 details .details-body > h2 { margin: 0 0 var(--s2); font-size: 1rem; }
 details .details-body > h2:not(:first-child) { margin-top: var(--s5); }
 details p { margin: 0 0 var(--s3); font-size: 0.875rem; color: var(--text-2); }

@@ -533,3 +533,8 @@ section[id] { scroll-margin-top: 72px; }
 .map-cluster-wrap[data-c="gwangju"] { transform: translate(-40px, 10px); }
 .map-cluster-wrap[data-c="busan"]   { transform: translate(24px, 40px); }
 .map-cluster-wrap[data-c="sejong"]  { transform: translate(-6px, 34px); }
+
+.j-next { margin: 12px 0 0; font-size: 0.875rem; }
+.j-next a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.j-next a:hover { text-decoration: underline; }
+.j-next a::after { content: "↗"; font-size: 0.8em; }
