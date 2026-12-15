@@ -3342,22 +3342,22 @@
     for (var i = 0; i < days.length; i++){
       var x = days[i];
       var q = clip(x.best.text, 120);
-      var ls = doc.lines(q, 25, 600, PDF_CW - 96);
-      var hh = 74 + ls.length * 38 + 26;
+      var ls = doc.lines(q, 24, 600, PDF_CW - 96);
+      var hh = 58 + ls.length * 34 + 18;
       doc.need(hh);
       var y0 = doc.y;
       if (!doc.dry){
-        doc.tx(String(i + 1), PM, y0 + 40, 40, 800, PC.me);
-        doc.tx(E.formatShortDate(x.date) + ' ' + weekday(x.date) + '요일', PM + 62, y0 + 30, 25, 800, PC.ink);
-        doc.tx('애정 신호 ' + x.score + '번', PDF_W - PM, y0 + 30, 21, 700, PC.ink3, 'right');
-        doc.tx(pdfName(d, x.best.name) + ' ·', PM + 62, y0 + 68, 22, 700, isMe(x.best.name) ? PC.me : PC.peer);
-        var qx = PM + 62 + doc.mw(pdfName(d, x.best.name) + ' ·', 22, 700) + 8;
+        doc.tx(String(i + 1), PM, y0 + 32, 34, 800, PC.me);
+        doc.tx(E.formatShortDate(x.date) + ' ' + weekday(x.date) + '요일', PM + 54, y0 + 25, 24, 800, PC.ink);
+        doc.tx('애정 신호 ' + x.score + '번', PDF_W - PM, y0 + 25, 20, 700, PC.ink3, 'right');
+        doc.tx(pdfName(d, x.best.name) + ' ·', PM + 54, y0 + 57, 21, 700, isMe(x.best.name) ? PC.me : PC.peer);
+        var qx = PM + 54 + doc.mw(pdfName(d, x.best.name) + ' ·', 21, 700) + 8;
         for (var j = 0; j < ls.length; j++){
-          doc.tx(ls[j], j === 0 ? qx : PM + 62, y0 + 68 + j * 38, 25, 600, PC.ink2);
+          doc.tx(ls[j], j === 0 ? qx : PM + 54, y0 + 57 + j * 34, 24, 600, PC.ink2);
         }
       }
-      doc.y = y0 + hh - 26;
-      doc.hr(26);
+      doc.y = y0 + hh - 18;
+      doc.hr(18);
     }
   }
 
@@ -3500,6 +3500,7 @@
         doc.ctx.fillStyle = PC.line;
         doc.ctx.fillRect(PM, y0 + 36, colW, 1.5);
         doc.ctx.fillRect(PM + colW + 40, y0 + 36, colW, 1.5);
+        doc.ctx.fillRect(PM + colW + 20, y0 + 20, 1.5, 60 + rows * 42);
         for (var i = 0; i < rows; i++){
           var yy = y0 + 74 + i * 42;
           if (my[i]){
@@ -3528,23 +3529,6 @@
       doc.h3('오간 것들', '이모티콘 · 사진 · 동영상 · 파일', 160);
       var md = s.media.map(function(x){ return { k: x.label, v: fmtNum(x.count) + x.unit }; });
       doc.tiles(md, { cols: Math.min(4, md.length), h: 118 });
-    }
-
-    var fd = s.firstDayMessages || [];
-    if (fd.length){
-      doc.h3('첫 대화', E.formatKoDate(s.first.date), 150);
-      for (var k = 0; k < Math.min(3, fd.length); k++){
-        var m = fd[k];
-        var lt = doc.lines(clip(m.text, 70), 22, 600, PDF_CW - 200);
-        doc.need(30 + lt.length * 30);
-        var y0 = doc.y;
-        if (!doc.dry){
-          doc.tx(pdfName(d, m.name), PM, y0 + 22, 21, 700, isMe(m.name) ? PC.me : PC.peer);
-          doc.tx(clockKo(m.hh, m.mm), PM + 96, y0 + 22, 20, 600, PC.ink4);
-          for (var z = 0; z < lt.length; z++) doc.tx(lt[z], PM + 200, y0 + 22 + z * 30, 22, 600, PC.ink2);
-        }
-        doc.y = y0 + 30 + lt.length * 30;
-      }
     }
 
     doc.hr(32);
