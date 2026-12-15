@@ -481,7 +481,9 @@ section[id] { scroll-margin-top: 72px; }
 .b-detail.over { border-left-color: var(--danger); }
 @media (max-width: 560px) {
   .b-cash { flex: 1 1 100%; }
-  .b-opts .field { flex: 1 1 96px; }
+  .b-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .b-opts .field { flex: none; }
+  .b-opts .field .lbl { flex-direction: column; align-items: flex-start; gap: 1px; }
   .b-list { grid-template-columns: minmax(0, 1fr); }
 }
 
