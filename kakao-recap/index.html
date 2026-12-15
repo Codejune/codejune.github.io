@@ -16,12 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="codejune.github.io">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="카톡 대화 분석기 · 사랑·선톡·답장·화해 리포트">
-<meta property="og:description" content="카톡 대화를 두 사람 비교로. 사랑 표현, 선톡, 답장 속도, 갈등·화해까지. 파일은 브라우저 안에서만 분석됩니다.">
+<meta property="og:title" content="카톡 대화 분석기 · 관계 리포트">
+<meta property="og:description" content="사랑·선톡·답장 속도, 카톡으로 한눈에">
 <meta property="og:url" content="https://codejune.github.io/kakao-recap/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="카톡 대화 분석기 · 관계 리포트">
-<meta name="twitter:description" content="사랑 표현·선톡·답장 속도·갈등과 화해를 두 사람 비교로. 무료, 설치 없이.">
+<meta name="twitter:description" content="사랑·선톡·답장 속도, 카톡으로 한눈에">
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"WebApplication","name":"카톡 대화 분석기","url":"https://codejune.github.io/kakao-recap/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","description":"카카오톡 대화 내보내기 파일을 브라우저에서 분석해 사랑 표현, 선톡, 답장 속도, 갈등·화해를 두 사람 비교로 보여주는 무료 도구입니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"} }
 </script>
@@ -4642,6 +4642,11 @@
      두 서비스 모두 CORS 를 열어 두어 브라우저에서 바로 부를 수 있다.
      응답이 없거나 오류면 빈 문자열로 끝나고, 화면은 압축 링크를 그대로 쓴다.
      링크 안에 든 리포트(이름은 가림)가 단축 서비스에 저장된다는 점은 화면에 적어 둔다. */
+  var SHORT_APIS = [
+    'https://is.gd/create.php?format=json&url=',
+    'https://v.gd/create.php?format=json&url=',
+    'https://da.gd/shorten?url='
+  ];
   function fetchShort(url){
     return new Promise(function(resolve){
       var done = false, timer = null;
@@ -4649,18 +4654,18 @@
       timer = setTimeout(function(){ finish(''); }, SHORT_WAIT);
       (function attempt(i){
         if (done) return;
-        if (i > 1){ finish(''); return; }
-        var api = i === 0 ? 'https://is.gd/create.php' : 'https://v.gd/create.php';
+        if (i >= SHORT_APIS.length){ finish(''); return; }
         var go;
         try {
-          go = fetch(api + '?format=json&url=' + encodeURIComponent(url), { mode: 'cors', credentials: 'omit' });
+          go = fetch(SHORT_APIS[i] + encodeURIComponent(url), { mode: 'cors', credentials: 'omit' });
         } catch (e){ attempt(i + 1); return; }
         go.then(function(r){
           if (!r.ok) throw new Error('http');
-          return r.json();
-        }).then(function(j){
-          var s = j && j.shorturl;
-          if (!s || !/^https?:\/\//.test(s)) throw new Error('noshort');
+          return r.text();
+        }).then(function(txt){
+          var s = '';
+          try { s = (JSON.parse(txt) || {}).shorturl || ''; } catch (e){ s = String(txt || '').trim(); }
+          if (!/^https?:\/\/[^\s]+$/.test(s)) throw new Error('noshort');
           finish(s);
         }).catch(function(){ attempt(i + 1); });
       })(0);
@@ -4683,6 +4688,23 @@
       }
       applyLink();
     });
+  }
+
+  // 링크가 다 만들어졌는지(짧은 링크까지 정해졌는지) 확인한다.
+  function linkReady(){
+    return !!linkState.url && linkState.key === shareKey() &&
+      !linkState.busy && !linkState.shortBusy;
+  }
+  // 링크가 준비되면 이어서 할 일을 한다. 6초 넘게 안 되면 안내만 남긴다.
+  function whenLinkReady(fn, tries){
+    tries = tries || 0;
+    if (linkReady()){ fn(); return; }
+    if (!linkState.busy && !linkState.shortBusy && linkState.key !== shareKey()) prepareLink();
+    if (tries > 30){
+      toast('링크를 만드는 중이에요. 잠깐 뒤 다시 눌러 주세요');
+      return;
+    }
+    setTimeout(function(){ whenLinkReady(fn, tries + 1); }, 200);
   }
 
   // 아이폰 웹뷰는 clipboard.writeText 를 거절하니, 실패하면 고를 수 있는 칸으로 내보인다.
@@ -4713,25 +4735,20 @@
     else soft();
   }
   function shareLink(){
-    if (!linkState.url){
-      if (linkState.busy) toast('링크를 만드는 중이에요. 잠깐 뒤 다시 눌러 주세요');
-      else prepareLink();
+    // 짧은 링크가 정해질 때까지 기다린다. 만드는 중에 누르면 1,500자짜리 압축 링크가 말풍선에 들어간다.
+    if (!linkReady()){
+      whenLinkReady(shareLink);
       return;
     }
     if (navigator.share){
-      var d = cardData();
-      navigator.share({
-        title: '카톡 관계 리포트',
-        text: '우리 카톡 ' + state.stats.periodDays + '일 · 말풍선 ' + fmtNum(state.stats.total) + '개' +
-          (d && d.initShare >= 0 ? ' · 선톡 ' + d.initA + ' : ' + d.initB : ''),
-        url: linkState.url
-      }).then(function(){ closeSheet(); }, function(err){
+      // text 하나만 넘긴다. url 을 따로 넘기면 카톡이 링크 카드 + 글, 말풍선 두 개로 쪼갠다.
+      navigator.share({ text: shareMessage() }).then(function(){ closeSheet(); }, function(err){
         if (err && err.name === 'AbortError') return;
-        copyLink();
+        copyLine();
       });
       return;
     }
-    copyLink();
+    copyLine();
   }
 
   /* ---------- 공유받은 리포트 열기 ---------- */
@@ -4945,12 +4962,19 @@
       a.removeAttribute('aria-disabled');
     });
   }
+  // 카톡은 text 안의 줄바꿈을 그대로 그리므로, 요약 한 줄 + 링크 한 줄만 담는다.
+  // (빈 줄 \n\n 이나 --- 구분선은 말풍선 안에서 군더더기로 보인다)
   function shareLine(){
     var d = cardData();
-    if (!d) return '';
-    return '우리 카톡 ' + state.stats.periodDays + '일 · 말풍선 ' + d.total + '개 · 선톡 ' + d.initA +
-      ' : ' + d.initB + ' · 사랑 표현 ' + d.loveA + ' : ' + d.loveB +
-      ' — codejune.github.io/kakao-recap';
+    if (!d || !state.stats) return '';
+    return '우리 카톡 ' + state.stats.periodDays + '일 · 말풍선 ' + d.total + '개' +
+      (d.initShare >= 0 ? ' · 선톡 ' + d.initA + ' : ' + d.initB : '');
+  }
+  // text 와 url 을 따로 넘기면 카톡이 말풍선 두 개로 쪼개므로, 한 덩어리 글로 만든다.
+  function shareMessage(){
+    var line = shareLine();
+    if (!line) return '';
+    return linkState.url ? line + '\n' + linkState.url : line;
   }
   function legacyCopy(t){
     try {
@@ -4980,10 +5004,12 @@
   }
   // 아이폰 웹뷰는 clipboard.writeText 를 거절하니, 실패하면 고를 수 있는 글로 내보인다.
   function copyLine(){
-    var t = shareLine();
-    // 링크를 이미 만들었으면 문구와 함께 복사한다(카톡에 붙여넣기 한 번으로 끝).
-    if (linkState.url) t += '\n' + linkState.url;
-    else if (linkState.busy) prepareLink();
+    // 링크가 아직이면 만들고 이어서 복사한다(요약만 복사하면 받는 사람이 열 수 없다).
+    if (!linkReady()){
+      whenLinkReady(copyLine);
+      return;
+    }
+    var t = shareMessage();
     var box = $('shareLineBox'), tx = $('shareLineText');
     if (tx) tx.textContent = t;
     if (box){
@@ -5015,7 +5041,7 @@
       return;
     }
     if (navigator.share){
-      navigator.share({ title: '카톡 대화 리포트', text: text }).then(function(){ closeSheet(); }, function(err){
+      navigator.share({ text: text }).then(function(){ closeSheet(); }, function(err){
         if (!err || err.name !== 'AbortError') copyLine();
       });
       return;
