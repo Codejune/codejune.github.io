@@ -883,7 +883,7 @@ window.SajuCinema = (function () {
       soft(g, sx, sy, 46, P.sun, 0.40);
       soft(g, sx, sy, 13, "#fffdf2", 0.6);
       streak(g, sx, sy, 240, 1.8, P.sun, 0.20);
-      streak(g, sx, sy, 200, 1.4, "#fff4d8", 0.26);
+      streak(g, sx, sy, 170, 1.2, "#fff4d8", 0.16);
     } else if (th === "city" || th === "stars") {
       var n = th === "stars" ? 150 : 60;
       for (var s = 0; s < n; s++) {
@@ -1241,6 +1241,12 @@ window.SajuCinema = (function () {
       g.fillStyle = rgba(P.neon[1], 0.12); g.fillRect(nx - 4, ny - 4, 26, 30);
       g.fillStyle = P.neon[1]; g.fillRect(nx, ny, 3, 22); g.fillRect(nx + 6, ny + 3, 2.4, 16); g.fillRect(nx + 11, ny, 2.4, 22);
       soft(g, nx + 7, ny + 11, 24, P.neon[1], 0.22);
+      /* 보도 경계 · 건물 접지 */
+      g.fillStyle = "rgba(8,12,18,.55)"; g.fillRect(-10, gy - 2, SW + 20, 3);
+      var sw2 = g.createLinearGradient(0, gy, 0, gy + 14);
+      sw2.addColorStop(0, "rgba(84,98,116,.55)"); sw2.addColorStop(1, "rgba(40,50,64,0)");
+      g.fillStyle = sw2; g.fillRect(-10, gy, SW + 20, 14);
+      g.fillStyle = "rgba(190,208,228,.14)"; g.fillRect(-10, gy + 1, SW + 20, 0.8);
       /* 횡단보도 */
       g.save(); g.globalAlpha = 0.16; g.fillStyle = "#dbe6f2";
       for (var q = 0; q < 5; q++) g.fillRect(SW * 0.02 + q * 20, gy + 30 - q * 4.6, 11, 3.6);
@@ -1279,6 +1285,12 @@ window.SajuCinema = (function () {
       lamp(g, P, SW * 0.19, gy2, 92, "#ffcf8a");
       lamp(g, P, SW * 0.52, gy2, 86, "#ffcf8a");
       lamp(g, P, SW * 0.86, gy2, 78, "#ffd6a0");
+      /* 보도 경계 */
+      g.fillStyle = "rgba(6,10,15,.6)"; g.fillRect(-10, gy2 - 2, SW + 20, 3);
+      var sw3 = g.createLinearGradient(0, gy2, 0, gy2 + 14);
+      sw3.addColorStop(0, "rgba(92,104,120,.5)"); sw3.addColorStop(1, "rgba(40,50,64,0)");
+      g.fillStyle = sw3; g.fillRect(-10, gy2, SW + 20, 14);
+      g.fillStyle = "rgba(200,216,232,.12)"; g.fillRect(-10, gy2 + 1, SW + 20, 0.8);
       /* 가게 간판 */
       var nx2 = SW * 0.64, ny2 = gy2 - 52;
       g.fillStyle = rgba("#2a323e", 0.9); g.fillRect(nx2 - 3, ny2 - 3, 30, 26);
@@ -1400,8 +1412,19 @@ window.SajuCinema = (function () {
       /* 맨홀 */
       g.fillStyle = rgba("#0e1420", 0.5);
       g.beginPath(); g.ellipse(SW * 0.665, top + 34, 11, 3, 0, 0, 6.2832); g.fill();
-      /* 연석 */
-      g.fillStyle = rgba("#3a4452", 0.55); g.fillRect(-10, top - 1.5, SW + 20, 2);
+      /* 연석 · 보도 */
+      g.fillStyle = rgba("#4c5768", 0.7); g.fillRect(-10, top - 2, SW + 20, 2.4);
+      g.fillStyle = rgba("#232c39", 0.9); g.fillRect(-10, top, SW + 20, 5);
+      g.fillStyle = "rgba(190,210,230,.10)"; g.fillRect(-10, top + 0.4, SW + 20, 0.8);
+      /* 건물 창빛의 젖은 반사 */
+      for (var rf = 0; rf < 26; rf++) {
+        var rx4 = rnd(rf * 3.3) * SW, hh4 = 10 + rnd(rf * 5.7) * 34;
+        var rg4 = g.createLinearGradient(0, top + 4, 0, top + 4 + hh4);
+        rg4.addColorStop(0, rgba(rf % 4 ? "#ffd08a" : "#9fd4e6", 0.16 + rnd(rf) * 0.12));
+        rg4.addColorStop(1, rgba("#ffd08a", 0));
+        g.fillStyle = rg4;
+        g.fillRect(rx4, top + 4, 1.6 + rnd(rf * 7) * 1.6, hh4);
+      }
       /* 앞쪽 보도 경계 */
       var fg = g.createLinearGradient(0, PICT - 26, 0, PICT);
       fg.addColorStop(0, "rgba(6,8,12,0)"); fg.addColorStop(1, "rgba(6,8,12,.55)");
@@ -1561,6 +1584,11 @@ window.SajuCinema = (function () {
     /* 어깨 하이라이트 */
     g.fillStyle = "rgba(255,246,232,.14)";
     g.beginPath(); g.ellipse(x - shW * 0.42, shY - 0.6 * u, shW * 0.5, 2.2 * u, -0.4, 0, 6.2832); g.fill();
+    /* 밑단 그림자 */
+    var hemG = g.createLinearGradient(0, hemY - 6 * u, 0, hemY + 2 * u);
+    hemG.addColorStop(0, "rgba(0,0,0,0)"); hemG.addColorStop(1, "rgba(0,0,0,.30)");
+    g.fillStyle = hemG;
+    g.fillRect(x - hipW * 1.1 + lean, hemY - 6 * u, hipW * 2.2, 7 * u);
     g.restore();
 
     /* 안쪽 셔츠 V */
@@ -2746,7 +2774,7 @@ window.SajuCinema = (function () {
     function fit() {
       var r = cv.getBoundingClientRect();
       var cssW = Math.max(260, r.width || 640);
-      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var bw = Math.max(320, Math.round(cssW * dpr));
       var bh = Math.round(bw * H / W);
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
