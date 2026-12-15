@@ -4047,7 +4047,7 @@
      링크가 길면 is.gd·v.gd 로 한 번 더 줄여 보고, 안 되면 압축 링크를 그대로 쓴다. */
   var SHARE_BASE = 'https://codejune.github.io/kakao-recap/';
   var SHORT_AT = 480;      // 이보다 긴 링크만 단축을 시도한다
-  var SHORT_WAIT = 7000;   // 단축 응답을 기다리는 최대 시간(ms)
+  var SHORT_WAIT = 5000;   // 단축 응답을 기다리는 최대 시간(ms)
 
   // 관계 유형은 정해진 6가지 중 하나라서 번호만 담고 여기서 되살린다.
   var REL_KINDS = [
@@ -4668,7 +4668,6 @@
   function shortenFor(key, full){
     if (linkState.shortBusy === key) return;
     linkState.shortBusy = key;
-    setLinkMeta('짧은 링크 만드는 중…');
     fetchShort(full).then(function(s){
       if (linkState.key !== key) return;
       linkState.shortBusy = '';
