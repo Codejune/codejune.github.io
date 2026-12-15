@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부동산 지도 · 2026년 12월 시세·전세가율·전세사기 위험도 진단 | 머니셈</title>
+<meta name="description" content="2026년 12월 기준 수도권 아파트 매매·전세·월세 시세를 지도에서 확인하고, 급등·조정 지역과 학군지·상업지역·교통 호재를 한눈에 봅니다. 전세보증금·선순위 근저당으로 전세사기 위험도와 126% 룰, HUG 보증한도를 바로 계산합니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="머니셈">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-8915416445618165" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://codejune.github.io/realestate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니셈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="부동산 지도 · 2026년 12월 시세·전세가율·전세사기 위험도 진단">
+<meta property="og:description" content="수도권 아파트 시세 지도와 전세가율, 급등·조정 지역, 학군지·상업지역·호재를 한 화면에서. 전세사기 위험도와 보증보험 한도도 바로 계산합니다.">
+<meta property="og:url" content="https://codejune.github.io/realestate/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="부동산 지도 · 2026년 12월 시세와 전세 위험 진단">
+<meta name="twitter:description" content="수도권 아파트 시세·전세가율 지도와 전세사기 위험도 자가진단 계산기.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부동산 지도 · 전세사기 위험도 진단",
+      "url": "https://codejune.github.io/realestate/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "2026년 12월 기준 수도권 아파트 매매·전세 시세 지도와 전세가율, 전세사기 위험도 자가진단, 전월세 전환·수익률 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "areaServed": "KR"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "전세가율이 무엇이고 왜 80%를 위험선으로 보나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "전세가율은 매매가 대비 전세보증금의 비율입니다. 80%를 넘으면 집값이 10~20%만 내려도 보증금을 돌려받기 어려워지고, 보증보험 가입 한도에도 걸리기 쉽습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "공시가격 126% 룰은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "HUG 전세보증금반환보증은 연립·다세대·단독주택의 주택가격을 공시가격의 140%로 보고, 보증금과 선순위 채권의 합이 그 90% 이내여야 가입됩니다. 140% × 90% = 126%이므로 근저당이 없을 때 보증금이 공시가격의 126% 이하여야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지도의 시세는 실시간 시세인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "실시간 호가가 아니라 2026년 12월 7일 기준 한국부동산원 주간 아파트가격동향과 국토교통부 실거래가를 정리한 요약값입니다. 개별 단지·계약 가격과 다를 수 있어 계약 전 실거래가 공개시스템에서 확인해야 합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="머니셈 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/>
+        </svg>
+      </span>
+      <span>머니셈<span class="brand-meta">생활 도구 스튜디오</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/realestate/" aria-current="page">부동산 지도</a>
+      <a href="/realestate/#jeonse-check">전세사기 진단</a>
+      <a href="/realestate/#calc">계산기</a>
+      <a href="#table">시세 표</a>
+      <a href="/finance-calc/">금융 계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="page-head" aria-labelledby="hero-title">
+      <p class="eyebrow">2026년 12월 실거래·주간지수 반영</p>
+      <h1 id="hero-title">지도로 보는 집값,<br>계산으로 보는 전세 위험</h1>
+      <p class="lead">
+        수도권 아파트의 매매·전세·월세 시세와 전세가율을 지도에서 확인하고,
+        급등한 곳과 조정받는 곳, 학군지·상업지역·교통 호재를 한 화면에서 봅니다.
+        전세보증금과 선순위 근저당을 넣으면 전세사기 위험도와 보증보험 한도를 바로 계산합니다.
+      </p>
+      <ul class="hero-meta">
+        <li>기준 2026.12.7 · 국토부 실거래·한국부동산원</li>
+        <li>28개 지역 · 84㎡/59㎡</li>
+        <li>입력값은 브라우저에서만 처리</li>
+      </ul>
+      <div class="kpis">
+        <dl class="kpi"><dt>전국 아파트 매매</dt><dd class="up">+0.02%<span class="sub">12.7 기준 · 전주 대비</span></dd></dl>
+        <dl class="kpi"><dt>서울 아파트 매매</dt><dd class="down">-0.05%<span class="sub">2주 연속 하락</span></dd></dl>
+        <dl class="kpi"><dt>서울 아파트 전세</dt><dd class="up">+0.10%<span class="sub">96주 연속 상승</span></dd></dl>
+        <dl class="kpi"><dt>경기 아파트 매매</dt><dd class="up">+0.10%<span class="sub">전주 0.15%에서 축소</span></dd></dl>
+        <dl class="kpi"><dt>전국 전세가율</dt><dd>68.9%<span class="sub">KB 2026.11 · 1년 전 68.1%</span></dd></dl>
+        <dl class="kpi"><dt>서울 전세가율</dt><dd>50.4%<span class="sub">KB 2026.11 · 1년 전 51.3%</span></dd></dl>
+      </div>
+      <p class="note-line">
+        매매는 강남3구에서 시작된 조정이 분당·과천으로 번지고, 전세는 입주 물량 부족으로 서울·수도권에서 계속 오르는 구간입니다.
+        아래 지도와 표는 이 흐름을 2026년 12월 숫자로 정리한 <strong>참고용 요약</strong>입니다.
+      </p>
+    </section>
+
+    <!-- ============ 지도 ============ -->
+    <section id="map" aria-labelledby="map-title">
+      <div class="section-head">
+        <h2 id="map-title">지역별 시세 지도</h2>
+        <p>필터를 누르면 급등·조정·호재·학군지·상업지역만 지도에 남습니다.</p>
+      </div>
+      <div class="toolbar" role="group" aria-label="지역 필터">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="rise" aria-pressed="false"><span class="dot" style="background:#b91c1c"></span>급등·상승</button>
+        <button class="chip" type="button" data-filter="fall" aria-pressed="false"><span class="dot" style="background:#1d4ed8"></span>조정·하락</button>
+        <button class="chip" type="button" data-filter="emerging" aria-pressed="false"><span class="dot" style="background:#a16207"></span>떠오르는 지역</button>
+        <button class="chip" type="button" data-filter="school" aria-pressed="false"><span class="dot" style="background:#0e7490"></span>학군지</button>
+        <button class="chip" type="button" data-filter="biz" aria-pressed="false"><span class="dot" style="background:#6d28d9"></span>상업·업무</button>
+        <button class="chip" type="button" data-filter="danger" aria-pressed="false"><span class="dot" style="background:#991b1b"></span>전세가율 80%+</button>
+        <label class="sr-only" for="region-search">지역 검색</label>
+        <input class="search" id="region-search" type="search" placeholder="지역 검색 (예: 광명)" autocomplete="off">
+        <span class="count" id="region-count">28개 지역</span>
+      </div>
+
+      <div class="layout">
+        <div class="map-shell">
+          <div id="map-canvas" role="application" aria-label="수도권 아파트 시세 지도"></div>
+          <div class="legend" aria-hidden="true">
+            <span><i style="background:#b91c1c"></i>상승</span>
+            <span><i style="background:#1d4ed8"></i>조정</span>
+            <span><i style="background:#a16207"></i>호재</span>
+            <span><i style="background:#0e7490"></i>학군지</span>
+            <span><i style="background:#6d28d9"></i>상업·업무</span>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="panel">
+            <div class="panel-head"><h3>지역 목록</h3><span class="hint">지도 클릭과 연동</span></div>
+            <ul class="region-list" id="region-list" aria-label="지역 목록"></ul>
+          </div>
+          <div class="panel" id="detail-panel">
+            <div class="panel-head"><h3>지역 상세</h3><span class="hint">84㎡ · 59㎡ 기준</span></div>
+            <div class="detail" id="detail">
+              <p class="detail-empty">지도에서 지역을 클릭하거나 위 목록에서 골라 주세요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note-line">
+        동그라미 크기는 매매가 규모, 색은 이번 주 흐름(또는 선택한 필터)입니다. 월세는 전세보증금에서 6.5% 전환율로 환산한 값입니다.
+      </p>
+    </section>
+
+    <!-- ============ 전세사기 진단 ============ -->
+    <section id="jeonse-check" aria-labelledby="jeonse-title">
+      <div class="section-head">
+        <h2 id="jeonse-title">전세사기 위험도 자가진단</h2>
+        <p>계약 전 30초 점검: 전세가율·선순위 근저당·보증보험 한도를 한 번에 계산합니다.</p>
+      </div>
+      <div class="calc-grid">
+        <form class="calc-card" id="jeonse-form" autocomplete="off">
+          <h3>내 조건 입력</h3>
+          <p class="desc">모르는 항목은 비워 두어도 됩니다. 등기부등본 을구의 근저당(채권최고액)을 그대로 넣으세요.</p>
+
+          <fieldset class="seg">
+            <legend>시세 기준</legend>
+            <input type="radio" name="j-basis" id="j-basis-price" value="price" checked>
+            <label for="j-basis-price">매매시세 입력</label>
+            <input type="radio" name="j-basis" id="j-basis-gongsi" value="gongsi">
+            <label for="j-basis-gongsi">공시가격 입력</label>
+          </fieldset>
+
+          <label class="field" id="j-price-wrap">
+            <span class="lbl">매매시세(또는 KB시세) <em>만원</em></span>
+            <input type="number" id="j-price" value="50000" min="0" step="100" inputmode="numeric">
+            <span class="hintline" id="j-price-hint">= 5억</span>
+          </label>
+
+          <label class="field" id="j-gongsi-wrap" hidden>
+            <span class="lbl">공시가격 <em>만원 · 빌라는 ×140%가 주택가격</em></span>
+            <input type="number" id="j-gongsi" value="20000" min="0" step="100" inputmode="numeric">
+            <span class="hintline" id="j-gongsi-hint">= 2억</span>
+          </label>
+
+          <label class="field">
+            <span class="lbl">전세보증금 <em>만원</em></span>
+            <input type="number" id="j-deposit" value="30000" min="0" step="100" inputmode="numeric">
+            <span class="hintline" id="j-deposit-hint">= 3억</span>
+          </label>
+
+          <label class="field">
+            <span class="lbl">선순위 근저당(채권최고액) <em>만원 · 없으면 0</em></span>
+            <input type="number" id="j-prior" value="0" min="0" step="100" inputmode="numeric">
+            <span class="hintline" id="j-prior-hint">= 0만</span>
+          </label>
+
+          <div class="two">
+            <label class="field">
+              <span class="lbl">주택유형</span>
+              <select id="j-type">
+                <option value="apt">아파트</option>
+                <option value="villa" selected>연립·다세대(빌라)</option>
+                <option value="office">주거용 오피스텔</option>
+                <option value="single">단독·다가구</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="lbl">지역</span>
+              <select id="j-region">
+                <option value="metro" selected>수도권</option>
+                <option value="other">수도권 외</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="two">
+            <label class="field">
+              <span class="lbl">보증보험</span>
+              <select id="j-insurance">
+                <option value="hug">HUG 가입</option>
+                <option value="sgi">SGI(서울보증) 가입</option>
+                <option value="none" selected>미가입</option>
+              </select>
+            </label>
+            <label class="field" style="justify-content:flex-end;">
+              <span style="display:flex;gap:8px;align-items:center;font-size:0.8125rem;font-weight:600;color:var(--text-2);min-height:40px;">
+                <input type="checkbox" id="j-landlord" style="width:16px;height:16px;min-height:0;">
+                임대인 체납·미반환 이력
+              </span>
+            </label>
+          </div>
+        </form>
+
+        <div class="side">
+          <div class="calc-card">
+            <h3>진단 결과</h3>
+            <div id="j-result">
+              <p class="detail-empty">보증금을 입력하면 위험도와 보증보험 한도를 계산합니다.</p>
+            </div>
+          </div>
+          <div class="calc-card">
+            <h3>계약 전 체크리스트</h3>
+            <ul class="check-list">
+              <li><input type="checkbox" id="ck1"><label for="ck1">등기부등본 갑구: 경매·압류·가압류·가처분 없음</label></li>
+              <li><input type="checkbox" id="ck2"><label for="ck2">등기부등본 을구: 근저당 금액과 순위 확인</label></li>
+              <li><input type="checkbox" id="ck3"><label for="ck3">건축물대장: 위반건축물 표시 없음</label></li>
+              <li><input type="checkbox" id="ck4"><label for="ck4">임대인 세금 체납·보증금 미반환 이력 조회</label></li>
+              <li><input type="checkbox" id="ck5"><label for="ck5">전입세대확인서로 다른 세대 전입 여부 확인</label></li>
+              <li><input type="checkbox" id="ck6"><label for="ck6">전입신고·확정일자(또는 임대차신고) 완료</label></li>
+              <li><input type="checkbox" id="ck7"><label for="ck7">보증보험 가입 가능 여부 사전 확인</label></li>
+            </ul>
+            <p class="check-progress" id="check-progress">0 / 7 항목 확인</p>
+          </div>
+        </div>
+      </div>
+      <p class="note-line">
+        위험도는 ① 보증금+선순위 비율 ② 보증한도 초과 ③ 선순위 60% 초과 ④ 보증보험 미가입 ⑤ 주택유형을 점수로 환산한 참고 지표입니다.
+        실제 가입 여부는 HUG·HF·SGI 심사 결과에 따릅니다.
+      </p>
+    </section>
+
+    <!-- ============ 계산기 ============ -->
+    <section id="calc" aria-labelledby="calc-title">
+      <div class="section-head">
+        <h2 id="calc-title">전월세 전환 · 수익률 계산기</h2>
+        <p>전세를 월세로, 월세를 전세로 바꿀 때와 매매 후 임대할 때의 숫자를 확인합니다.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="계산기 종류">
+        <button class="tab" type="button" role="tab" id="tab-convert" aria-selected="true" aria-controls="panel-convert" data-tab="panel-convert">전월세 전환</button>
+        <button class="tab" type="button" role="tab" id="tab-yield" aria-selected="false" aria-controls="panel-yield" data-tab="panel-yield">수익률·대출</button>
+      </div>
+
+      <div class="tabpanel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
+        <div class="calc-grid">
+          <form class="calc-card" id="convert-form" autocomplete="off">
+            <h3>전환 조건</h3>
+            <p class="desc">법정 전환율 상한은 기준금리 3.25% + 2%p = 5.25%입니다. 시장 관행과 HUG 보증금 환산은 6.5%를 써서 차이가 납니다.</p>
+            <fieldset class="seg">
+              <legend>계산 방향</legend>
+              <input type="radio" name="c-mode" id="c-to-monthly" value="toMonthly" checked>
+              <label for="c-to-monthly">전세 → 월세</label>
+              <input type="radio" name="c-mode" id="c-to-jeonse" value="toJeonse">
+              <label for="c-to-jeonse">월세 → 전세</label>
+            </fieldset>
+            <label class="field">
+              <span class="lbl">전세보증금 <em>만원</em></span>
+              <input type="number" id="c-jeonse" value="30000" min="0" step="100" inputmode="numeric">
+            </label>
+            <div class="two">
+              <label class="field">
+                <span class="lbl">월세보증금 <em>만원</em></span>
+                <input type="number" id="c-deposit" value="6000" min="0" step="100" inputmode="numeric">
+              </label>
+              <label class="field">
+                <span class="lbl">월세 <em>만원</em></span>
+                <input type="number" id="c-rent" value="130" min="0" step="5" inputmode="numeric">
+              </label>
+            </div>
+            <label class="field">
+              <span class="lbl">전환율 <em>%</em></span>
+              <input type="number" id="c-rate" value="5.25" min="0" max="20" step="0.05" inputmode="decimal">
+              <span class="hintline">법정 상한 5.25% · HUG 보증금 환산 6.5%</span>
+            </label>
+          </form>
+          <div class="calc-card">
+            <h3>환산 결과</h3>
+            <div id="c-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="panel-yield" role="tabpanel" aria-labelledby="tab-yield" hidden>
+        <div class="calc-grid">
+          <form class="calc-card" id="yield-form" autocomplete="off">
+            <h3>매매·임대 조건</h3>
+            <p class="desc">보증금을 끼고 월세를 주는 경우의 표면 수익률과 실투자금 수익률을 계산합니다.</p>
+            <label class="field">
+              <span class="lbl">매매가 <em>만원</em></span>
+              <input type="number" id="y-price" value="60000" min="0" step="500" inputmode="numeric">
+            </label>
+            <div class="two">
+              <label class="field">
+                <span class="lbl">보증금 <em>만원</em></span>
+                <input type="number" id="y-deposit" value="20000" min="0" step="100" inputmode="numeric">
+              </label>
+              <label class="field">
+                <span class="lbl">월세 <em>만원</em></span>
+                <input type="number" id="y-rent" value="120" min="0" step="5" inputmode="numeric">
+              </label>
+            </div>
+            <div class="two">
+              <label class="field">
+                <span class="lbl">대출금 <em>만원</em></span>
+                <input type="number" id="y-loan" value="20000" min="0" step="500" inputmode="numeric">
+              </label>
+              <label class="field">
+                <span class="lbl">대출금리 <em>%</em></span>
+                <input type="number" id="y-rate" value="4.0" min="0" max="20" step="0.1" inputmode="decimal">
+              </label>
+            </div>
+            <label class="field">
+              <span class="lbl">취득·부대비용 <em>% (취득세·중개보수)</em></span>
+              <input type="number" id="y-cost" value="1.5" min="0" max="10" step="0.1" inputmode="decimal">
+            </label>
+          </form>
+          <div class="calc-card">
+            <h3>수익성 결과</h3>
+            <div id="y-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 표 ============ -->
+    <section id="table" aria-labelledby="table-title">
+      <div class="section-head">
+        <h2 id="table-title">지역별 시세 요약 표</h2>
+        <p>전세가율이 높은 순서입니다.</p>
+      </div>
+      <p class="table-hint">표는 좌우로 밀어서 1주·1년 변동과 특징까지 볼 수 있어요.</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <caption>2026.12.7 기준 · 84㎡(전용) 중위 실거래와 전세가율 · 월세는 6.5% 환산값 · 단위 만원</caption>
+          <thead>
+            <tr>
+              <th scope="col">지역</th>
+              <th scope="col">84㎡ 매매</th>
+              <th scope="col">84㎡ 전세</th>
+              <th scope="col">84㎡ 월세(환산)</th>
+              <th scope="col">전세가율</th>
+              <th scope="col">1주</th>
+              <th scope="col">1년</th>
+              <th scope="col">특징</th>
+            </tr>
+          </thead>
+          <tbody id="region-tbody"></tbody>
+        </table>
+      </div>
+      <p class="note-line">
+        전세가율 80% 이상 지역은 빨간 위험 표시가 붙습니다. 1년 변동은 한국부동산원 2026년 누계와 국토부 실거래 12개월 중위가 변화를 바탕으로 정리했고,
+        공표치를 확인하지 못한 지역은 ‘—’로 두었습니다.
+      </p>
+    </section>
+
+    <!-- ============ 읽는 법 ============ -->
+    <section id="read" aria-labelledby="read-title">
+      <div class="section-head">
+        <h2 id="read-title">학군지·상업지역·호재, 이렇게 읽습니다</h2>
+        <p>같은 상승률이라도 이유가 다르면 다음 1년이 달라집니다.</p>
+      </div>
+      <div class="notes">
+        <div class="note-card">
+          <span class="tag tag-school">학군지</span>
+          <h3>학원가·학교 배정이 가격을 지탱</h3>
+          <p>대치·목동·중계·평촌처럼 학원가와 학교가 몰린 곳은 이사철 전세 수요가 먼저 움직입니다. 매매가보다 전세가 먼저 오르면 전세가율이 올라갑니다.</p>
+        </div>
+        <div class="note-card">
+          <span class="tag tag-biz">상업·업무</span>
+          <h3>직장 수요는 공실을 줄입니다</h3>
+          <p>여의도·성수·마곡·공덕은 업무지구 배후 수요로 임대 회전이 빠릅니다. 다만 오피스 공급이 늘면 임대료와 공실이 함께 흔들립니다.</p>
+        </div>
+        <div class="note-card">
+          <span class="tag tag-emerging">호재</span>
+          <h3>교통·정비사업은 ‘시점’이 핵심</h3>
+          <p>GTX-A는 일부 구간만 운행 중이고, B·C는 2030~2031년 목표입니다. 노선 공정률과 재개발 단계 중 늦은 쪽이 실제 입지 완성 시점입니다.</p>
+        </div>
+      </div>
+
+      <div class="faq" style="margin-top:var(--s3)">
+        <details>
+          <summary>GTX·재개발 호재는 어디까지 진행됐나 (2026.12 기준)</summary>
+          <div class="details-body">
+            <ul>
+              <li><strong>GTX-A</strong>: 운정중앙~서울역, 수서~동탄 구간이 따로 운행 중입니다. 서울역~수서 연결은 삼성역 보강 공사 때문에 2027년 상반기 통과 전망, 삼성역 정차는 2028년 목표입니다.</li>
+              <li><strong>GTX-B</strong>: 인천대입구~마석, 공사 중입니다. 국토부 공식 목표는 2030년이고, 본공사 72개월을 더한 2031년 설이 함께 나옵니다.</li>
+              <li><strong>GTX-C</strong>: 2026년 9월 15일 본공사에 들어갔습니다. 착공 후 60개월 기준 2031년 준공 목표로, 당초 2028년보다 약 3년 늦습니다.</li>
+              <li><strong>재개발·재건축</strong>: 성수전략정비구역 4개 지구는 조합설립, 여의도(한양·삼부·시범)는 조합설립~관리처분, 압구정은 구역별 추진위·조합설립 단계입니다.</li>
+            </ul>
+            <p>호재는 가격에 미리 반영되는 경우가 많습니다. 발표 시점의 상승률보다 <strong>공정률과 입주 시점</strong>을 확인하는 편이 안전합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>2026년 12월 시장을 한 줄로 정리하면</summary>
+          <div class="details-body">
+            <p>매매는 서울 강남3구에서 시작된 조정이 분당·과천까지 번졌고, 전세는 96주 연속 오르며 매매와 반대로 움직였습니다. 금리는 7·8·11월 세 차례 인상돼 기준금리 3.25%가 됐고, 대출 규제와 보유세 부담이 매수 심리를 눌렀습니다.</p>
+            <p>경기 남부는 토지거래허가구역 지정(2025.10) 이후 1년 2개월 동안 광명 24.5%, 안양 동안 23.9%, 분당 23.7%, 용인 수지 23.2%, 수원 영통 23.1% 올랐습니다. 반대로 강남구는 -1.7%로 서울에서 유일하게 하락했습니다.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>전세가율이 무엇이고, 왜 80%를 위험선으로 보나요?</summary>
+          <div class="details-body">
+            <p>전세가율은 매매가 대비 전세보증금의 비율입니다. 80%를 넘으면 집값이 10~20%만 내려도 보증금을 돌려받기 어려워지고, 보증보험 가입 한도에도 걸리기 쉽습니다. 서울 평균은 50%대지만 금천(85.9%)·관악(70.6%)·노원(67.9%)처럼 높은 곳은 개별 계약을 따로 봐야 합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>공시가격 126% 룰은 무엇인가요?</summary>
+          <div class="details-body">
+            <p>HUG 전세보증금반환보증은 연립·다세대·단독주택의 주택가격을 공시가격의 140%로 보고, 보증금과 선순위 채권의 합이 그 90% 이내여야 가입됩니다. 140% × 90% = 126%이므로 근저당이 없을 때 보증금이 공시가격의 126% 이하여야 합니다.</p>
+            <p>아파트는 KB시세가 먼저 적용돼, 시세의 90%가 실질적인 선입니다. 근저당이 있으면 그만큼 한도가 줄고, 선순위가 주택가액의 60%를 넘으면 보증금과 관계없이 가입이 거절됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>HUG와 SGI(서울보증) 중 어디가 유리한가요?</summary>
+          <div class="details-body">
+            <p>둘 다 보증금 반환을 보장하지만 기준이 다릅니다. HUG는 보증금+선순위가 주택가격의 90% 이내, SGI는 공시가격 기준 130%×90%=117% 선을 씁니다. 보증료율과 심사 서류도 다르므로 두 곳 모두 사전 확인하는 편이 좋습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>지도의 시세는 실시간인가요?</summary>
+          <div class="details-body">
+            <p>아닙니다. 2026년 12월 7일 기준 한국부동산원 주간 아파트가격동향과 국토교통부 실거래가를 정리한 요약값입니다. 개별 단지·층·향에 따라 가격이 크게 다르므로, 계약 전에는 실거래가 공개시스템(rt.molit.go.kr)과 중개사무소에서 확인하세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>학군지·상업지역 표시는 어떤 기준인가요?</summary>
+          <div class="details-body">
+            <p>학군지는 학원가·학교 밀집도와 전세 수요를, 상업·업무는 업무지구·유동인구를 기준으로 묶었습니다. 공식 등급이 아니라 지역 특성을 빠르게 보기 위한 분류입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>계산 결과를 계약 판단에 그대로 써도 되나요?</summary>
+          <div class="details-body">
+            <p>참고용입니다. 위험도 점수는 입력값과 공개 기준을 단순화한 지표이고, 실제 보증보험 가입 여부는 기관 심사로 정해집니다. 계약 전 등기부등본·건축물대장·임대인 체납 확인과 보증보험 사전 심사를 반드시 거치세요.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <p class="disclaim">
+      <strong>데이터 안내.</strong> 이 페이지의 시세·변동률·전세가율은 2026년 12월 7일 기준 한국부동산원 주간 아파트가격동향, KB부동산 월간 통계, 국토교통부 실거래가와 2026년 12월 보도를 정리한 요약입니다.
+      일부 값은 공개 지수를 바탕으로 한 근사치이며, 실시간 호가나 개별 단지 시세가 아닙니다. 투자 권유나 법률·세무 자문이 아니며, 계약과 투자 판단의 책임은 이용자에게 있습니다.
+    </p>
+
+    <div class="contact">
+      <h2>문의</h2>
+      <p>데이터 오류 제보, 지역 추가 요청은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a>으로 보내 주세요. 개인정보 처리 방침은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        머니셈
+        <p>생활 도구 스튜디오 · 부동산 지도</p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="/">홈</a></li>
+        <li><a href="/realestate/">부동산 지도</a></li>
+        <li><a href="/realestate/#jeonse-check">전세사기 진단</a></li>
+        <li><a href="/realestate/#calc">전월세 계산기</a></li>
+        <li><a href="/realestate/#table">시세 표</a></li>
+        <li><a href="/finance-calc/">금융 계산기</a></li>
+        <li><a href="/finance-calc/privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 머니셈. 시세·위험도는 참고용이며 법적 효력이 없습니다.</p>
+      <p>기준: 2026.12.7 한국부동산원·국토교통부 실거래·KB부동산 · 입력값은 브라우저에만 남습니다. · 문의: kbj9704@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
