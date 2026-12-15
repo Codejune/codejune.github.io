@@ -76,6 +76,8 @@
         state.selected = {};
         state.results.forEach(function (p, i) { if (i < MAX) state.selected[p.id] = true; });
         render();
+        setStatus(state.results.length + "곳을 찾았습니다 · 반경 " + (state.radius >= 1000 ? (state.radius / 1000) + "km" : state.radius + "m") + " · " + state.cat +
+          " · 체크를 풀면 원판에서 빠집니다.");
       } else if (status === kakao.maps.services.Status.ZERO_RESULT) {
         state.results = []; render();
         setStatus("이 반경·종류에 맞는 음식점이 없습니다. 반경을 넓히거나 종류를 바꿔 보세요.");
