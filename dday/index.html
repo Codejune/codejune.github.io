@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-day 계산기 · 100일·1주년·기념일·시험일 계산 | 머니셈</title>
+<meta name="description" content="기준일만 넣으면 D-day와 100일·200일·1주년·1000일 날짜를 바로 계산합니다. 커플 기념일, 시험일, 전역일, 프로젝트 마감까지 브라우저에 저장해 두고 매일 확인하세요. 회원가입 없이 무료.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="머니셈">
+<meta name="theme-color" content="#1c4e8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-8915416445618165" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
+<meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
+<link rel="canonical" href="https://codejune.github.io/dday/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니셈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="D-day 계산기 · 100일·1주년·기념일 계산">
+<meta property="og:description" content="기준일만 넣으면 D-day와 100일·1주년·1000일 날짜를 바로 계산합니다. 기념일·시험일·전역일을 브라우저에 저장해 두고 확인하세요.">
+<meta property="og:url" content="https://codejune.github.io/dday/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="D-day 계산기 · 100일·1주년·기념일">
+<meta name="twitter:description" content="기준일만 넣으면 D-day와 100일·1주년·1000일 날짜를 바로 계산합니다.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/tools.css">
+<style>
+  .dday-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+  .dday-hero .result { flex: 1 1 260px; margin-top: 0; }
+  .dday-big { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+  .dday-big span { font-size: .45em; font-weight: 700; margin-left: 4px; }
+  .dday-meta { margin: 8px 0 0; font-size: .95rem; color: var(--text-soft); }
+  .seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; padding: 8px 14px; border-radius: 9px; font-size: .9rem; color: var(--text-soft); cursor: pointer; }
+  .seg input:checked + span { background: var(--surface); color: var(--brand); font-weight: 700; box-shadow: 0 1px 3px rgba(16,32,58,.12); }
+  .seg input:focus-visible + span { outline: 2px solid var(--brand); }
+  .event-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .event { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+  .event .info { flex: 1; min-width: 0; }
+  .event .name { display: block; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .event .date { display: block; font-size: .82rem; color: var(--muted); }
+  .event .dday { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); font-size: 1.02rem; }
+  .event .dday.past { color: var(--muted); }
+  .icon-btn { flex: none; border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 9px; width: 32px; height: 32px; cursor: pointer; font-size: .9rem; line-height: 1; }
+  .icon-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .empty { margin: 14px 0 0; padding: 18px; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); font-size: .92rem; text-align: center; }
+  .milestone-table td:first-child { white-space: nowrap; font-weight: 650; }
+  .badge-past { font-size: .78rem; color: var(--muted); font-weight: 600; }
+  @media (max-width: 520px) {
+    .event { flex-wrap: wrap; }
+    .event .dday { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="머니셈 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span>머니셈<small>생활 계산기 · 미니 도구</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/roulette/">룰렛</a>
+      <a href="/dday/" aria-current="page">D-day</a>
+      <a href="/text-counter/">글자수</a>
+      <a href="/allowance/">알바 계산기</a>
+      <a href="/finance-calc/">금융 계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">홈</a> / D-day 계산기</p>
+
+    <div class="page-head">
+      <p class="eyebrow">기념일 · 시험일 · 전역일</p>
+      <h1>D-day 계산기</h1>
+      <p class="lead">
+        기준일을 넣으면 오늘까지 며칠 남았는지(D-), 며칠 지났는지(D+)를 바로 계산합니다.
+        100일·200일·1주년·1000일 날짜까지 한 번에 확인하고, 자주 보는 날짜는 브라우저에 저장해 두세요.
+      </p>
+    </div>
+
+    <section aria-labelledby="calc-title">
+      <div class="section-head">
+        <h2 id="calc-title">오늘의 D-day 계산</h2>
+        <p>입력하는 즉시 결과가 바뀝니다.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="baseDate">기준일</label>
+            <input type="date" id="baseDate">
+            <span class="hint">기념일이 시작된 날, 또는 목표로 하는 날</span>
+          </div>
+          <div class="field">
+            <label>계산 방식</label>
+            <div class="seg" role="radiogroup" aria-label="계산 방식">
+              <label><input type="radio" name="mode" value="anniv" checked><span>기념일 (시작일)</span></label>
+              <label><input type="radio" name="mode" value="target"><span>목표일 (남은 날)</span></label>
+            </div>
+            <div class="check" style="margin-top:6px">
+              <input type="checkbox" id="includeStart" checked>
+              <label for="includeStart">시작한 날을 1일로 세기 (한국식)</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="eventName">이름 <span class="hint" style="font-weight:400">(선택)</span></label>
+            <input type="text" id="eventName" maxlength="30" placeholder="예: 우리 100일, 정보처리기사, 전역일">
+            <span class="hint">저장할 때만 쓰입니다. 서버로 보내지 않습니다.</span>
+          </div>
+        </div>
+
+        <div class="dday-hero">
+          <div class="result" aria-live="polite">
+            <p class="result-label" id="resultLabel">오늘은</p>
+            <p class="dday-big" id="ddayBig">-</p>
+            <p class="dday-meta" id="ddayMeta"></p>
+          </div>
+          <div class="btn-row" style="margin-top:0">
+            <button type="button" class="btn btn-ghost" id="todayBtn">오늘로 설정</button>
+            <button type="button" class="btn btn-primary" id="saveBtn">이 D-day 저장</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="milestoneWrap">
+          <table class="milestone-table">
+            <caption class="visually-hidden">기념일 주요 날짜</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">날짜</th><th scope="col">요일</th><th scope="col" class="num">남은 날</th></tr>
+            </thead>
+            <tbody id="milestoneBody"></tbody>
+          </table>
+        </div>
+        <p class="note" id="calcNote">기준일을 선택하면 100일·1주년 같은 주요 날짜가 표로 정리됩니다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="saved-title">
+      <div class="section-head">
+        <h2 id="saved-title">저장한 D-day</h2>
+        <p>이 브라우저에만 저장됩니다. 다른 기기와 공유되지 않습니다.</p>
+      </div>
+      <div class="tool-card">
+        <ul class="event-list" id="eventList"></ul>
+        <p class="empty" id="emptyMsg">아직 저장한 D-day가 없습니다. 위에서 날짜를 고르고 <strong>이 D-day 저장</strong>을 눌러 보세요.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="clearAllBtn">저장한 항목 모두 지우기</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">D-day는 이렇게 계산합니다</h2>
+      </div>
+      <div class="prose">
+        <p>
+          D-day 계산의 핵심은 <strong>날짜의 차이</strong>를 구하는 것입니다. 오늘 날짜와 기준일의 차이를 일 단위로 계산하면
+          남은 날(D-)과 지난 날(D+)이 나옵니다. 이 계산기는 시각(시·분)을 버리고 날짜만 비교하므로,
+          밤 11시에 열든 아침 9시에 열든 같은 결과가 나옵니다.
+        </p>
+        <p>
+          <strong>100일 계산에서 흔히 갈리는 부분</strong>이 시작한 날을 1일로 세는지입니다. 한국에서는 만난 날을 1일로 세는 방식이
+          일반적이라, 2026년 1월 1일이 시작일이면 100일째는 4월 10일이 됩니다. 반면 시작일을 0일로 두면 4월 11일이 됩니다.
+          위 계산기의 <em>시작한 날을 1일로 세기</em>를 끄면 0일부터 세는 방식으로 바뀝니다.
+        </p>
+        <p>
+          <strong>시험일·전역일·마감일</strong>처럼 앞으로 다가오는 날은 <em>목표일</em> 방식으로 두고 보면 남은 날만 깔끔하게 나옵니다.
+          달력에서 며칠 남았는지 세는 대신 날짜 차이로 계산하기 때문에, 30일·31일이 섞인 달이나 윤년(2월 29일)도 따로 신경 쓰지 않아도 됩니다.
+        </p>
+        <p>
+          저장 기능은 브라우저의 로컬 저장소(localStorage)만 사용합니다. 입력한 이름과 날짜는 서버로 전송되지 않고,
+          브라우저 데이터를 지우면 함께 사라집니다. 이름 대신 <em>우리 100일</em>, <em>기사 시험</em>처럼 기억하기 쉬운 표기를 쓰면 됩니다.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>100일은 시작일을 포함해서 세나요?</summary>
+          <p>정해진 법은 없고 관습의 문제입니다. 한국에서는 시작한 날을 1일로 세는 방식이 흔합니다. 이 계산기는 기본값이 ‘시작일 포함’이며, 체크를 해제하면 시작일을 0일로 두고 계산합니다. 약속한 날짜가 있다면 두 방식의 날짜 차이(하루)를 확인해 두세요.</p>
+        </details>
+        <details>
+          <summary>D-day와 D+는 어떻게 다른가요?</summary>
+          <p>D-day는 기준일과 오늘이 같은 날, D-30은 30일 남은 상태, D+30은 30일 지난 상태입니다. 기념일은 D+로 계속 늘어나고, 시험이나 전역일은 D-가 줄어들다가 당일이 되면 D-day가 됩니다.</p>
+        </details>
+        <details>
+          <summary>1주년은 365일인가요, 366일인가요?</summary>
+          <p>1주년은 같은 월·같은 일이 돌아오는 날을 말하므로 1년이 윤년을 품으면 366일이 됩니다. 이 계산기의 표는 365일째와 실제 1주년 날짜를 함께 보여 주니, 둘이 하루 차이 나는 해에는 달력 기준 날짜를 선택하면 됩니다.</p>
+        </details>
+        <details>
+          <summary>시험이나 전역일도 계산할 수 있나요?</summary>
+          <p>네. 계산 방식을 ‘목표일’로 바꾸고 해당 날짜를 넣으면 남은 날이 D-로 표시됩니다. 저장해 두면 다음에 열었을 때 남은 날이 자동으로 줄어 있습니다.</p>
+        </details>
+        <details>
+          <summary>저장한 D-day가 사라졌어요.</summary>
+          <p>저장은 브라우저 로컬 저장소에만 됩니다. 시크릿(비공개) 모드에서는 창을 닫으면 사라지고, 브라우저의 쿠키·사이트 데이터 삭제, 다른 기기나 다른 브라우저에서는 보이지 않습니다. 중요한 날짜는 휴대폰 캘린더에도 함께 등록해 두는 것이 안전합니다.</p>
+        </details>
+        <details>
+          <summary>날짜가 하루씩 어긋나 보여요.</summary>
+          <p>기기의 날짜·시간대 설정이 한국(Asia/Seoul)이 아닐 때 생길 수 있습니다. 이 계산기는 기기 시각의 ‘오늘’을 기준으로 하므로, 자정 무렵이나 해외 시간대에서는 하루 차이가 날 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="contact">
+      <h2>문의</h2>
+      <p>
+        계산 오류 제보나 기능 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a> 으로 보내 주세요.
+        개인정보 처리에 대한 내용은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <strong>머니셈</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:.9rem;">생활 계산기 · 미니 도구</p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="/">홈</a></li>
+        <li><a href="/roulette/">룰렛</a></li>
+        <li><a href="/dday/">D-day</a></li>
+        <li><a href="/text-counter/">글자수 세기</a></li>
+        <li><a href="/allowance/">알바 계산기</a></li>
+        <li><a href="/finance-calc/">금융 계산기</a></li>
+        <li><a href="/finance-calc/privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 머니셈. 계산 결과는 참고용이며 법적 효력이 없습니다.</p>
+      <p>입력값과 저장한 날짜는 브라우저에만 남고 서버로 전송되지 않습니다. · 문의: kbj9704@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var DAY = 86400000;
+  var STORE_KEY = 'moneysem_dday_v1';
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function today() { return startOfDay(new Date()); }
+  function parseInput(v) {
+    if (!v) return null;
+    var p = v.split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : startOfDay(d);
+  }
+  function fmtInput(d) {
+    var m = String(d.getMonth() + 1), day = String(d.getDate());
+    if (m.length < 2) m = '0' + m;
+    if (day.length < 2) day = '0' + day;
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function fmtKo(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')'; }
+  function diffDays(from, to) { return Math.round((startOfDay(to) - startOfDay(from)) / DAY); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+  function mode() {
+    var r = document.querySelector('input[name="mode"]:checked');
+    return r ? r.value : 'anniv';
+  }
+  function includeStart() { return $('includeStart').checked; }
+
+  /* 100일, 1주년 같은 주요 지점. "일수"는 시작일을 1일로 셀 때의 날짜 계산에 쓴다. */
+  var MILESTONES = [
+    { label: '100일', days: 100 },
+    { label: '200일', days: 200 },
+    { label: '300일', days: 300 },
+    { label: '1주년', years: 1 },
+    { label: '500일', days: 500 },
+    { label: '2주년', years: 2 },
+    { label: '1000일', days: 1000 }
+  ];
+
+  function milestoneDate(base, m, incStart) {
+    if (m.years) {
+      var y = new Date(base.getFullYear() + m.years, base.getMonth(), base.getDate());
+      return y;
+    }
+    // 1일째 = 기준일 (시작일 포함) → 100일째 = 기준일 + 99일
+    return addDays(base, incStart ? m.days - 1 : m.days);
+  }
+
+  function render() {
+    var base = parseInput($('baseDate').value);
+    var big = $('ddayBig'), label = $('resultLabel'), meta = $('ddayMeta');
+    var body = $('milestoneBody'), note = $('calcNote');
+
+    if (!base) {
+      label.textContent = '기준일을 골라 주세요';
+      big.textContent = '-';
+      meta.textContent = '';
+      body.innerHTML = '';
+      note.textContent = '기준일을 선택하면 100일·1주년 같은 주요 날짜가 표로 정리됩니다.';
+      return;
+    }
+
+    var t = today();
+    var d = diffDays(t, base);
+    var isAnniv = mode() === 'anniv';
+
+    if (isAnniv) {
+      var nth = diffDays(base, t) + (includeStart() ? 1 : 0);
+      label.textContent = '오늘로부터';
+      if (nth > 0) {
+        big.innerHTML = nth.toLocaleString('ko-KR') + '<span>일째</span>';
+        meta.textContent = base.getFullYear() + '년 ' + (base.getMonth() + 1) + '월 ' + base.getDate() + '일부터 ' + (includeStart() ? '시작일을 1일로 세어 ' : '') + '계산했습니다.';
+      } else if (nth === 0) {
+        big.textContent = 'D-DAY';
+        meta.textContent = fmtKo(base) + ' — 오늘 시작하는 날입니다.';
+      } else {
+        big.innerHTML = 'D-' + Math.abs(d) + '<span></span>';
+        meta.textContent = '아직 시작일이 되지 않았습니다. ' + fmtKo(base) + '에 시작합니다.';
+      }
+    } else {
+      label.textContent = d >= 0 ? '남은 날' : '지난 날';
+      if (d > 0) {
+        big.innerHTML = 'D-' + d + '<span></span>';
+        meta.textContent = fmtKo(base) + '까지 ' + d.toLocaleString('ko-KR') + '일 남았습니다.';
+      } else if (d === 0) {
+        big.textContent = 'D-DAY';
+        meta.textContent = fmtKo(base) + ' — 바로 오늘입니다.';
+      } else {
+        big.innerHTML = 'D+' + Math.abs(d) + '<span></span>';
+        meta.textContent = fmtKo(base) + '에서 ' + Math.abs(d).toLocaleString('ko-KR') + '일 지났습니다.';
+      }
+    }
+
+    body.innerHTML = '';
+    var inc = includeStart();
+    if (isAnniv) {
+      MILESTONES.forEach(function (m) {
+        var date = milestoneDate(base, m, inc);
+        var left = diffDays(t, date);
+        var tr = document.createElement('tr');
+        var tdLabel = document.createElement('td');
+        tdLabel.textContent = m.label;
+        var tdDate = document.createElement('td');
+        tdDate.textContent = date.getFullYear() + '. ' + (date.getMonth() + 1) + '. ' + date.getDate();
+        var tdWeek = document.createElement('td');
+        tdWeek.textContent = WEEK[date.getDay()] + '요일';
+        var tdLeft = document.createElement('td');
+        tdLeft.className = 'num';
+        if (left > 0) tdLeft.textContent = 'D-' + left;
+        else if (left === 0) tdLeft.textContent = '오늘';
+        else { tdLeft.innerHTML = '<span class="badge-past">D+' + (-left) + '</span>'; }
+        tr.appendChild(tdLabel); tr.appendChild(tdDate); tr.appendChild(tdWeek); tr.appendChild(tdLeft);
+        body.appendChild(tr);
+      });
+      note.textContent = inc
+        ? '시작일을 1일로 세었습니다. 100일째 = 시작일 + 99일, 1주년 = 1년 뒤 같은 날짜입니다.'
+        : '시작일을 0일로 세었습니다. 100일째 = 시작일 + 100일입니다.';
+    } else {
+      var rows = [7, 30, 50, 100, 200, 365];
+      rows.forEach(function (n) {
+        var date = addDays(base, -n);
+        var left = diffDays(t, date);
+        var tr = document.createElement('tr');
+        var tdLabel = document.createElement('td');
+        tdLabel.textContent = n + '일 전';
+        var tdDate = document.createElement('td');
+        tdDate.textContent = date.getFullYear() + '. ' + (date.getMonth() + 1) + '. ' + date.getDate();
+        var tdWeek = document.createElement('td');
+        tdWeek.textContent = WEEK[date.getDay()] + '요일';
+        var tdLeft = document.createElement('td');
+        tdLeft.className = 'num';
+        tdLeft.textContent = left > 0 ? 'D-' + left : left === 0 ? '오늘' : 'D+' + (-left);
+        tr.appendChild(tdLabel); tr.appendChild(tdDate); tr.appendChild(tdWeek); tr.appendChild(tdLeft);
+        body.appendChild(tr);
+      });
+      note.textContent = '목표일에서 거꾸로 센 중간 점검일입니다. 준비 계획을 세울 때 참고하세요.';
+    }
+  }
+
+  /* ---------- 저장 ---------- */
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var v = JSON.parse(raw);
+      if (!Array.isArray(v)) return [];
+      return v.filter(function (x) {
+        return x && typeof x.date === 'string' && parseInput(x.date);
+      }).map(function (x) {
+        return {
+          id: String(x.id || x.date + Math.random()),
+          label: String(x.label || '').slice(0, 30),
+          date: x.date,
+          mode: x.mode === 'target' ? 'target' : 'anniv',
+          inc: x.inc !== false
+        };
+      });
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, 60))); } catch (e) {}
+  }
+
+  var events = load();
+
+  function labelFor(ev) {
+    var base = parseInput(ev.date);
+    if (!base) return { text: '-', past: false };
+    var t = today();
+    if (ev.mode === 'target') {
+      var left = diffDays(t, base);
+      if (left > 0) return { text: 'D-' + left, past: false };
+      if (left === 0) return { text: 'D-DAY', past: false };
+      return { text: 'D+' + (-left), past: true };
+    }
+    var nth = diffDays(base, t) + (ev.inc ? 1 : 0);
+    if (nth > 0) return { text: nth.toLocaleString('ko-KR') + '일째', past: false };
+    if (nth === 0) return { text: 'D-DAY', past: false };
+    return { text: 'D-' + Math.abs(diffDays(t, base)), past: true };
+  }
+
+  function renderList() {
+    var list = $('eventList');
+    list.innerHTML = '';
+    if (!events.length) {
+      $('emptyMsg').hidden = false;
+      return;
+    }
+    $('emptyMsg').hidden = true;
+
+    events.sort(function (a, b) {
+      var da = Math.abs(diffDays(today(), parseInput(a.date)));
+      var db = Math.abs(diffDays(today(), parseInput(b.date)));
+      return da - db;
+    });
+
+    events.forEach(function (ev) {
+      var li = document.createElement('li');
+      li.className = 'event';
+
+      var info = document.createElement('div');
+      info.className = 'info';
+      var name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = ev.label || (ev.mode === 'target' ? '목표일' : '기념일');
+      var date = document.createElement('span');
+      date.className = 'date';
+      var bd = parseInput(ev.date);
+      date.textContent = fmtKo(bd) + ' · ' + (ev.mode === 'target' ? '목표일' : '기념일');
+      info.appendChild(name);
+      info.appendChild(date);
+
+      var dd = document.createElement('span');
+      var info2 = labelFor(ev);
+      dd.className = 'dday' + (info2.past ? ' past' : '');
+      dd.textContent = info2.text;
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'icon-btn';
+      del.setAttribute('aria-label', name.textContent + ' 삭제');
+      del.textContent = '✕';
+      del.addEventListener('click', function () {
+        events = events.filter(function (x) { return x.id !== ev.id; });
+        save(events);
+        renderList();
+      });
+
+      li.appendChild(info);
+      li.appendChild(dd);
+      li.appendChild(del);
+      li.addEventListener('dblclick', function () { loadIntoForm(ev); });
+      list.appendChild(li);
+    });
+  }
+
+  function loadIntoForm(ev) {
+    $('baseDate').value = ev.date;
+    $('eventName').value = ev.label;
+    $('includeStart').checked = ev.inc;
+    var radios = document.querySelectorAll('input[name="mode"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === ev.mode);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('saveBtn').addEventListener('click', function () {
+    var base = parseInput($('baseDate').value);
+    if (!base) {
+      $('calcNote').textContent = '저장하려면 먼저 기준일을 골라 주세요.';
+      $('baseDate').focus();
+      return;
+    }
+    var label = $('eventName').value.trim();
+    if (!label) label = mode() === 'target' ? '목표일' : '기념일';
+    var exists = events.some(function (x) {
+      return x.date === $('baseDate').value && x.label === label && x.mode === mode();
+    });
+    if (!exists) {
+      events.push({
+        id: 'e' + Date.now(),
+        label: label.slice(0, 30),
+        date: $('baseDate').value,
+        mode: mode(),
+        inc: includeStart()
+      });
+      save(events);
+    }
+    renderList();
+    $('calcNote').textContent = '저장했습니다. 아래 ‘저장한 D-day’에서 확인하세요.';
+  });
+
+  $('clearAllBtn').addEventListener('click', function () {
+    if (!events.length) return;
+    if (!window.confirm('저장한 D-day를 모두 지울까요? 되돌릴 수 없습니다.')) return;
+    events = [];
+    save(events);
+    renderList();
+  });
+
+  $('todayBtn').addEventListener('click', function () {
+    $('baseDate').value = fmtInput(today());
+    render();
+  });
+
+  $('baseDate').addEventListener('input', render);
+  $('baseDate').addEventListener('change', render);
+  $('includeStart').addEventListener('change', render);
+  var radios = document.querySelectorAll('input[name="mode"]');
+  for (var i = 0; i < radios.length; i++) radios[i].addEventListener('change', render);
+
+  /* 초기값: 오늘 */
+  $('baseDate').value = fmtInput(today());
+  render();
+  renderList();
+})();
+</script>
+</body>
+</html>
