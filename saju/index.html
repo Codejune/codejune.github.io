@@ -2396,7 +2396,7 @@ window.SajuCinema = (function () {
 
     var S = 1;
     var now = 0, playing = false, raf = 0, lastTs = 0, rec = null, chunks = [];
-    var prevIdx = -1, prevP = 0, xfStart = -99;
+    var prevIdx = -1, prevP = 0, xfStart = -99, lastAct = -1;
     var scenes = {};
     var transCv = mk(W, PICT);
     var ccv = null, cctx = null;
@@ -2660,7 +2660,7 @@ window.SajuCinema = (function () {
       Array.prototype.forEach.call(chBox.children, function (c, i) {
         c.classList.toggle("is-on", i === cur);
       });
-      if (st.phase === "act") score.setAct(st.i, acts[st.i].theme, data.yongEl);
+      if (st.phase === "act" && lastAct !== st.i) { lastAct = st.i; score.setAct(st.i, acts[st.i].theme, data.yongEl); }
     }
     function loop(ts) {
       if (!playing) return;
@@ -2700,7 +2700,7 @@ window.SajuCinema = (function () {
       now = clamp(t, 0, TOTAL);
       var st = stateAt(now);
       prevIdx = -1;
-      if (st.phase === "act") score.setAct(st.i, acts[st.i].theme, data.yongEl);
+      if (st.phase === "act" && lastAct !== st.i) { lastAct = st.i; score.setAct(st.i, acts[st.i].theme, data.yongEl); }
       drawFrame(); render();
     }
 
