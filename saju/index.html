@@ -1598,9 +1598,9 @@ window.SajuCinema = (function () {
       /* sea */
       var sy0 = 182;
       var wgs = g.createLinearGradient(0, sy0, 0, PICT);
-      wgs.addColorStop(0, rgba(mixHex(P.water[0], P.haze, 0.48), 1));
-      wgs.addColorStop(0.16, rgba(P.water[0], 1));
-      wgs.addColorStop(1, rgba(mixHex(P.water[1], "#05080c", 0.28), 1));
+      wgs.addColorStop(0, rgba(mixHex(P.water[0], P.haze, 0.34), 1));
+      wgs.addColorStop(0.14, rgba(mixHex(P.water[0], "#0a1a24", 0.18), 1));
+      wgs.addColorStop(1, rgba(mixHex(P.water[1], "#050a10", 0.52), 1));
       g.fillStyle = wgs; g.fillRect(-10, sy0, SW + 20, PICT - sy0 + 4);
       g.fillStyle = rgba(mixHex(P.haze, "#ffffff", 0.55), 0.26);
       g.fillRect(-10, sy0 - 1, SW + 20, 1.3);
@@ -1646,14 +1646,14 @@ window.SajuCinema = (function () {
       }
       /* 젖은 모래 */
       var sd2 = g.createLinearGradient(0, 228, 0, PICT);
-      sd2.addColorStop(0, rgba(mixHex(P.path, P.water[0], 0.35), 0.5));
-      sd2.addColorStop(1, rgba(mixHex(P.path, P.dark, 0.55), 0.94));
+      sd2.addColorStop(0, rgba(mixHex(P.path, P.water[1], 0.55), 0.72));
+      sd2.addColorStop(1, rgba(mixHex(P.path, P.dark, 0.66), 0.96));
       g.fillStyle = sd2;
       g.beginPath(); g.moveTo(-10, PICT); g.lineTo(-10, 236); g.quadraticCurveTo(SW * 0.5, 226, SW + 10, 238); g.lineTo(SW + 10, PICT); g.closePath(); g.fill();
       g.fillStyle = rgba(mixHex(P.haze, "#ffffff", 0.45), 0.12);
       g.beginPath(); g.moveTo(-10, 236); g.quadraticCurveTo(SW * 0.5, 226, SW + 10, 238);
       g.lineTo(SW + 10, 239.6); g.quadraticCurveTo(SW * 0.5, 227.8, -10, 237.6); g.closePath(); g.fill();
-      wetReflect(232, 0.45);
+      wetReflect(232, 0.22);
     }
     return c;
   }
