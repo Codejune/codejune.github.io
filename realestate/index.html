@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://dapi.kakao.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tools.css">
-<link rel="stylesheet" href="style.css?v=20261215d">
+<link rel="stylesheet" href="style.css?v=20261215e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,8 +70,6 @@
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
-
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
 <header class="ms-header">
   <div class="ms-inner">
@@ -129,6 +127,79 @@
       <p class="note-line" id="rank-note"></p>
     </section>
 
+    <!-- ============ 자금·목적 필터 ============ -->
+    <section id="budget" aria-labelledby="budget-title">
+      <div class="section-head">
+        <h2 id="budget-title">내 자금으로 살 수 있는 곳 <span class="head-badge">자금·목적 필터</span></h2>
+        <p>보유 현금과 목적을 넣으면 지금 조건으로 진입할 수 있는 지역만 골라 지도에 강조합니다. 입력값은 브라우저 안에서만 계산합니다.</p>
+      </div>
+
+      <div class="budget-card">
+        <form class="budget-form" id="budget-form" autocomplete="off">
+          <div class="b-row">
+            <label class="field b-cash">
+              <span class="lbl">보유 현금 <em>만원 · 자기 자본</em></span>
+              <input type="number" id="b-cash" value="30000" min="0" step="500" inputmode="numeric" aria-describedby="b-cash-hint">
+              <span class="hintline" id="b-cash-hint">= 3억</span>
+            </label>
+            <div class="b-chips" role="group" aria-label="보유 현금 빠른 선택">
+              <button type="button" class="chip" data-cash="10000" aria-pressed="false">1억</button>
+              <button type="button" class="chip" data-cash="20000" aria-pressed="false">2억</button>
+              <button type="button" class="chip" data-cash="30000" aria-pressed="true">3억</button>
+              <button type="button" class="chip" data-cash="50000" aria-pressed="false">5억</button>
+              <button type="button" class="chip" data-cash="70000" aria-pressed="false">7억</button>
+              <button type="button" class="chip" data-cash="100000" aria-pressed="false">10억+</button>
+            </div>
+          </div>
+
+          <div class="b-row">
+            <fieldset class="seg b-mode">
+              <legend>목적</legend>
+              <input type="radio" name="b-mode" id="b-mode-live" value="live" checked><label for="b-mode-live">🏠 실거주</label>
+              <input type="radio" name="b-mode" id="b-mode-invest" value="invest"><label for="b-mode-invest">📈 투자 (갭투자)</label>
+            </fieldset>
+            <fieldset class="seg b-area">
+              <legend>평형</legend>
+              <input type="radio" name="b-area" id="b-area-59" value="59"><label for="b-area-59">59㎡ 소형·신혼</label>
+              <input type="radio" name="b-area" id="b-area-84" value="84" checked><label for="b-area-84">84㎡ 국민평형</label>
+            </fieldset>
+          </div>
+
+          <div class="b-row b-opts">
+            <label class="field" id="b-ltv-wrap">
+              <span class="lbl">LTV <em>주담대 비율</em></span>
+              <select id="b-ltv">
+                <option value="0.7" selected>70% · 일반</option>
+                <option value="0.5">50% · 보수적</option>
+              </select>
+            </label>
+            <label class="field" id="b-rate-wrap">
+              <span class="lbl">금리 <em>연 %</em></span>
+              <input type="number" id="b-rate" value="4.0" min="0" max="15" step="0.1" inputmode="decimal">
+            </label>
+            <label class="field">
+              <span class="lbl">부대비용 <em>취득세·중개 등 %</em></span>
+              <input type="number" id="b-cost" value="2.5" min="0" max="10" step="0.1" inputmode="decimal">
+            </label>
+          </div>
+        </form>
+
+        <div class="b-result">
+          <div class="b-result-head">
+            <p class="b-line" id="b-line" aria-live="polite">계산 중…</p>
+            <button type="button" class="chip b-toggle" id="b-map-toggle" aria-pressed="false"><span class="dot"></span>지도에 강조</button>
+          </div>
+          <div class="res-grid" id="b-summary"></div>
+          <ul class="b-list" id="b-list"></ul>
+          <button type="button" class="more-link b-more" id="b-more" hidden></button>
+        </div>
+      </div>
+      <p class="note-line" id="b-note">
+        <strong>계산 기준.</strong> 실거주는 보유 현금에서 부대비용을 뺀 금액을 자기 자본으로 보고 LTV만큼 주택담보대출을 더해 매매가 상한을 계산합니다. 규제지역은 주담대 6억 한도·DSR 40%가 함께 적용되어 실제 한도가 더 낮을 수 있습니다.
+        투자는 매매가−전세가(갭)에 부대비용을 더한 금액이 보유 현금 이내인 지역을 고릅니다. 59㎡ 시세는 84㎡ 기준값의 매매 76%·전세 78%로 환산한 참고값입니다.
+      </p>
+    </section>
+
     <!-- ============ 지도 ============ -->
     <section id="map" aria-labelledby="map-title">
       <div class="section-head">
@@ -152,7 +223,7 @@
       <div class="layout">
         <div class="map-shell">
           <div id="map-canvas" role="application" aria-label="수도권 아파트 시세 경계 지도"></div>
-          <div class="map-hint" id="map-hint">경계를 클릭하면 상세가 열립니다 · 확대하면 가격 배지가 표시됩니다</div>
+          <div class="map-hint" id="map-hint">권역 배지를 누르면 확대됩니다 · 경계를 클릭하면 상세가 열립니다</div>
           <div class="legend" id="map-legend" aria-hidden="true">
             <span><i style="background:#dc2626"></i>상승</span>
             <span><i style="background:#2563eb"></i>조정</span>
@@ -537,7 +608,7 @@
 
 <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=d0538b78613af39a75d9ea4a3cd07540&libraries=services&autoload=false" defer></script>
 <script src="data.js?v=20261215c" defer></script>
-<script src="app.js?v=20261215d" defer></script>
+<script src="app.js?v=20261215e" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

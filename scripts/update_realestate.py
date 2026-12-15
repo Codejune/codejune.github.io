@@ -407,11 +407,14 @@ def main():
             seen[key] = art
     articles = sorted(seen.values(), key=lambda a: a["ts"], reverse=True)
 
+    # 실시간 뉴스 피드에도 지역 뉴스와 같은 부동산 키워드 필터를 적용한다.
+    # (야구·법원·지자체 행사처럼 지역명만 걸린 기사가 상단에 섞이던 문제)
+    relevant_articles = [a for a in articles if is_relevant(a["title"])]
+    print(f"  부동산 기사 {len(relevant_articles)}건 / 수집 {len(articles)}건")
+
     region_matchers = [(region_pattern(r), r) for r in anchors]
     region_news = {r["id"]: [] for r in anchors}
-    for art in articles:
-        if not is_relevant(art["title"]):
-            continue
+    for art in relevant_articles:
         for pattern, region in region_matchers:
             if not pattern.search(art["title"]):
                 continue
@@ -597,7 +600,7 @@ def main():
     payload_index_date = max((r["indexDate"] for r in regions_out if r.get("indexDate")),
                              default=fmt_date(today))
     summary = {
-        "headline": (f"{len(regions_out)}개 지역 · 최근 7일 기사 {len(articles)}건 · "
+        "headline": (f"{len(regions_out)}개 지역 · 최근 7일 부동산 기사 {len(relevant_articles)}건 · "
                      f"주간지수 {payload_index_date} 기준"),
         "points": summary_points,
     }
@@ -619,14 +622,14 @@ def main():
         "liveNews": [
             {"title": a["title"], "link": a["link"], "source": a["source"],
              "date": a["date"], "query": a["query"]}
-            for a in articles[:36]
+            for a in relevant_articles[:36]
         ],
         "regions": regions_out,
         "rankings": rankings,
         "stats": {
             "regions": len(regions_out),
             "withPrice": len(with_prices),
-            "articles": len(articles),
+            "articles": len(relevant_articles),
             "indexRegions": sum(1 for r in regions_out if r["week"] is not None),
             "elapsedSec": round(time.time() - started, 1),
         },
@@ -636,7 +639,7 @@ def main():
     with open(args.out, "w", encoding="utf-8") as fp:
         json.dump(payload, fp, ensure_ascii=False, indent=1)
     kb = os.path.getsize(args.out) / 1024
-    print(f"✓ {args.out} ({kb:.0f}KB) 지역 {len(regions_out)} · 기사 {len(articles)} · "
+    print(f"✓ {args.out} ({kb:.0f}KB) 지역 {len(regions_out)} · 부동산 기사 {len(relevant_articles)} · "
           f"{payload['stats']['elapsedSec']}s")
     print("  " + " / ".join(summary_points))
 

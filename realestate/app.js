@@ -81,6 +81,10 @@
       var hay = (r.name + " " + r.area + " " + (r.headline || "") + " " + (r.pros || "")).toLowerCase();
       if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
     }
+    if (budgetActive()) {
+      var bm = budgetFitOf(r);
+      if (!bm || !bm.fit) return false;
+    }
     return true;
   }
   function visible() { return state.regions.filter(match); }
@@ -88,6 +92,11 @@
   /* ---------- 색 ---------- */
   function colorFor(r) {
     var w = r.week;
+    if (budgetActive()) {
+      var bm = budgetFitOf(r);
+      if (!bm || !bm.fit) return "#cbd5e1";
+      return bm.level === "easy" ? "#0f766e" : bm.level === "ok" ? "#b45309" : "#b91c1c";
+    }
     if (state.filter === "danger") {
       var rt = ratio(r) || 0;
       if (rt >= 80) return "#8e1b1b";
@@ -307,6 +316,8 @@
       return wb - wa;
     });
     if (countEl) countEl.textContent = rows.length + "개 지역";
+    var lh = document.getElementById("list-hint");
+    if (lh) lh.textContent = budgetActive() ? "자금 조건 적용 중" : "지도 클릭과 연동";
     if (!rows.length) {
       listEl.innerHTML = '<li style="padding:14px;color:var(--text-3);font-size:.88rem;">조건에 맞는 지역이 없습니다. 검색어나 필터를 바꿔 보세요.</li>';
       return;
@@ -331,6 +342,17 @@
     }
     var rt = ratio(r), m = monthly(r);
     var barCls = rt >= 80 ? "danger" : rt >= 70 ? "warn" : "";
+    var bm = budgetActive() ? budgetFitOf(r) : null;
+    var budgetBlock = bm
+      ? '<div class="b-detail ' + bm.level + '">내 자금 기준(' + bm.area + "㎡ · " +
+        (B.mode === "invest" ? "갭투자" : "실거주 LTV " + Math.round(B.ltv * 100) + "%") + ") · 필요 현금 <b>" +
+        fmt(bm.need) + "</b> · " +
+        (bm.fit
+          ? "예산의 " + Math.round(bm.usage * 100) + "% 사용 (" + LEVEL[bm.level] + ")"
+          : fmt(-bm.headroom) + " 초과") +
+        (B.mode === "invest" ? " · 갭 " + fmt(bm.gap) : " · 월 원리금 " + Math.round(bm.monthly).toLocaleString("ko-KR") + "만") +
+        "</div>"
+      : "";
     var yearly = r.year === null || r.year === undefined ? "—" : pct(r.year, 1);
     var news = r.newsLinks && r.newsLinks.length
       ? '<ul class="news">' + r.newsLinks.slice(0, 3).map(function (n) {
@@ -353,6 +375,7 @@
       "<div><span>59㎡ 전세</span><b>" + (r.jeonse84 ? fmt(r.jeonse84 * 0.78) : "—") + "</b></div>" +
       "<div><span>평당(전용)</span><b>" + (r.deal84 ? Math.round(r.deal84 / 25.41).toLocaleString("ko-KR") + "만" : "—") + "</b></div>" +
       "</div>" +
+      budgetBlock +
       (rt ? '<div><span style="font-size:.76rem;color:var(--text-3);">전세가율 ' + rt.toFixed(1) + '%</span>' +
         '<div class="ratio-bar" role="img" aria-label="전세가율 ' + rt.toFixed(1) + '퍼센트"><i class="' + barCls +
         '" style="width:' + Math.min(rt, 100) + '%"></i></div></div>' : "") +
@@ -402,6 +425,8 @@
     map: null,
     polygons: {},
     badges: {},
+    clusters: {},
+    bounds: {},
     tempMarker: null,
     centers: {},
     ready: false
@@ -468,6 +493,23 @@
     }).reduce(function (acc, cur) { return acc.concat(cur); }, []);
   }
 
+  function bboxOf(feature) {
+    var minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    var polys = feature.geometry.type === "Polygon" ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+    polys.forEach(function (rings) {
+      rings.forEach(function (ring) {
+        ring.forEach(function (pt) {
+          if (pt[1] < minLat) minLat = pt[1];
+          if (pt[1] > maxLat) maxLat = pt[1];
+          if (pt[0] < minLng) minLng = pt[0];
+          if (pt[0] > maxLng) maxLng = pt[0];
+        });
+      });
+    });
+    if (minLat > maxLat) return null;
+    return { sw: [minLat, minLng], ne: [maxLat, maxLng] };
+  }
+
   /* 경계선을 흰색으로 두면 카카오 지도 밝은 배경 위에서 구역이 사라져 보인다.
      그래서 테두리는 변동 방향별 진한 색, 채우기는 지도 도로가 비칠 만큼만 옅게 준다. */
   var POLY = {
@@ -476,6 +518,11 @@
   };
 
   function strokeFor(r) {
+    if (budgetActive()) {
+      var bm = budgetFitOf(r);
+      if (!bm || !bm.fit) return "#94a3b8";
+      return bm.level === "easy" ? "#115e59" : bm.level === "ok" ? "#92400e" : "#7f1d1d";
+    }
     if (state.filter === "danger") return "#7f1d1d";
     if (state.filter !== "all" && CAT[state.filter]) return CAT[state.filter].color;
     var w = r.week;
@@ -489,7 +536,8 @@
     var poly = MapView.polygons[r.id];
     if (!poly) return;
     var shown = match(r);
-    if (!shown) {
+    var dim = !shown && budgetActive();
+    if (!shown && !dim) {
       poly.setMap(null);
       return;
     }
@@ -500,13 +548,21 @@
         fillColor: colorFor(r), fillOpacity: POLY.fillSelected
       });
       poly.setZIndex(5);
-    } else {
+      return;
+    }
+    if (dim) {
       poly.setOptions({
-        strokeColor: strokeFor(r), strokeWeight: POLY.weight, strokeOpacity: 0.92,
-        fillColor: colorFor(r), fillOpacity: POLY.fill
+        strokeColor: "#94a3b8", strokeWeight: 1, strokeOpacity: 0.5,
+        fillColor: "#cbd5e1", fillOpacity: 0.12
       });
       poly.setZIndex(1);
+      return;
     }
+    poly.setOptions({
+      strokeColor: strokeFor(r), strokeWeight: POLY.weight, strokeOpacity: 0.92,
+      fillColor: colorFor(r), fillOpacity: POLY.fill
+    });
+    poly.setZIndex(1);
   }
 
   function drawPolygons() {
@@ -516,6 +572,7 @@
       var region = state.regions.filter(function (r) { return String(r.rebCode) === code; })[0];
       if (!region) return;
       var path = pathsOf(f);
+      MapView.bounds[region.id] = bboxOf(f);
       var polygon = new kakao.maps.Polygon({
         map: null,
         path: path,
@@ -558,20 +615,92 @@
     return Math.abs(b.week || 0) - Math.abs(a.week || 0);
   }
 
+  /* ── 권역(시도·경기 남북부) 클러스터 ──
+     줌아웃 상태에서 구역 배지를 숨기면 지도가 비어 보이므로,
+     지금 필터/자금 조건을 만족하는 지역 수를 권역별로 묶어 보여준다. */
+  var GG_NORTH = ["고양시", "구리시", "남양주시", "동두천시", "양주시", "의정부시", "파주시", "포천시", "연천군", "가평군"];
+  function isGgNorth(name) {
+    return GG_NORTH.some(function (n) { return name === n || name.indexOf(n + " ") === 0; });
+  }
+  var CLUSTERS = [
+    { id: "seoul", name: "서울", level: 8, test: function (r) { return r.area === "서울"; } },
+    { id: "ggn", name: "경기 북부", level: 8, test: function (r) { return r.area === "경기" && isGgNorth(r.name); } },
+    { id: "ggs", name: "경기 남부", level: 8, test: function (r) { return r.area === "경기" && !isGgNorth(r.name); } },
+    { id: "icn", name: "인천", level: 8, test: function (r) { return r.area === "인천"; } },
+    { id: "busan", name: "부산", level: 8, test: function (r) { return r.area === "부산"; } },
+    { id: "daegu", name: "대구", level: 9, test: function (r) { return r.area === "대구"; } },
+    { id: "gwangju", name: "광주", level: 9, test: function (r) { return r.area === "광주"; } },
+    { id: "daejeon", name: "대전", level: 9, test: function (r) { return r.area === "대전"; } },
+    { id: "ulsan", name: "울산", level: 9, test: function (r) { return r.area === "울산"; } },
+    { id: "sejong", name: "세종", level: 7, test: function (r) { return r.area === "세종"; } }
+  ];
+
+  function clusterHtml(c) {
+    return '<button type="button" class="map-cluster ' + cls(c.avg) + '" data-cluster="' + c.id + '">' +
+      "<b>" + c.name + "</b><span>" + c.count + "곳</span>" +
+      (c.avg === null ? "" : "<em>" + pct(c.avg) + "</em>") + "</button>";
+  }
+
+  function zoomCluster(c) {
+    var pos = new kakao.maps.LatLng(c.lat, c.lng);
+    MapView.map.setCenter(pos);
+    MapView.map.setLevel(c.level);
+    var hint = document.getElementById("map-hint");
+    if (hint) hint.textContent = c.name + " " + c.count + "곳으로 확대했습니다 · 구역 배지를 누르면 상세가 열립니다";
+  }
+
+  function renderClusters(pool) {
+    if (!MapView.clusters) MapView.clusters = {};
+    Object.keys(MapView.clusters).forEach(function (id) {
+      MapView.clusters[id].setMap(null);
+      delete MapView.clusters[id];
+    });
+    if (!pool || !pool.length) return;
+    CLUSTERS.forEach(function (c) {
+      var members = pool.filter(c.test);
+      if (!members.length) return;
+      var lat = 0, lng = 0, n = 0, sumW = 0, nW = 0;
+      members.forEach(function (r) {
+        var center = MapView.centers[String(r.rebCode)] || (r.lat && r.lng ? [r.lng, r.lat] : null);
+        if (center) { lng += center[0]; lat += center[1]; n++; }
+        if (r.week !== null && r.week !== undefined && isFinite(r.week)) { sumW += r.week; nW++; }
+      });
+      if (!n) return;
+      c.lat = lat / n;
+      c.lng = lng / n;
+      c.count = members.length;
+      c.avg = nW ? sumW / nW : null;
+      var content = document.createElement("div");
+      content.className = "map-cluster-wrap";
+      content.innerHTML = clusterHtml(c);
+      content.addEventListener("click", function () { zoomCluster(c); });
+      MapView.clusters[c.id] = new kakao.maps.CustomOverlay({
+        position: new kakao.maps.LatLng(c.lat, c.lng),
+        content: content,
+        yAnchor: 0.5,
+        xAnchor: 0.5,
+        zIndex: 4
+      });
+      MapView.clusters[c.id].setMap(MapView.map);
+    });
+  }
+
   function toggleBadges() {
     if (!MapView.ready) return;
     var level = MapView.map.getLevel();
-    /* 줌아웃 상태에서 배지가 겹치지 않도록 단계별로 개수를 줄인다 */
-    var limit = level >= 11 ? 0 : level === 10 ? 8 : level === 9 ? 18 : level === 8 ? 45 : 999;
+    var pool = state.regions.filter(match);
+    var clusterMode = level >= 10;
+    /* 구역 배지: 확대할수록 더 많이, 줌아웃(clusterMode)에서는 권역 배지로 대신한다 */
+    var limit = clusterMode ? 0 : level === 9 ? 18 : level === 8 ? 45 : 999;
     var focus = MsgFocus();
-    var pool = state.regions.filter(match).slice().sort(badgePriority);
+    var ranked = pool.slice().sort(badgePriority);
     var allowed = {};
-    pool.slice(0, limit).forEach(function (r) { allowed[r.id] = true; });
+    ranked.slice(0, limit).forEach(function (r) { allowed[r.id] = true; });
     state.regions.forEach(function (r) {
       var center = MapView.centers[String(r.rebCode)] || (r.lat && r.lng ? [r.lng, r.lat] : null);
       if (!center) return;
       var badge = MapView.badges[r.id];
-      var want = allowed[r.id] || r.id === focus;
+      var want = (allowed[r.id] || (!clusterMode && r.id === focus)) && match(r);
       if (want && !badge) {
         var content = document.createElement("div");
         content.className = "map-badge-wrap";
@@ -593,15 +722,21 @@
         badge.setMap(want ? MapView.map : null);
       }
     });
+    renderClusters(clusterMode ? pool : null);
   }
   function MsgFocus() { return state.selected; }
 
   function ensureVisible(region) {
     if (!MapView.ready) return false;
-    var poly = MapView.polygons[region.id];
-    if (poly) {
-      var bounds = poly.getBounds();
-      if (bounds) MapView.map.setBounds(bounds);
+    /* 폴리곤 경계 상자로 그 지역이 화면에 들어오게 이동하고, 동네 하나가 화면을 꽉 채우지 않도록 7~8단계로 맞춘다 */
+    var b = MapView.bounds[region.id];
+    if (b && window.kakao && kakao.maps.LatLngBounds) {
+      MapView.map.setBounds(new kakao.maps.LatLngBounds(
+        new kakao.maps.LatLng(b.sw[0], b.sw[1]),
+        new kakao.maps.LatLng(b.ne[0], b.ne[1])));
+      var lv = MapView.map.getLevel();
+      if (lv > 8) MapView.map.setLevel(8);
+      else if (lv < 7) MapView.map.setLevel(7);
       return true;
     }
     var center = MapView.centers[String(region.rebCode)];
@@ -627,6 +762,9 @@
     var r = findRegion(id);
     renderList();
     renderDetail();
+    document.querySelectorAll("#b-list .b-card").forEach(function (c) {
+      c.setAttribute("aria-current", c.getAttribute("data-id") === id ? "true" : "false");
+    });
     if (MapView.ready && r) {
       if (pan) ensureVisible(r);
       highlightSelected();
@@ -975,6 +1113,327 @@
     });
   }
 
+  /* ================= 자금·목적 필터 =================
+     보유 현금 · 목적(실거주/갭투자) · 평형(59·84㎡)으로 진입 가능한 지역을 고른다.
+     계산은 모두 브라우저 안에서만 한다. */
+  var B = { cash: 30000, mode: "live", area: 84, ltv: 0.7, rate: 4.0, cost: 2.5, on: false };
+  var LEVEL = { easy: "여유", ok: "적정", tight: "빠듯", over: "초과" };
+  var TERM_YEARS = 30;
+  var CARD_LIMIT = 8;
+
+  function round100(v) { return Math.round(v / 100) * 100; }
+
+  /* 원리금균등 월상환액 (만원 단위 입출력) */
+  function monthlyPay(principal, ratePct, years) {
+    if (!principal) return 0;
+    var r = ratePct / 100 / 12, n = years * 12;
+    if (r <= 0) return principal / n;
+    return principal * r / (1 - Math.pow(1 + r, -n));
+  }
+
+  function budgetActive() { return !!B.on && B.cash > 0; }
+
+  /* 지역 1곳의 매수 가능성 계산 */
+  function bMath(r) {
+    if (!r.deal84) return null;
+    var area = B.area === 59 ? 59 : 84;
+    var price = round100(area === 59 ? r.deal84 * 0.76 : r.deal84);
+    var jeon = r.jeonse84 ? round100(area === 59 ? r.jeonse84 * 0.78 : r.jeonse84) : null;
+    var cost = price * (B.cost / 100);
+    var out = { area: area, price: price, jeon: jeon, cost: cost,
+      ratio: jeon ? jeon / price * 100 : null };
+    if (B.mode === "invest") {
+      if (!jeon) return null;
+      out.gap = price - jeon;
+      out.need = out.gap + cost;
+      out.loan = jeon;          /* 전세보증금은 임차인이 부담 */
+      out.monthly = 0;
+    } else {
+      out.loan = price * B.ltv;
+      out.need = price - out.loan + cost;
+      out.monthly = monthlyPay(out.loan, B.rate, TERM_YEARS);
+    }
+    out.headroom = B.cash - out.need;
+    out.usage = B.cash > 0 ? out.need / B.cash : Infinity;
+    out.fit = B.cash > 0 && out.need <= B.cash;
+    out.level = !out.fit ? "over" : out.usage <= 0.8 ? "easy" : out.usage <= 0.95 ? "ok" : "tight";
+    return out;
+  }
+
+  function bSig() { return [B.mode, B.area, B.cash, B.ltv, B.rate, B.cost].join("|"); }
+
+  function bRows() {
+    var sig = bSig();
+    if (state.bCache && state.bCache.sig === sig) return state.bCache.rows;
+    var rows = [], byId = {};
+    state.regions.forEach(function (r) {
+      var m = bMath(r);
+      if (!m) return;
+      rows.push({ r: r, m: m });
+      byId[r.id] = m;
+    });
+    state.bCache = { sig: sig, rows: rows, byId: byId };
+    return rows;
+  }
+
+  function budgetFitOf(r) {
+    bRows();
+    return state.bCache.byId[r.id] || null;
+  }
+
+  /* 추천 순서: 예산 여유 + 입지·상승 흔름(살거주) / 상승률·호재 기사·전세가율 레버리지(투자) */
+  function bScore(x) {
+    var r = x.r, m = x.m;
+    var comfy = Math.max(0, Math.min(1, 1 - m.usage));
+    if (B.mode === "invest") {
+      var lev = m.ratio >= 80 ? -8 : m.ratio >= 70 ? 10 : m.ratio >= 60 ? 5 : 0;
+      return (r.year || 0) * 1.2 + Math.min(r.hotScore || 0, 6) * 2 + lev + comfy * 12;
+    }
+    var tags = r.tags || [];
+    var liv = (tags.indexOf("school") >= 0 ? 10 : 0) + (tags.indexOf("emerging") >= 0 ? 8 : 0) +
+      (tags.indexOf("biz") >= 0 ? 4 : 0);
+    var areaBonus = r.area === "서울" ? 8 : r.area === "경기" ? 4 : r.area === "인천" ? 2 : 0;
+    return comfy * 26 + liv + Math.min(Math.max(r.year || 0, 0), 20) * 0.8 +
+      Math.min(r.hotScore || 0, 6) * 1.6 + areaBonus;
+  }
+
+  function budgetLineHtml(fit) {
+    if (!B.cash) return "보유 현금을 입력하면 지금 조건으로 살 수 있는 지역을 골라 드립니다.";
+    if (B.mode === "invest") {
+      var maxGap = 0;
+      fit.forEach(function (x) { if (x.m.gap > maxGap) maxGap = x.m.gap; });
+      return "현금 <b>" + fmt(B.cash) + "</b> 갭투자 · 부대비용 <b>" + B.cost.toFixed(1) + "%</b> → 갭 <b>" +
+        fmt(maxGap) + "</b> 이내 <b>" + fit.length + "개</b> 지역";
+    }
+    var maxPrice = B.cash / ((1 - B.ltv) + B.cost / 100);
+    return "현금 <b>" + fmt(B.cash) + "</b> + 주담대 <b>" + Math.round(B.ltv * 100) + "%</b> · 금리 " +
+      B.rate.toFixed(1) + "% " + TERM_YEARS + "년 → 매매가 <b>" + fmt(maxPrice) + "</b>까지 <b>" +
+      fit.length + "개</b> 지역";
+  }
+
+  function budgetSummaryHtml(fit) {
+    var html = "";
+    if (B.mode === "invest") {
+      var maxGap = 0, maxPrice = 0, risky = 0;
+      fit.forEach(function (x) {
+        if (x.m.gap > maxGap) maxGap = x.m.gap;
+        if (x.m.price > maxPrice) maxPrice = x.m.price;
+        if (x.m.ratio >= 80) risky++;
+      });
+      html += "<div><span>갭 예산</span><b>" + fmt(B.cash) + "</b></div>";
+      html += "<div><span>최대 갭</span><b>" + (fit.length ? fmt(maxGap) : "—") + "</b></div>";
+      html += "<div><span>최대 매매가</span><b>" + (fit.length ? fmt(maxPrice) : "—") + "</b></div>";
+      html += "<div><span>전세가율 80%+ 지역</span><b class=\"" + (risky ? "badge-no" : "badge-ok") + "\">" + risky + "곳</b></div>";
+      return html;
+    }
+    var maxPrice = B.cash / ((1 - B.ltv) + B.cost / 100);
+    var maxLoan = maxPrice * B.ltv;
+    html += "<div><span>매수 가능 최대가</span><b>" + fmt(maxPrice) + "</b></div>";
+    html += "<div><span>최대 대출</span><b>" + fmt(maxLoan) + "</b></div>";
+    html += "<div><span>예상 월 원리금</span><b>" + Math.round(monthlyPay(maxLoan, B.rate, TERM_YEARS)).toLocaleString("ko-KR") + "만</b></div>";
+    html += "<div><span>조건 충족 지역</span><b>" + fit.length + "곳</b></div>";
+    return html;
+  }
+
+  function budgetCardHtml(x) {
+    var r = x.r, m = x.m;
+    var tags = (r.tags || []).filter(function (t) { return t !== "danger" && CAT[t]; })
+      .map(function (t) { return '<span class="tag ' + CAT[t].cls + '">' + CAT[t].label + "</span>"; }).join("");
+    var head = '<span class="b-top"><span class="b-name">' + r.name + "<em>" + (r.area || "") + "</em></span>" +
+      (m.ratio && m.ratio >= 80 ? '<span class="b-warn">전세가율 ' + m.ratio.toFixed(0) + "%</span>" : "") +
+      '<span class="b-fit ' + m.level + '">' + LEVEL[m.level] + "</span></span>";
+    var figure = '<span class="b-figure"><b>' + fmt(m.price) + "</b><em>" + m.area + "㎡ 매매</em>" +
+      (tags ? '<span class="b-tags">' + tags + "</span>" : "") + "</span>";
+    var nums, meta;
+    if (B.mode === "invest") {
+      nums = '<span class="b-nums">' +
+        "<span><i>갭</i><b>" + fmt(m.gap) + "</b></span>" +
+        "<span><i>전세가율</i><b>" + (m.ratio ? m.ratio.toFixed(1) : "—") + "%</b></span>" +
+        "<span><i>1년</i><b class=\"" + cls(r.year) + "\">" + (r.year === null || r.year === undefined ? "—" : pct(r.year, 1)) + "</b></span>" +
+        "</span>";
+      meta = "전세 " + fmt(m.jeon) + " · 1주 " + pct(r.week) + " · 기사 " + (r.newsCount || 0) + "건" +
+        (r.pros ? " · " + r.pros : "");
+    } else {
+      nums = '<span class="b-nums">' +
+        "<span><i>필요 현금</i><b>" + fmt(m.need) + "</b></span>" +
+        "<span><i>대출</i><b>" + fmt(m.loan) + "</b></span>" +
+        "<span><i>월 원리금</i><b>" + Math.round(m.monthly).toLocaleString("ko-KR") + "만</b></span>" +
+        "</span>";
+      meta = "1년 " + (r.year === null || r.year === undefined ? "—" : pct(r.year, 1)) + " · 기사 " +
+        (r.newsCount || 0) + "건 · 1주 " + pct(r.week) + (r.pros ? " · " + r.pros : "");
+    }
+    return '<li class="b-item"><button type="button" class="b-card" data-id="' + r.id + '" aria-current="' +
+      (state.selected === r.id ? "true" : "false") + '">' + head + figure + nums +
+      '<span class="b-meta">' + meta + "</span></button></li>";
+  }
+
+  function renderBudget() {
+    var line = document.getElementById("b-line");
+    var sum = document.getElementById("b-summary");
+    var list = document.getElementById("b-list");
+    var more = document.getElementById("b-more");
+    if (!list || !line || !sum) return;
+    var rows = bRows();
+    var fit = rows.filter(function (x) { return x.m.fit; });
+    fit.sort(function (x, y) { return bScore(y) - bScore(x); });
+
+    line.innerHTML = budgetLineHtml(fit);
+    sum.innerHTML = budgetSummaryHtml(fit);
+
+    var shown = state.bShowAll ? fit : fit.slice(0, CARD_LIMIT);
+    list.innerHTML = shown.length
+      ? shown.map(budgetCardHtml).join("")
+      : '<li class="b-empty">조건에 맞는 지역이 없습니다. 현금을 늘리거나 59㎡·LTV 70%로 바꿔 보세요.</li>';
+    if (more) {
+      more.hidden = fit.length <= CARD_LIMIT;
+      more.textContent = state.bShowAll
+        ? "접기"
+        : "조건에 맞는 나머지 " + (fit.length - CARD_LIMIT) + "개 지역 보기";
+    }
+  }
+
+  function updateMapLegend() {
+    var el = document.getElementById("map-legend");
+    if (!el) return;
+    el.innerHTML = budgetActive()
+      ? '<span><i style="background:#0f766e"></i>여유</span>' +
+        '<span><i style="background:#b45309"></i>적정</span>' +
+        '<span><i style="background:#b91c1c"></i>빠듯</span>' +
+        '<span><i style="background:#cbd5e1"></i>조건 밖</span>'
+      : '<span><i style="background:#dc2626"></i>상승</span>' +
+        '<span><i style="background:#2563eb"></i>조정</span>' +
+        '<span><i style="background:#0f766e"></i>보합</span>' +
+        '<span><i style="background:#111827"></i>선택</span>';
+  }
+
+  function syncBudgetUi() {
+    var btn = document.getElementById("b-map-toggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", budgetActive() ? "true" : "false");
+      btn.innerHTML = '<span class="dot"></span>' + (budgetActive() ? "지도 강조 끄기" : "지도에 강조");
+    }
+    var inv = B.mode === "invest";
+    var ltvWrap = document.getElementById("b-ltv-wrap");
+    var rateWrap = document.getElementById("b-rate-wrap");
+    if (ltvWrap) ltvWrap.hidden = inv;
+    if (rateWrap) rateWrap.hidden = inv;
+    var hint = document.getElementById("map-hint");
+    if (hint) {
+      hint.textContent = budgetActive()
+        ? "자금 조건에 맞는 지역만 선명하게 표시합니다 · 경계를 클릭하면 상세가 열립니다"
+        : "권역 배지를 누르면 확대됩니다 · 경계를 클릭하면 상세가 열립니다";
+    }
+    updateMapLegend();
+  }
+
+  function applyBudget() {
+    state.bCache = null;
+    renderBudget();
+    renderList();
+    if (MapView.ready) recolorPolygons();
+    syncBudgetUi();
+  }
+
+  function markCashChips() {
+    document.querySelectorAll("[data-cash]").forEach(function (b) {
+      b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-cash"), 10) === B.cash ? "true" : "false");
+    });
+  }
+
+  function gotoBudgetRegion(id) {
+    selectRegion(id, true);
+    var sec = document.getElementById("map");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function bindBudget() {
+    var cash = document.getElementById("b-cash");
+    var hint = document.getElementById("b-cash-hint");
+
+    function readCash(auto) {
+      var v = parseFloat(String(cash.value).replace(/,/g, ""));
+      B.cash = isFinite(v) && v > 0 ? v : 0;
+      if (hint) hint.textContent = "= " + (B.cash ? fmt(B.cash) : "0만");
+      if (auto && B.cash > 0) B.on = true;
+      markCashChips();
+      applyBudget();
+    }
+    if (cash) {
+      cash.addEventListener("input", function () { readCash(true); });
+      cash.addEventListener("change", function () { readCash(true); });
+    }
+    document.querySelectorAll("[data-cash]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = parseInt(b.getAttribute("data-cash"), 10);
+        B.cash = v;
+        B.on = true;
+        if (cash) cash.value = v;
+        if (hint) hint.textContent = "= " + fmt(v);
+        markCashChips();
+        applyBudget();
+      });
+    });
+    document.querySelectorAll('input[name="b-mode"]').forEach(function (el) {
+      el.addEventListener("change", function () {
+        if (!el.checked) return;
+        B.mode = el.value;
+        if (B.cash > 0) B.on = true;
+        state.bShowAll = false;
+        applyBudget();
+      });
+    });
+    document.querySelectorAll('input[name="b-area"]').forEach(function (el) {
+      el.addEventListener("change", function () {
+        if (!el.checked) return;
+        B.area = el.value === "59" ? 59 : 84;
+        if (B.cash > 0) B.on = true;
+        state.bShowAll = false;
+        applyBudget();
+      });
+    });
+    var ltv = document.getElementById("b-ltv");
+    if (ltv) ltv.addEventListener("change", function () {
+      B.ltv = parseFloat(ltv.value) || 0.7;
+      applyBudget();
+    });
+    ["b-rate", "b-cost"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", function () {
+        var v = parseFloat(el.value);
+        if (id === "b-rate") B.rate = isFinite(v) && v >= 0 ? v : 0;
+        else B.cost = isFinite(v) && v >= 0 ? v : 0;
+        applyBudget();
+      });
+    });
+    var toggle = document.getElementById("b-map-toggle");
+    if (toggle) toggle.addEventListener("click", function () {
+      if (!B.cash) {
+        if (hint) hint.textContent = "보유 현금을 먼저 입력해 주세요";
+        if (cash) cash.focus();
+        return;
+      }
+      B.on = !B.on;
+      applyBudget();
+      if (B.on) {
+        var sec = document.getElementById("map");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    var list = document.getElementById("b-list");
+    if (list) list.addEventListener("click", function (e) {
+      var card = e.target.closest ? e.target.closest(".b-card") : null;
+      if (card) gotoBudgetRegion(card.getAttribute("data-id"));
+    });
+    var more = document.getElementById("b-more");
+    if (more) more.addEventListener("click", function () {
+      state.bShowAll = !state.bShowAll;
+      renderBudget();
+    });
+    markCashChips();
+    if (hint) hint.textContent = "= " + fmt(B.cash);
+  }
+
   /* ================= 부트 ================= */
   function bindFilters() {
     document.querySelectorAll("[data-filter]").forEach(function (btn) {
@@ -992,6 +1451,8 @@
 
   function boot(data) {
     state.data = data;
+    state.bShowAll = false;
+    state.bCache = null;
     state.regions = (data.regions || []).slice();
     state.byId = {};
     state.regions.forEach(function (r) {
@@ -1011,8 +1472,11 @@
     fillDatalist();
     bindRankTabs();
     bindFilters();
+    bindBudget();
     bindSearch();
     bindCalculators();
+    renderBudget();
+    syncBudgetUi();
     initMap();
 
     if (listEl) {

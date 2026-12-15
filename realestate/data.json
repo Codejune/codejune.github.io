@@ -42,7 +42,7 @@
   "Google News RSS (최근 7일 부동산·지역 키워드)"
  ],
  "summary": {
-  "headline": "122개 지역 · 최근 7일 기사 3382건 · 주간지수 2026-12-07 기준",
+  "headline": "122개 지역 · 최근 7일 부동산 기사 1465건 · 주간지수 2026-12-07 기준",
   "points": [
    "서울 아파트 매매는 2026-12-07 기준 전주 대비 -0.05%, 전세는 +0.10% 변동했습니다.",
    "경기 매매는 +0.10%, 전세는 +0.14%입니다.",
@@ -97,41 +97,6 @@
    "query": "안산시 아파트"
   },
   {
-   "title": "수원시, 안전 예산 '부적절 집행' 논란",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yendQRXBaWURxdlhIOUJvN0V6QTNwS2ZLOVdIVnB5bWczNVhmN1JvSEFGeXJvOG9aQ0xPYXRuYlh6dGppZjBPTnl2M3Jpb3Vwb3VYSkFwTzloU0VlMmV1cEd2cGcxRmJWS1R2ZHNiSQ?oc=5",
-   "source": "인천일보",
-   "date": "2026-12-15 19:35",
-   "query": "수원시 아파트"
-  },
-  {
-   "title": "동대문구, 경로당 50곳 화상 연결해 다 함께 노래교실…서울시 장려상",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9meUYwQlZVX1RmN0M0ekQxT3plcURGdjdzZXM5UVJhOUFGOWhrLUkyLWM5RjN0a1lqNVRSOTFNVjRGZE04cjF2LU9RVXFyNXEtVjhHbEpkTXdpWWQwTm85TdIBeEFVX3lxTE5FczE1TlBsUGY3T1ZOdHhtS1lPVGtRSnpvZ1pfdnhoU2x4b0lqYUlzSUhHR0pXX2owOWZYN1FtYmNhMHlBSFZ6Qm1rZkNYV2pTZGdlVmhtTHVJV19nd1I3TVp2NkRVVEFpaG5XQjlTckNEMXZIUnc3bQ?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 19:32",
-   "query": "동대문구 아파트"
-  },
-  {
-   "title": "50여년 막혔던 부평 장고개로, 임시 개통 ‘첫발’…설계비 4억 확보",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBXZ3ZEb0oxcXV2Y0pXd2Z1M0hyQkpxMFc0dkNTTW5MTHJmQlpqMUI1aDNRYmVpcW80c2piWXNZZzdIc2lnRDdVUkxBVlZYVjY1Zm80QU5lTnJTdF9vVktPa2h3YUNEdzJsNWJTWmFIaw?oc=5",
-   "source": "인천일보",
-   "date": "2026-12-15 19:17",
-   "query": "인천 부평구 아파트"
-  },
-  {
-   "title": "야구 우수선수상 받은 하현승-김동주",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4zeEFpNzQ5U056dVRlejdoaWltSGJRdEY1Q253ZWZYZEJrZWcwc1Yxbmh1Ym5ORUtiVHUwZklscWpPai1yaTAyaE5WM2hxSGRNdzZBNm9fYkc2LUZjek1KMFdFXy0yZw?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 19:12",
-   "query": "김포시 아파트"
-  },
-  {
-   "title": "특허법원 판사들 \"재판 독립 위협시도 결코 용인 안돼\"",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDUjVDV3FXM2p5SmVwTWlXWFdMZTd5dVpMS1ozbXJ0ZVU0YjdzUUdaS0NGWDFkSTBaaVVramdsZEFsZU9tRVZDc3NYLXNpX3RBTkZSVTkyUUZySzBndGNjNdIBeEFVX3lxTE5CemthN2Vud1dwdnA0MG5ZbWwyNHhCVUw5RzIyWlE4UGJSaW1OWVBxWkdSSmdGU1ZOWWR4YTJucnF1WlEwWlByNjNOMVN1UnpqYUJQSHN2S2pMeG5KR0dZVXozWDVvX2RfdG5ac0p6aE1QV2FCdzBuTA?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 18:55",
-   "query": "대전 서구 아파트"
-  },
-  {
    "title": "매매 묶인 경기 5곳 폭등세… 서울 전세는 집값보다 더 뛰었다 [부동산 아토즈]",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1mdEFFcnlRSURZNUhpRVIzdEVBZUtQMU5RekNWdUZxUzUwZ3dkWlRFVU1uajNfZFZhVHdfNTBwbjBXZjdQaE0tbFAwcmc2a3NwYlhrX1hDMlRJWmFL?oc=5",
    "source": "부산파이낸셜뉴스",
@@ -144,20 +109,6 @@
    "source": "경기일보",
    "date": "2026-12-15 18:51",
    "query": "인천 아파트"
-  },
-  {
-   "title": "3억이면 구했던 전셋집이 4.4억…세종시에 무슨 일이",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42UFRqR2pOdGd3b01aNDB2V0lVbjRRVk5zR1NDcFhXNDZLV3FuQ2xQQnRnemFvb3pmWERaa2xaLWxPRzJUT2dKRXlzSURHckpvRG8yM3JBd3I3QQ?oc=5",
-   "source": "한국경제",
-   "date": "2026-12-15 18:48",
-   "query": "세종 아파트"
-  },
-  {
-   "title": "부산 북구, 잘못된 채용으로 놓친 취업 기회 구제…내년 1월 채용",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5NaHAtNm9yc0tjc1hsbUJrNHltb0I1ZWk4WkkzOERVaXBBSk1PSXNjazJobUJ3cndEYjlIWHRMXzFTNkstY0tISUVTZ0MxZEl4X0IwbTFjYkpvN0FRLTJ6N2ZvZ0Zuc1l1QTZJV0Z3?oc=5",
-   "source": "국제뉴스",
-   "date": "2026-12-15 18:44",
-   "query": "부산 북구 아파트"
   },
   {
    "title": "김동호 세종시의원, 중앙행정기관 추가 이전 대비 전월세 공급대책 촉구",
@@ -181,32 +132,11 @@
    "query": "수원시 아파트"
   },
   {
-   "title": "한동훈 영남대 집회 참가중 얼굴 맞고 쓰러져(종합)",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ZalE0NXRRcDk0OXFVSUVsVVYxTWc0R0JfY3R4bmo4ZWMtQ1BaZWtkTWRtODhaSmVGLTF3bkUxa091c3RXRkxKRXp1dVpNY0JiSW1Mc2wxb2EtT2Y1X1NiRNIBeEFVX3lxTE1UaUZpX0RnVFVzeU42eUZWcDlVRTVCMTBlS2ZuY1FlWC1ZaE1nTjFfYjNCazJ4M2c2ODFPUDkwaXZoVUlCQUpNZDNKR1dhRjZGLThnYWxUVXV5Z1Q0dHRmSVZpZGotMG1XZnU3WURPb2p3anowMHhwMQ?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 18:28",
-   "query": "부산 북구 아파트"
-  },
-  {
    "title": "'전부 임대' 약속 깨고 분양 전환…서초 롯데캐슬 아트팰리스 특공 38대 1",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1sLTdPWWJsc0lFSG1CMUZrbEluV0xfUE9GeWlBamluaEFPbXE2Z2o5Wjd1Ry0wZmdiZGhoMHlfdExrUi1CTG8tOHJxaG14R0VmM2FaS1RrSnBGY2lERmVqX2tQMGVBXzlxRzByMGhwTXNoYjjSAXdBVV95cUxOQ0VEQUJWY29acmU0NkI3VzZTV1lDVkx0WlBRWkhsMHFkVFlzU3lRMm93bUx4UFV5US0tQ2JTM29qaXlNVEp3V3BDaEhJY3FFaktDcHkxRkZ2Y2tubktmTkpvSFRxb1RENGlkS3Q2UG40akJPaHo3RQ?oc=5",
    "source": "스트레이트뉴스",
    "date": "2026-12-15 18:28",
    "query": "서초구 아파트"
-  },
-  {
-   "title": "양산시, 위반건축물 양성화 한시적 추진",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9WRHhoVllpdjFnMmhVR1RIZGZCcXZBaHFRTEc1b3NOanRVeDFtU08wc3ZvU3daQlo4N3p4elh3Z19KajJLYWU1R0prQkNTSWYxdEdaRnlLSmhQY2hvTjdDZmJhMTNBOWEwVFVNTVpn0gFyQVVfeXFMT3NFR2dfR1g4NDFSY1BMcmhqMU9zWmo0ZDZPOHdSaS1tWEF5eDJKcGl6RUNSZ2tySjRtRGQxcHVCck1PT21uTzE0aS1sczA2cFNrWEJSYm5lZURVZXIxVjlfRmtrVF9Ic3hZNXJfQXREdmFB?oc=5",
-   "source": "울산신문",
-   "date": "2026-12-15 18:28",
-   "query": "울산 동구 아파트"
-  },
-  {
-   "title": "\"세종 발전은 모두의 주거 안정과 함께해야\"",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBMd3dnVThsTHFVQ0p5UjI4QzROX1hsS09pQ0R3NWlKSGc1eTJ4a2dQejh5UnFzTktJODNYUGRGbE5VYmFhaG14QmNhalowVldXdy1jUXotMlNHZ0FrX0lyUFhjbDY2QmFyVVE2X2NLSVNRenVQckVJ0gF0QVVfeXFMTnppRHplYkN5T1Y3ZGRYM0tOMDRxbFE1ZXZYdm9jcmhvOVRjQnp4MC01ZkxpTGs1R3pFUTBwN2lNdW1RMDVkaFpvRGpXbHBGQzlYYjhMblY5VkpoS08xbjVXQzRWdjNiZzJjazlZMXpJYmNWLUE?oc=5",
-   "source": "OhmyNews",
-   "date": "2026-12-15 18:20",
-   "query": "세종 아파트"
   },
   {
    "title": "고가 아파트 갑질 논란에... 배달기사 분신까지 시도",
@@ -216,67 +146,11 @@
    "query": "강남구 아파트"
   },
   {
-   "title": "데이터센터 건립 신청 몰리는 사하구 ‘주민 민원’ 빗발",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBMTU5OSUtUU3FRY1lVUkYwRHlqNm93YmlJaXVmLUllUTJhTXdCa0hJU2tWUklsYjdaLWEyTmpFYnAzZVNmSzUxeGw1UUNsaTdBeURCdmFuZF9aeVRtS2lUT1NGaWdiS1VQYjVJaDk5c0hHRk5S?oc=5",
-   "source": "부산일보",
-   "date": "2026-12-15 18:11",
-   "query": "부산 아파트"
-  },
-  {
-   "title": "좁은 보행로에 환기구까지…삼선5구역 인근 주민들 반발",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FWkh0X0Ezc2FDQVlrRVBxUzBBU1l1Z3A1RlBmMHNqVV9RNEg1aGdfSlh5N0pqMTJuWjgwVVc5S01ZVEFKaW9vRElhdm5SZzdFRFZULXA4bjU0RzVCRlJ4R0pIYjVZdw?oc=5",
-   "source": "딜라이브뉴스",
-   "date": "2026-12-15 18:10",
-   "query": "성북구 아파트"
-  },
-  {
-   "title": "마포구 신수동 250번지 1천220세대 개발 사업 확정",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4cGpHUEwxRkVPbE5ZbHhaVEtZa2t2bGtOOElDYktPaEowOTFTR3hhaWN3a29OanVRbDQ1am00WmY3THhsUTdUdjYzRllUTk1sS3BEOXZoajZoTlZuU1FRY0xIN2p3QQ?oc=5",
-   "source": "딜라이브뉴스",
-   "date": "2026-12-15 18:09",
-   "query": "마포구 아파트"
-  },
-  {
-   "title": "부산진구, 종합청렴도 첫 1등급…부산 16개 구·군 중 유일",
-   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9uN2VPcjlITy1pVnFPLTZ5MWlvLXpQenI4MUk3STRFZWdWN1NYVWtKZE5PZlVaalJjTU1JUHhLTGZTdWJpT3ZsX19iYw?oc=5",
-   "source": "아이뉴스24",
-   "date": "2026-12-15 18:04",
-   "query": "부산 부산진구 아파트"
-  },
-  {
-   "title": "'모자·마스크' 새벽 고교 교무실 침입자 검거…정체는 '고등학생'(종합)",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB1TE5ESDlwSUZNMFAwcVloSFQyTTB0bzZRZXVhWGYxS0gyamRIWVBrTHJQZ256TXY4dWJTZnV1OXFMWE4zYnNORkNndXlNenY5Vzk0ak9NNUVFV2ZBQ3R4T9IBeEFVX3lxTE1mQjVfeml6d0ZKM2dSMDN6YUo5dGdvZG1ZTDhwVTZRZlU3NlJ4enlLWWhmeENTTXYyZkZ1UjFucjN3R3NmTmlMendjay1YWmNLaWs4bUdnc2Y2ZDh0eDZ3RVV2RXc3TGlTUlh0a19GN2loY2QyWlJ5ag?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 18:03",
-   "query": "대전 서구 아파트"
-  },
-  {
    "title": "[이슈체크] 서울 아파트 입주물량 2028년까지 60% 감소 전망…전세시장 ‘경고등’",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5EVFZ3aExFRlJmS2Q1eno2YWtETlJPckx5ckhpaEdNaHlSVlMySGNTdXF6czctdlJ1bUVuLUZfa0VLY21fNnlMd01nRlNaaGVTcVJSTEF6ZkxfRlQyTGZCQndsUQ?oc=5",
    "source": "조세금융신문",
    "date": "2026-12-15 18:01",
    "query": "아파트 전세 시장"
-  },
-  {
-   "title": "한준호, 취임 첫날 대설·한파 점검…\"제설 철저·재정 지원\"",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1MQ3pYN092Zi1wOXNRYmM0Y3RIaGxBUXl0cVpSZlVaQnp5OHF3b2ZDNUM5U3ZtMHNHMFRUbEJNQ0doMXNQNGVCekUwc2FJSXJxaGFoZ2FOMERLVjAwY1g0WNIBeEFVX3lxTE56WmRjQWw0czBaandNdlM4VHFNb29NenJxTWo5Tkp4Z2d3ajZxZ0RlcDBnQjJXb3owM2tyLV9neFJJUDZOQ1l5VXV6OXJPS1NNN1d5b1NGcGRGM1p2ZUlGZW40ZzZsZXUtX3VzMUZMWVIyR3MxYzJuLQ?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 18:00",
-   "query": "성동구 아파트"
-  },
-  {
-   "title": "AI 방공 지휘체계 'IBCS' 캠프 험프리스서 실시",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE04T1Y1LTl6dDFnYXhYcnk0Sl80X0xma2NnNVhtRmVJOUZ2ZzR1MXBVTTNHSmZzRzdmNjUzTEJ0QW5Rb1lyMGxQWnNNR05MRkd3ekx3WTJGa1NNTUotdk9QWQ?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 18:00",
-   "query": "평택시 아파트"
-  },
-  {
-   "title": "인천 전역 월셋값 일제 상승... 연수구 평균 150만원 육박",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1LTGQ0YWdfZXdZenNtcWFUcUpMRnZDQzR6WURSNk8zbTIzWlZyUjQ4Vm55X1lFeGNSakJjM01nd2xWSlJLMkhWbU93MDNRdEdIakREWTJSaG9nNmJpUG83ZzBsLThieTQxUk04Vw?oc=5",
-   "source": "인천in 시민의 손으로 만드는 인터넷신문",
-   "date": "2026-12-15 17:55",
-   "query": "인천 연수구 아파트"
   },
   {
    "title": "[FOCUS] 대우건설, 양천구 재건축 대어 2곳 품었다…연간 수주 8조원 눈앞",
@@ -286,46 +160,11 @@
    "query": "양천구 아파트"
   },
   {
-   "title": "‘배달 오토바이 출입 제한’ 청담르엘 앞서 기사 분신 시도",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBIMXYtVVJkbnRmenJPSGVzRlU2U245ckpscXdqVkFMa2ZXM2Q2N1FKQnd0SXJQMlFIS0VFWHpadjFBS2ZZbktPT29jWjN0dW9SX21acGVSal8wTVE?oc=5",
-   "source": "에너지경제신문",
-   "date": "2026-12-15 17:52",
-   "query": "서초구 아파트"
-  },
-  {
-   "title": "전남광주시, 호남반도체 조성안 의결에 \"환영…지원 만전\"",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVcmFPSDlTMjRRS3VySGlnbzBpRGl0b2QzQkM5WFVnNkJxT1ZzRnNPV0cyTXFLS0ljbmF3U0dRUWNNWVNsNDF2S1R5d2w1VzktR1BBblZzN0lrMnZWWFZlTdIBeEFVX3lxTE9RclJid0E4MlF0YURzV2VrT2VmRFdabUsyR1kxOEJuUVl1d3F5SGJ6RXQwb2QyM19jaGt1MEdXLTRYU1E5am90QXlWZHRCY01tTFMzakdGOUZDRVVtZThzQkFPWEVDMlctbWxZTHIta2tZOGRMVzM4Ug?oc=5",
-   "source": "뉴시스",
-   "date": "2026-12-15 17:52",
-   "query": "광주시 아파트"
-  },
-  {
-   "title": "구청에 개인 '쑥뜸방' 만든 오태원 전 부산 북구청장…변상금·환수금 543만원 납부",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBjOHJwTUtaTWRKdEtuT0J6Nlo1SnI0RXdNOFJ4dDBGTm00cmNPczdHTUJzWEhIVGdyX2pvalpLZTZjSktqNmdXTEZ0RTdoS0dHcEIxRTl2bzYzYmVtSjZXVUNUR0tfV21ocktn?oc=5",
-   "source": "프레시안",
-   "date": "2026-12-15 17:48",
-   "query": "부산 북구 아파트"
-  },
-  {
-   "title": "직장인만 4만명 '랜드마크' 완성되자…마곡 국평 20억 눈앞",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JOVF5UWhZOFdlTWo0LVhJcE0xUE5lZ0lnd3ZnS2xBVzliZ0JLM0xxWGpVaVlsaHBGRExJczVDTEtEcU1nUGVfa0UtV2ptWEZqTWRvcUFQUFIxdw?oc=5",
-   "source": "한국경제",
-   "date": "2026-12-15 17:40",
-   "query": "강서구 아파트"
-  },
-  {
    "title": "서울 아파트값 작년 상승률 추월…전월세도 10% 육박",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41b3NoTUdhaDhHYVFUX1N3RGR2aWRvNktQRGg4WG5FT2pTVnpINDV5S1JDYkxwMnRTNVdpeFlhR3ZLaTJjSTZjTGZ0eHlmZXY2SVVKNGRLMjhmeXFOYXJoTmttNXpIUUJQQ0h2RNIBcEFVX3lxTE5JLTJLWDI1XzVnYVdpc1lGZHRfcUZDaVpsQWNtZ01NVHFTdGZXTWZobzItZEpTdjAwd3VSU0gzd3J3WjhPTG4wU2g5Snh1dWFKYTVUUHk5U2UwWURudlJqRl9hU0FYbENNUFNyQ1JPUW0?oc=5",
    "source": "미디어스",
    "date": "2026-12-15 17:40",
    "query": "서울 아파트 매매"
-  },
-  {
-   "title": "'서초 로또' 아트팰리스 특공 38대1",
-   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9aY0dsQ2RwdVJJVldjU05RTlJNQ3NDUUJzMDJOdWVxMXhIVDBoSnhNdm02ZmFPMU5ZanRRZUJ1aVFJTktVZ0E?oc=5",
-   "source": "매일경제",
-   "date": "2026-12-15 17:39",
-   "query": "서초구 아파트"
   },
   {
    "title": "\"더 떨어질까 걱정에 못사요\" 서울 아파트 토허 신청 최저",
@@ -335,11 +174,172 @@
    "query": "강북구 아파트"
   },
   {
-   "title": "지방선거 땐 여야 한목소리…‘송도구 신설’ 반년째 제자리",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1GenBMbUlwbURHUEhXRnhxenRSdlZoRnlSQXdldm4tYVRSNXYtZ0lwb2QtQmlXa09ISmJkZTI3ZXhyTXc0cXVLdXFxTXFqQTdhM3NSdm4xaUFaTHh4MlZtWGVXQUx5WWc1d1c3WlpDcw?oc=5",
-   "source": "기호일보",
-   "date": "2026-12-15 17:38",
-   "query": "인천 연수구 아파트"
+   "title": "부원아파트에 부산요 찻사발 전시하는 까닭은?",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA1SV9KcW9UN2xPQ3FvX2ZSSW9xaE95U3JjbzNkRE1LUHlFTWw5LUFDdGRiZnU2MFJTbHl1SWtfajM0Qzh3elBWWWdia1lMNTllc2JQTkpsTnY2LS1tMk9rRUF3UjR0NFM4cUZCbHBsREtNUzJi?oc=5",
+   "source": "부산일보",
+   "date": "2026-12-15 17:37",
+   "query": "중구 아파트"
+  },
+  {
+   "title": "강남 초고가 아파트, 정문에 배달 기사 '감시 초소' 세웠다",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBRT0E3Yk5wQktTMjRmS2c0WlFYWEIxZGhZa3ZaQ1VTYVN4azNSNGtVR04zcVVHSm1vdlNrcEVtOUNhbjBfWFlRSjZHS1RxdFNXdl9GVkdldXpiYlNDUVZqaA?oc=5",
+   "source": "아시아경제",
+   "date": "2026-12-15 17:33",
+   "query": "강남구 아파트"
+  },
+  {
+   "title": "[분양체크] 반도체 일자리가 집값도 끌어올릴까…용인 배후주거단지 시험대",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00WElRZGVHM1B2cDI3MHVSbmJ1elhqZDE1LU9NaDVLM2s3T01KZmtNUmx6UmVVM0haY2p4dks4MS1xRzRVamk4R2pnQXR0WjVFWTZNZ1NZRk4xUQ?oc=5",
+   "source": "브릿지경제",
+   "date": "2026-12-15 17:33",
+   "query": "용인시 아파트"
+  },
+  {
+   "title": "부산진구, 모범 공동주택 현판 제막식 개최",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5uUGxaTVo0Q2o2OF9abTFoQndlM1RCME10QURDM05QYnZyNmZkRnpJWGJaLTU2Ty02OVFnd1lpT2RqX2habTY4UmFuWUZ4Ni14azNJX0ZibmJqVkJhWWxPaXVOSGtwWDRCYUJRM3Z4T1pPT0dlbHFIZg?oc=5",
+   "source": "부산일보",
+   "date": "2026-12-15 17:28",
+   "query": "부산 아파트"
+  },
+  {
+   "title": "\"미분양 싸게 팔 땐 기존 계약자도 같은 혜택줘야\"",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQ19nVVY3bFRHUjdTMFpJX0pqVFpYVDFjX052VkRuOU5uZXBYeGxkVk5PV2F2cDZvUVpjNGx4RE5Dd0NLN1k3cjVuWl9EWkIzUWhhODNLZy02dw?oc=5",
+   "source": "한국경제",
+   "date": "2026-12-15 17:22",
+   "query": "대구 중구 아파트"
+  },
+  {
+   "title": "“수십억 냈는데 내 뜻 반영 안돼”…정비사업 일반분양자의 눈물",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9kRklWSnNuNVZqRW9JSW5McXF2ZDl3SGJPLTg4QU13NDc2VzJuaDY3aGRxc2dKUGE2Qi1hNnQ2alg0SzdfNk5SNlNKbjM4Q3ZudUFSZlRTUTg2WmxLRnpQTUptTFhGT3QybFZSbjdIbVR3a1E?oc=5",
+   "source": "마켓인",
+   "date": "2026-12-15 17:20",
+   "query": "동작구 아파트"
+  },
+  {
+   "title": "한신공영, LH 아파트 1051억원 수주…철도공사 계약액도 301억원으로 변경",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAzWmtHLXh2bGdPei1VZkRib2JqNjZ3M1doVE9nVWd3X2xhVDctMXdpcXJqVVQ2Z2JSc2FBQ3pSTUVMT3pyaFZreV9qaVNadG45VVV6Q1BpZl85ZDBXOExNTkRMVmZZcXNZQ2oxMnhoWjBYVkY3?oc=5",
+   "source": "파이낸셜포스트",
+   "date": "2026-12-15 17:19",
+   "query": "금천구 아파트"
+  },
+  {
+   "title": "11월 전국 집값 0.23% 상승…서울은 강북·서남권 오르고 강남·송파 하락 ‘혼조’",
+   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE05X2JJU1VIWnBmdld3SEJSdTRGWEdqUkIwS3dfZXJsVXpsZmZWU3ZjaGhfR3M5ZzdBV2xQMl8wNDA2TC1G?oc=5",
+   "source": "국토매일",
+   "date": "2026-12-15 17:18",
+   "query": "서울 아파트 매매"
+  },
+  {
+   "title": "서울 아파트값 11월까지 9.16% 상승…작년 연간 상승률 넘어",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9FOGkxemQ1Q3FiTkc5WHdMakV6cGVyTDFIQ3ZGeWQ1eExmeWZ3cDJLbjZJNlllTWtMY3FIWF85bXFEY1dUMlpCNlJod2JLRHBXOGdKWTZ2NER2WGV5ckF6OGY4clF3T0tjZ293Wg?oc=5",
+   "source": "파이낸스투데이",
+   "date": "2026-12-15 17:16",
+   "query": "성북구 아파트"
+  },
+  {
+   "title": "'두 집 살림' 김구라 \"일산 집 내놨는데 안 보러 와\"…부동산·주식 겹악재?",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdmRXdHpBN3U3cncxQ05Yc1J0NFJBOTVzUGpWQVJWZF9TQkdrTlZjMy03ejF4Sy1qNUxrMWNEMThkTHZHNEE3Vkt3OUlvSnhqVDVpYjJaNHIySWZEaGpDYjBoTjBuaGhSOFh1Uk1QOXF5amJuVUJ2Tk1EenNNdXdqNVlkRy0?oc=5",
+   "source": "스포츠조선",
+   "date": "2026-12-15 17:09",
+   "query": "고양시 일산동구 아파트"
+  },
+  {
+   "title": "할인분양 반발에 입주 막았다가 벌금형…법원 '정당한 권리행사 아냐'",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54WlRWWm14ZjRheW1sbkFRQkMzbGRxYmRqaEJvd0dLSVJLYjBneHFuMXlLQVNwVVNEMk1yRTVObk1nWmFyUG00akEwck1ZUmZPQmZQQXFaNXU2RmF0ZmNDaFlfNE9ZZ0RMVkE?oc=5",
+   "source": "컨슈머타임스",
+   "date": "2026-12-15 17:09",
+   "query": "대구 수성구 아파트"
+  },
+  {
+   "title": "태영건설, 매출 3.98% 규모 안산장상 A-1BL 아파트 공사수주",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1JLVdFZlgzaTlWd1BVTm1WOXdVOFJma2FqNUo4MmJCY21aR1BGYnBoY3hhQWc5QnlFaDVQcWpvblNSd2RGX0lBckFVOEF6NEJmT2pNbUZDSHRGS2VrV0hheHBvcUpFTjVzSVZMeGVqQTF1dw?oc=5",
+   "source": "톱스타뉴스",
+   "date": "2026-12-15 17:09",
+   "query": "안산시 아파트"
+  },
+  {
+   "title": "서면롯데캐슬엘루체 아파트 입주민 일동, 부산진구에 이웃돕기 성금 기탁",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1BbTN4UnVDbnQ4UkJ3TllNT05LY0ZHeTNxN1lpN3ZFLUE3TFZKR18wQzdKckhuUTRVdmxTT21sR0ZLelpjNzV4bElKZWVuaEFXRVExLU0wdDZRaVBGcU1hVzROVEhNbm0xX1FaZ2drTXZGYjdtZ2VN?oc=5",
+   "source": "부산일보",
+   "date": "2026-12-15 17:03",
+   "query": "부산 아파트"
+  },
+  {
+   "title": "고층 아파트 7000가구 늘어난 대구 남구…소방서는 아직 없다",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBLajl4S3l5V181ejFDTzhGdkQ1NW56XzFfWkFEZkhUT1hqUldzbjBPcUtoOFZTLW1wYm5LTDZUX2xickdIbWxOTEN2d0FtWFh4blNGNGpRNFJHQ3ZRc3J3SDl1dzdYbmo5SWc?oc=5",
+   "source": "www.hidomin.com",
+   "date": "2026-12-15 17:01",
+   "query": "중구 아파트"
+  },
+  {
+   "title": "평택 합정주공 재건축, 2억원 주택에 ‘추가분담금 4억원’…일반분양가 역전에 집단소송 움직임",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nclpIMHBJWmNnVjEwNlpmMWxXMkt5bjhUSWxtNjBjRU43c3J6cFEtdG1vcU9mdHBVUGNnN3ZOdkdyMnFpaW1mOE1Lak1iTjNHTXpxM3ZVbFM4eG5fa2xsNk1vZEhaTmZNb1Jib0EwZ9IBc0FVX3lxTE5FeVhwRmdkRTUzNnEta3FsOHhnZFVETGpqVDJhdlR6NmZYZHBnZDNJUExzaUdrZWdHbXN6ajB2M0t1V2pGNDZnS1U2YjJGYXNIT1JCbG85UWJhMy0wZDJCRE1iOHV1SXBJZ0d2RXAtNGp6SkE?oc=5",
+   "source": "시사저널",
+   "date": "2026-12-15 16:59",
+   "query": "평택시 아파트"
+  },
+  {
+   "title": "서울 아파트값 올해 9.16% 올라…지난해 연간 상승률 넘어",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1OTC0ycV95d1BiOXc2OG1CT3laeFZqb1RYVXRHQlVBNnpUQ0Q1UFZoTzVyalJYeEJ2NnVIbER6VjkyUWxkM3BKZTByVDBhZ3V3VHItbm5MSEFmN1VNWE1OWGxCNlVpdFJh0gFsQVVfeXFMTml1NVhGaDVfX0FIWC1SWnZlVllSV1c3RGxYSVkzQl91NV8tR3Y3b0dnNG9yNHQ3eXJkNEs3SU5LR1ExcS1LT2JsN1Y0NGxzeF92ZkZfNDdRTkloS3p5bV9sSkRhcG9zMUs2TTd0?oc=5",
+   "source": "직썰",
+   "date": "2026-12-15 16:58",
+   "query": "용산구 아파트"
+  },
+  {
+   "title": "올해 서울 아파트값 9.16%↑…작년 연간 수준 넘어",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sVy1oYVl6LWprUjZ0cy1MaWZUZXExY0FlTF82OVFQaWJ5dDRfeE9nZm5wb1BnNG1aY3RiTVJOSGltMG1TTUZiTzV3Sm1QOVdXY2h1NkFHYkV6SWEtU1JQbWV3ZHRucjQ?oc=5",
+   "source": "연합뉴스TV",
+   "date": "2026-12-15 16:55",
+   "query": "서울 아파트 매매"
+  },
+  {
+   "title": "‘부동산 정치공학’ 경험론 벗어난 집값 정공법에 강남 부자들 술렁",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE83ZHE0R3UxQWlCelk2VElYYXlKOU1fUzNSWG1Sb0xFcTBvZE1ldHEwaTdfU0hrSHZ2eUxHQWd3bjJmTkhGYjgySGo1Q1hNQlhQWkNOU0pR?oc=5",
+   "source": "르데스크",
+   "date": "2026-12-15 16:52",
+   "query": "강남구 아파트"
+  },
+  {
+   "title": "서울 아파트 평균 월세 170만원 넘었다…대단지 위주로 상승",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE00T29qZk11bS15VUdsVXpfRWFhVWdFMUhFRjgtOU1zZk82bTFWZzU2b2tIT3B3SVNDZFdWYTVhUlJuRTVsd3l5Y0drVk1ZUXUxdjlDaHNkVkFSWVo1OTFIQ0VOLVI4Rm90bFJ3cU8wQkliMjJkb0HSAWZBVV95cUxQY0s1amowQlVqQWtYQzlFQ3JkcE1MY2RiVVk5U19lZGlRSVgwU3FBSnJ2R2xUWHI1STlSaC1TTUhtRENZMmRJOHdPUDhGenBlVElPaEh5RHVOaE5hMDRGX1FtVG9VdFE?oc=5",
+   "source": "동아일보",
+   "date": "2026-12-15 16:52",
+   "query": "서울 아파트 매매"
+  },
+  {
+   "title": "김동호 세종시의원 \"중앙행정기관 이전 위해 전월세 주택 확보해야\"",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XbG9mUXFPLVJiaWlxVkRsSDVkRjBsbnZzWFVmUjdyQS15QjdGNkZQY0xWTjlzM2ZaWm5aVHFWTEpKNWhiNk16a1ZFekdmdVFHaG9BMldabDFmSnfSAVZBVV95cUxQUERZR1A5REpyM1FRbGhTZUotTGc3SmNCeXJvYUFNcHdzNHpSUjc4YnV0T3FaZjNWTVppa1Z6LUk2aWloNk5HR3Q5SEt3emVfM2hpM2ZrUQ?oc=5",
+   "source": "더팩트",
+   "date": "2026-12-15 16:50",
+   "query": "세종 아파트"
+  },
+  {
+   "title": "[5분 자유발언] 세종시의회 김동호 의원, “중앙행정기관 세종 이전, 전월세 주택부터 확보해야”",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BeUhrMmVTai1lM1NvSXRZLV95VXFzWGV1cEJWWUdPU3F1d2xma09tWmZIV3RvaXpwMVcwNGpQbFVtRFNkTWVFM1BQMU5uYXBwVXV2Tkl3NzJweGRxbjFMcnh0cm95ZTQteGhF?oc=5",
+   "source": "충청메시지",
+   "date": "2026-12-15 16:44",
+   "query": "세종 아파트"
+  },
+  {
+   "title": "데이터센터 위 아파트에서 생긴 일…수돗물 45도에 한겨울에도 에어컨",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9QTVloVTE5eldGcDllUC1pckNuck56T0s3TGVFVmxrX2xHWWRUeXlHWkRRaHJ0VS0xbzd4QnFHb2U4QXpRQlNubnpaTFVKb09LM1k4ZFZzeEJEeEtwSFhsQkU3TWdOSzdhUFVF?oc=5",
+   "source": "주간조선",
+   "date": "2026-12-15 16:38",
+   "query": "마포구 아파트"
+  },
+  {
+   "title": "노원구, 공동주택 82.8% 지하 휴게시설 운영…미화원 휴게환경 개선 추진",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1CRjZqa2pnX21tMXhTZWlPQktydVFsWFBGQ2ZhOFVzTHMyZDNPcW5PTnI0Wk1iVVN2X3lwenI2dlFOUVNzcW15MmNuUHQxNjNXem5aTDhLZUxNMlQ2NmpVQ0dkbS1feWNYZ3c?oc=5",
+   "source": "뉴스티앤티",
+   "date": "2026-12-15 16:31",
+   "query": "노원구 아파트"
+  },
+  {
+   "title": "서울 집값 상승폭 넉달째 둔화…매수심리도 내리막, 경기는 강세(종합)",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlNDZRV1VNMGc2elRLcWdJNlNhWm94VXFiQkFuWFE0VVNubEVWbmZkTWotZ1VsV1ctZGtqNTR1Y0o3OHdMZmlReWF1RzlXZ2FjMTZFQVQzOGpqdlE?oc=5",
+   "source": "뉴스1",
+   "date": "2026-12-15 16:30",
+   "query": "서울 아파트 매매"
   }
  ],
  "regions": [
@@ -6114,7 +6114,7 @@
  "stats": {
   "regions": 122,
   "withPrice": 122,
-  "articles": 3382,
+  "articles": 1465,
   "indexRegions": 122,
   "elapsedSec": 80.0
  }

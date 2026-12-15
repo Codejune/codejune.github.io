@@ -399,3 +399,116 @@ section[id] { scroll-margin-top: 72px; }
   font-weight: 650; cursor: pointer; text-align: left;
 }
 .link-btn:hover { color: var(--accent); text-decoration: underline; }
+
+/* ================= 자금·목적 필터 ================= */
+.budget-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: var(--s4) var(--s4) var(--s3);
+}
+.budget-form { display: grid; gap: var(--s3); }
+.budget-form .field { margin-bottom: 0; }
+.b-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s2) var(--s3); }
+.b-cash { flex: 0 1 180px; }
+.b-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 2px; }
+.budget-form .seg { margin: 0; align-self: flex-start; }
+.budget-form .seg legend { margin-bottom: 4px; }
+.b-opts .field { flex: 0 1 128px; }
+.b-opts .field select, .b-opts .field input { min-height: 34px; }
+
+.b-result { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px dashed var(--border); }
+.b-result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.b-line { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.b-line b { font-weight: 700; color: var(--text); }
+.b-toggle .dot { background: var(--text-4); }
+.b-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.b-toggle[aria-pressed="true"] .dot { background: var(--on-accent); }
+#b-summary { margin-top: var(--s2); }
+
+.b-list {
+  list-style: none; margin: var(--s3) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(274px, 1fr)); gap: var(--s2);
+}
+.b-item { min-width: 0; }
+.b-card {
+  display: grid; gap: 3px; width: 100%; min-width: 0; text-align: left;
+  font: inherit; color: inherit; cursor: pointer;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 10px 12px; transition: border-color .15s, background .15s;
+}
+.b-card:hover { border-color: var(--accent); background: var(--surface); }
+.b-card[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.b-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.b-name { font-size: 0.9688rem; font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-name em { font-style: normal; font-size: 0.6875rem; font-weight: 600; color: var(--text-4); margin-left: 3px; }
+.b-fit {
+  margin-left: auto; flex: none; padding: 1px 7px; border-radius: 999px;
+  font-size: 0.6563rem; font-weight: 800; letter-spacing: 0.01em;
+}
+.b-fit.easy { background: var(--accent-soft); color: var(--accent); }
+.b-fit.ok { background: var(--hope-soft); color: var(--hope); }
+.b-fit.tight { background: var(--rise-soft); color: var(--rise); }
+.b-warn {
+  flex: none; padding: 1px 6px; border-radius: 999px; background: var(--rise-soft);
+  color: var(--danger); font-size: 0.625rem; font-weight: 800;
+}
+.b-figure { display: flex; align-items: baseline; gap: 6px; }
+.b-figure b { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.b-figure em { font-style: normal; font-size: 0.6875rem; color: var(--text-4); }
+
+.b-tags { display: inline-flex; flex-wrap: wrap; gap: 3px; margin-left: auto; align-items: center; }
+.b-nums { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 1px; }
+.b-nums span { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.7188rem; }
+.b-nums i { font-style: normal; color: var(--text-4); }
+.b-nums b { font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.b-meta {
+  display: block; font-size: 0.6875rem; color: var(--text-4); line-height: 1.5;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.b-more { margin-top: var(--s3); background: none; border: 0; padding: 0; cursor: pointer; }
+.b-empty { grid-column: 1 / -1; margin: 0; padding: 14px; font-size: 0.875rem; color: var(--text-3); }
+
+.b-detail {
+  margin: 8px 0 0; padding: 7px 10px; border-radius: var(--r-sm);
+  font-size: 0.75rem; line-height: 1.55; font-variant-numeric: tabular-nums;
+  background: var(--surface-2); border-left: 3px solid var(--text-4); color: var(--text-2);
+}
+.b-detail.easy { border-left-color: var(--accent); }
+.b-detail.ok { border-left-color: var(--hope); }
+.b-detail.tight { border-left-color: var(--rise); }
+.b-detail.over { border-left-color: var(--danger); }
+@media (max-width: 560px) {
+  .b-cash { flex: 1 1 100%; }
+  .b-opts .field { flex: 1 1 96px; }
+  .b-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ================= 권역 클러스터 배지 (줌아웃) ================= */
+.map-cluster-wrap { line-height: 1; }
+.map-cluster {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,.97); border: 2px solid #0f766e; color: #0f172a;
+  font-family: inherit; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(15,23,42,.22);
+  transition: transform .12s ease-out, box-shadow .12s ease-out;
+}
+.map-cluster:hover { transform: scale(1.06); box-shadow: 0 3px 12px rgba(15,23,42,.3); }
+.map-cluster b { font-size: 0.75rem; font-weight: 800; letter-spacing: -0.01em; }
+.map-cluster span { font-weight: 800; font-variant-numeric: tabular-nums; }
+.map-cluster em {
+  font-style: normal; font-size: 0.6875rem; font-weight: 700;
+  padding-left: 6px; border-left: 1px solid rgba(100,116,139,.35);
+  font-variant-numeric: tabular-nums;
+}
+.map-cluster.up { border-color: #dc2626; }
+.map-cluster.up span, .map-cluster.up em { color: #b3261e; }
+.map-cluster.down { border-color: #2563eb; }
+.map-cluster.down span, .map-cluster.down em { color: #1d4ed8; }
+.map-cluster.flat { border-color: #0f766e; }
+.map-cluster.flat span, .map-cluster.flat em { color: #0f766e; }
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .map-cluster { background: rgba(24,24,27,.95); color: #f4f4f5; }
+:root:not([data-theme="light"]) .map-cluster:hover { background: #f4f4f5; color: #111827; }
+}
+:root[data-theme="dark"] .map-cluster { background: rgba(24,24,27,.95); color: #f4f4f5; }
+:root[data-theme="dark"] .map-cluster:hover { background: #f4f4f5; color: #111827; }
