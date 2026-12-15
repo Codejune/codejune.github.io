@@ -1264,7 +1264,7 @@ window.SajuCinema = (function () {
       /* 자막 */
       var lines = NARR[actIdx] || [];
       if (phase === "intro") {
-        textCenter("四柱 CINEMA", H / 2 - 120, 16, "rgba(255,255,255,.5)", '"Pretendard", sans-serif', clamp(p * 2, 0, 1));
+        textCenter("S A J U   C I N E M A", H / 2 - 120, 15, "rgba(255,255,255,.5)", '"Pretendard", sans-serif', clamp(p * 2, 0, 1));
         textCenter(data.name || "나", H / 2 - 40, 62, "#fff", '"Hahmlet", serif', clamp((p - 0.2) * 2, 0, 1));
         textCenter(data.subtitle || "", H / 2 + 22, 18, "rgba(255,255,255,.6)", '"Pretendard", sans-serif', clamp((p - 0.35) * 2, 0, 1));
         textCenter(new Array(5).join("· ") + " ·", H / 2 + 86, 22, "rgba(255,255,255,.35)", '"Pretendard", sans-serif', clamp((p - 0.5) * 2, 0, 1));
@@ -1278,7 +1278,7 @@ window.SajuCinema = (function () {
         if (p > 0.66) typewriter(line3, H - BAR - 52, 21, "rgba(255,255,255,.66)", clamp((p - 0.66) / 0.22, 0, 1));
       } else {
         var oa = clamp(p / 0.25, 0, 1);
-        textCenter("五幕의 끝", H / 2 - 150, 15, "rgba(255,255,255,.4)", '"Pretendard", sans-serif', oa);
+        textCenter("다섯 장면의 끝", H / 2 - 150, 15, "rgba(255,255,255,.4)", '"Pretendard", sans-serif', oa);
         textCenter(data.outroTitle || "다음 장면은 당신이 씁니다", H / 2 - 60, 40, "#fff", '"Hahmlet", serif', clamp((p - 0.15) * 1.6, 0, 1));
         typewriter(data.outro || "", H / 2 + 30, 22, "rgba(255,255,255,.7)", clamp((p - 0.35) / 0.4, 0, 1));
         textCenter("사주는 정해진 대본이 아니라 지금의 성향을 읽는 지도입니다", H - BAR - 120, 16, "rgba(255,255,255,.4)", '"Pretendard", sans-serif', clamp((p - 0.55) * 1.6, 0, 1));
