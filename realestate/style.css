@@ -412,7 +412,9 @@ section[id] { scroll-margin-top: 72px; }
 .b-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 2px; }
 .budget-form .seg { margin: 0; align-self: flex-start; }
 .budget-form .seg legend { margin-bottom: 4px; }
-.b-opts .field { flex: 0 1 128px; }
+.b-opts .field { flex: 0 1 148px; }
+.b-opts .field .lbl { flex-wrap: wrap; }
+.b-opts .field .lbl em { white-space: nowrap; }
 .b-opts .field select, .b-opts .field input { min-height: 34px; }
 
 .b-result { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px dashed var(--border); }
@@ -447,6 +449,7 @@ section[id] { scroll-margin-top: 72px; }
 .b-fit.easy { background: var(--accent-soft); color: var(--accent); }
 .b-fit.ok { background: var(--hope-soft); color: var(--hope); }
 .b-fit.tight { background: var(--rise-soft); color: var(--rise); }
+.b-warn.warn { background: var(--hope-soft); color: var(--hope); }
 .b-warn {
   flex: none; padding: 1px 6px; border-radius: 999px; background: var(--rise-soft);
   color: var(--danger); font-size: 0.625rem; font-weight: 800;

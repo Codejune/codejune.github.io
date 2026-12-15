@@ -1255,7 +1255,8 @@
     var tags = (r.tags || []).filter(function (t) { return t !== "danger" && CAT[t]; })
       .map(function (t) { return '<span class="tag ' + CAT[t].cls + '">' + CAT[t].label + "</span>"; }).join("");
     var head = '<span class="b-top"><span class="b-name">' + r.name + "<em>" + (r.area || "") + "</em></span>" +
-      (m.ratio && m.ratio >= 80 ? '<span class="b-warn">전세가율 ' + m.ratio.toFixed(0) + "%</span>" : "") +
+      (m.ratio && m.ratio >= 80 ? '<span class="b-warn">전세가율 ' + m.ratio.toFixed(0) + "%</span>"
+        : m.ratio && m.ratio >= 65 ? '<span class="b-warn warn">전세가율 ' + m.ratio.toFixed(0) + "%</span>" : "") +
       '<span class="b-fit ' + m.level + '">' + LEVEL[m.level] + "</span></span>";
     var figure = '<span class="b-figure"><b>' + fmt(m.price) + "</b><em>" + m.area + "㎡ 매매</em>" +
       (tags ? '<span class="b-tags">' + tags + "</span>" : "") + "</span>";
