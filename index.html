@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돈계산기 · 2026 한국 금융·연말정산 계산기 | 머니셈</title>
+<meta name="description" content="2026년 세법과 4대보험 요율을 반영한 한국 금융 계산기 모음. 연말정산 예상 환급액, 연봉 실수령액, 대출 이자, 퇴직금을 회원가입 없이 브라우저에서 바로 계산합니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="머니셈">
+<meta name="theme-color" content="#1c4e8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-8915416445618165" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
+<meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
+<link rel="canonical" href="https://codejune.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니셈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="돈계산기 · 2026 한국 금융·연말정산 계산기">
+<meta property="og:description" content="연말정산 예상 환급액, 연봉 실수령액, 대출 이자, 퇴직금을 2026년 기준으로 계산하는 무료 한국 금융 계산기 모음입니다.">
+<meta property="og:url" content="https://codejune.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="돈계산기 · 2026 한국 금융·연말정산 계산기">
+<meta name="twitter:description" content="연말정산 예상 환급액, 연봉 실수령액, 대출 이자, 퇴직금을 2026년 기준으로 계산하는 무료 한국 금융 계산기 모음입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --maxw: 1040px;
+  --gutter: 20px;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --border: #dde4ee;
+  --text: #10203a;
+  --text-soft: #33455f;
+  --muted: #64748b;
+  --brand: #1c4e8a;
+  --brand-strong: #143a68;
+  --brand-soft: #e8f0fb;
+  --accent: #0f7b6c;
+  --accent-soft: #e3f4f1;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(16, 32, 58, .04), 0 8px 24px rgba(16, 32, 58, .06);
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1520;
+    --surface: #151f2e;
+    --surface-2: #1a2637;
+    --border: #263449;
+    --text: #e9eef7;
+    --text-soft: #cbd6e6;
+    --muted: #93a3b8;
+    --brand: #7fb0ea;
+    --brand-strong: #a9c9f2;
+    --brand-soft: #1b2c44;
+    --accent: #5fd3c0;
+    --accent-soft: #16302d;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+a { color: var(--brand); text-underline-offset: 3px; }
+a:hover { color: var(--brand-strong); }
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.skip-link {
+  position: absolute; left: -9999px; top: 0; background: var(--surface);
+  padding: 10px 16px; border-radius: 8px; z-index: 10;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 5;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.05rem; }
+.brand-mark {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  background: var(--brand-soft); color: var(--brand); font-weight: 800;
+}
+.brand small { display: block; font-size: .72rem; font-weight: 500; color: var(--muted); letter-spacing: .01em; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: .92rem; }
+.nav a { padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--text-soft); }
+.nav a:hover { background: var(--surface-2); color: var(--brand); }
+.hero { padding: 56px 0 8px; }
+.eyebrow {
+  display: inline-block; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand); font-size: .82rem; font-weight: 600;
+}
+h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.3; letter-spacing: -.02em; }
+.hero p.lead { margin: 0; max-width: 62ch; font-size: 1.06rem; color: var(--text-soft); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  display: inline-block; padding: 13px 22px; border-radius: 12px; text-decoration: none;
+  font-weight: 650; font-size: .98rem; border: 1px solid transparent;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-strong); color: #fff; }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+section { padding: 46px 0 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.01em; }
+.section-head p { margin: 0; color: var(--muted); font-size: .94rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); text-decoration: none; color: inherit;
+}
+.card:hover { border-color: var(--brand); }
+.card .tag { font-size: .76rem; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+.card h3 { margin: 0; font-size: 1.1rem; }
+.card p { margin: 0; font-size: .94rem; color: var(--text-soft); }
+.card .more { margin-top: auto; padding-top: 10px; font-size: .9rem; font-weight: 600; color: var(--brand); }
+.all-link { margin: 18px 0 0; font-size: .95rem; }
+.prose { max-width: 70ch; }
+.prose p { margin: 0 0 14px; color: var(--text-soft); }
+.prose strong { color: var(--text); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 8px; }
+.note { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.note h3 { margin: 0 0 6px; font-size: 1rem; }
+.note p { margin: 0; font-size: .93rem; color: var(--text-soft); }
+.faq { display: grid; gap: 10px; }
+details {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
+}
+details summary { cursor: pointer; font-weight: 650; }
+details[open] summary { color: var(--brand); }
+details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
+.contact {
+  margin-top: 46px; padding: 26px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+}
+.contact h2 { margin: 0 0 8px; }
+.contact p { margin: 0; color: var(--text-soft); }
+.contact a { font-weight: 600; }
+.site-footer { margin-top: 56px; padding: 30px 0 40px; border-top: 1px solid var(--border); background: var(--surface); }
+.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: .93rem; }
+.footer-bottom { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .86rem; }
+.footer-bottom p { margin: 0 0 6px; }
+@media (max-width: 620px) {
+  .hero { padding-top: 38px; }
+  .brand small { display: none; }
+  section { padding-top: 36px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="머니셈 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span>머니셈<small>2026 한국 금융 계산기</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/finance-calc/">계산기 전체</a>
+      <a href="/finance-calc/about.html">사이트 소개</a>
+      <a href="/finance-calc/privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="hero">
+      <p class="eyebrow">2026년 세법 기준 · 무료</p>
+      <h1>돈계산기<br>2026 한국 금융·연말정산 계산기</h1>
+      <p class="lead">
+        연말정산 예상 환급액부터 연봉 실수령액, 대출 이자, 퇴직금까지 —
+        직장인이라면 한 해에 몇 번씩 마주치는 돈 계산을 한곳에 모았습니다.
+        2026년 귀속 소득세법과 4대보험 요율을 반영했고, 회원가입 없이 바로 계산할 수 있습니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/finance-calc/">계산기 전체 보기</a>
+        <a class="btn btn-ghost" href="/finance-calc/yearend.html">연말정산 환급액 계산</a>
+      </div>
+    </div>
+
+    <section aria-labelledby="calcs">
+      <div class="section-head">
+        <h2 id="calcs">계산기 4종</h2>
+        <p>필요한 계산기를 골라 숫자만 입력하세요. 결과는 화면에서 바로 나옵니다.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="/finance-calc/yearend.html">
+          <span class="tag">연말정산</span>
+          <h3>연말정산 환급액 계산기</h3>
+          <p>총급여와 공제 항목을 넣으면 결정세액과 예상 환급·추납액을 계산합니다.</p>
+          <span class="more">계산해 보기 →</span>
+        </a>
+        <a class="card" href="/finance-calc/salary.html">
+          <span class="tag">월급</span>
+          <h3>연봉 실수령액 계산기</h3>
+          <p>연봉에서 소득세·지방소득세·4대보험을 빼고 매달 통장에 들어오는 금액을 보여줍니다.</p>
+          <span class="more">계산해 보기 →</span>
+        </a>
+        <a class="card" href="/finance-calc/loan.html">
+          <span class="tag">대출</span>
+          <h3>대출 이자 계산기</h3>
+          <p>원리금균등·원금균등 상환 방식별 월 상환액과 총 이자를 비교합니다.</p>
+          <span class="more">계산해 보기 →</span>
+        </a>
+        <a class="card" href="/finance-calc/severance.html">
+          <span class="tag">퇴직금</span>
+          <h3>퇴직금 계산기</h3>
+          <p>재직 기간과 평균임금으로 법정 퇴직금과 예상 퇴직소득세를 함께 계산합니다.</p>
+          <span class="more">계산해 보기 →</span>
+        </a>
+      </div>
+      <p class="all-link"><a href="/finance-calc/">금융 계산기 전체 목록과 사용 안내 보기</a></p>
+    </section>
+
+    <section aria-labelledby="about">
+      <div class="section-head">
+        <h2 id="about">돈계산기는 어떤 사이트인가요</h2>
+      </div>
+      <div class="prose">
+        <p>
+          <strong>돈계산기</strong>는 한국 직장인이 자주 필요로 하는 금융 계산을 모아 둔 무료 도구 모음입니다.
+          각 계산기는 2026년 귀속 기준의 소득세법·조세특례제한법과 국민연금·건강보험·고용보험·산재보험 요율을
+          반영해 만들어졌습니다. 계산 과정과 적용 요율은 각 페이지에 표로 함께 공개하고 있습니다.
+        </p>
+        <p>
+          모든 계산은 <strong>이용자의 브라우저 안에서만</strong> 이루어집니다. 급여, 대출 금액, 재직 기간 같은
+          입력값은 서버로 전송되지 않고 어디에도 저장되지 않으므로, 회사 정보나 개인 소득을 넣어도 남지 않습니다.
+        </p>
+      </div>
+      <div class="notes">
+        <div class="note">
+          <h3>2026년 기준 반영</h3>
+          <p>소득세율 구간, 근로소득공제, 4대보험 요율을 2026년 귀속 기준으로 적용했습니다.</p>
+        </div>
+        <div class="note">
+          <h3>서버 저장 없음</h3>
+          <p>입력값은 화면을 닫으면 사라집니다. 계산을 위해 개인정보를 받지 않습니다.</p>
+        </div>
+        <div class="note">
+          <h3>회원가입 없음</h3>
+          <p>로그인이나 앱 설치 없이 브라우저에서 바로 열어 쓸 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq">
+      <div class="section-head">
+        <h2 id="faq">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>계산 결과를 그대로 신고에 써도 되나요?</summary>
+          <p>계산 결과는 참고용 예상값입니다. 실제 세액과 보험료는 공제 항목, 부양가족, 회사 규정, 금융기관 약정에 따라 달라질 수 있습니다. 신고나 계약 전에는 국세청 홈택스, 회사 인사팀, 금융기관의 공식 안내를 확인해 주세요.</p>
+        </details>
+        <details>
+          <summary>입력한 연봉이나 대출 금액이 저장되나요?</summary>
+          <p>아니요. 모든 계산은 브라우저에서 자바스크립트로 처리되며 입력값을 서버로 보내지 않습니다. 페이지를 닫으면 입력값도 함께 사라집니다.</p>
+        </details>
+        <details>
+          <summary>어떤 요율과 세법을 기준으로 계산하나요?</summary>
+          <p>2026년 귀속 소득세법과 조세특례제한법, 그리고 국민연금·건강보험·장기요양·고용보험 요율을 기준으로 합니다. 각 계산기 페이지 하단에 적용한 요율과 계산식을 정리해 두었습니다.</p>
+        </details>
+        <details>
+          <summary>모바일에서도 쓸 수 있나요?</summary>
+          <p>네. 휴대폰 브라우저에서 화면 폭에 맞춰 표시되며, 다크 모드도 지원합니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="contact">
+      <h2>문의</h2>
+      <p>
+        계산 오류 제보, 요율 수정 요청, 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a> 으로 보내 주세요.
+        사이트 운영과 개인정보 처리에 대한 자세한 내용은 <a href="/finance-calc/about.html">사이트 소개</a>와
+        <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <strong>머니셈</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:.9rem;">2026 한국 금융·연말정산 계산기</p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="/finance-calc/">계산기 전체</a></li>
+        <li><a href="/finance-calc/yearend.html">연말정산</a></li>
+        <li><a href="/finance-calc/salary.html">연봉 실수령액</a></li>
+        <li><a href="/finance-calc/loan.html">대출 이자</a></li>
+        <li><a href="/finance-calc/severance.html">퇴직금</a></li>
+        <li><a href="/finance-calc/about.html">사이트 소개</a></li>
+        <li><a href="/finance-calc/privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 머니셈. 본 사이트의 계산 결과는 참고용이며 법적 효력이 없습니다.</p>
+      <p>기준: 2026년 귀속 소득세법·조세특례제한법·사회보험법령 · 문의: kbj9704@gmail.com</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codejune.github.io/finance-calc/sitemap.xml
