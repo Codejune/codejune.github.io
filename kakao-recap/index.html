@@ -3241,7 +3241,8 @@
   function canStream(){
     return typeof CompressionStream === 'function' && typeof DecompressionStream === 'function' &&
       typeof TextEncoder === 'function' && typeof TextDecoder === 'function' &&
-      typeof Response === 'function' && typeof Blob === 'function';
+      typeof Response === 'function' && typeof Blob === 'function' &&
+      typeof Blob.prototype.stream === 'function';
   }
   async function encodePayload(obj){
     var json = JSON.stringify(obj);
