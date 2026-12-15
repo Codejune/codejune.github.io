@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카톡 대화 분석기 · 대화 통계·추억 몰아보기 (무료, 설치 없이)</title>
+<meta name="theme-color" content="#FEE500">
+<meta name="description" content="카카오톡 대화 파일(.txt·.csv·.zip)을 올리면 총 대화 수, 시간대·요일별 통계, 자주 쓴 말, 그날의 말풍선까지 한 번에 정리해 드립니다. 모든 대화 파일은 브라우저 안에서만 분석되며 서버로 전송되지 않습니다. 회원가입·설치 없이 무료.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="codejune">
+<meta name="google-adsense-account" content="ca-pub-8915416445618165" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
+<meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
+<link rel="canonical" href="https://codejune.github.io/kakao-recap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="codejune.github.io">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="카톡 대화 분석기 · 대화 통계·추억 몰아보기">
+<meta property="og:description" content="카카오톡 대화 파일을 올리면 대화 수, 시간대·요일 통계, 자주 쓴 말, 그날의 말풍선을 한 번에. 파일은 브라우저 안에서만 분석되고 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://codejune.github.io/kakao-recap/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="카톡 대화 분석기 · 대화 통계·추억 몰아보기">
+<meta name="twitter:description" content="카카오톡 대화 파일을 올리면 대화 수, 시간대·요일 통계, 자주 쓴 말, 그날의 말풍선을 한 번에. 파일은 브라우저 안에서만 분석됩니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "카톡 대화 분석기 · 추억 몰아보기",
+  "url": "https://codejune.github.io/kakao-recap/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "카카오톡 대화 내보내기 파일(.txt·.csv·.zip)을 브라우저에서 분석해 대화 수, 시간대·요일 통계, 자주 쓴 말, 추억 말풍선 뷰어를 보여주는 무료 웹 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root{
+    --bg:#F6F1E6;
+    --bg2:#EEE6D6;
+    --card:#FFFCF6;
+    --ink:#2B221A;
+    --ink-soft:#6A5B4D;
+    --muted:#97897B;
+    --line:#E6DAC8;
+    --accent:#FEE500;
+    --accent-ink:#3A2C0B;
+    --bar:#D8C9B2;
+    --you:#FFFFFF;
+    --me:#FEE500;
+    --err-bg:#FCEBE6;
+    --err-ink:#8A2E1C;
+    --err-line:#F0C7BC;
+    --shadow:0 1px 2px rgba(60,44,22,.05), 0 10px 26px -16px rgba(60,44,22,.22);
+    --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    --font-display:'Jua','Pretendard',-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141110;
+      --bg2:#1C1815;
+      --card:#221D19;
+      --ink:#F4ECE2;
+      --ink-soft:#C6B9AA;
+      --muted:#8F8275;
+      --line:#342C25;
+      --accent:#FEE500;
+      --accent-ink:#2A2109;
+      --bar:#463B31;
+      --you:#2C2521;
+      --me:#FEE500;
+      --err-bg:#3A211B;
+      --err-ink:#F3B7A6;
+      --err-line:#553027;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -18px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.55;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:-20% -10% auto -10%;
+    height:70vh;
+    background:
+      radial-gradient(52% 46% at 18% 12%, rgba(254,229,0,.34), transparent 70%),
+      radial-gradient(46% 42% at 86% 4%, rgba(255,176,120,.30), transparent 72%);
+    pointer-events:none;
+    z-index:0;
+    opacity:.85;
+  }
+  @media (prefers-color-scheme: dark){
+    body::before{opacity:.35}
+  }
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:860px;
+    margin:0 auto;
+    padding:0 16px calc(34px + env(safe-area-inset-bottom));
+  }
+  .top{display:flex;align-items:center;gap:10px;padding:16px 0 4px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .badge{
+    width:40px;height:40px;flex:none;border-radius:14px;background:var(--accent);
+    display:grid;place-items:center;font-size:20px;box-shadow:var(--shadow);
+  }
+  .brand h1{font-family:var(--font-display);font-weight:400;font-size:15px;margin:0;line-height:1.2;letter-spacing:-.01em}
+  .brand p{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.2}
+  .top .spacer{flex:1}
+  .mini-btn{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font:inherit;font-size:12.5px;font-weight:600;padding:9px 12px;border-radius:12px;cursor:pointer;
+    min-height:38px;white-space:nowrap;
+  }
+  .mini-btn:hover{color:var(--ink);border-color:var(--muted)}
+  a.mini-btn{display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+  .topnav{display:flex;align-items:center;gap:8px}
+  [hidden]{display:none !important}
+
+  /* ---------- landing ---------- */
+  .hero{margin-top:16px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+    color:var(--ink-soft);background:var(--bg2);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#38A169;box-shadow:0 0 0 3px rgba(56,161,105,.16)}
+  .hero h2{
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(27px,8.4vw,40px);line-height:1.23;letter-spacing:-.015em;
+    margin:14px 0 10px;
+  }
+  .hl{position:relative;z-index:0;white-space:nowrap}
+  .hl::after{
+    content:'';position:absolute;left:-3px;right:-3px;bottom:3px;height:.42em;
+    background:var(--accent);opacity:.55;border-radius:4px;z-index:-1;
+  }
+  .lede{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.62;max-width:34em}
+  .lede b{color:var(--ink);font-weight:600}
+
+  .drop{
+    display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+    margin-top:22px;padding:26px 18px 24px;border-radius:22px;
+    border:1.5px dashed var(--line);background:var(--card);box-shadow:var(--shadow);
+    cursor:pointer;transition:border-color .18s,background .18s,transform .18s;
+  }
+  .drop:hover,.drop.over{border-color:#E0C400;background:var(--bg2)}
+  .drop.over{transform:scale(.995)}
+  .drop svg{width:58px;height:54px;margin-bottom:2px}
+  .drop svg .b2,.drop svg .b1{stroke:var(--card);stroke-width:2.4}
+  .drop strong{font-family:var(--font-display);font-weight:400;font-size:18px}
+  .drop span{font-size:12.5px;color:var(--muted)}
+  .drop .pill{
+    margin-top:8px;font-size:11.5px;font-weight:600;color:var(--accent-ink);
+    background:var(--accent);border-radius:999px;padding:6px 13px;
+  }
+  .drop .thin{font-size:11.5px;line-height:1.45;max-width:26em}
+  .drop .thin b{color:var(--ink-soft);font-weight:600}
+  .btn{
+    appearance:none;border:1px solid transparent;border-radius:14px;font:inherit;font-weight:600;
+    font-size:14.5px;padding:13px 18px;min-height:48px;display:inline-flex;align-items:center;
+    justify-content:center;gap:8px;cursor:pointer;transition:transform .14s,background .16s,border-color .16s;
+    background:var(--accent);color:var(--accent-ink);width:100%;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--muted)}
+  .btn.small{width:auto;min-height:40px;padding:9px 14px;font-size:13px;border-radius:11px}
+  .sampleBtns{display:grid;gap:9px;margin-top:11px}
+  .privacy{
+    display:flex;gap:8px;align-items:flex-start;margin:16px 0 0;font-size:12px;
+    color:var(--muted);line-height:1.5;
+  }
+  .privacy svg{width:15px;height:15px;flex:none;margin-top:1px}
+  .privacy b{color:var(--ink-soft)}
+  .err{
+    margin-top:14px;background:var(--err-bg);border:1px solid var(--err-line);color:var(--err-ink);
+    border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;
+  }
+  .err b{display:block;margin-bottom:2px}
+  .how{
+    margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--line);
+    display:grid;gap:12px;list-style:none;
+  }
+  .how li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:13px;color:var(--ink-soft);line-height:1.45}
+  .how li b{color:var(--ink);font-weight:600}
+  .how .n{
+    width:26px;height:26px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);
+    display:grid;place-items:center;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--ink-soft);
+  }
+
+  /* ---------- app ---------- */
+  .filebar{
+    display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 12px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:12.5px;
+    box-shadow:var(--shadow);min-width:0;
+  }
+  .filebar .ficon{font-size:15px;flex:none}
+  .filebar .fname{
+    font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .filebar .fmeta{color:var(--muted);white-space:nowrap;flex:none;font-family:var(--font-mono);font-size:11.5px}
+  .filebar .grow{flex:1;min-width:0}
+  .filebar button{flex:none}
+
+  .tabs{
+    position:sticky;top:0;z-index:30;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;margin:14px 0 16px;
+    background:var(--bg);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 6px 18px -14px rgba(60,44,22,.5);
+  }
+  .tab{
+    appearance:none;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;
+    color:var(--ink-soft);padding:10px 4px;border-radius:11px;cursor:pointer;line-height:1.25;
+    white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;min-height:42px;
+  }
+  .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+  .tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:15px 15px 14px;box-shadow:var(--shadow);margin-bottom:13px;min-width:0;
+  }
+  .card h3{font-family:var(--font-display);font-weight:400;font-size:16.5px;margin:0;line-height:1.3}
+  .card .sub{font-size:11.5px;color:var(--muted);margin:3px 0 12px;line-height:1.45}
+  .card .sub b{color:var(--ink-soft);font-weight:600}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:12px 13px 11px;box-shadow:var(--shadow);min-width:0;
+  }
+  .stat .k{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat .v{
+    font-family:var(--font-mono);font-size:clamp(19px,5.8vw,24px);font-weight:700;
+    letter-spacing:-.03em;margin-top:3px;line-height:1.12;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .stat .v small{font-family:var(--font-body);font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-left:2px}
+  .stat .note{font-size:10.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .chart{display:block;width:100%;height:auto;overflow:visible}
+  .chart text{font-family:var(--font-mono)}
+  .chart rect{transform-box:fill-box;transform-origin:bottom;animation:barIn .5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes barIn{from{transform:scaleY(.02);opacity:.4}to{transform:scaleY(1);opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    .chart rect{animation:none}
+    html{scroll-behavior:auto}
+  }
+  .legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:11.5px;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .legend i{width:8px;height:8px;border-radius:3px;flex:none}
+
+  .people{display:grid;gap:11px}
+  .person{display:grid;gap:5px;min-width:0}
+  .person .row{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .person .nm{font-size:13.5px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .person .ct{margin-left:auto;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);flex:none}
+  .track{height:9px;border-radius:99px;background:var(--bg2);overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:var(--accent);animation:grow .6s cubic-bezier(.2,.7,.3,1) both}
+  .fill.b{background:#8C7B66}
+  .fill.c{background:#C0AC91}
+  .fill.d{background:#5E8B7E}
+  @media (prefers-color-scheme: dark){
+    .fill.b{background:#B9A28A}
+    .fill.c{background:#7C6C5B}
+    .fill.d{background:#86B3A5}
+  }
+  @keyframes grow{from{width:0}}
+
+  .words{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .word{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;position:relative;min-width:0}
+  .word .rk{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:right}
+  .word .lb{position:relative;min-width:0;padding:5px 9px 6px;z-index:0}
+  .word .lb span{position:relative;z-index:2;font-size:13.5px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .word .lb .wbar{
+    position:absolute;left:0;top:0;bottom:0;background:var(--bg2);border-radius:7px;z-index:1;
+    animation:grow .55s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .word:nth-child(-n+3) .lb .wbar{background:rgba(254,229,0,.45)}
+  .word .cw{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+
+  .mediaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
+  .mtile{
+    background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+    padding:11px 6px 10px;text-align:center;min-width:0;
+  }
+  .mtile .mi{font-size:15px;line-height:1;display:block}
+  .mtile .mv{
+    display:block;font-family:var(--font-mono);font-size:16px;font-weight:700;
+    letter-spacing:-.03em;margin-top:6px;line-height:1.1;
+  }
+  .mtile .mv i{font-style:normal;font-size:11px;color:var(--ink-soft);margin-left:1px}
+  .mtile .ml{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.2}
+
+  .statsPair{display:grid;gap:13px;min-width:0}
+
+  /* ---------- memories ---------- */
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+  .chip{
+    appearance:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:8px 12px;min-height:38px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip .n{font-family:var(--font-mono);font-size:10.5px;opacity:.75;font-weight:700}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip:hover{border-color:var(--muted)}
+  .swap{
+    appearance:none;font-family:inherit;font-size:11.5px;font-weight:600;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;
+    cursor:pointer;white-space:nowrap;margin-left:auto;
+  }
+  .swap:hover{color:var(--ink);border-color:var(--muted)}
+  .legend .swap{margin-left:auto}
+
+  .hotList{display:grid;gap:2px}
+  .hot{
+    appearance:none;font:inherit;color:inherit;background:transparent;border:0;width:100%;
+    text-align:left;padding:9px 8px;border-radius:11px;cursor:pointer;
+    display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center;
+  }
+  .hot:hover{background:var(--bg2)}
+  .hot .rk{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+  .hot .dt{font-size:13.5px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hot .dt em{font-style:normal;font-size:11px;color:var(--muted);font-weight:400;margin-left:5px}
+  .hot .ct{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+  .hot .hb{grid-column:2 / -1;height:4px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:-2px}
+  .hot .hb i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+  .search{
+    display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:14px;padding:3px 12px;transition:border-color .16s;
+  }
+  .search:focus-within{border-color:var(--muted)}
+  .search svg{width:16px;height:16px;flex:none;color:var(--muted)}
+  .search input{
+    flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);
+    padding:11px 0;outline:none;
+  }
+  .search input::placeholder{color:var(--muted);font-size:13px}
+  .search .clr{
+    appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:16px;
+    cursor:pointer;padding:4px 2px;line-height:1;flex:none;
+  }
+  .searchHint{font-size:11px;color:var(--muted);margin:8px 2px 0;line-height:1.5}
+  .searchHint b{color:var(--ink-soft);font-weight:600}
+
+  .filterline{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:12px 0 2px;font-size:11.5px;color:var(--muted);
+  }
+  .filterline .tag{
+    background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:11px;
+    padding:3px 9px;border-radius:999px;
+  }
+  .filterline button{
+    appearance:none;border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:11.5px;
+    text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:2px;
+  }
+
+  .thread{padding:2px 0 0}
+  .dayPill{display:flex;justify-content:center;margin:18px 0 12px}
+  .dayPill span{
+    background:var(--bg2);color:var(--ink-soft);font-size:11.5px;font-weight:600;
+    padding:5px 13px;border-radius:999px;border:1px solid var(--line);
+  }
+  .msg{display:flex;gap:8px;margin:9px 0;align-items:flex-start;min-width:0}
+  .msg.me{justify-content:flex-end}
+  .avatar{
+    width:30px;height:30px;flex:none;border-radius:11px;background:var(--bg2);
+    border:1px solid var(--line);display:grid;place-items:center;
+    font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-top:14px;
+  }
+  .msgBody{min-width:0;max-width:calc(100% - 38px);display:flex;flex-direction:column;align-items:flex-start}
+  .msg.me .msgBody{align-items:flex-end}
+  .who{font-size:10.5px;color:var(--muted);margin:0 0 3px 2px}
+  .bubble{
+    background:var(--you);border:1px solid var(--line);border-radius:14px;border-bottom-left-radius:5px;
+    padding:9px 12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;
+    overflow-wrap:anywhere;max-width:100%;
+  }
+  .msg.me .bubble{
+    background:var(--me);color:var(--accent-ink);border-color:transparent;border-bottom-left-radius:14px;
+    border-bottom-right-radius:5px;
+  }
+  .meta{font-size:10px;color:var(--muted);margin-top:3px;font-family:var(--font-mono);letter-spacing:-.02em}
+  .bubble .attchip{font-size:12.5px;font-weight:600;color:var(--ink-soft);letter-spacing:-.01em}
+  .msg.me .bubble .attchip{color:var(--accent-ink);opacity:.9}
+  .moreWrap{display:flex;justify-content:center;margin:16px 0 4px}
+  .empty{
+    text-align:center;color:var(--muted);font-size:13px;padding:22px 10px;line-height:1.6;
+  }
+  .empty b{display:block;color:var(--ink-soft);font-family:var(--font-display);font-weight:400;font-size:15px;margin-bottom:4px}
+
+  .firstCard .thread{margin-top:6px}
+  .firstCard .fade{
+    height:34px;margin-top:-30px;position:relative;pointer-events:none;
+    background:linear-gradient(to bottom, transparent, var(--card));
+  }
+
+  /* ---------- guide ---------- */
+  .guide{display:grid;gap:12px}
+  .gcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+  .gcard .hd{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .gcard .hd .ico{
+    width:34px;height:34px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:17px;flex:none;
+  }
+  .gcard h4{margin:0;font-family:var(--font-display);font-weight:400;font-size:15.5px;line-height:1.2}
+  .gcard .hd p{margin:1px 0 0;font-size:10.5px;color:var(--muted)}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:9px}
+  .steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+  .steps li b{color:var(--ink);font-weight:600}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    width:22px;height:22px;border-radius:8px;background:var(--accent);color:var(--accent-ink);
+    font-family:var(--font-mono);font-size:11px;font-weight:700;display:grid;place-items:center;
+    margin-top:1px;
+  }
+  .tip{
+    display:flex;gap:9px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+    padding:12px 13px;font-size:12px;line-height:1.55;color:var(--ink-soft);margin-top:13px;
+  }
+  .tip b{color:var(--ink)}
+  .tip .ico{flex:none;font-size:14px;line-height:1.4}
+  .foot{
+    margin-top:22px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:11px;color:var(--muted);line-height:1.65;
+  }
+  .foot b{color:var(--ink-soft);font-weight:600}
+  .footLinks{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 10px}
+  .footLinks a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line)}
+  .footLinks a:hover{color:var(--ink);border-color:var(--muted)}
+
+  /* ---------- about / FAQ ---------- */
+  .about{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .about h2{font-family:var(--font-display);font-weight:400;font-size:19px;margin:0 0 8px;line-height:1.35}
+  .about-lede{margin:0 0 14px;font-size:13px;color:var(--ink-soft);line-height:1.65}
+  .about-lede b{color:var(--ink);font-weight:600}
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 0}
+  .faq summary{cursor:pointer;list-style:none;display:flex;gap:7px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.5}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:'Q';font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);margin-top:3px}
+  .faq summary::after{content:'+';margin-left:auto;color:var(--muted);font-family:var(--font-mono);font-size:14px;line-height:1.2}
+  .faq details[open] summary::after{content:'−'}
+  .faq p{margin:8px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.62}
+  .faq p b{color:var(--ink);font-weight:600}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:600;padding:11px 16px;
+    border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+    z-index:60;width:max-content;max-width:calc(100vw - 36px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .loader{
+    position:fixed;inset:0;background:rgba(20,15,10,.32);z-index:70;
+    display:grid;place-items:center;padding:20px;
+  }
+  .loader .box{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;
+    display:flex;align-items:center;gap:10px;font-size:13px;box-shadow:var(--shadow);max-width:280px;
+  }
+  .spinner{
+    width:18px;height:18px;flex:none;border-radius:50%;
+    border:2px solid var(--line);border-top-color:#C9A900;animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media (min-width:720px){
+    .wrap{padding-left:24px;padding-right:24px}
+    .hero h2{font-size:40px}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .stat .v{font-size:26px}
+    .statsPair{grid-template-columns:1fr 1fr}
+    .guide{grid-template-columns:repeat(3,1fr)}
+    .sampleBtns{grid-template-columns:1fr 1fr}
+    .how{grid-template-columns:repeat(3,1fr);gap:16px}
+    .hero h2 br{display:none}
+    .drop{padding:32px 24px}
+    .msg .bubble{font-size:14px}
+    .thread{max-width:560px;margin-left:auto;margin-right:auto}
+    .legend#threadLegend{max-width:560px;margin-left:auto;margin-right:auto}
+  }
+  @media (min-width:940px){
+    #landing{
+      display:grid;grid-template-columns:minmax(0,1fr) 372px;
+      grid-template-areas:"hero drop" "btns drop" "priv priv" "how how" "err err";
+      gap:16px 32px;align-items:start;margin-top:4px;
+    }
+    #landing .hero{grid-area:hero;margin-top:6px}
+    #landing .drop{grid-area:drop;margin-top:0;padding:40px 22px}
+    #landing .sampleBtns{grid-area:btns;margin-top:0}
+    #landing .privacy{grid-area:priv;margin-top:4px}
+    #landing .err{grid-area:err}
+    #landing .how{grid-area:how;margin-top:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="badge" aria-hidden="true">💬</div>
+      <div>
+        <h1>카톡 대화 분석 · 추억 몰아보기</h1>
+        <p>파일은 이 기기 안에서만 읽어요</p>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="topnav">
+      <a class="mini-btn" href="https://codejune.github.io/" title="codejune.github.io 홈으로">← 홈</a>
+      <button class="mini-btn" id="resetBtn" type="button" hidden>다른 대화</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ LANDING ============ -->
+    <section id="landing">
+      <div class="hero">
+        <span class="eyebrow"><span class="dot"></span>100% 브라우저 안에서 분석</span>
+        <h2>우리의 대화,<br><span class="hl">다시 몰아볼까요?</span></h2>
+        <p class="lede">카카오톡에서 내보낸 대화 파일(<b>.txt</b>·<b>.zip</b>)을 올리면 <b>몇 번 주고받았는지</b>, <b>언제 가장 뜨거웠는지</b>, <b>자주 쓴 말</b>까지 한 번에 정리해 드려요. 그날의 말풍선도 그대로 다시 볼 수 있어요.</p>
+      </div>
+
+      <label class="drop" id="dropZone" for="fileInput" role="button" tabindex="0" aria-label="카카오톡 대화 파일 올리기 (.txt, .csv, .zip, 여러 개 가능)">
+        <svg viewBox="0 0 68 52" fill="none" aria-hidden="true">
+          <path class="b2" d="M38 21a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v9a8 8 0 0 1-8 8h-1.5v6.5L51 38h-5a8 8 0 0 1-8-8v-9Z" fill="#2B221A" opacity=".88"/>
+          <path class="b1" d="M11 4h23a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H15l-8.5 7.5V34.5A9 9 0 0 1 2 27V13a9 9 0 0 1 9-9Z" fill="#FEE500"/>
+          <circle cx="14" cy="19" r="2.3" fill="#3A2C0B"/>
+          <circle cx="22.5" cy="19" r="2.3" fill="#3A2C0B"/>
+          <circle cx="31" cy="19" r="2.3" fill="#3A2C0B"/>
+        </svg>
+        <strong>대화 파일 올리기</strong>
+        <span>.txt · .csv · .zip — 여기로 끌어다 놓아도 돼요</span>
+        <span class="thin">나눠 받은 <b>-1</b>·<b>-2</b> 파일과 압축파일은 <b>여러 개 한번에</b> 골라도 돼요</span>
+        <span class="pill">기기에서 파일 고르기</span>
+        <input type="file" id="fileInput" accept=".txt,.csv,.zip,text/plain,application/zip" multiple hidden>
+      </label>
+
+      <div class="sampleBtns">
+        <button class="btn ghost" id="sampleBtn" type="button">샘플 대화로 미리보기</button>
+        <button class="btn ghost" id="guideShortcut" type="button">내보내는 방법 보기</button>
+      </div>
+
+      <p class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4" y="10" width="16" height="10" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>
+        <span><b>서버 전송 없음.</b> 모든 대화 파일은 브라우저 안에서만 분석되며 서버로 전송되지 않습니다. 대화 내용은 어디에도 저장하지 않고, 창을 닫으면 사라져요.</span>
+      </p>
+
+      <div class="err" id="errBox" hidden></div>
+
+      <ol class="how">
+        <li><span class="n">1</span><span><b>카톡에서 대화 내보내기</b><br>채팅방 메뉴에서 ‘대화 내용 내보내기’</span></li>
+        <li><span class="n">2</span><span><b>텍스트만 저장</b><br>사진은 빼고 .txt 파일로 저장</span></li>
+        <li><span class="n">3</span><span><b>여기에 올리기</b><br>압축파일(.zip) 그대로 올려도 돼요</span></li>
+      </ol>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <section id="app" hidden>
+      <div class="filebar">
+        <span class="ficon" aria-hidden="true">📄</span>
+        <span class="fname" id="fileName">샘플 대화</span>
+        <span class="grow"></span>
+        <span class="fmeta" id="fileMeta">0개</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="분석 보기">
+        <button class="tab" id="tab-stats" type="button" role="tab" aria-selected="true" aria-controls="panel-stats">📊 요약·통계</button>
+        <button class="tab" id="tab-memories" type="button" role="tab" aria-selected="false" aria-controls="panel-memories">🕰 추억 몰아보기</button>
+        <button class="tab" id="tab-guide" type="button" role="tab" aria-selected="false" aria-controls="panel-guide">📤 내보내기 안내</button>
+      </div>
+
+      <div id="panel-stats" role="tabpanel" aria-labelledby="tab-stats">
+        <div class="stats" id="statGrid"></div>
+        <div class="card" id="peopleCard">
+          <h3>누가 더 많이 말했나요</h3>
+          <p class="sub" id="peopleSub">말풍선 개수 비율</p>
+          <div class="people" id="peopleList"></div>
+        </div>
+        <div class="statsPair">
+          <div class="card">
+            <h3>시간대별 대화</h3>
+            <p class="sub" id="hourSub">0시부터 23시까지</p>
+            <div id="hourChart"></div>
+            <div class="legend" id="hourLegend"></div>
+          </div>
+          <div class="card">
+            <h3>요일별 대화</h3>
+            <p class="sub" id="weekSub">한 주 중 언제 가장 많이</p>
+            <div id="weekChart"></div>
+            <div class="legend" id="weekLegend"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>자주 쓴 말 TOP 10</h3>
+          <p class="sub" id="wordSub">웃음·이모지·입버릇까지 세어봤어요</p>
+          <ul class="words" id="wordList"></ul>
+        </div>
+        <div class="card" id="mediaCard" hidden>
+          <h3>말 대신 오간 것들</h3>
+          <p class="sub" id="mediaSub">사진·영상·이모티콘도 세어봤어요</p>
+          <div class="mediaGrid" id="mediaList"></div>
+        </div>
+      </div>
+
+      <div id="panel-memories" role="tabpanel" aria-labelledby="tab-memories" hidden>
+        <div class="card firstCard">
+          <h3>우리의 첫 대화</h3>
+          <p class="sub" id="firstSub"></p>
+          <div class="thread" id="firstThread"></div>
+          <div class="fade" id="firstFade"></div>
+          <div class="moreWrap" id="firstMore"></div>
+        </div>
+
+        <div class="card">
+          <h3>대화가 터졌던 날 TOP 5</h3>
+          <p class="sub">말풍선이 가장 많았던 날들이에요. 눌러서 그날을 통째로 봐요.</p>
+          <div class="hotList" id="hotList"></div>
+        </div>
+
+        <div class="card">
+          <h3>마음이 담긴 말</h3>
+          <p class="sub" id="emoSub">사랑·고마움·행복이 나온 대화를 모아봤어요</p>
+          <div class="chips" id="emoChips"></div>
+        </div>
+
+        <div class="card" id="viewerCard">
+          <h3>말풍선 뷰어</h3>
+          <p class="sub">날짜(<b>6월 22일</b>, <b>2024-06-22</b>)나 단어로 찾아보세요</p>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="예: 6월 22일, 사랑, 제주" autocomplete="off" aria-label="날짜나 단어로 대화 찾기">
+            <button class="clr" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <p class="searchHint">띄어쓰기로 여러 조건을 함께 찾을 수 있어요 · <b>비우면 전체 대화</b></p>
+          <div class="filterline" id="filterLine" hidden></div>
+          <div class="legend" id="threadLegend" style="margin:10px 0 2px"></div>
+          <div class="thread" id="viewer"></div>
+          <div class="moreWrap" id="viewerMore"></div>
+        </div>
+      </div>
+
+      <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+        <div class="card">
+          <h3>카톡에서 대화 꺼내는 방법</h3>
+          <p class="sub">세 가지 모두 텍스트만 저장하면 돼요. 사진·영상은 없어도 분석엔 문제없어요.</p>
+          <div class="guide">
+            <div class="gcard">
+              <div class="hd"><span class="ico" aria-hidden="true">📱</span><div><h4>아이폰</h4><p>iOS 카카오톡</p></div></div>
+              <ol class="steps">
+                <li><span>대화방 오른쪽 위 <b>☰</b> → <b>대화 내용 내보내기</b></span></li>
+                <li><span><b>텍스트만</b> 골라 ‘나의 iPhone’이나 파일 앱에 저장</span></li>
+                <li><span>파일 앱에서 그 .txt를 골라 여기로 올리기</span></li>
+              </ol>
+            </div>
+            <div class="gcard">
+              <div class="hd"><span class="ico" aria-hidden="true">🤖</span><div><h4>안드로이드</h4><p>갤럭시·픽셀 등</p></div></div>
+              <ol class="steps">
+                <li><span>대화방 오른쪽 위 <b>≡</b> → <b>대화 내용 내보내기</b></span></li>
+                <li><span><b>텍스트만</b> 선택해 저장 (내 파일 › Download)</span></li>
+                <li><span>파일 관리자에서 그 .txt를 골라 올리기</span></li>
+              </ol>
+            </div>
+            <div class="gcard">
+              <div class="hd"><span class="ico" aria-hidden="true">💻</span><div><h4>PC 카톡</h4><p>Windows · Mac</p></div></div>
+              <ol class="steps">
+                <li><span>대화방 창에서 <b>대화</b> → <b>대화 내보내기</b></span></li>
+                <li><span><b>텍스트만 저장</b>으로 .txt 만들기</span></li>
+                <li><span>그 파일을 여기로 끌어다 놓으면 끝</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>알아두면 좋아요</h3>
+          <div class="tip"><span class="ico" aria-hidden="true">🔒</span><span><b>파일은 어디로도 가지 않아요.</b> 이 화면의 자바스크립트가 파일을 직접 읽어서 분석해요. 업로드 버튼처럼 보이지만 서버가 없어요.</span></div>
+          <div class="tip"><span class="ico" aria-hidden="true">🧩</span><span><b>형식은 알아서 맞춰요.</b> PC·아이폰·안드로이드에서 나온 .txt 모두 읽고, 글자가 깨지면 인코딩도 자동으로 바꿔 읽어요.</span></div>
+          <div class="tip"><span class="ico" aria-hidden="true">📦</span><span><b>압축파일·나눈 파일도 그대로.</b> 카톡이 주는 <b>.zip</b>을 풀지 않고 올려도 되고, <b>-1 · -2</b>로 나뉜 파일은 여러 개 한꺼번에 골라 주세요. 시간순으로 이어 붙여서 한 대화처럼 분석해요.</span></div>
+          <div class="tip"><span class="ico" aria-hidden="true">🌏</span><span><b>영문으로 내보내도 읽어요.</b> 폰 언어가 영어면 <b>Jul 21, 2026 at 22:16, 이름 : 내용</b> 같은 형식으로 나와요. 이것도 알아서 알아봐요.</span></div>
+          <div class="tip"><span class="ico" aria-hidden="true">🐢</span><span><b>아주 큰 파일은 나눠서.</b> 5만 개가 넘는 말풍선은 화면이 느려질 수 있어요. 기간을 나눠 내보내면 더 빨라요.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>카톡 대화 분석기, 무엇을 볼 수 있나요</h2>
+      <p class="about-lede">
+        카카오톡에서 내보낸 대화 파일(<b>.txt</b>·<b>.csv</b>·<b>.zip</b>)을 올리면 브라우저가 파일을 직접 읽어
+        <b>요약·통계</b>, <b>추억 몰아보기</b>, <b>내보내기 안내</b> 세 가지로 정리해 보여줍니다. 총 대화 수와 대화 기간,
+        누가 더 많이 말했는지, 시간대·요일별로 언제 대화가 뜨거웠는지, 자주 쓴 말 TOP 10과 오간 사진·이모티콘 수까지
+        숫자로 보여주고, 첫 대화·대화가 터졌던 날·마음이 담긴 말은 말풍선 그대로 다시 볼 수 있습니다.
+      </p>
+      <div class="faq">
+        <details>
+          <summary>대화 내용이 서버로 올라가나요?</summary>
+          <p>아니요. <b>모든 대화 파일은 브라우저 안에서만 분석되며 서버로 전송되지 않습니다.</b> 이 페이지에는 파일을 받아 두는 서버가 아예 없고, 분석은 방문한 기기의 메모리에서만 이루어집니다. 새로고침하거나 창을 닫으면 올린 내용은 사라집니다.</p>
+        </details>
+        <details>
+          <summary>어떤 파일을 올려야 하나요?</summary>
+          <p>카카오톡 채팅방 메뉴의 <b>대화 내용 내보내기 → 텍스트만</b>으로 저장한 파일을 올려 주세요. 폰 언어가 영어여도(<b>Jul 21, 2026 at 22:16, 이름 : 내용</b> 형식) 읽습니다. 카톡이 주는 <b>.zip</b> 압축파일은 풀지 않고 그대로 올려도 되고, <b>-1 · -2</b>로 나뉜 파일은 여러 개 한꺼번에 골라 주세요.</p>
+        </details>
+        <details>
+          <summary>파일이 열리지 않거나 대화를 찾지 못한다고 나와요</summary>
+          <p>사진만 내보낸 파일이거나, 대화가 대략 5만 개를 넘어 화면이 느려진 경우일 수 있습니다. 기간을 나눠 다시 내보내 보시고, 먼저 <b>샘플 대화로 미리보기</b>를 눌러 어떤 결과가 나오는지 확인해 보세요.</p>
+        </details>
+        <details>
+          <summary>무료인가요? 설치나 회원가입이 필요한가요?</summary>
+          <p>무료이며 회원가입도 설치도 필요 없습니다. 대화는 브라우저 메모리에서만 처리되고 기기에 저장되지 않습니다. 이 페이지는 광고로 운영됩니다.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <b>카톡 대화 분석 · 추억 몰아보기</b><br>
+    모든 대화 파일은 브라우저 안에서만 분석되며 서버로 전송되지 않습니다.<br>
+    카카오톡은 카카오의 상표이며, 이 도구는 카카오와 관계없이 만든 페이지입니다.
+    <nav class="footLinks" aria-label="사이트 링크">
+      <a href="https://codejune.github.io/">홈</a>
+      <a href="/finance-calc/">금융 계산기</a>
+      <a href="/finance-calc/about.html">사이트 소개</a>
+      <a href="/finance-calc/privacy.html">개인정보처리방침</a>
+    </nav>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="loader" id="loader" hidden><div class="box"><span class="spinner"></span><span id="loaderText">대화를 읽고 있어요…</span></div></div>
+
+<script id="engine">
+(function(){
+  'use strict';
+
+  var HANGUL = /[\uAC00-\uD7A3]/;
+  var WEEK_KO = ['월','화','수','목','금','토','일'];
+  var WEEK_FULL = ['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  // English month names — 카톡을 영문 로케일로 쓰면 내보내기가 영어로 나온다.
+  var MON_NAMES = {
+    jan:1, january:1, feb:2, february:2, mar:3, march:3, apr:4, april:4, may:5,
+    jun:6, june:6, jul:7, july:7, aug:8, august:8, sep:9, sept:9, september:9,
+    oct:10, october:10, nov:11, november:11, dec:12, december:12
+  };
+  function monNum(s){
+    var k = String(s == null ? '' : s).toLowerCase().replace(/\./g, '').trim();
+    return MON_NAMES[k] || MON_NAMES[k.slice(0, 3)] || 0;
+  }
+
+  function to24(ampm, hh){
+    var h = parseInt(hh, 10) % 24;
+    if (!ampm) return h;
+    var p = String(ampm).toUpperCase().replace(/[.\s]/g, '');
+    var pm = (p === '오후' || p === 'PM');
+    if (h === 12) return pm ? 12 : 0;
+    return pm ? h + 12 : h;
+  }
+
+  function makeMessage(y, mo, d, hh, mm, name, text, order){
+    var t = new Date(y, mo - 1, d, hh, mm, 0, 0);
+    var wd = (t.getDay() + 6) % 7; // 0 = Monday
+    return {
+      y: y, mo: mo, d: d, hh: hh, mm: mm,
+      ts: t.getTime(),
+      wd: wd,
+      date: y + '-' + pad2(mo) + '-' + pad2(d),
+      name: String(name || '').trim(),
+      text: String(text == null ? '' : text).replace(/\s+$/, ''),
+      order: order || 0
+    };
+  }
+
+  function matchDateLine(line){
+    var s = line.trim();
+    var m;
+    // --------------- 2024년 5월 1일 수요일 ---------------
+    m = s.match(/^[-=─]{2,}\s*(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일[^0-9]{0,12}[-=─]{2,}$/);
+    if (m) return { y: +m[1], mo: +m[2], d: +m[3] };
+    // 2024년 5월 1일 수요일
+    m = s.match(/^(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?:\(?[월화수목금토일]\)?\s*요일?)?$/);
+    if (m) return { y: +m[1], mo: +m[2], d: +m[3] };
+    // 2024. 5. 1. / 2024-05-01 / 2024/5/1
+    m = s.match(/^(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})\s*\.?\s*(?:\(?[월화수목금토일]\)?\s*요일?)?$/);
+    if (m) return { y: +m[1], mo: +m[2], d: +m[3] };
+
+    // ---- 영문 내보내기 ----
+    // Tuesday, July 21, 2026  /  January 1, 2026  /  ----------- Jul 21, 2026 -----------
+    var s2 = s.replace(/^[-=─\s]{2,}/, '').replace(/[-=─\s]{2,}$/, '');
+    m = s2.match(/^(?:[A-Za-z]{3,9},\s*)?([A-Za-z]{3,10})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,\s*(\d{4})$/);
+    if (m){
+      var mo2 = monNum(m[1]);
+      if (mo2) return { y: +m[3], mo: mo2, d: +m[2] };
+    }
+    return null;
+  }
+
+  var RE_PC = /^(\d{4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(?:(오전|오후|AM|PM)\s*)?(\d{1,2}):(\d{2})\s*,\s*([^:]{1,40}?)\s*:\s?([\s\S]*)$/i;
+  var RE_ANDROID = /^(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?:(오전|오후|AM|PM)\s*)?(\d{1,2}):(\d{2})\s*,\s*([^:]{1,40}?)\s*:\s?([\s\S]*)$/i;
+  // 영문 내보내기: Jul 21, 2026 at 22:16, Alex : Hello there (10:16 PM 변형 포함)
+  var RE_EN = /^([A-Za-z]{3,10})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,\s*(\d{4})\s*,?\s*(?:at\s+)?([AP]\.?M\.?)?\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]\.?M\.?)?\s*,\s*([^:]{1,40}?)\s*:\s?([\s\S]*)$/i;
+  var RE_BRACKET = /^\[([^\[\]]{1,40})\]\s*\[([^\[\]]{1,24})\]\s?([\s\S]*)$/;
+  var RE_SYSTEM = /^(\d{4})\s*[.년]\s*(\d{1,2})\s*[.월]\s*(\d{1,2})\s*일?\s*(?:(?:오전|오후)\s*)?\d{1,2}:\d{2}\s*,\s*(.+)$/;
+  var RE_DELETED = /^(?:the message has been deleted\.?|message deleted\.?|deleted message\.?|this message was deleted\.?|삭제된 메시지입니다\.?)$/i;
+
+  // 말풍선 대신 오는 첨부 표기 (한/영) — 통계로 따로 세기 위해 본문에서 걸러낸다.
+  var ATT_UNITS = {
+    emoji: { label: '이모티콘', unit: '개', icon: '🙂' },
+    photo: { label: '사진', unit: '장', icon: '🖼️' },
+    video: { label: '동영상', unit: '개', icon: '🎬' },
+    file:  { label: '파일', unit: '개', icon: '📎' }
+  };
+  function attachmentOf(text){
+    var t = String(text == null ? '' : text).trim();
+    if (!t) return null;
+    var m;
+    // 이모티콘 자리표시자 — "Emoticons"만 있거나, 앞에 붙고 뒤에 글이 오는 경우(스티커+텍스트)
+    m = t.match(/^(?:e?moticons?|emoticon)\b[\s,.:]*([\s\S]*)$/i);
+    if (m) return { key: 'emoji', n: 1, only: !m[1].trim(), label: ATT_UNITS.emoji.label, icon: ATT_UNITS.emoji.icon, rest: m[1] };
+    if (/^이모티콘$/.test(t)) return { key: 'emoji', n: 1, only: true, label: ATT_UNITS.emoji.label, icon: ATT_UNITS.emoji.icon, rest: '' };
+    if (t.length > 24) return null;
+    if ((m = t.match(/^(?:photo|image|사진)\s*(\d{1,3})?\s*(?:장|개|photos?)?$/i))) return { key: 'photo', n: m[1] ? +m[1] : 1, only: true };
+    if ((m = t.match(/^(\d{1,3})\s+(?:photos?|pictures?|images?)$/i))) return { key: 'photo', n: +m[1], only: true };
+    if ((m = t.match(/^(?:video|동영상)\s*(\d{1,3})?\s*(?:개|videos?)?$/i))) return { key: 'video', n: m[1] ? +m[1] : 1, only: true };
+    if ((m = t.match(/^(\d{1,3})\s+videos?$/i))) return { key: 'video', n: +m[1], only: true };
+    if ((m = t.match(/^(?:file|파일)\s*(?::\s*.{0,20})?$/i))) return { key: 'file', n: 1, only: true };
+    return null;
+  }
+
+  // 본문 줄 앞에 붙은 영문 자리표시자(Emoticons·Photo·Video·File)를 단어 집계에서 걷어낸다.
+  var ATT_TOKEN = /(^|\n)[ \t]*(?:e?moticons?|photo|video|file|image|\(item\))\b[ \t]*/gi;
+  function stripAttPlaceholders(t){
+    return String(t == null ? '' : t).replace(ATT_TOKEN, '$1');
+  }
+
+  function isJunkHeader(t){
+    return /^카카오톡 대화$/.test(t) ||
+      /^KakaoTalk/i.test(t) ||
+      /^Talk_\d{4}[.\s_-]\d{1,2}/.test(t) ||
+      /^대화 내보내기/.test(t) ||
+      /^대화가 저장/.test(t) ||
+      /^저장한 날짜/.test(t) ||
+      /^Date Saved\s*:/i.test(t) ||
+      /^Saved (?:on|at)\b/i.test(t) ||
+      /^Chat (?:exported|saved)\b/i.test(t) ||
+      /^고맙습니다/.test(t) ||
+      /^이 대화는/.test(t) ||
+      /^={3,}$/.test(t) ||
+      /^-{3,}$/.test(t);
+  }
+
+  function parseCsv(raw){
+    // Very light CSV support: header must name date/time/sender/message columns.
+    var lines = raw.split(/\r\n|\r|\n/).filter(function(l){ return l.trim() !== ''; });
+    if (lines.length < 2) return null;
+    function splitCsv(line){
+      var out = [], cur = '', q = false;
+      for (var i = 0; i < line.length; i++){
+        var c = line[i];
+        if (q){
+          if (c === '"' && line[i + 1] === '"'){ cur += '"'; i++; }
+          else if (c === '"') q = false;
+          else cur += c;
+        } else {
+          if (c === '"') q = true;
+          else if (c === ','){ out.push(cur); cur = ''; }
+          else cur += c;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+    var head = splitCsv(lines[0]).map(function(h){ return h.trim().toLowerCase(); });
+    function idx(keys){
+      for (var i = 0; i < head.length; i++){
+        for (var k = 0; k < keys.length; k++){
+          if (head[i].indexOf(keys[k]) >= 0) return i;
+        }
+      }
+      return -1;
+    }
+    var iDate = idx(['날짜', 'date', '일자']);
+    var iTime = idx(['시간', 'time']);
+    var iName = idx(['이름', '보낸', 'sender', 'name', '작성자']);
+    var iMsg = idx(['메시지', '내용', 'message', 'text', '대화']);
+    if (iDate < 0 || iMsg < 0) return null;
+    var out = [], order = 0;
+    for (var r = 1; r < lines.length; r++){
+      var cells = splitCsv(lines[r]);
+      if (cells.length <= iMsg) continue;
+      var ds = (cells[iDate] || '').trim();
+      var ts = iTime >= 0 ? (cells[iTime] || '').trim() : '00:00';
+      var dm = ds.match(/^(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+      if (!dm) continue;
+      var tm = ts.match(/^(?:(오전|오후|AM|PM)\s*)?(\d{1,2}):(\d{2})/i);
+      var hh = tm ? to24(tm[1], tm[2]) : 0;
+      var mm = tm ? +tm[3] : 0;
+      var nm = iName >= 0 ? (cells[iName] || '').trim() : '나';
+      out.push(makeMessage(+dm[1], +dm[2], +dm[3], hh, mm, nm, cells[iMsg] || '', order++));
+    }
+    return out.length ? out : null;
+  }
+
+  function parseKakao(rawText, orderBase){
+    var result = { messages: [], skipped: 0, detected: 'none' };
+    if (!rawText) return result;
+    var text = String(rawText).replace(/^\uFEFF/, '').replace(/\u200b/g, '');
+    var lines = text.split(/\r\n|\r|\n/);
+    var cur = null;       // current date {y,mo,d}
+    var last = null;
+    var order = orderBase || 0;
+    var iosCount = 0, pcCount = 0, andCount = 0, enCount = 0;
+
+    for (var li = 0; li < lines.length; li++){
+      var line = lines[li];
+      var t = line.trim();
+      if (t === '') continue;
+
+      var dl = matchDateLine(t);
+      if (dl){ cur = dl; continue; }
+
+      if (isJunkHeader(t)) continue;
+
+      var m = t.match(RE_PC);
+      if (m){
+        pcCount++;
+        if (RE_DELETED.test(m[8])){ result.skipped++; continue; }
+        var m1 = makeMessage(+m[1], +m[2], +m[3], to24(m[4], m[5]), +m[6], m[7], m[8], order++);
+        cur = { y: m1.y, mo: m1.mo, d: m1.d };
+        result.messages.push(m1); last = m1; continue;
+      }
+
+      m = t.match(RE_ANDROID);
+      if (m){
+        andCount++;
+        if (RE_DELETED.test(m[8])){ result.skipped++; continue; }
+        var m2 = makeMessage(+m[1], +m[2], +m[3], to24(m[4], m[5]), +m[6], m[7], m[8], order++);
+        cur = { y: m2.y, mo: m2.mo, d: m2.d };
+        result.messages.push(m2); last = m2; continue;
+      }
+
+      m = t.match(RE_EN);
+      if (m && monNum(m[1])){
+        var moEn = monNum(m[1]);
+        enCount++;
+        if (RE_DELETED.test(m[9])){ result.skipped++; continue; }
+        var m4 = makeMessage(+m[3], moEn, +m[2], to24(m[4] || m[7], m[5]), +m[6], m[8], m[9], order++);
+        cur = { y: m4.y, mo: m4.mo, d: m4.d };
+        result.messages.push(m4); last = m4; continue;
+      }
+
+      m = t.match(RE_BRACKET);
+      if (m){
+        var inner = m[2].trim();
+        var tm = inner.match(/^(?:(오전|오후|AM|PM)\s*)?(\d{1,2}):(\d{2})$/i);
+        if (tm){
+          iosCount++;
+          var nm = m[1].trim();
+          var body = m[3] || '';
+          if (cur && !RE_DELETED.test(body)){
+            var m3 = makeMessage(cur.y, cur.mo, cur.d, to24(tm[1], tm[2]), +tm[3], nm, body, order++);
+            result.messages.push(m3); last = m3;
+          } else {
+            result.skipped++;
+          }
+          continue;
+        }
+      }
+
+      // system lines like "2024년 5월 1일 오후 3:24, 홍길동님이 들어왔습니다."
+      m = t.match(RE_SYSTEM);
+      if (m){
+        var tail = m[4] || '';
+        if (/들어왔습니다|나갔습니다|초대했습니다|내보냈습니다|삭제했습니다|고정했습니다/.test(tail)){
+          result.skipped++;
+          continue;
+        }
+      }
+
+      // 삭제된 메시지·시스템 알림은 말풍선으로 세지 않는다 (한/영)
+      if (RE_DELETED.test(t)){ result.skipped++; continue; }
+
+      if (last){
+        last.text += (last.text ? '\n' : '') + t;
+      } else {
+        result.skipped++;
+      }
+    }
+
+    if (result.messages.length === 0){
+      var csv = parseCsv(text);
+      if (csv){ result.messages = csv; result.detected = 'csv'; }
+    }
+
+    result.messages.sort(function(a, b){ return (a.ts - b.ts) || (a.order - b.order); });
+
+    if (result.detected === 'none'){
+      if (pcCount && (iosCount || andCount || enCount)) result.detected = 'mixed';
+      else if (pcCount) result.detected = 'pc';
+      else if (enCount && (andCount || iosCount)) result.detected = 'mixed';
+      else if (enCount) result.detected = 'en';
+      else if (andCount) result.detected = 'android';
+      else if (iosCount) result.detected = 'ios';
+    }
+    result.english = enCount > 0;
+    return result;
+  }
+
+  var STOP = {};
+  ['그리고','그래서','그러면','그런데','근데','그냥','이거','그거','저거','하는','해서','하면','합니','있어','없어','같아','정도','진짜로','완전히','너무나','하지만','그럼','이런','그런','저런','있습니다','합니다','했어','했어요','할게','할게요'].forEach(function(w){ STOP[w] = 1; });
+  // 공유 링크 미리보기에서 딸려온 조각들은 "자주 쓴 말"이 아니라서 제외
+  ['http','https','www','naver','com','net','kr','coupang','yeogi','baemin','tossbank','weplay','sumone'].forEach(function(w){ STOP[w] = 1; });
+
+  var EMOJI_RE = /\p{Extended_Pictographic}/gu;
+
+  function extractWords(messages){
+    var counts = {};
+    function bump(k, n){
+      if (!k) return;
+      counts[k] = (counts[k] || 0) + (n || 1);
+    }
+    for (var i = 0; i < messages.length; i++){
+      // "Emoticons"·"Photo" 같은 첨부 자리표시자는 단어가 아니라서 걷어내고 센다.
+      var t = stripAttPlaceholders(messages[i].text || '');
+      if (!t.trim()) continue;
+      var kk = t.match(/ㅋ{2,}/g); if (kk) bump('ㅋㅋㅋ', kk.length);
+      var hh = t.match(/ㅎ{2,}/g); if (hh) bump('ㅎㅎㅎ', hh.length);
+      var uu = t.match(/ㅠ{2,}|ㅜ{2,}/g); if (uu) bump('ㅠㅠ', uu.length);
+      if (EmojiRE_test(t)) bump('이모지', (t.match(EMOJI_RE) || []).length);
+
+      var tNorm = t.replace(/보고\s*싶/g, '보고싶').replace(/사랑\s*해/g, '사랑해').replace(/고마\s*워/g, '고마워');
+      var cleaned = tNorm.replace(/[^\p{L}\p{N}\s]/gu, ' ');
+      var toks = cleaned.split(/\s+/);
+      for (var j = 0; j < toks.length; j++){
+        var w = toks[j];
+        if (w.length < 2) continue;
+        if (/^[0-9]+$/.test(w)) continue;
+        if (/^[\u3131-\u318E]+$/.test(w)) continue;   // ㅋㅋㅋㅋ 같은 자모만 있는 토큰은 따로 세지 않음
+        if (STOP[w]) continue;
+        if (!HANGUL.test(w) && w.length < 3) continue;
+        bump(w, 1);
+      }
+    }
+    var arr = Object.keys(counts).map(function(k){ return { word: k, count: counts[k] }; });
+    arr.sort(function(a, b){ return b.count - a.count || a.word.localeCompare(b.word); });
+    return arr;
+  }
+  var EmojiRE_test = function(s){ EMOJI_RE.lastIndex = 0; return EMOJI_RE.test(s); };
+
+  var EMOTIONS = [
+    { key: 'love', label: '사랑', re: /사랑|♥|❤|러브|좋아해|좋아요/ },
+    { key: 'miss', label: '보고싶어', re: /보고\s*싶|그리워/ },
+    { key: 'thanks', label: '고마워', re: /고마|고맙|감사/ },
+    { key: 'happy', label: '행복', re: /행복|즐거|신나|설레|최고/ },
+    { key: 'hug', label: '안아줘', re: /안아|안고|꼬옥/ }
+  ];
+
+  function analyze(messages){
+    var total = messages.length;
+    if (!total) return null;
+
+    var byName = {}, dayCount = {}, hour = new Array(24).fill(0), week = new Array(7).fill(0);
+    var yearMin = Infinity, yearMax = -Infinity;
+    var monthCount = {};
+    var longest = messages[0];
+    var emoMessages = [];
+    var mediaCount = { emoji: 0, photo: 0, video: 0, file: 0 };
+
+    for (var i = 0; i < total; i++){
+      var m = messages[i];
+      byName[m.name] = (byName[m.name] || 0) + 1;
+      var att = attachmentOf(m.text);
+      if (att) mediaCount[att.key] = (mediaCount[att.key] || 0) + att.n;
+      dayCount[m.date] = (dayCount[m.date] || 0) + 1;
+      hour[m.hh] = (hour[m.hh] || 0) + 1;
+      week[m.wd] = (week[m.wd] || 0) + 1;
+      monthCount[m.y + '-' + pad2(m.mo)] = (monthCount[m.y + '-' + pad2(m.mo)] || 0) + 1;
+      if (m.y < yearMin) yearMin = m.y;
+      if (m.y > yearMax) yearMax = m.y;
+      if (m.text.length > longest.text.length) longest = m;
+    }
+
+    var first = messages[0], last = messages[total - 1];
+    var dayMs = 86400000;
+    var startDay = new Date(first.y, first.mo - 1, first.d).getTime();
+    var endDay = new Date(last.y, last.mo - 1, last.d).getTime();
+    var periodDays = Math.round((endDay - startDay) / dayMs) + 1;
+    var activeDays = Object.keys(dayCount).length;
+
+    var participants = Object.keys(byName).map(function(n){
+      return { name: n, count: byName[n], pct: byName[n] / total * 100 };
+    }).sort(function(a, b){ return b.count - a.count || a.name.localeCompare(b.name); });
+
+    var gapSum = 0, gapN = 0, maxGap = 0;
+    for (var g = 1; g < total; g++){
+      if (messages[g].name !== messages[g - 1].name){
+        var gap = (messages[g].ts - messages[g - 1].ts) / 60000;
+        if (gap > 0 && gap <= 360){ gapSum += gap; gapN++; if (gap > maxGap) maxGap = gap; }
+      }
+    }
+
+    var topDays = Object.keys(dayCount).map(function(d){
+      return { date: d, count: dayCount[d] };
+    }).sort(function(a, b){ return b.count - a.count || (a.date < b.date ? 1 : -1); }).slice(0, 5);
+
+    var firstDayMessages = messages.filter(function(m){ return m.date === first.date; });
+
+    var emo = EMOTIONS.map(function(e){
+      var hits = messages.filter(function(m){ return e.re.test(m.text); });
+      return { key: e.key, label: e.label, count: hits.length, messages: hits };
+    }).filter(function(e){ return e.count > 0; });
+
+    var peakHour = 0;
+    for (var h = 1; h < 24; h++) if (hour[h] > hour[peakHour]) peakHour = h;
+    var peakWeek = 0;
+    for (var w = 1; w < 7; w++) if (week[w] > week[peakWeek]) peakWeek = w;
+
+    var months = Object.keys(monthCount).sort().map(function(k){
+      return { key: k, count: monthCount[k] };
+    });
+    var bestMonth = months.slice().sort(function(a, b){ return b.count - a.count; })[0];
+
+    return {
+      total: total,
+      participants: participants,
+      periodDays: periodDays,
+      activeDays: activeDays,
+      avgPerDay: total / activeDays,
+      avgReply: gapN ? gapSum / gapN : null,
+      maxGap: maxGap,
+      hour: hour,
+      week: week,
+      peakHour: peakHour,
+      peakWeek: peakWeek,
+      topDays: topDays,
+      words: extractWords(messages),
+      first: first,
+      last: last,
+      firstDayMessages: firstDayMessages,
+      longest: longest,
+      emotions: emo,
+      bestMonth: bestMonth,
+      media: ['emoji', 'photo', 'video', 'file'].map(function(k){
+        return { key: k, label: ATT_UNITS[k].label, unit: ATT_UNITS[k].unit, icon: ATT_UNITS[k].icon, count: mediaCount[k] || 0 };
+      }).filter(function(x){ return x.count > 0; }),
+      years: (yearMin === yearMax ? String(yearMin) : yearMin + '–' + yearMax)
+    };
+  }
+
+  function formatKoDate(dateStr){
+    var p = dateStr.split('-');
+    var y = +p[0], mo = +p[1], d = +p[2];
+    var wd = (new Date(y, mo - 1, d).getDay() + 6) % 7;
+    return y + '년 ' + mo + '월 ' + d + '일 ' + WEEK_FULL[wd];
+  }
+
+  function formatShortDate(dateStr){
+    var p = dateStr.split('-');
+    return (+p[1]) + '월 ' + (+p[2]) + '일';
+  }
+
+  var SAMPLE = [
+'카카오톡 대화',
+'저장한 날짜 : 2024-09-14 19:30:00',
+'',
+'--------------- 2024년 4월 6일 토요일 ---------------',
+'2024. 4. 6. 오후 8:41, 지훈 : 안녕하세요! 오늘 정말 즐거웠어요 :)',
+'2024. 4. 6. 오후 8:52, 수아 : 저도요 ㅎㅎ 시간 가는 줄 몰랐어요',
+'2024. 4. 6. 오후 8:53, 지훈 : 그쵸 ㅋㅋㅋ 커피 두 잔 마셨는데도 아쉬웠어요',
+'2024. 4. 6. 오후 8:55, 수아 : 다음엔 뭐 먹으러 가요?',
+'2024. 4. 6. 오후 8:56, 지훈 : 파스타 좋아하세요? 성수에 괜찮은 데 알아봤어요',
+'2024. 4. 6. 오후 8:58, 수아 : 완전 좋아해요!! 저 파스타 진짜 좋아해요',
+'2024. 4. 6. 오후 9:01, 지훈 : 그럼 다음 주 토요일 어때요?',
+'2024. 4. 6. 오후 9:02, 수아 : 좋아요 :) 기대돼요',
+'2024. 4. 6. 오후 9:05, 지훈 : 잘 자요! 오늘 고마워요',
+'2024. 4. 6. 오후 9:07, 수아 : 지훈님도 좋은 꿈 꾸세요 ㅎㅎ',
+'2024. 4. 6. 오후 11:38, 지훈 : 자려고 누웠는데 대화가 계속 생각나요 ㅋㅋ',
+'2024. 4. 6. 오후 11:40, 수아 : 저도요 ㅋㅋㅋㅋ 내일 봐요!',
+'2024. 4. 6. 오후 11:41, 지훈 : 네! 굿밤 🌙',
+'',
+'--------------- 2024년 4월 13일 토요일 ---------------',
+'2024. 4. 13. 오전 10:15, 수아 : 일어났어요?',
+'2024. 4. 13. 오전 10:31, 지훈 : 네! 알람 끄고 10분만 더 자려다가 폰 보고 바로 일어났어요 ㅋㅋ',
+'2024. 4. 13. 오전 10:32, 수아 : ㅋㅋㅋㅋ 벌써 나왔어요?',
+'2024. 4. 13. 오전 10:40, 지훈 : 지금 지하철이에요. 11시까지 갈게요',
+'2024. 4. 13. 오전 10:41, 수아 : 천천히 오세요 :) 저도 준비 중',
+'2024. 4. 13. 오전 11:52, 지훈 : 도착했어요! 어디세요?',
+'2024. 4. 13. 오전 11:54, 수아 : 3번 출구 앞이요! 검은 코트 입었어요',
+'2024. 4. 13. 오전 11:55, 지훈 : 봤어요 ㅋㅋㅋ 지금 갈게요',
+'2024. 4. 13. 오후 1:20, 수아 : 파스타 진짜 맛있었다... 여기 또 오고 싶어요',
+'2024. 4. 13. 오후 1:21, 지훈 : 저도요. 다음엔 다른 메뉴 도전해봐요',
+'2024. 4. 13. 오후 3:10, 수아 : 사진 보냈어요! 오늘 찍은 거',
+'2024. 4. 13. 오후 3:12, 지훈 : 잘 나왔네요 ㅎㅎ 제 얼굴은 왜 저래요 ㅠㅠ',
+'2024. 4. 13. 오후 3:13, 수아 : 귀여운데요? ㅋㅋㅋㅋ',
+'2024. 4. 13. 오후 9:40, 지훈 : 오늘 너무 좋았어요. 다음 주에도 시간 되면 만나요',
+'2024. 4. 13. 오후 9:42, 수아 : 좋아요! 저도 오늘 행복했어요 :)',
+'',
+'--------------- 2024년 4월 21일 일요일 ---------------',
+'2024. 4. 21. 오후 12:05, 수아 : 점심 먹었어요?',
+'2024. 4. 21. 오후 12:30, 지훈 : 아직요 ㅠㅠ 회사 일이 좀 밀렸어요',
+'2024. 4. 21. 오후 12:31, 수아 : 밥 꼭 챙겨 먹어요!! 쓰러지면 안 돼요',
+'2024. 4. 21. 오후 12:33, 지훈 : 네 ㅠㅠ 고마워요. 이따 먹을게요',
+'2024. 4. 21. 오후 6:10, 지훈 : 퇴근했어요! 오늘 하루 어땠어요?',
+'2024. 4. 21. 오후 6:20, 수아 : 그냥 그랬어요. 보고 싶었어요 ㅎㅎ',
+'2024. 4. 21. 오후 6:21, 지훈 : 저도 보고 싶었어요 진짜',
+'2024. 4. 21. 오후 6:30, 수아 : 내일 또 만나요?',
+'2024. 4. 21. 오후 6:31, 지훈 : 당연하죠. 퇴근하고 갈게요',
+'2024. 4. 21. 오후 11:02, 수아 : 잘 자요 지훈아',
+'2024. 4. 21. 오후 11:05, 지훈 : 사랑해요. 좋은 꿈 꿔요',
+'',
+'--------------- 2024년 5월 5일 일요일 ---------------',
+'2024. 5. 5. 오전 9:30, 지훈 : 어린이날인데 우리도 놀러 갈까요 ㅋㅋ',
+'2024. 5. 5. 오전 9:44, 수아 : 좋아요!! 놀이공원? 아니면 한강?',
+'2024. 5. 5. 오전 9:45, 지훈 : 한강에서 치킨 어때요',
+'2024. 5. 5. 오전 9:46, 수아 : 완전 좋아요 ㅋㅋㅋㅋ',
+'2024. 5. 5. 오전 11:00, 지훈 : 돗자리 챙겼어요?',
+'2024. 5. 5. 오전 11:02, 수아 : 네! 그리고 김밥도 싸왔어요',
+'2024. 5. 5. 오전 11:03, 지훈 : 고마워요 ㅠㅠ 최고예요',
+'2024. 5. 5. 오후 2:20, 수아 : 날씨 진짜 좋다... 행복하다',
+'2024. 5. 5. 오후 2:21, 지훈 : 이 순간이 오래 갔으면 좋겠어요',
+'2024. 5. 5. 오후 5:40, 수아 : 오늘 사진 백 장 넘게 찍은 듯 ㅋㅋㅋ',
+'2024. 5. 5. 오후 5:42, 지훈 : 용량 걱정되네요 ㅋㅋㅋㅋ',
+'2024. 5. 5. 오후 8:15, 수아 : 오늘 너무 즐거웠어요. 사랑해요',
+'',
+'--------------- 2024년 5월 20일 월요일 ---------------',
+'2024. 5. 20. 오전 8:10, 지훈 : 520이라던데 알고 있었어요? ㅋㅋ',
+'2024. 5. 20. 오전 8:20, 수아 : 당연하죠! 그래서 아침부터 기분 좋아요',
+'2024. 5. 20. 오전 8:21, 지훈 : 오늘 뭐 먹고 싶어요? 제가 사요',
+'2024. 5. 20. 오전 8:22, 수아 : 아무거나! 같이 먹는 게 좋아요',
+'2024. 5. 20. 오후 7:05, 지훈 : 퇴근했어요. 30분 뒤에 도착해요',
+'2024. 5. 20. 오후 7:06, 수아 : 조심히 와요. 기다리고 있을게요',
+'2024. 5. 20. 오후 10:50, 수아 : 오늘 고마워요. 예쁜 꽃도 고마워요',
+'2024. 5. 20. 오후 10:52, 지훈 : 520이라서요 ㅎㅎ 좋아해요',
+'2024. 5. 20. 오후 10:53, 수아 : 저도 많이 좋아해요',
+'',
+'--------------- 2024년 6월 8일 토요일 ---------------',
+'2024. 6. 8. 오전 9:05, 수아 : 여름휴가 날짜 나왔어요!',
+'2024. 6. 8. 오전 9:10, 지훈 : 언제요?',
+'2024. 6. 8. 오전 9:11, 수아 : 6월 20일부터 23일까지!',
+'2024. 6. 8. 오전 9:12, 지훈 : 그럼 제주도 어때요? 비행기 알아볼게요',
+'2024. 6. 8. 오전 9:13, 수아 : 헐 진짜? 좋아요 ㅋㅋㅋㅋ',
+'2024. 6. 8. 오전 9:30, 지훈 : 편도 23,000원 나와요. 오전 8시 비행기예요',
+'2024. 6. 8. 오전 9:31, 수아 : 그거 좋아요! 숙소는 제가 알아볼게요',
+'2024. 6. 8. 오후 1:40, 수아 : 숙소 후보 3개 보냈어요. 바다 보이는 곳이 제일 좋아요',
+'2024. 6. 8. 오후 1:52, 지훈 : 2번이 좋네요. 수영장도 있고',
+'2024. 6. 8. 오후 1:53, 수아 : 그럼 여기로 예약할게요!',
+'2024. 6. 8. 오후 2:10, 지훈 : 렌터카도 알아봐야 해요',
+'2024. 6. 8. 오후 2:11, 수아 : 제가 면허 있으니까 운전할게요 ㅎㅎ',
+'2024. 6. 8. 오후 2:12, 지훈 : 든든하다 ㅠㅠ 고마워요',
+'2024. 6. 8. 오후 6:30, 수아 : 벌써 4박 5일이래요 ㅋㅋㅋ 2박 3일로 줄여야겠어요',
+'2024. 6. 8. 오후 6:31, 지훈 : 2박 3일이 딱이죠',
+'2024. 6. 8. 오후 6:35, 지훈 : 아무것도 안 하고 바다만 보고 싶어요',
+'',
+'--------------- 2024년 6월 22일 토요일 ---------------',
+'2024. 6. 22. 오전 6:40, 지훈 : 일어났어요! 공항 갈 준비 완료',
+'2024. 6. 22. 오전 6:52, 수아 : 저도! 30분 뒤에 출발해요',
+'2024. 6. 22. 오전 7:05, 지훈 : 택시 잡았어요. 7시 40분쯤 도착해요',
+'2024. 6. 22. 오전 7:42, 수아 : 저 도착했어요! 3층이에요',
+'2024. 6. 22. 오전 7:50, 지훈 : 봤어요 ㅋㅋㅋ 커피 사가지고 갈게요',
+'2024. 6. 22. 오전 8:35, 수아 : 이륙했다! 제주도 간다 ✈️',
+'2024. 6. 22. 오전 9:40, 수아 : 도착! 날씨 완전 좋아요',
+'2024. 6. 22. 오전 9:55, 지훈 : 렌터카 받았어요. 차가 생각보다 커요 ㅋㅋ',
+'2024. 6. 22. 오전 10:20, 수아 : 바다 보인다!! 진짜 예뻐요',
+'2024. 6. 22. 오전 10:40, 지훈 : 사진 찍어줄게요. 거기 서봐요',
+'2024. 6. 22. 오전 11:00, 수아 : 이 사진 인생샷이에요 ㅠㅠ 고마워요',
+'2024. 6. 22. 오후 12:30, 수아 : 흑돼지 먹으러 가요!',
+'2024. 6. 22. 오후 12:31, 지훈 : 점심부터 고기 ㅋㅋㅋㅋ 좋아요',
+'2024. 6. 22. 오후 2:10, 수아 : 너무 배불러... 이제 카페 가요',
+'2024. 6. 22. 오후 2:52, 지훈 : 바다 보이는 카페 찾았어요',
+'2024. 6. 22. 오후 3:40, 수아 : 여기 진짜 좋다. 행복하다',
+'2024. 6. 22. 오후 3:42, 지훈 : 이번 여행 최고의 순간이네요',
+'2024. 6. 22. 오후 5:20, 수아 : 협재 해변 가요! 노을 보려고요',
+'2024. 6. 22. 오후 5:55, 지훈 : 노을 미쳤다... 사진 보세요',
+'2024. 6. 22. 오후 6:02, 수아 : 와... 이건 진짜 예술이에요',
+'2024. 6. 22. 오후 7:40, 수아 : 저녁은 고기국수 어때요?',
+'2024. 6. 22. 오후 7:41, 지훈 : 좋아요. 근데 지금 줄 서 있대요 ㅠㅠ',
+'2024. 6. 22. 오후 8:30, 수아 : 기다린 보람 있었어요 ㅋㅋㅋ',
+'2024. 6. 22. 오후 10:30, 지훈 : 숙소 왔어요. 오늘 너무 즐거웠어요',
+'2024. 6. 22. 오후 10:32, 수아 : 나도! 자러 가기 아쉽다 ㅠㅠ 사랑해요',
+'',
+'--------------- 2024년 7월 7일 일요일 ---------------',
+'2024. 7. 7. 오후 12:10, 지훈 : 비 온다! 우산 챙겼어요?',
+'2024. 7. 7. 오후 12:20, 수아 : 아니요 ㅠㅠ 회사에 두고 왔어요',
+'2024. 7. 7. 오후 12:21, 지훈 : 퇴근할 때 데리러 갈게요',
+'2024. 7. 7. 오후 12:22, 수아 : 진짜요? 고마워요 ㅠㅠ',
+'2024. 7. 7. 오후 6:40, 지훈 : 회사 앞이에요',
+'2024. 7. 7. 오후 6:42, 수아 : 지금 내려갈게요!',
+'2024. 7. 7. 오후 7:10, 수아 : 비 오는 날엔 국물이죠',
+'2024. 7. 7. 오후 7:11, 지훈 : 칼국수 어때요',
+'2024. 7. 7. 오후 7:12, 수아 : 완벽해요 ㅋㅋㅋ',
+'2024. 7. 7. 오후 9:30, 지훈 : 집 도착했어요?',
+'2024. 7. 7. 오후 9:31, 수아 : 네! 오늘 우산 고마웠어요',
+'2024. 7. 7. 오후 9:32, 지훈 : 다음엔 우산 두 개 챙겨요 ㅋㅋㅋ',
+'2024. 7. 7. 오후 9:33, 수아 : ㅋㅋㅋㅋ 좋아요',
+'2024. 7. 7. 오후 9:40, 지훈 : 잘 자요. 보고 싶어요',
+'',
+'--------------- 2024년 8월 15일 목요일 ---------------',
+'2024. 8. 15. 오후 1:20, 수아 : 광복절인데 우리 뭐 하죠?',
+'2024. 8. 15. 오후 1:35, 지훈 : 영화 볼까요? 보고 싶은 거 있어요',
+'2024. 8. 15. 오후 1:36, 수아 : 있어요! 그 신작요',
+'2024. 8. 15. 오후 2:10, 지훈 : 4시 표 예매했어요 ㅎㅎ',
+'2024. 8. 15. 오후 5:50, 수아 : 영화 진짜 좋았다 ㅠㅠ',
+'2024. 8. 15. 오후 5:51, 지훈 : 마지막 장면에서 울 뻔했어요',
+'2024. 8. 15. 오후 6:30, 수아 : 저녁은 뭐 먹어요?',
+'2024. 8. 15. 오후 6:31, 지훈 : 파스타? 아니면 초밥?',
+'2024. 8. 15. 오후 6:32, 수아 : 초밥! 오늘은 초밥이에요',
+'2024. 8. 15. 오후 8:40, 지훈 : 오늘 하루도 즐거웠어요',
+'2024. 8. 15. 오후 8:41, 수아 : 저도요. 고마워요 늘',
+'',
+'--------------- 2024년 9월 14일 토요일 ---------------',
+'2024. 9. 14. 오전 10:00, 지훈 : 오늘 뭐 해요?',
+'2024. 9. 14. 오전 10:20, 수아 : 집에서 쉬려고요. 요즘 너무 바빴어요',
+'2024. 9. 14. 오전 10:21, 지훈 : 그럼 제가 맛있는 거 사갈게요',
+'2024. 9. 14. 오전 10:22, 수아 : 진짜요? 좋아요 ㅋㅋㅋ',
+'2024. 9. 14. 오후 12:30, 지훈 : 도착했어요. 문 앞이에요',
+'2024. 9. 14. 오후 12:31, 수아 : 바로 열게요!',
+'2024. 9. 14. 오후 2:00, 수아 : 이 영화 같이 봐요',
+'2024. 9. 14. 오후 2:01, 지훈 : 좋아요. 이불 가져와요 ㅋㅋㅋ',
+'2024. 9. 14. 오후 4:30, 수아 : 재밌었다 ㅋㅋㅋㅋ',
+'2024. 9. 14. 오후 4:31, 지훈 : 다음엔 극장에서 봐요',
+'2024. 9. 14. 오후 7:20, 수아 : 오늘 고마워요. 행복했어요',
+'2024. 9. 14. 오후 7:22, 지훈 : 저도요. 사랑해요',
+'2024. 9. 14. 오후 7:23, 수아 : 나도 사랑해요 ❤️'
+  ].join('\n');
+
+  /* ---------- 바이트 → 텍스트 (인코딩 자동) ---------- */
+  function decodeBytes(buf){
+    var bytes = new Uint8Array(buf);
+    if (!bytes.length) return '';
+    if (bytes[0] === 0xFF && bytes[1] === 0xFE) return new TextDecoder('utf-16le').decode(bytes);
+    if (bytes[0] === 0xFE && bytes[1] === 0xFF) return new TextDecoder('utf-16be').decode(bytes);
+    var utf8 = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+    var bad = (utf8.match(/\uFFFD/g) || []).length;
+    if (bad > Math.max(2, utf8.length * 0.001)){
+      try {
+        var kr = new TextDecoder('euc-kr').decode(bytes);
+        var krBad = (kr.match(/\uFFFD/g) || []).length;
+        if (krBad < bad) return kr;
+      } catch (e) { /* decoder not available */ }
+    }
+    return utf8;
+  }
+
+  function decodeName(bytes, utf8Flag){
+    if (utf8Flag){
+      try { return new TextDecoder('utf-8').decode(bytes); } catch (e) { /* fall */ }
+    }
+    try {
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    } catch (e){
+      try { return new TextDecoder('euc-kr').decode(bytes); } catch (e2) { return new TextDecoder('utf-8').decode(bytes); }
+    }
+  }
+
+  /* ---------- ZIP 해제 (외부 라이브러리 없이) ---------- */
+  // 1) 크롬·사파리 내장 DecompressionStream('deflate-raw')
+  // 2) 없거나 실패하면 아래 순수 JS 디코더
+  function inflateViaStream(bytes){
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+  }
+
+  function inflateRaw(src){
+    var out = new Uint8Array(Math.max(65536, src.length * 3));
+    var outLen = 0;
+    function ensure(n){
+      if (outLen + n <= out.length) return;
+      var cap = out.length || 1024;
+      while (cap < outLen + n) cap = Math.ceil(cap * 1.7);
+      var no = new Uint8Array(cap);
+      no.set(out.subarray(0, outLen));
+      out = no;
+    }
+    var pos = 0, bitBuf = 0, bitCnt = 0;
+    function need(n){
+      while (bitCnt < n){
+        if (pos >= src.length) throw new Error('inflate-eof');
+        bitBuf |= src[pos++] << bitCnt;
+        bitCnt += 8;
+      }
+      var v = bitBuf & ((1 << n) - 1);
+      bitBuf >>>= n; bitCnt -= n;
+      return v;
+    }
+    function table(lengths){
+      var counts = new Uint16Array(16), offs = new Uint16Array(16), symbols = new Uint16Array(lengths.length);
+      var i;
+      for (i = 0; i < lengths.length; i++) counts[lengths[i]]++;
+      counts[0] = 0;
+      for (i = 1; i < 16; i++) offs[i] = offs[i - 1] + counts[i - 1];
+      for (i = 0; i < lengths.length; i++) if (lengths[i]) symbols[offs[lengths[i]]++] = i;
+      return { counts: counts, symbols: symbols };
+    }
+    function decode(h){
+      var code = 0, first = 0, index = 0, len, c;
+      for (len = 1; len < 16; len++){
+        code |= need(1);
+        c = h.counts[len];
+        if (code - first < c) return h.symbols[index + (code - first)];
+        index += c; first = (first + c) << 1; code <<= 1;
+      }
+      throw new Error('inflate-code');
+    }
+    var LBASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+    var LEXT  = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+    var DBASE = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+    var DEXT  = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+    var fixedL = null, fixedD = null, lastBlock = 0;
+    do {
+      lastBlock = need(1);
+      var type = need(2);
+      var litT, distT;
+      if (type === 0){
+        bitBuf = 0; bitCnt = 0;
+        if (pos + 4 > src.length) throw new Error('inflate-eof');
+        var slen = src[pos] | (src[pos + 1] << 8);
+        pos += 4;
+        if (pos + slen > src.length) slen = src.length - pos;
+        ensure(slen);
+        out.set(src.subarray(pos, pos + slen), outLen);
+        outLen += slen; pos += slen;
+        continue;
+      } else if (type === 1){
+        if (!fixedL){
+          var fl = new Uint8Array(288), k;
+          for (k = 0; k < 288; k++) fl[k] = k < 144 ? 8 : (k < 256 ? 9 : (k < 280 ? 7 : 8));
+          fixedL = table(fl);
+          var fd = new Uint8Array(30);
+          for (k = 0; k < 30; k++) fd[k] = 5;
+          fixedD = table(fd);
+        }
+        litT = fixedL; distT = fixedD;
+      } else if (type === 2){
+        var hlit = need(5) + 257, hdist = need(5) + 1, hclen = need(4) + 4;
+        var order = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+        var clen = new Uint8Array(19), ii;
+        for (ii = 0; ii < hclen; ii++) clen[order[ii]] = need(3);
+        var clT = table(clen);
+        var lens = new Uint8Array(hlit + hdist);
+        var n = 0, total = hlit + hdist;
+        while (n < total){
+          var sym = decode(clT);
+          if (sym < 16){ lens[n++] = sym; continue; }
+          var rep = 0, val = 0;
+          if (sym === 16){ if (!n) throw new Error('inflate-rep'); val = lens[n - 1]; rep = 3 + need(2); }
+          else if (sym === 17){ rep = 3 + need(3); }
+          else if (sym === 18){ rep = 11 + need(7); }
+          else throw new Error('inflate-sym');
+          if (n + rep > total) rep = total - n;
+          while (rep-- > 0) lens[n++] = val;
+        }
+        litT = table(lens.subarray(0, hlit));
+        distT = table(lens.subarray(hlit));
+      } else {
+        throw new Error('inflate-type');
+      }
+      for (;;){
+        var c2 = decode(litT);
+        if (c2 < 256){ ensure(1); out[outLen++] = c2; continue; }
+        if (c2 === 256) break;
+        c2 -= 257;
+        if (c2 >= 29) throw new Error('inflate-len');
+        var L = LBASE[c2] + need(LEXT[c2]);
+        var ds = decode(distT);
+        if (ds >= 30) throw new Error('inflate-dist');
+        var D = DBASE[ds] + need(DEXT[ds]);
+        if (D > outLen) throw new Error('inflate-far');
+        ensure(L);
+        var from = outLen - D;
+        for (var q = 0; q < L; q++){ out[outLen] = out[from + q]; outLen++; }
+      }
+    } while (!lastBlock);
+    return out.slice(0, outLen);
+  }
+
+  function inflateData(bytes){
+    if (typeof DecompressionStream === 'function'){
+      try {
+        return inflateViaStream(bytes).catch(function(){ return inflateRaw(bytes); });
+      } catch (e) { /* 내장 해제를 못 쓰면 아래로 */ }
+    }
+    return Promise.resolve().then(function(){ return inflateRaw(bytes); });
+  }
+
+  function isZipFile(name, type){
+    return /\.zip$/i.test(String(name || '')) || type === 'application/zip' || type === 'application/x-zip-compressed' || type === 'multipart/x-zip';
+  }
+
+  // 압축을 풀어 안의 .txt/.csv 를 텍스트로 돌려준다.
+  async function unzip(buf){
+    var bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var len = bytes.length;
+    if (len < 22) throw new Error('zip-short');
+
+    var eocd = -1, floor = Math.max(0, len - 65557);
+    for (var i = len - 22; i >= floor; i--){
+      if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06){ eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('zip-no-eocd');
+
+    var count = dv.getUint16(eocd + 10, true);
+    var cdOff = dv.getUint32(eocd + 16, true);
+    if ((count === 0xFFFF || cdOff === 0xFFFFFFFF) && typeof dv.getBigUint64 === 'function'){
+      var loc = eocd - 20;
+      if (loc >= 0 && dv.getUint32(loc, true) === 0x07064b50){
+        var z64 = Number(dv.getBigUint64(loc + 8, true));
+        if (z64 >= 0 && z64 + 48 <= len){
+          count = Number(dv.getBigUint64(z64 + 32, true));
+          cdOff = Number(dv.getBigUint64(z64 + 48, true));
+        }
+      }
+    }
+
+    var entries = [], off = cdOff;
+    for (var n = 0; n < count; n++){
+      if (off + 46 > len || dv.getUint32(off, true) !== 0x02014b50) break;
+      var flag = dv.getUint16(off + 8, true);
+      var method = dv.getUint16(off + 10, true);
+      var csize = dv.getUint32(off + 20, true);
+      var nlen = dv.getUint16(off + 28, true);
+      var elen = dv.getUint16(off + 30, true);
+      var clen = dv.getUint16(off + 32, true);
+      var lho = dv.getUint32(off + 42, true);
+      var name = decodeName(bytes.subarray(off + 46, off + 46 + nlen), !!(flag & 0x800));
+      entries.push({ name: name, flag: flag, method: method, csize: csize, lho: lho });
+      off += 46 + nlen + elen + clen;
+    }
+
+    var out = [], totalChars = 0;
+    for (var e = 0; e < entries.length; e++){
+      var en = entries[e];
+      var nm = en.name.replace(/\\/g, '/');
+      if (/\/$/.test(nm)) continue;                                      // 폴더
+      if (/(^|\/)__MACOSX(\/|$)/.test(nm)) continue;                    // 맥 메타정보
+      if (/(^|\/)\._/.test(nm) || /(^|\/)\.DS_Store$/.test(nm)) continue;
+      if (!/\.(txt|csv)$/i.test(nm)) continue;
+      if (en.flag & 0x1) continue;                                       // 암호 걸린 항목
+      if (totalChars > 40000000) break;                                  // 너무 큰 압축은 여기까지만
+
+      var lh = en.lho;
+      if (lh + 30 > len || dv.getUint32(lh, true) !== 0x04034b50) continue;
+      var lnlen = dv.getUint16(lh + 26, true);
+      var lelen = dv.getUint16(lh + 28, true);
+      var start = lh + 30 + lnlen + lelen;
+      var end = Math.min(len, start + en.csize);
+      if (start >= end) continue;
+      var raw = bytes.subarray(start, end);
+      var data = null;
+      if (en.method === 0) data = raw;
+      else if (en.method === 8) data = await inflateData(raw);
+      else continue;
+      var txt;
+      try { txt = decodeBytes(data); } catch (e2) { continue; }
+      totalChars += txt.length;
+      out.push({ name: nm.split('/').pop(), path: nm, text: txt });
+    }
+    out.sort(function(a, b){ return a.path < b.path ? -1 : (a.path > b.path ? 1 : 0); });
+    return out;
+  }
+
+  window.KakaoEngine = {
+    parseKakao: parseKakao,
+    analyze: analyze,
+    extractWords: extractWords,
+    attachmentOf: attachmentOf,
+    ATT_UNITS: ATT_UNITS,
+    decodeBytes: decodeBytes,
+    isZipFile: isZipFile,
+    unzip: unzip,
+    inflateRaw: inflateRaw,
+    EMOTIONS: EMOTIONS,
+    formatKoDate: formatKoDate,
+    formatShortDate: formatShortDate,
+    SAMPLE: SAMPLE,
+    WEEK_KO: WEEK_KO
+  };
+})();
+</script>
+
+<script id="ui">
+(function(){
+  'use strict';
+  var E = window.KakaoEngine;
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { messages: [], stats: null, source: '', filter: { q: '', tag: null, day: null }, limit: 60, meName: '' };
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // 이모지로 된 이름도 첫 글자가 깨지지 않게 (서로게이트 페어 단위로)
+  function initial(name){
+    var s = String(name == null ? '' : name);
+    if (!s) return '?';
+    var arr = Array.from ? Array.from(s) : s.split('');
+    return arr[0] || '?';
+  }
+
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  function fmtDur(min){
+    if (min == null) return '—';
+    if (min < 1) return '1분 이내';
+    if (min < 60) return Math.round(min) + '분';
+    var h = Math.floor(min / 60), m = Math.round(min % 60);
+    return h + '시간' + (m ? ' ' + m + '분' : '');
+  }
+
+  function hourLabel(h){
+    if (h === 0) return '자정';
+    if (h < 6) return '새벽 ' + h + '시';
+    if (h < 12) return '오전 ' + h + '시';
+    if (h === 12) return '정오';
+    if (h < 18) return '오후 ' + (h - 12) + '시';
+    if (h < 22) return '저녁 ' + (h - 12) + '시';
+    return '밤 ' + (h - 12) + '시';
+  }
+
+  function fmtNum(n){
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+
+  function countUp(node, target, digits){
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !window.requestAnimationFrame){ node.textContent = fmtNum(target) + (digits || ''); return; }
+    var dur = 620, t0 = performance.now();
+    function step(t){
+      var p = Math.min(1, (t - t0) / dur);
+      var v = target * (1 - Math.pow(1 - p, 3));
+      node.textContent = fmtNum(v) + (digits || '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- landing / file ---------- */
+  var fileInput = $('fileInput');
+
+  function showError(title, body){
+    var box = $('errBox');
+    box.innerHTML = '<b>' + esc(title) + '</b>' + esc(body);
+    box.hidden = false;
+  }
+  function clearError(){ $('errBox').hidden = true; }
+
+  function setLoading(on, msg){
+    $('loader').hidden = !on;
+    if (msg) $('loaderText').textContent = msg;
+  }
+
+  function readBytes(file){
+    if (file.arrayBuffer) return file.arrayBuffer();
+    return new Promise(function(resolve, reject){
+      var fr = new FileReader();
+      fr.onerror = function(){ reject(new Error('read-failed')); };
+      fr.onload = function(){ resolve(fr.result); };
+      fr.readAsArrayBuffer(file);
+    });
+  }
+
+  function shortName(n, max){
+    max = max || 34;
+    return n.length > max ? n.slice(0, max - 3) + '…' : n;
+  }
+
+  function showResult(messages, label, hint){
+    var msgs = messages;
+    if (!msgs || !msgs.length) return false;
+    if (msgs.length > 100000) msgs = msgs.slice(-100000);
+    state.messages = msgs;
+    state.stats = E.analyze(msgs);
+    state.meName = '';
+    pickMe(hint || '');
+    state.source = label;
+    state.filter = { q: '', tag: null, day: null };
+    state.limit = 60;
+
+    $('landing').hidden = true;
+    $('app').hidden = false;
+    $('resetBtn').hidden = false;
+    $('fileName').textContent = label;
+    $('fileMeta').textContent = fmtNum(msgs.length) + '개';
+
+    $('searchInput').value = '';
+    $('searchClear').hidden = true;
+
+    renderStats();
+    renderMemories();
+    selectTab('stats');
+    window.scrollTo(0, 0);
+    return true;
+  }
+
+  // 여러 파일·압축파일을 한꺼번에 받아 시간순으로 합친다.
+  async function handleFiles(list){
+    var files = Array.prototype.slice.call(list || []).filter(Boolean);
+    if (!files.length) return;
+    clearError();
+
+    var usable = files.filter(function(f){
+      return /\.(txt|csv|zip)$/i.test(f.name) || /^text\//.test(f.type || '') || E.isZipFile(f.name, f.type);
+    });
+    if (!usable.length){
+      showError('이 파일은 열 수 없어요', '카카오톡에서 내보낸 .txt 나 .zip 파일을 골라 주세요. 카톡 대화가 아니어도 텍스트 파일이면 읽어봐요.');
+      return;
+    }
+
+    setLoading(true, '대화를 읽고 있어요…');
+    try {
+      var parts = [];
+      for (var i = 0; i < usable.length; i++){
+        var f = usable[i];
+        if (E.isZipFile(f.name, f.type)){
+          if (usable.length > 1) setLoading(true, '압축을 풀고 있어요… (' + (i + 1) + '/' + usable.length + ')');
+          var inner = await E.unzip(await readBytes(f));
+          if (!inner.length){
+            setLoading(false);
+            showError('압축 안에 대화 파일이 없어요', '“' + f.name + '” 안에 .txt 파일이 없었어요. 카톡에서 ‘대화 내용 내보내기 → 텍스트만’으로 다시 받아 주세요.');
+            return;
+          }
+          for (var j = 0; j < inner.length; j++) parts.push(inner[j]);
+        } else {
+          parts.push({ name: f.name, text: E.decodeBytes(await readBytes(f)) });
+        }
+      }
+
+      var all = [], offset = 0, used = 0;
+      for (var p = 0; p < parts.length; p++){
+        var parsed = E.parseKakao(parts[p].text, offset);
+        if (parsed.messages.length){
+          all = all.concat(parsed.messages);
+          offset += parsed.messages.length;
+          used++;
+        }
+      }
+      all.sort(function(a, b){ return (a.ts - b.ts) || (a.order - b.order); });
+
+      setLoading(false);
+      var label = parts.length === 1 ? shortName(parts[0].name) : shortName(parts[0].name) + ' 외 ' + (parts.length - 1) + '개';
+      if (!showResult(all, label, roomHint(usable))){
+        $('landing').hidden = false;
+        $('app').hidden = true;
+        showError('대화를 찾지 못했어요', '읽은 줄은 있었지만 카톡 말풍선 모양을 찾지 못했어요. 카톡 ‘대화 내용 내보내기 → 텍스트만’으로 만든 파일인지 확인해 주세요. 샘플로 먼저 어떤 결과가 나오는지 볼 수도 있어요.');
+      } else {
+        toast((used > 1 ? used + '개 파일에서 ' : '') + '대화 ' + fmtNum(state.messages.length) + '개를 읽었어요');
+      }
+    } catch (err){
+      setLoading(false);
+      var zipped = usable.some(function(f){ return E.isZipFile(f.name, f.type); });
+      showError('파일을 읽지 못했어요', zipped
+        ? '압축파일을 풀지 못했어요. 파일이 반만 받아졌거나 암호가 걸려 있을 수 있어요. 압축을 풀어 나온 .txt 를 그대로 올려도 똑같이 분석해 드려요.'
+        : '파일이 너무 크거나 잠겨 있을 수 있어요. 다른 파일로 다시 시도해 주세요.');
+    }
+  }
+
+  var dz = $('dropZone');
+
+  dz.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener('change', function(){
+    clearError();
+    handleFiles(fileInput.files);
+    fileInput.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('over'); });
+  });
+  dz.addEventListener('drop', function(e){
+    var dt = e.dataTransfer;
+    handleFiles(dt && dt.files);
+  });
+
+  $('sampleBtn').addEventListener('click', function(){
+    clearError();
+    showResult(E.parseKakao(E.SAMPLE).messages, '샘플 대화 · 지훈 & 수아');
+    toast('샘플 대화로 둘러보는 중이에요');
+  });
+
+  $('guideShortcut').addEventListener('click', function(){
+    $('landing').hidden = true;
+    $('app').hidden = false;
+    $('fileName').textContent = '내보내기 안내';
+    $('fileMeta').textContent = '3단계';
+    $('resetBtn').hidden = false;
+    selectTab('guide');
+    window.scrollTo(0, 0);
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    state.messages = [];
+    state.stats = null;
+    $('app').hidden = true;
+    $('landing').hidden = false;
+    $('resetBtn').hidden = true;
+    clearError();
+    window.scrollTo(0, 0);
+  });
+
+  /* ---------- tabs ---------- */
+  var TABS = ['stats', 'memories', 'guide'];
+  function selectTab(name){
+    TABS.forEach(function(t){
+      var btn = $('tab-' + t);
+      var panel = $('panel-' + t);
+      var on = t === name;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      panel.hidden = !on;
+    });
+    if (name === 'memories' && state.stats) renderViewer();
+  }
+  TABS.forEach(function(t){
+    $('tab-' + t).addEventListener('click', function(){
+      if (!state.stats && t !== 'guide'){
+        toast('먼저 대화 파일을 올리거나 샘플을 열어 주세요');
+        return;
+      }
+      selectTab(t);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- stats ---------- */
+  function statTile(label, value, suffix, note){
+    return '<div class="stat"><div class="k">' + esc(label) + '</div>' +
+      '<div class="v"><span class="num"></span><small>' + esc(suffix || '') + '</small></div>' +
+      (note ? '<div class="note">' + esc(note) + '</div>' : '') + '</div>';
+  }
+
+  function renderStats(){
+    var s = state.stats;
+    if (!s) return;
+
+    $('statGrid').innerHTML =
+      statTile('총 말풍선', 0, '개', s.years + '년의 기록') +
+      statTile('대화한 날', 0, '일', '전체 ' + fmtNum(s.periodDays) + '일 중') +
+      statTile('하루 평균', 0, '개', '대화한 날 기준') +
+      statTile('평균 답장', 0, '', s.avgReply == null ? '주고받은 기록이 적어요' : '한 번 주고받기까지');
+
+    var nums = $('statGrid').querySelectorAll('.num');
+    countUp(nums[0], s.total, '');
+    countUp(nums[1], s.activeDays, '');
+    countUp(nums[2], s.avgPerDay, '');
+    if (s.avgReply == null){
+      nums[3].textContent = '—';
+      nums[3].parentNode.querySelector('small').textContent = '';
+    } else {
+      nums[3].textContent = fmtDur(s.avgReply);
+      nums[3].style.fontSize = '';
+    }
+
+    // participants
+    $('peopleSub').textContent = s.participants.length > 1
+      ? s.participants.length + '명이 나눈 ' + fmtNum(s.total) + '개의 말풍선'
+      : '한 사람과의 대화';
+    var colors = ['', ' b', ' c', ' d'];
+    $('peopleList').innerHTML = s.participants.map(function(p, i){
+      var pctTxt = p.pct >= 0.05 ? (Math.round(p.pct * 10) / 10) + '%' : '0.1% 미만';
+      return '<div class="person">' +
+        '<div class="row"><span class="nm">' + esc(p.name || '이름 없음') + '</span>' +
+        '<span class="ct">' + fmtNum(p.count) + '개 · ' + pctTxt + '</span></div>' +
+        '<div class="track"><div class="fill' + colors[i % 4] + '" style="width:' + Math.max(1.5, p.pct).toFixed(1) + '%"></div></div>' +
+        '</div>';
+    }).join('');
+
+    // hour chart
+    $('hourSub').innerHTML = '가장 뜨거운 시간은 <b>' + hourLabel(s.peakHour) + '</b> (' + fmtNum(s.hour[s.peakHour]) + '개)';
+    $('hourChart').innerHTML = hourChart(s.hour);
+    $('hourLegend').innerHTML =
+      '<span><i style="background:var(--accent)"></i>가장 많은 시간</span>' +
+      '<span><i style="background:var(--bar)"></i>나머지 시간</span>';
+
+    // week chart
+    $('weekSub').innerHTML = '가장 활발한 요일은 <b>' + E.WEEK_KO[s.peakWeek] + '요일</b> (' + fmtNum(s.week[s.peakWeek]) + '개)';
+    $('weekChart').innerHTML = weekChart(s.week);
+    $('weekLegend').innerHTML =
+      '<span><i style="background:var(--accent)"></i>최다 요일</span>' +
+      '<span><i style="background:var(--bar)"></i>나머지 요일</span>';
+
+    // words
+    var words = s.words.slice(0, 10);
+    var max = words.length ? words[0].count : 1;
+    $('wordSub').innerHTML = words.length
+      ? '가장 많이 쓴 말은 <b>' + esc(words[0].word) + '</b> · ' + fmtNum(words[0].count) + '번'
+      : '단어를 세어볼 만큼 대화가 많지 않아요';
+    $('wordList').innerHTML = words.map(function(w, i){
+      var wPercent = Math.max(6, w.count / max * 100);
+      return '<li class="word"><span class="rk">' + (i + 1) + '</span>' +
+        '<span class="lb"><span>' + esc(w.word) + '</span>' +
+        '<span class="wbar" style="width:' + wPercent.toFixed(1) + '%"></span></span>' +
+        '<span class="cw">' + fmtNum(w.count) + '번</span></li>';
+    }).join('');
+
+    // 말 대신 오간 것들 (Emoticons / Photo / Video / File …)
+    var media = s.media || [];
+    var mediaTotal = media.reduce(function(a, x){ return a + x.count; }, 0);
+    $('mediaCard').hidden = !media.length;
+    if (media.length){
+      $('mediaSub').innerHTML = '사진·영상·이모티콘 말풍선이 <b>' + fmtNum(mediaTotal) + '개</b> 있었어요';
+      $('mediaList').innerHTML = media.map(function(x){
+        return '<div class="mtile"><span class="mi" aria-hidden="true">' + x.icon + '</span>' +
+          '<span class="mv">' + fmtNum(x.count) + '<i>' + esc(x.unit) + '</i></span>' +
+          '<span class="ml">' + esc(x.label) + '</span></div>';
+      }).join('');
+    }
+  }
+
+  function hourChart(hour){
+    var W = 340, H = 132, padX = 8, top = 14, bottom = 24;
+    var max = Math.max.apply(null, hour) || 1;
+    var slot = (W - padX * 2) / 24;
+    var bw = Math.min(11, slot - 2.4);
+    var baseY = H - bottom;
+    var peak = hour.indexOf(max);
+    var out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="시간대별 대화 개수 막대 차트">';
+    for (var g = 1; g <= 3; g++){
+      var gy = baseY - (baseY - top) * g / 3;
+      out += '<line x1="' + padX + '" x2="' + (W - padX) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 5"/>';
+    }
+    for (var i = 0; i < 24; i++){
+      var v = hour[i];
+      var hgt = Math.max(v > 0 ? 2.5 : 0, v / max * (baseY - top));
+      var x = padX + i * slot + (slot - bw) / 2;
+      var isPeak = i === peak && v > 0;
+      out += '<rect x="' + x.toFixed(1) + '" y="' + (baseY - hgt).toFixed(1) + '" width="' + bw.toFixed(1) +
+        '" height="' + hgt.toFixed(1) + '" rx="' + Math.min(3, bw / 2).toFixed(1) +
+        '" fill="' + (isPeak ? 'var(--accent)' : 'var(--bar)') + '" style="animation-delay:' + (i * 9) + 'ms">' +
+        '<title>' + hourLabel(i) + ' · ' + v + '개</title></rect>';
+    }
+    [0, 3, 6, 9, 12, 15, 18, 21].concat([23]).forEach(function(i){
+      var cx = padX + i * slot + slot / 2;
+      out += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8.5" fill="var(--muted)">' + i + '</text>';
+    });
+    out += '</svg>';
+    return out;
+  }
+
+  function weekChart(week){
+    var W = 340, H = 132, padX = 10, top = 14, bottom = 26;
+    var max = Math.max.apply(null, week) || 1;
+    var slot = (W - padX * 2) / 7;
+    var bw = Math.min(30, slot - 12);
+    var baseY = H - bottom;
+    var peak = week.indexOf(max);
+    var out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="요일별 대화 개수 막대 차트">';
+    for (var g = 1; g <= 3; g++){
+      var gy = baseY - (baseY - top) * g / 3;
+      out += '<line x1="' + padX + '" x2="' + (W - padX) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 5"/>';
+    }
+    for (var i = 0; i < 7; i++){
+      var v = week[i];
+      var hgt = Math.max(v > 0 ? 3 : 0, v / max * (baseY - top));
+      var x = padX + i * slot + (slot - bw) / 2;
+      var isPeak = i === peak && v > 0;
+      out += '<rect x="' + x.toFixed(1) + '" y="' + (baseY - hgt).toFixed(1) + '" width="' + bw.toFixed(1) +
+        '" height="' + hgt.toFixed(1) + '" rx="5" fill="' + (isPeak ? 'var(--accent)' : 'var(--bar)') +
+        '" style="animation-delay:' + (i * 40) + 'ms"><title>' + E.WEEK_KO[i] + '요일 · ' + v + '개</title></rect>';
+      out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="10" fill="' +
+        (isPeak ? 'var(--ink)' : 'var(--muted)') + '">' + E.WEEK_KO[i] + '</text>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  /* ---------- memories ---------- */
+  function bubbleHTML(m, myName, showWho){
+    var mine = m.name === myName;
+    var time = (m.hh < 10 ? '0' : '') + m.hh + ':' + (m.mm < 10 ? '0' : '') + m.mm;
+    var html = '<div class="msg ' + (mine ? 'me' : 'you') + '">';
+    if (!mine){
+      html += '<div class="avatar" aria-hidden="true">' + esc(initial(m.name)) + '</div>';
+    }
+    html += '<div class="msgBody">';
+    if (!mine && showWho) html += '<div class="who">' + esc(m.name) + '</div>';
+    var att = E.attachmentOf(m.text);
+    var inner;
+    if (att && att.only){
+      var u = E.ATT_UNITS[att.key];
+      inner = '<span class="attchip">' + u.icon + ' ' + esc(u.label) + '</span>';
+    } else {
+      inner = esc(m.text || '');
+    }
+    html += '<div class="bubble">' + inner + '</div>' +
+      '<div class="meta">' + time + '</div></div></div>';
+    return html;
+  }
+
+  function threadHTML(list, myName, opts){
+    opts = opts || {};
+    var out = '', lastDate = '', lastName = '';
+    for (var i = 0; i < list.length; i++){
+      var m = list[i];
+      if (m.date !== lastDate){
+        out += '<div class="dayPill"><span>' + esc(E.formatKoDate(m.date)) + '</span></div>';
+        lastDate = m.date;
+        lastName = '';
+      }
+      var showWho = opts.alwaysName ? true : (m.name !== lastName);
+      out += bubbleHTML(m, myName, showWho);
+      lastName = m.name;
+    }
+    return out;
+  }
+
+  function myName(){
+    if (state.meName) return state.meName;
+    return state.stats && state.stats.participants.length ? state.stats.participants[0].name : '';
+  }
+
+  // 압축파일 이름에는 대화방 이름이 들어 있다(Kakaotalk_Chat_<방이름>-<해시>.zip).
+  // 1:1 방이면 방 이름이 상대 이름이니, 누가 ‘나’인지 그걸로 먼저 집어본다.
+  function roomHint(files){
+    for (var i = 0; i < files.length; i++){
+      var base = String(files[i].name || '').replace(/\.(zip|txt|csv)$/i, '');
+      var m = base.match(/^(?:kakaotalk[ _-]?chat|kakaotalk|카카오톡[ _-]?대화|카카오톡)[ _-]+(.+)$/i);
+      if (!m) continue;
+      var room = m[1].replace(/[-_][0-9a-f]{16,}$/i, '').trim();
+      if (room) return room;
+    }
+    return '';
+  }
+
+  function pickMe(hint){
+    var ps = state.stats.participants;
+    var names = ps.map(function(p){ return p.name; });
+    var saved = '';
+    try { saved = localStorage.getItem('kakao.me') || ''; } catch (e) { saved = ''; }
+    if (saved && names.indexOf(saved) >= 0){ state.meName = saved; return; }
+    if (hint && ps.length === 2 && names.indexOf(hint) >= 0){
+      state.meName = names.filter(function(n){ return n !== hint; })[0];
+      return;
+    }
+    state.meName = names[0] || '';
+  }
+
+  function renderMemories(){
+    var s = state.stats;
+    if (!s) return;
+
+    // first conversation
+    var fd = s.first.date;
+    $('firstSub').innerHTML = '<b>' + esc(E.formatKoDate(fd)) + '</b> · ' + fmtNum(s.firstDayMessages.length) + '개의 말풍선';
+    $('firstThread').innerHTML = threadHTML(s.firstDayMessages.slice(0, 6), myName(), { alwaysName: true });
+    $('firstFade').hidden = s.firstDayMessages.length <= 6;
+    $('firstMore').innerHTML = s.firstDayMessages.length > 6
+      ? '<button class="btn ghost small" type="button" id="firstAll">그날 대화 ' + fmtNum(s.firstDayMessages.length) + '개 전부 보기</button>'
+      : '';
+    var fa = $('firstAll');
+    if (fa) fa.addEventListener('click', function(){ setDay(fd); });
+
+    // hot days
+    $('hotList').innerHTML = s.topDays.map(function(d, i){
+      var pct = Math.max(12, d.count / s.topDays[0].count * 100);
+      return '<button class="hot" type="button" data-day="' + d.date + '">' +
+        '<span class="rk">' + (i + 1) + '</span>' +
+        '<span class="dt">' + esc(E.formatShortDate(d.date)) + '<em>' + esc(E.WEEK_KO[(new Date(d.date).getDay() + 6) % 7]) + '</em></span>' +
+        '<span class="ct">' + fmtNum(d.count) + '개</span>' +
+        '<span class="hb"><i style="width:' + pct.toFixed(1) + '%"></i></span></button>';
+    }).join('');
+    Array.prototype.forEach.call($('hotList').querySelectorAll('.hot'), function(btn){
+      btn.addEventListener('click', function(){ setDay(btn.getAttribute('data-day')); });
+    });
+
+    // emotions
+    var total = s.emotions.reduce(function(a, e){ return a + e.count; }, 0);
+    $('emoSub').innerHTML = total
+      ? '마음이 담긴 말풍선 <b>' + fmtNum(total) + '개</b>를 찾았어요. 눌러서 모아보세요.'
+      : '사랑·고마움 같은 말이 담긴 대화를 모아봐요';
+    var chips = '<button class="chip" type="button" data-tag="" aria-pressed="' + (state.filter.tag ? 'false' : 'true') + '">전체</button>';
+    chips += s.emotions.map(function(e){
+      return '<button class="chip" type="button" data-tag="' + e.key + '" aria-pressed="' +
+        (state.filter.tag === e.key ? 'true' : 'false') + '">' + esc(e.label) +
+        '<span class="n">' + fmtNum(e.count) + '</span></button>';
+    }).join('');
+    $('emoChips').innerHTML = chips;
+    Array.prototype.forEach.call($('emoChips').querySelectorAll('.chip'), function(btn){
+      btn.addEventListener('click', function(){
+        var tag = btn.getAttribute('data-tag') || null;
+        state.filter.tag = tag || null;
+        state.filter.day = null;
+        state.limit = 60;
+        renderMemories();
+        renderViewer();
+        if (tag) scrollToViewer();
+      });
+    });
+
+    renderViewer();
+  }
+
+  function scrollToViewer(){
+    var el = $('viewerCard');
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 64;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  function setDay(date){
+    state.filter.day = date;
+    state.filter.tag = null;
+    state.filter.q = '';
+    state.limit = 60;
+    $('searchInput').value = '';
+    $('searchClear').hidden = true;
+    selectTab('memories');
+    renderMemories();
+    renderViewer();
+    scrollToViewer();
+  }
+
+  function emotionMatcher(key){
+    for (var i = 0; i < E.EMOTIONS.length; i++) if (E.EMOTIONS[i].key === key) return E.EMOTIONS[i];
+    return null;
+  }
+
+  function matchQuery(m, q){
+    var parts = String(q).trim().toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      var ok = false;
+      var dm;
+      if ((dm = p.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/))){
+        ok = m.y === +dm[1] && m.mo === +dm[2] && m.d === +dm[3];
+      } else if ((dm = p.match(/^(\d{1,2})[-./](\d{1,2})$/))){
+        ok = m.mo === +dm[1] && m.d === +dm[2];
+      } else if ((dm = p.match(/^(\d{4})년$/))){
+        ok = m.y === +dm[1];
+      } else if ((dm = p.match(/^(\d{1,2})월$/))){
+        ok = m.mo === +dm[1];
+      } else if ((dm = p.match(/^(\d{1,2})일$/))){
+        ok = m.d === +dm[1];
+      } else {
+        ok = (m.text && m.text.toLowerCase().indexOf(p) >= 0) || (m.name && m.name.toLowerCase().indexOf(p) >= 0);
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+
+  function filteredMessages(){
+    var f = state.filter;
+    var emo = f.tag ? emotionMatcher(f.tag) : null;
+    var q = f.q.trim();
+    return state.messages.filter(function(m){
+      if (f.day && m.date !== f.day) return false;
+      if (emo && !emo.re.test(m.text)) return false;
+      if (q && !matchQuery(m, q)) return false;
+      return true;
+    });
+  }
+
+  function renderViewer(){
+    if (!state.stats) return;
+    var f = state.filter;
+    var list = filteredMessages();
+
+    var ps = state.stats.participants;
+    var meN = myName();
+    if (ps.length > 1){
+      var other = ps.filter(function(p){ return p.name !== meN; })[0] || ps[1];
+      $('threadLegend').innerHTML = '<span><i style="background:var(--accent)"></i>' + esc(meN) + ' (오른쪽)</span>' +
+        '<span><i style="background:var(--you);box-shadow:0 0 0 1px var(--line)"></i>' + esc(other.name) + ' (왼쪽)</span>' +
+        '<button class="swap" type="button" id="swapMe">⇄ 내 쪽 바꾸기</button>';
+      var sw = $('swapMe');
+      if (sw) sw.addEventListener('click', function(){
+        state.meName = other.name;
+        try { localStorage.setItem('kakao.me', other.name); } catch (e) { /* 저장 못 해도 그만 */ }
+        renderMemories();
+        renderViewer();
+        toast('이제 ' + other.name + ' 님 말풍선이 오른쪽에 와요');
+      });
+    } else if (ps.length === 1){
+      $('threadLegend').innerHTML = '<span><i style="background:var(--accent)"></i>' + esc(ps[0].name) + '</span>';
+    } else {
+      $('threadLegend').innerHTML = '';
+    }
+    var shown = list.slice(0, state.limit);
+
+    // filter line
+    var bits = [];
+    if (f.day) bits.push('<span class="tag">' + esc(E.formatShortDate(f.day)) + '</span>');
+    if (f.tag && emotionMatcher(f.tag)) bits.push('<span class="tag">' + esc(emotionMatcher(f.tag).label) + '</span>');
+    if (f.q) bits.push('<span class="tag">‘' + esc(f.q) + '’</span>');
+    var fl = $('filterLine');
+    if (bits.length){
+      fl.hidden = false;
+      fl.innerHTML = '<span>찾은 대화 ' + fmtNum(list.length) + '개</span>' + bits.join('') +
+        '<button type="button" id="filterReset">조건 지우기</button>';
+      $('filterReset').addEventListener('click', function(){
+        state.filter = { q: '', tag: null, day: null };
+        state.limit = 60;
+        $('searchInput').value = '';
+        $('searchClear').hidden = true;
+        renderMemories();
+        renderViewer();
+      });
+    } else {
+      fl.hidden = true;
+      fl.innerHTML = '';
+    }
+
+    if (!list.length){
+      $('viewer').innerHTML = '<div class="empty"><b>그런 대화는 없네요</b>다른 날짜나 단어로 찾아보세요. 예: 6월 22일, 사랑, 제주</div>';
+      $('viewerMore').innerHTML = '';
+      return;
+    }
+
+    $('viewer').innerHTML = threadHTML(shown, myName(), { alwaysName: false });
+    var rest = list.length - shown.length;
+    $('viewerMore').innerHTML = rest > 0
+      ? '<button class="btn ghost small" type="button" id="viewerMoreBtn">' + fmtNum(Math.min(rest, 200)) + '개 더 보기 <span style="color:var(--muted);font-weight:500">(' + fmtNum(rest) + '개 남음)</span></button>'
+      : (list.length > 60 ? '<span style="font-size:11px;color:var(--muted)">끝까지 봤어요</span>' : '');
+    var mb = $('viewerMoreBtn');
+    if (mb) mb.addEventListener('click', function(){
+      state.limit += 200;
+      renderViewer();
+    });
+  }
+
+  var searchTimer = null;
+  $('searchInput').addEventListener('input', function(){
+    var v = this.value;
+    $('searchClear').hidden = !v;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      state.filter.q = v;
+      state.filter.day = null;
+      state.limit = 60;
+      renderViewer();
+    }, 180);
+  });
+  $('searchClear').addEventListener('click', function(){
+    $('searchInput').value = '';
+    $('searchClear').hidden = true;
+    state.filter.q = '';
+    state.filter.day = null;
+    state.limit = 60;
+    renderViewer();
+    $('searchInput').focus();
+  });
+})();
+</script>
+</body>
+</html>
