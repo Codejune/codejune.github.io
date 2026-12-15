@@ -718,6 +718,7 @@
     background:var(--surface);overflow:hidden;
   }
   .cmpbox[hidden]{display:none}
+  html[data-shared] .cmpbox{display:none}
   .cmphead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
   .cmphead b{font-size:12.5px;font-weight:800;letter-spacing:-.03em}
   .cmpx{
@@ -4459,6 +4460,7 @@
     $('resetBtn').hidden = true;
     $('sharedBar').hidden = false;
     $('sharedCta').hidden = false;
+    if ($('cmpBox')){ $('cmpBox').hidden = true; $('cmpBox').innerHTML = ''; }
     $('fileName').textContent = '공유받은 대화';
     $('fileMeta').textContent = fmtNum(s.total) + '개';
     var meta = $('sharedMeta');
