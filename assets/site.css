@@ -86,7 +86,7 @@ p, li, dd { text-wrap: pretty; }
 
 /* ---------- 3. 상단바 ---------- */
 .ms-header {
-  position: sticky; top: 0; z-index: 60;
+  position: sticky; top: 0; z-index: 40;
   background: color-mix(in srgb, var(--ms-canvas) 82%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
