@@ -352,6 +352,7 @@
   .tab svg, .tab .tab-ico { width: 18px; height: 18px; }
   .tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
 </style>
+<link rel="stylesheet" href="nearby.css?v=20261215a">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -388,6 +389,7 @@
         <div class="wheel-col">
           <div class="card wheel-card" id="wheelCard">
             <div class="preset-row" id="presetRow" role="group" aria-label="룰렛 프리셋"></div>
+            <div class="preset-share"><button type="button" class="mini-btn" id="presetShare">이 프리셋 링크 공유</button><span id="presetShareNote"></span></div>
             <div class="wheel-frame">
               <div class="pointer" aria-hidden="true"></div>
               <canvas id="wheel" aria-label="돌아가는 룰렛 원판"></canvas>
@@ -403,6 +405,7 @@
                   <button type="button" class="mini-btn" id="closeTicket">접기</button>
                 </span>
               </div>
+              <div class="ticket-place" id="ticketPlace" hidden></div>
             </div>
             <p class="hint" id="wheelHint"></p>
             <button type="button" class="btn coin big" id="spinBtn">돌리기</button>
@@ -485,6 +488,52 @@
       </div>
     </section>
 
+    <!-- ============ 주변 식당 ============ -->
+    <section class="panel" id="panel-nearby" role="tabpanel" aria-labelledby="tab-nearby">
+      <div class="card nb-card">
+        <div class="block-head">
+          <h2>📍 주변 식당으로 룰렛 채우기</h2>
+          <span class="count" id="nbCount">0곳</span>
+        </div>
+        <p class="note" style="margin-top:2px">현재 위치나 동네·역 이름으로 주변 음식점을 불러와 원판에 채웁니다. 별점·리뷰는 카카오맵·네이버지도에서 확인하세요.</p>
+
+        <div class="nb-loc">
+          <button type="button" class="mini-btn solid" id="nbGeo">현재 위치</button>
+          <input id="nbQuery" type="search" placeholder="동네·역 (예: 인창동, 구리역, 강남역)" aria-label="동네 또는 역 이름">
+          <button type="button" class="mini-btn" id="nbSearch">검색</button>
+        </div>
+
+        <div class="nb-row"><span class="nb-lbl">반경</span>
+          <div class="nb-chips" id="nbRadius" role="group" aria-label="검색 반경">
+            <button type="button" class="nb-chip" data-r="500">500m</button>
+            <button type="button" class="nb-chip is-on" data-r="1000">1km</button>
+            <button type="button" class="nb-chip" data-r="2000">2km</button>
+          </div>
+        </div>
+
+        <div class="nb-row"><span class="nb-lbl">종류</span>
+          <div class="nb-chips" id="nbCats" role="group" aria-label="음식 종류">
+            <button type="button" class="nb-chip is-on" data-cat="전체">전체</button>
+            <button type="button" class="nb-chip" data-cat="한식">한식</button>
+            <button type="button" class="nb-chip" data-cat="중식">중식</button>
+            <button type="button" class="nb-chip" data-cat="일식">일식·어류</button>
+            <button type="button" class="nb-chip" data-cat="양식">양식</button>
+            <button type="button" class="nb-chip" data-cat="고기">고기·구이</button>
+            <button type="button" class="nb-chip" data-cat="치킨">치킨·조류</button>
+            <button type="button" class="nb-chip" data-cat="분식카페">분식·카페</button>
+          </div>
+        </div>
+
+        <p class="nb-status" id="nbStatus" role="status">위치를 잡거나 동네·역을 검색하세요.</p>
+        <ul class="nb-list" id="nbList"></ul>
+        <div class="nb-actions">
+          <button type="button" class="btn primary" id="nbFill" disabled>선택한 곳으로 룰렛 채우기</button>
+          <button type="button" class="mini-btn" id="nbAll">전체 선택/해제</button>
+        </div>
+        <p class="note" id="nbNote">카카오 로컬 API는 별점을 제공하지 않습니다. 리뷰·별점·길찾기는 카카오맵과 네이버지도 링크로 확인하세요.</p>
+      </div>
+    </section>
+
     <!-- ============ 퀵 픽커 ============ -->
     <section class="panel" id="panel-pick" role="tabpanel" aria-labelledby="tab-pick">
       <div class="card pick-card">
@@ -509,6 +558,12 @@
         <div class="seg" role="group" aria-label="뽑기 방식">
           <button type="button" class="seg-btn" id="modeLadder" aria-pressed="true">사다리 타기</button>
           <button type="button" class="seg-btn" id="modeSlot" aria-pressed="false">바로 뽑기</button>
+          <button type="button" class="seg-btn" id="modeTeam" aria-pressed="false">팀 나누기</button>
+        </div>
+        <div class="team-row" id="teamRow" hidden>
+          <span>팀 수</span>
+          <button type="button" class="mini-btn is-on" data-team="2">2팀</button>
+          <button type="button" class="mini-btn" data-team="3">3팀</button>
         </div>
 
         <canvas id="ladder" aria-label="사다리 판"></canvas>
@@ -557,6 +612,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M7 5L4 8l3 3M20 16H7M17 13l3 3-3 3"/></svg>
       밸런스
     </button>
+    <button type="button" class="tab" role="tab" id="tab-nearby" aria-controls="panel-nearby" aria-selected="false" data-tab="nearby">주변 식당</button>
     <button type="button" class="tab" role="tab" id="tab-pick" aria-controls="panel-pick" aria-selected="false" data-tab="pick">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
       퀵픽
@@ -974,6 +1030,19 @@
 
   function showTicket(item){
     ticketMain.textContent = item;
+    var placeBox = $('ticketPlace');
+    var place = (activePreset === 'nearby' && window.NEARBY_PLACES) ? window.NEARBY_PLACES[item] : null;
+    if (placeBox){
+      if (place){
+        placeBox.hidden = false;
+        placeBox.innerHTML = '<span class="tp-meta">' + place.category + ' · ' + place.distance + 'm · ' + place.address + '</span>' +
+          '<span class="tp-links"><a href="' + place.kakao + '" target="_blank" rel="noopener noreferrer">카카오맵 리뷰</a>' +
+          '<a href="' + place.naver + '" target="_blank" rel="noopener noreferrer">네이버지도</a>' +
+          '<a href="' + place.route + '" target="_blank" rel="noopener noreferrer">길찾기</a></span>';
+      } else {
+        placeBox.hidden = true; placeBox.innerHTML = '';
+      }
+    }
     ticketWhen.textContent = presetDef(activePreset).name + ' · 방금';
     ticket.hidden = false;
     // restart animation
@@ -1781,6 +1850,27 @@
     pickBusy = true;
     $('pickGo').disabled = true;
 
+    if(pickMode === 'team'){
+      var n = Number(teamCount) || 2;
+      var shuffled = items.slice();
+      for(var si = shuffled.length - 1; si > 0; si--){
+        var sj = Math.floor(Math.random() * (si + 1));
+        var tmp = shuffled[si]; shuffled[si] = shuffled[sj]; shuffled[sj] = tmp;
+      }
+      var teams = [];
+      for(var ti2 = 0; ti2 < n; ti2++) teams.push([]);
+      shuffled.forEach(function(name, idx2){ teams[idx2 % n].push(name); });
+      ladderCanvas.hidden = true;
+      pickResult.classList.remove('is-idle');
+      pickResult.innerHTML = '<div class="team-out">' + teams.map(function(t, k){
+        return '<div class="team-col"><b>' + (k + 1) + '팀</b><span>' + t.map(function(x){
+          return '<i>' + x.replace(/[&<>]/g, '') + '</i>';
+        }).join('') + '</span></div>';
+      }).join('') + '</div>';
+      setTimeout(function(){ pickBusy = false; $('pickGo').disabled = false; }, 300);
+      return;
+    }
+
     if(pickMode === 'ladder'){
       if(!ladderState || ladderState.used || ladderState.items.length !== items.length) ladderState = buildLadder(items);
       ladderState.used = true;
@@ -1824,6 +1914,8 @@
     pickMode = mode;
     $('modeLadder').setAttribute('aria-pressed', String(mode === 'ladder'));
     $('modeSlot').setAttribute('aria-pressed', String(mode === 'slot'));
+    if ($('modeTeam')) $('modeTeam').setAttribute('aria-pressed', String(mode === 'team'));
+    if ($('teamRow')) $('teamRow').hidden = mode !== 'team';
     if(mode === 'ladder'){
       ladderCanvas.hidden = false;
       if((!ladderState || ladderState.used) && pickList.length >= 2){
@@ -1835,7 +1927,7 @@
       setPickResult('뽑기 버튼을 눌러 주세요', true);
     }else{
       ladderCanvas.hidden = true;
-      setPickResult('뽑기 버튼을 눌러 주세요', true);
+      setPickResult(mode === 'team' ? '팀 나누기는 무작위로 인원을 나눕니다' : '뽑기 버튼을 눌러 주세요', true);
     }
   }
 
@@ -1869,13 +1961,24 @@
     renderPicker();
     setPickResult('아직 뽑기 전이에요.', true);
   });
+  var teamCount = 2;
   $('modeLadder').addEventListener('click', function(){ setPickMode('ladder'); });
   $('modeSlot').addEventListener('click', function(){ setPickMode('slot'); });
+  if ($('modeTeam')) $('modeTeam').addEventListener('click', function(){ setPickMode('team'); });
+  if ($('teamRow')) $('teamRow').addEventListener('click', function(e){
+    var b = e.target.closest('[data-team]');
+    if (!b) return;
+    teamCount = Number(b.getAttribute('data-team'));
+    Array.prototype.forEach.call($('teamRow').querySelectorAll('[data-team]'), function(x){
+      x.classList.toggle('is-on', x === b);
+    });
+    setPickResult('팀 나누기는 무작위로 인원을 나눕니다', true);
+  });
   $('pickGo').addEventListener('click', pickRun);
 
   /* ---------------- tabs ---------------- */
   var tabButtons = document.querySelectorAll('.tab');
-  var panels = { roulette:$('panel-roulette'), balance:$('panel-balance'), pick:$('panel-pick') };
+  var panels = { roulette:$('panel-roulette'), balance:$('panel-balance'), nearby:$('panel-nearby'), pick:$('panel-pick') };
 
   function showTab(name){
     if(!panels[name]) name = 'roulette';
@@ -1904,6 +2007,71 @@
       btn.addEventListener('click', function(){ showTab(btn.dataset.tab); });
     })(tabButtons[ti]);
   }
+
+  /* ---------------- 프리셋 링크 공유 ---------------- */
+  function b64uEncode(str){
+    var bytes = new TextEncoder().encode(str), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64uDecode(s){
+    var t = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (t.length % 4) t += "=";
+    var bin = atob(t), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function presetUrl(){
+    var def = presetDef(activePreset);
+    var payload = { n: def.name, s: def.short || def.name, i: currentItems() };
+    return location.origin + location.pathname + "?p=" + b64uEncode(JSON.stringify(payload));
+  }
+  $('presetShare').addEventListener('click', function(){
+    var url = presetUrl();
+    var note = $('presetShareNote');
+    function ok(){ note.textContent = '링크를 복사했습니다'; setTimeout(function(){ note.textContent = ''; }, 2600); }
+    if (navigator.share){
+      navigator.share({ title: presetDef(activePreset).name + ' 룰렛', url: url }).catch(function(){});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(ok, function(){ note.textContent = '복사가 막혔습니다'; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch(e){ note.textContent = '복사가 막혔습니다'; }
+      ta.remove();
+    }
+  });
+  (function importShared(){
+    var m = location.search.match(/[?&]p=([A-Za-z0-9\-_]+)/);
+    if (!m) return;
+    try {
+      var data = JSON.parse(b64uDecode(m[1]));
+      if (!data || !Array.isArray(data.i) || data.i.length < 2) return;
+      var items = data.i.filter(function(x){ return typeof x === "string" && x.trim(); }).slice(0, 16);
+      if (items.length < 2) return;
+      PRESET_DEFS.push({ id:"shared", emoji:"🔗", name:(data.n || "공유받은 룰렛"), short:(data.s || "공유"), items:items });
+      presets.shared = items.slice();
+      renderPresetChips();
+      setPreset("shared");
+      if (window.MS && window.MS.toast) window.MS.toast("공유받은 프리셋을 열었습니다");
+    } catch(e){ /* 잘못된 링크는 무시 */ }
+  })();
+
+  /* ---------------- 외부(주변 식당·공유) 연결 ---------------- */
+  window.RR = {
+    showTab: function(name){ showTab(name); },
+    setItems: function(id, name, emoji, short, items){
+      PRESET_DEFS.push({ id:id, emoji:emoji, name:name, short:short, items:items.slice() });
+      presets[id] = items.slice();
+      savePresets();
+      renderPresetChips();
+      setPreset(id);
+    },
+    currentPreset: function(){ return activePreset; },
+    items: function(){ return currentItems(); }
+  };
 
   /* ---------------- resize / theme ---------------- */
   var resizeTimer = null;
@@ -1969,6 +2137,8 @@
     </div>
   </div>
 </footer>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=d0538b78613af39a75d9ea4a3cd07540&libraries=services&autoload=false"></script>
+<script src="nearby.js?v=20261215a" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

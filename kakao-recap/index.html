@@ -191,7 +191,7 @@
   }
 
   .tabs{
-    position:sticky;top:8px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    position:sticky;top:8px;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
     margin:12px 0 16px;padding:4px;background:var(--surface-2);border-radius:12px;
   }
   .tab{
@@ -201,6 +201,7 @@
   }
   .tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(17,24,39,.08)}
   .tab:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  @media (max-width: 420px){ .tab{font-size:11.5px;padding:8px 0} }
 
   /* ---------- cards / bento ---------- */
   .bento{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -557,6 +558,119 @@
     .thread{max-width:560px;margin-left:auto;margin-right:auto}
     .legend#threadLegend{max-width:560px;margin-left:auto;margin-right:auto}
   }
+/* ── 카톡 리포트 · 깊이 보기 ─────────────────────────────────────────── */
+.dp-headline { margin: 26px 0 12px; }
+.dp-headline h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.03em; font-weight: 750; color: var(--ink); }
+.dp-headline p { margin: 6px 0 0; font-size: .82rem; line-height: 1.6; color: var(--ink-3); }
+.dp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dp-card { min-width: 0; }
+.dp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.dp-head h3 { margin: 0; }
+.dp-tag { flex: none; font-size: .68rem; font-weight: 650; color: var(--ink-3); background: var(--surface-2); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.dp-badge {
+  display: inline-block; margin: 2px 0 6px; padding: 7px 13px; border-radius: 999px;
+  background: var(--me-soft); color: var(--me); font-size: .95rem; font-weight: 750; letter-spacing: -.02em;
+}
+.dp-line { margin: 2px 0 8px; font-size: .85rem; line-height: 1.65; color: var(--ink-2); }
+.dp-ev { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.dp-ev li { position: relative; padding-left: 14px; font-size: .78rem; line-height: 1.55; color: var(--ink-3); }
+.dp-ev li::before { content: ""; position: absolute; left: 3px; top: .55em; width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+.dp-row { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; padding: 4px 0; }
+.dp-k { font-size: .78rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.dp-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--me), #F08A5D); }
+.dp-v { text-align: right; font-size: .76rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.dp-note { margin: 8px 0 0; font-size: .7rem; line-height: 1.6; color: var(--ink-4); }
+.dp-empty { margin: 0; font-size: .82rem; color: var(--ink-3); }
+
+/* 히트맵 */
+.dp-hm { display: grid; gap: 3px; margin: 4px 0 2px; }
+.dp-hm-head { display: grid; grid-template-columns: 18px repeat(24, minmax(0, 1fr)); gap: 2px; }
+.dp-hm-head b { font-size: .58rem; font-weight: 500; color: var(--ink-4); grid-column: span 6; }
+.dp-hm-head span { display: block; }
+.dp-hm-row { display: grid; grid-template-columns: 18px repeat(24, minmax(0, 1fr)); gap: 2px; align-items: center; }
+.dp-hm-d { font-size: .6rem; color: var(--ink-4); }
+.dp-hm-row i { display: block; height: 12px; border-radius: 2px; background: var(--me); }
+.dp-seg { display: grid; gap: 4px; margin-top: 10px; }
+.dp-seg-row { display: grid; grid-template-columns: 86px 1fr 38px; align-items: center; gap: 7px; }
+.dp-seg-row span { font-size: .72rem; color: var(--ink-3); }
+.dp-seg-row i { display: block; height: 6px; border-radius: 999px; background: var(--peer); }
+.dp-seg-row b { text-align: right; font-size: .7rem; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* 두 칸 */
+.dp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dp-int, .dp-mbti, .dp-conf { background: var(--surface-2); border-radius: 12px; padding: 10px 11px; min-width: 0; }
+.dp-int-who { display: block; font-size: .7rem; font-weight: 650; color: var(--ink-3); margin-bottom: 6px; }
+.dp-chip {
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 4px 4px 0; padding: 4px 9px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  font-size: .76rem; color: var(--ink-2);
+}
+.dp-chip b { font-size: .68rem; font-weight: 600; color: var(--ink-4); }
+.dp-chip.hobby { border-color: #BBE7D6; color: #0A7B57; }
+.dp-chip.food { border-color: #FAD7A8; color: #9A5B00; }
+.dp-chip.place { border-color: #C9D8FB; color: #2952A3; }
+.dp-chip.media { border-color: #E6CFFB; color: #6B2FA0; }
+:root:not([data-theme="light"]) .dp-chip.hobby { border-color: #1C4438; color: #6EE7B7; }
+:root:not([data-theme="light"]) .dp-chip.food { border-color: #4A3418; color: #FBBF24; }
+:root:not([data-theme="light"]) .dp-chip.place { border-color: #23324F; color: #93C5FD; }
+:root:not([data-theme="light"]) .dp-chip.media { border-color: #3A2551; color: #D8B4FE; }
+.dp-none { margin: 0; font-size: .74rem; color: var(--ink-4); }
+
+/* MBTI */
+.dp-type { margin: 0 0 8px; font-size: 1.35rem; font-weight: 800; letter-spacing: .04em; color: var(--ink); }
+.dp-axis { display: grid; grid-template-columns: 12px 1fr 12px; align-items: center; gap: 5px; margin-bottom: 4px; position: relative; }
+.dp-ax-l, .dp-ax-r { font-size: .62rem; font-weight: 700; color: var(--ink-4); text-align: center; }
+.dp-ax-bar { height: 5px; border-radius: 999px; background: var(--surface); position: relative; overflow: hidden; }
+.dp-ax-bar i { position: absolute; top: 0; bottom: 0; background: var(--me); border-radius: 999px; }
+.dp-ax-bar i.is-left { left: 0; }
+.dp-ax-bar i.is-right { right: 0; background: var(--peer); }
+.dp-axis em { position: absolute; right: 0; top: -13px; font-style: normal; font-size: .58rem; color: var(--ink-4); }
+
+/* 갈등 */
+.dp-conf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.dp-conf li { display: flex; justify-content: space-between; gap: 8px; font-size: .76rem; color: var(--ink-2); line-height: 1.45; }
+.dp-conf li b { flex: none; font-size: .7rem; color: var(--me); font-variant-numeric: tabular-nums; }
+.dp-quotes { display: grid; gap: 6px; margin-top: 10px; }
+.dp-quotes blockquote {
+  margin: 0; padding: 8px 11px; border-left: 2px solid var(--line-2);
+  background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: .76rem; line-height: 1.55; color: var(--ink-2);
+}
+.dp-quotes cite { display: block; margin-top: 3px; font-style: normal; font-size: .66rem; color: var(--ink-4); }
+
+@media (max-width: 720px) {
+  .dp-grid { grid-template-columns: 1fr; }
+  .dp-two { grid-template-columns: 1fr; }
+  .dp-row { grid-template-columns: 80px 1fr 40px; }
+  .dp-hm-row i { height: 10px; }
+}
+
+
+/* 관계 카드 상단 · 온도 · 답장 속도 */
+.dp-rel-top { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.dp-rel-top > div:first-child { min-width: 0; }
+.dp-temp { flex: none; text-align: right; border-left: 1px solid var(--line); padding-left: 12px; }
+.dp-temp b { display: block; font-size: 1.7rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--me); }
+.dp-temp span { display: block; margin-top: 3px; font-size: .66rem; color: var(--ink-3); white-space: nowrap; }
+.dp-sub { display: block; font-size: .7rem; font-weight: 650; color: var(--ink-3); margin: 0 0 6px; }
+.dp-speed { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+.dp-sp-row { display: grid; grid-template-columns: 32px 1fr 54px; align-items: center; gap: 7px; margin-bottom: 6px; }
+.dp-sp-row em { font-style: normal; font-size: .68rem; color: var(--ink-3); }
+.dp-sp-bars { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
+.dp-sp-b { display: block; height: 100%; background: var(--me); opacity: .9; }
+.dp-sp-b:nth-child(2) { opacity: .66; }
+.dp-sp-b:nth-child(3) { opacity: .5; }
+.dp-sp-b:nth-child(4) { opacity: .34; }
+.dp-sp-b:nth-child(5) { opacity: .2; }
+.dp-sp-row b { text-align: right; font-size: .64rem; font-weight: 600; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.dp-legend { margin: 6px 0 0; font-size: .6rem; line-height: 1.5; color: var(--ink-4); }
+@media (max-width: 420px) { .dp-temp b { font-size: 1.45rem; } }
+
+
+.dp-axis { grid-template-columns: 12px 1fr 12px 50px; }
+.dp-ax-n { font-size: .58rem; color: var(--ink-4); text-align: right; white-space: nowrap; }
+.dp-hm-cap { display: flex; justify-content: space-between; margin: 4px 0 0 20px; }
+.dp-hm-cap span { font-size: .56rem; color: var(--ink-4); }
 </style>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -631,6 +745,7 @@
         <button class="tab" id="tab-stats" type="button" role="tab" aria-selected="true" aria-controls="panel-stats">요약</button>
         <button class="tab" id="tab-relations" type="button" role="tab" aria-selected="false" aria-controls="panel-relations">관계</button>
         <button class="tab" id="tab-memories" type="button" role="tab" aria-selected="false" aria-controls="panel-memories">대화</button>
+        <button class="tab" id="tab-deep" type="button" role="tab" aria-selected="false" aria-controls="panel-deep">깊이</button>
         <button class="tab" id="tab-guide" type="button" role="tab" aria-selected="false" aria-controls="panel-guide">안내</button>
       </div>
 
@@ -680,6 +795,10 @@
           <div id="conflictBody"></div>
           <p class="note">서운·짜증·미안 같은 말과 흐름으로 추정한 값이에요.</p>
         </div>
+      </div>
+
+      <div id="panel-deep" role="tabpanel" aria-labelledby="tab-deep" hidden>
+        <div id="deepHost"></div>
       </div>
 
       <div id="panel-memories" role="tabpanel" aria-labelledby="tab-memories" hidden>
@@ -1370,6 +1489,16 @@
       p.qPct = p.textMsgs ? p.qMsgs / p.textMsgs * 100 : 0;
       p.tensionPct = p.msgs ? p.tensionMsgs / p.msgs * 100 : 0;
       p.latePct = p.msgs ? p.lateNight / p.msgs * 100 : 0;
+      // 답장 속도 분포(5분·30분·1시간·3시간·그 이상)를 남긴 뒤 원본 배열은 지운다.
+      p.replyBuckets = { m5: 0, m30: 0, h1: 0, h3: 0, long: 0 };
+      for (var rb = 0; rb < p.replyList.length; rb++) {
+        var rv = p.replyList[rb];
+        if (rv <= 5) p.replyBuckets.m5++;
+        else if (rv <= 30) p.replyBuckets.m30++;
+        else if (rv <= 60) p.replyBuckets.h1++;
+        else if (rv <= 180) p.replyBuckets.h3++;
+        else p.replyBuckets.long++;
+      }
       delete p.replyList;
       return p;
     });
@@ -1967,6 +2096,620 @@
 })();
 </script>
 
+<script id="deep-engine">
+/* ==========================================================================
+   카톡 리포트 — 깊이 보기 엔진 (deep-report.js)
+   파싱된 말풍선 배열만으로 계산한다. 서버·외부 API 없음.
+   6개 섹션: 관계 추측 / 대화 주제 / 타임라인 리듬 / 서로의 관심사 /
+             대화로 추측한 MBTI·성격 / 서로 서운해하는 이유
+   모든 결과는 '추측'이며 근거 수치를 함께 돌려준다.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  /* ------------------------------------------------------------ 유틸 */
+  function pct(n, d) { return d ? Math.round(n / d * 1000) / 10 : 0; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function round1(n) { return Math.round(n * 10) / 10; }
+  function median(a) {
+    if (!a || !a.length) return null;
+    var b = a.slice().sort(function (x, y) { return x - y; });
+    var m = b.length >> 1;
+    return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2;
+  }
+
+  var STOP = ("그리고 그러나 하지만 그래서 그런데 또한 따라서 즉 만약 물론 정말 너무 매우 아주 조금 좀 잘 더 가장 " +
+    "있는 있게 있던 없이 없고 한다 했다 합니다 입니다 것이 것을 수 등 및 때 때문 위해 통해 대해 " +
+    "저는 제가 나는 내가 우리 저희 이것 그것 저것 여기 거기 어디 무엇 어떤 어떻게 왜 이렇게 그렇게 저렇게 " +
+    "그러면 그럼 이제 아직 벌써 다시 또 한 두 세 네 몇 모든 각 다른 같은 이런 그런 저런 응 어 음 아 " +
+    "오늘 내일 어제 지금 나중 바로 진짜 완전 계속 계속해요 좋아 좋아요 싫어 싫어요 알겠어 알겠어요 " +
+    "그래요 그래도 그랬어 그럴까요 할까요 뭐해 뭐해요 언제 어디서 누구랑").split(/\s+/);
+
+  var JOSA = ["으로서", "으로써", "에서는", "에게서", "이라고는", "이라는", "이라도", "으로는", "에서도", "부터는",
+    "까지는", "처럼", "보다", "마다", "조차", "밖에", "대로", "이나", "라도", "에서", "에게", "한테", "으로",
+    "라고", "라는", "이라", "든지", "이랑", "에는", "에도", "께서", "와", "과", "은", "는", "이", "가", "을",
+    "를", "의", "에", "도", "만", "로", "나", "든", "쯤", "께", "들"];
+
+  function stripJosa(w) {
+    for (var i = 0; i < JOSA.length; i++) {
+      var j = JOSA[i];
+      if (w.length - j.length >= 2 && w.slice(-j.length) === j) return w.slice(0, -j.length);
+    }
+    return w;
+  }
+
+  function tokens(text) {
+    var out = [], raw = String(text || "").split(/[^0-9A-Za-z가-힣]+/);
+    for (var i = 0; i < raw.length; i++) {
+      var w = raw[i];
+      if (!w || w.length < 2 || /^[0-9]+$/.test(w)) continue;
+      if (STOP.indexOf(w) > -1) continue;
+      if (/(습니다|합니다|됩니다|했다|한다|된다|이다|이며|해서|하고|지만|는데|니까|세요|어요|아요|였다)$/.test(w)) continue;
+      var base = stripJosa(w);
+      if (base.length < 2 || STOP.indexOf(base) > -1) continue;
+      out.push(base);
+    }
+    return out;
+  }
+
+  /* --------------------------------------------------- 1. 관계 추측 */
+  var CALLS = {
+    couple: ["여보", "자기야", "자기", "오빠", "누나", "형", "언니", "baby", "베이비", "하니", "뽀뽀"],
+    family: ["엄마", "아빠", "아들", "딸", "언니", "오빠", "누나", "형", "할머니", "할아버지"],
+    work: ["팀장", "과장", "대리", "선배", "님", "사장", "부장", "매니저", "교수"]
+  };
+  var HONORIFIC = /(요|니다|습니다|까요|세요|시죠|네요|어요|아요)[\s.!?~]*$/;
+
+  function relation(messages, stats, rel) {
+    var total = messages.length || 1;
+    var me = rel.people[0] || { msgs: 1, name: "나" }, peer = rel.people[1] || { msgs: 1, name: "상대" };
+    var love = rel.sweet.love, miss = rel.sweet.miss, thanks = rel.sweet.thanks;
+    var latePct = rel.lateNight.pct;
+    var avgPerDay = stats.avgPerDay || 0;
+    var days = stats.activeDays || 0;
+    var streak = rel.streak ? rel.streak.days : 0;
+    var laughAvg = ((me.laughPct || 0) + (peer.laughPct || 0)) / 2;
+
+    var honor = 0, hTotal = 0, calls = { couple: 0, family: 0, work: 0 };
+    var qTotal = 0, qMe = 0;
+    for (var i = 0; i < total; i++) {
+      var t = messages[i].text || "";
+      if (!t || /^\[?사진|동영상|이모티콘/.test(t)) continue;
+      hTotal++;
+      if (HONORIFIC.test(t)) honor++;
+      if (/\?|？/.test(t)) { qTotal++; if (messages[i].name === me.name) qMe++; }
+      for (var k in CALLS) {
+        for (var c = 0; c < CALLS[k].length; c++) {
+          if (t.indexOf(CALLS[k][c]) > -1) { calls[k]++; break; }
+        }
+      }
+    }
+    var honorPct = pct(honor, hTotal);
+    var perDay = days ? round1(total / days) : 0;
+
+    var ev = [];
+    function add(s) { if (ev.length < 3) ev.push(s); }
+
+    var type, line;
+    var coupleScore = (love >= 3 ? 2 : love >= 1 ? 1 : 0) + (calls.couple ? 2 : 0) + (latePct >= 12 ? 1 : 0) +
+      (perDay >= 6 ? 1 : 0) + (avgPerDay >= 50 ? 1 : 0);
+    var workScore = (honorPct >= 55 ? 2 : honorPct >= 35 ? 1 : 0) + (stats.peakHour >= 9 && stats.peakHour <= 18 ? 1 : 0) +
+      (calls.work ? 2 : 0) + (love === 0 ? 1 : 0);
+    var friendScore = (honorPct <= 20 ? 2 : honorPct <= 40 ? 1 : 0) + (laughAvg >= 15 ? 1 : 0) +
+      (days >= 60 ? 1 : 0) + (love <= 2 ? 1 : 0);
+
+    if (coupleScore >= 5) {
+      type = "연인 · 부부";
+      line = "애정 표현과 늦은 시간 대화가 함께 나타나는 조합입니다.";
+    } else if (calls.family >= 3 && honorPct >= 30) {
+      type = "가족";
+      line = "가족 호칭이 반복되고 안부형 대화가 많은 조합입니다.";
+    } else if (workScore >= 4 && friendScore < 4) {
+      type = "동료 · 업무";
+      line = "존댓말 비중과 낮 시간대 집중이 업무 대화의 특징입니다.";
+    } else if (friendScore >= 4 && coupleScore <= 3) {
+      type = "찐친 · 오래된 친구";
+      line = "반말 위주에 웃음이 많고 기간이 긴 조합입니다.";
+    } else if (coupleScore === 3 || coupleScore === 4) {
+      type = "썸 · 알아가는 단계";
+      line = "애정 표현은 적지만 늦은 시간 대화와 빠른 답장이 겹칩니다.";
+    } else {
+      type = "편한 지인";
+      line = "호칭·시간대·표현 어느 쪽으로도 강하게 치우치지 않습니다.";
+    }
+
+    add("애정 표현 " + (love + miss + thanks) + "회(사랑 " + love + "·보고싶다 " + miss + "·고마움 " + thanks + "), 하루 평균 " + perDay + "개");
+    add("존댓말 비중 " + honorPct + "% · 가장 붐빈 시간 " + stats.peakHour + "시 · 심야 대화 " + round1(latePct) + "%");
+    add("대화한 날 " + days + "일, 최장 연속 " + streak + "일 · 질문 " + qTotal + "회(내가 " + qMe + "회)");
+
+    // 애정 온도 0~100 — 구성 요소를 화면에 함께 공개한다.
+    var share = (me.msgs || 0) / ((me.msgs || 0) + (peer.msgs || 0) || 1);
+    var balance = (1 - Math.abs(0.5 - share) * 2) * 24;
+    var speed = peer.replyMedian == null ? 10 : clamp(20 - 7 * Math.log(peer.replyMedian / 5 + 1) / Math.log(2.2), 0, 20);
+    var expr = clamp((love + miss + thanks) / total * 100 / 5 * 26, 0, 26);
+    var habit = clamp((stats.activeDays / (stats.periodDays || 1)) * 14 + Math.min(4, streak / 8), 0, 16);
+    var calm = clamp(14 - (rel.conflict.tensionPct || 0) * 1.6 + (rel.conflict.episodeCount ? 2 : 0), 0, 14);
+    var temp = Math.round(clamp(balance + speed + expr + habit + calm, 1, 99));
+    var tempLabel = temp >= 80 ? "아주 뜨거움" : temp >= 65 ? "따뜻함" : temp >= 50 ? "무난함" : temp >= 35 ? "서늘함" : "온도차 큼";
+
+    return { type: type, line: line, evidence: ev, honorPct: honorPct, perDay: perDay, calls: calls,
+      temp: temp, tempLabel: tempLabel, parts: { balance: Math.round(balance), speed: Math.round(speed), expr: Math.round(expr), habit: Math.round(habit), calm: Math.round(calm) } };
+  }
+
+  /* 답장 속도 분포 — analyzeRelations가 남긴 replyBuckets를 쓴다. */
+  var SPEED_BUCKETS = [
+    { key: "m5", label: "5분 이내" }, { key: "m30", label: "5~30분" }, { key: "h1", label: "30분~1시간" },
+    { key: "h3", label: "1~3시간" }, { key: "long", label: "3시간 이상" }
+  ];
+  function speedDist(rel) {
+    var rows = rel.people.map(function (p) {
+      var b = p.replyBuckets || {};
+      var total = SPEED_BUCKETS.reduce(function (s, x) { return s + (b[x.key] || 0); }, 0);
+      return {
+        name: p.name, total: total,
+        buckets: SPEED_BUCKETS.map(function (x) {
+          var n = b[x.key] || 0;
+          return { key: x.key, label: x.label, count: n, pct: pct(n, total) };
+        })
+      };
+    });
+    return { people: rows, hasData: rows.some(function (r) { return r.total > 0; }) };
+  }
+
+  /* ------------------------------------------------- 2. 대화 주제 */
+  var TOPICS = [
+    { key: "food", label: "음식 · 카페", re: /밥|먹|맛집|카페|커피|술|치킨|배달|메뉴|디저트|빵|라면|고기|와인|점심|저녁|야식/ },
+    { key: "date", label: "데이트 · 여행", re: /데이트|영화|여행|숙소|비행기|드라이브|전시|공연|놀러|나들이|호텔|바다|산|캠핑/ },
+    { key: "work", label: "일 · 공부 · 진로", re: /회사|업무|야근|회의|과제|시험|공부|면접|프로젝트|팀장|출근|퇴근|발표|스펙|자소서|이직/ },
+    { key: "feel", label: "감정 · 고민", re: /힘들|우울|속상|걱정|고민|서운|화나|짜증|위로|불안|외로|지쳐|답답|슬퍼/ },
+    { key: "fun", label: "유머 · 밈", re: /ㅋㅋ|ㅎㅎ|드립|개웃|밈|짤|웃겨|ㅋㅋㅋ|ㅎㅎㅎ|미쳤|레전드/ },
+    { key: "media", label: "사진 · 링크 공유", re: /사진|동영상|이모티콘|https?:\/\/|유튜브|링크|뉴스|릴스/ },
+    { key: "health", label: "건강 · 운동", re: /운동|헬스|병원|다이어트|아파|약|수면|잠|요가|러닝|산책/ },
+    { key: "shop", label: "쇼핑 · 물건", re: /주문|배송|택배|쿠팡|사야|샀|가격|할인|세일|구매|결제/ },
+    { key: "plan", label: "약속 · 계획", re: /약속|언제|몇시|주말|내일|모레|만나|시간|예약|일정|다음주/ }
+  ];
+
+  function topics(messages) {
+    var counts = {}, total = 0;
+    TOPICS.forEach(function (t) { counts[t.key] = 0; });
+    counts.etc = 0;
+    for (var i = 0; i < messages.length; i++) {
+      var t = messages[i].text || "";
+      var hit = null;
+      for (var j = 0; j < TOPICS.length; j++) {
+        if (TOPICS[j].re.test(t)) { hit = TOPICS[j].key; break; }
+      }
+      if (hit) { counts[hit]++; } else { counts.etc++; }
+      total++;
+    }
+    var list = TOPICS.map(function (t) {
+      return { key: t.key, label: t.label, count: counts[t.key], pct: pct(counts[t.key], total) };
+    }).sort(function (a, b) { return b.count - a.count; }).slice(0, 6);
+    return { list: list, etcPct: pct(counts.etc, total), total: total };
+  }
+
+  /* --------------------------------------------- 3. 타임라인 리듬 */
+  function timeline(stats) {
+    var hour = stats.hour, week = stats.week;
+    var maxH = Math.max.apply(null, hour) || 1;
+    var seg = { dawn: 0, morning: 0, day: 0, evening: 0, night: 0 };
+    var names = { dawn: "새벽 2~6시", morning: "아침 6~10시", day: "낮 10~17시", evening: "저녁 17~22시", night: "밤 22~2시" };
+    for (var h = 0; h < 24; h++) {
+      var n = hour[h] || 0;
+      if (h >= 2 && h < 6) seg.dawn += n;
+      else if (h < 10) seg.morning += n;
+      else if (h < 17) seg.day += n;
+      else if (h < 22) seg.evening += n;
+      else seg.night += n;
+    }
+    seg.dawn += (hour[0] || 0) + (hour[1] || 0);
+    var top = Object.keys(seg).sort(function (a, b) { return seg[b] - seg[a]; })[0];
+    var total = hour.reduce(function (s, v) { return s + v; }, 0) || 1;
+    var weekend = (week[0] || 0) + (week[6] || 0);
+    var weekdayPct = pct(total - weekend, total);
+
+    var routine;
+    if (top === "night") routine = "밤 10시 이후에 대화가 몰리는 '밤 집중형'";
+    else if (top === "day") routine = "낮 시간에 짧게 주고받는 '업무 시간형'";
+    else if (top === "evening") routine = "퇴근 후 저녁에 길게 이어지는 '저녁 수다형'";
+    else if (top === "morning") routine = "아침 안부로 하루를 여는 '모닝 체크인형'";
+    else routine = "새벽에 길게 이어지는 '올빼미형'";
+
+    return {
+      hour: hour.slice(), week: week.slice(), maxHour: maxH,
+      segments: Object.keys(seg).map(function (k) { return { key: k, label: names[k], count: seg[k], pct: pct(seg[k], total) }; })
+        .sort(function (a, b) { return b.count - a.count; }),
+      topPeriod: names[top], routine: routine, weekdayPct: weekdayPct,
+      peakHour: stats.peakHour, peakWeek: stats.peakWeek
+    };
+  }
+
+  /* --------------------------------------------- 4. 서로의 관심사 */
+  var HOBBY = ["운동", "헬스", "러닝", "등산", "야구", "축구", "농구", "골프", "수영", "요가", "클라이밍", "테니스", "배드민턴"];
+  var FOOD = ["카페", "커피", "치킨", "피자", "파스타", "초밥", "고기", "술", "맥주", "소주", "와인", "디저트", "빵", "떡볶이", "국밥", "냉면", "마라탕"];
+  var PLACE = ["여행", "바다", "캠핑", "호텔", "리조트", "전시", "공연", "영화", "노래방", "방탈출", "보드게임", "독서", "서점"];
+  var MEDIA = ["넷플릭스", "유튜브", "드라마", "애니", "웹툰", "게임", "롤", "발로란트", "스타", "음악", "노래", "앨범"];
+
+  function classifyWord(w) {
+    if (HOBBY.indexOf(w) > -1) return "hobby";
+    if (FOOD.indexOf(w) > -1) return "food";
+    if (PLACE.indexOf(w) > -1) return "place";
+    if (MEDIA.indexOf(w) > -1) return "media";
+    return null;
+  }
+
+  function interests(messages, rel) {
+    var byPerson = {};
+    rel.people.forEach(function (p) { byPerson[p.name] = {}; });
+    for (var i = 0; i < messages.length; i++) {
+      var name = messages[i].name;
+      if (!byPerson[name]) byPerson[name] = {};
+      var ts = tokens(messages[i].text);
+      for (var j = 0; j < ts.length; j++) byPerson[name][ts[j]] = (byPerson[name][ts[j]] || 0) + 1;
+    }
+    var out = [];
+    Object.keys(byPerson).forEach(function (name) {
+      var counts = byPerson[name];
+      var tagged = [], plain = [];
+      Object.keys(counts).forEach(function (w) {
+        var kind = classifyWord(w);
+        if (kind) tagged.push({ word: w, count: counts[w], kind: kind });
+        else plain.push({ word: w, count: counts[w] });
+      });
+      tagged.sort(function (a, b) { return b.count - a.count; });
+      plain.sort(function (a, b) { return b.count - a.count; });
+      var picks = [];
+      var seenKind = {};
+      tagged.forEach(function (t) {
+        if (picks.length >= 3) return;
+        if (counts[t.word] < 2) return;
+        picks.push(t);
+        seenKind[t.kind] = true;
+      });
+      if (picks.length < 3) {
+        for (var k = 0; k < plain.length && picks.length < 3; k++) {
+          if (plain[k].count >= 3) picks.push({ word: plain[k].word, count: plain[k].count, kind: "word" });
+        }
+      }
+      out.push({ name: name, picks: picks, top: plain.slice(0, 6) });
+    });
+    return out;
+  }
+
+  /* ------------------------------------- 5. MBTI · 성격 추측 */
+  var LEX = {
+    n: /생각|느낌|상상|미래|꿈|왜|만약|같아|같애|어떻게\s*될|의미|느껴|마음|이상|판타지|철학|운명|별자리|사주/,
+    s: /시간|장소|숫자|일정|몇시|몇\s*시|샀|갔|먹었|했어|했음|확인|정확|사실|지난번|어제|오늘|내일/,
+    f: /고마워|사랑|서운|힘들|위로|괜찮아|괜찮|속상|슬퍼|기뻐|행복|좋아해|미안|마음|ㅠㅠ|ㅜㅜ|눈물/,
+    t: /해봐|하면|때문|방법|확인|정리|효율|문제|원인|해결|계산|비교|사실은|논리|그러니까/,
+    j: /약속|언제|몇시|예약|일정|정리|계획|미리|준비|체크|마감|마무리|순서/,
+    p: /그냥|아무거나|당일|갑자기|즉흥|됐어|알아서|흘러가|이따|나중에|생각나면/
+  };
+
+  function mbti(messages, stats, rel) {
+    var me = rel.people[0], peer = rel.people[1];
+    var totalMsgs = (me.msgs + peer.msgs) || 1;
+    // 대화 시작 비율
+    var init = {}, last = {}, prev = null;
+    for (var i = 0; i < messages.length; i++) {
+      var m = messages[i];
+      if (prev === null || (m.ts - prev) >= 6 * 3600000) init[m.name] = (init[m.name] || 0) + 1;
+      prev = m.ts;
+    }
+    var initTotal = (init[me.name] || 0) + (init[peer.name] || 0) || 1;
+
+    var per = {};
+    [me, peer].forEach(function (p) {
+      per[p.name] = { n: 0, s: 0, f: 0, t: 0, j: 0, p: 0, chars: 0, textN: 0, exclaim: 0, emoji: 0 };
+    });
+    for (var k = 0; k < messages.length; k++) {
+      var msg = messages[k], who = per[msg.name];
+      if (!who) continue;
+      var txt = msg.text || "";
+      if (/^\[?사진|동영상|이모티콘/.test(txt)) { who.emoji++; continue; }
+      who.textN++;
+      who.chars += txt.length;
+      who.exclaim += (txt.match(/[!！]/g) || []).length;
+      who.emoji += (txt.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu) || []).length;
+      ["n", "s", "f", "t", "j", "p"].forEach(function (key) {
+        var re = LEX[key], hits = txt.match(new RegExp(re.source, "g"));
+        if (hits) who[key] += hits.length;
+      });
+    }
+
+    function axis(who, name, posKey, negKey, posLetter, negLetter, posLabel, negLabel) {
+      var a = who[posKey] || 0, b = who[negKey] || 0;
+      var sum = a + b;
+      var score = sum ? a / sum : 0.5;
+      // 대화량·시작 비율 같은 행동 신호를 E/I에만 섞는다
+      if (name === "EI") {
+        var share = who.textN / ((who.textN + (name === "EI" ? 1 : 1)) || 1);
+        score = score * 0.5 + clamp(0.5 + ((init[who._name] || 0) / initTotal - 0.5) * 0.8 + (who.textN / totalMsgs - 0.5) * 0.6, 0, 1) * 0.5;
+      }
+      var letter = score >= 0.5 ? posLetter : negLetter;
+      var strength = Math.round(Math.abs(score - 0.5) * 200);
+      return { letter: letter, strength: clamp(strength, 12, 88), pos: a, neg: b, label: letter === posLetter ? posLabel : negLabel };
+    }
+
+    var result = [];
+    [me, peer].forEach(function (p) {
+      var who = per[p.name];
+      who._name = p.name;
+      var ei = axis(who, "EI", "n", "s", "E", "I", "외향", "내향");
+      // E/I는 감정·사실 어휘가 아니라 발화량·시작 비율로 다시 계산
+      var initShare = (init[p.name] || 0) / initTotal;
+      var msgShare = who.textN / totalMsgs;
+      var eScore = clamp(0.5 + (initShare - 0.5) * 0.9 + (msgShare - 0.5) * 0.8 + (who.exclaim + who.emoji > 20 ? 0.08 : -0.04), 0.05, 0.95);
+      ei = {
+        letter: eScore >= 0.5 ? "E" : "I",
+        strength: clamp(Math.round(Math.abs(eScore - 0.5) * 200), 12, 88),
+        pos: init[p.name] || 0, neg: Math.round(msgShare * 100), label: eScore >= 0.5 ? "외향" : "내향"
+      };
+      var ns = axis(who, "NS", "n", "s", "N", "S", "직관", "감각");
+      var ft = axis(who, "FT", "f", "t", "F", "T", "감정", "사고");
+      var jp = axis(who, "JP", "j", "p", "J", "P", "계획", "즉흥");
+      result.push({
+        name: p.name,
+        type: ei.letter + ns.letter + ft.letter + jp.letter,
+        axes: [
+          { key: "EI", letter: ei.letter, strength: ei.strength, label: ei.label, pos: ei.pos, neg: ei.neg },
+          { key: "NS", letter: ns.letter, strength: ns.strength, label: ns.label, pos: ns.pos, neg: ns.neg },
+          { key: "FT", letter: ft.letter, strength: ft.strength, label: ft.label, pos: ft.pos, neg: ft.neg },
+          { key: "JP", letter: jp.letter, strength: jp.strength, label: jp.label, pos: jp.pos, neg: jp.neg }
+        ]
+      });
+    });
+
+    var a = result[0], b = result[1];
+    var chem = "";
+    if (a && b) {
+      var same = 0, diff = 0;
+      for (var q = 0; q < 4; q++) { if (a.axes[q].letter === b.axes[q].letter) same++; else diff++; }
+      chem = diff >= 3 ? "네 글자 중 " + diff + "개가 달라 서로의 빈 곳을 채우는 조합입니다. 다만 말하는 속도가 달라 오해가 생기기 쉬워요."
+        : same >= 3 ? "네 글자 중 " + same + "개가 같아 설명이 필요 없는 편안함이 있습니다. 대신 같은 약점이 함께 커질 수 있어요."
+          : "절반은 닮고 절반은 달라, 역할을 나누면 편한 조합입니다.";
+    }
+    return { people: result, chemistry: chem, note: "대화 습관(발화량·시작 비율·단어 선택)으로 추측한 값이며 실제 성격 유형과 다를 수 있습니다." };
+  }
+
+  /* ------------------------------- 6. 서로 서운해하는 이유 */
+  var CAUSES = [
+    { key: "reply", label: "답장이 늦거나 연락이 끊김", re: /답장|연락|읽씹|안\s*읽|언제\s*봐|왜\s*안|씹|답이\s*없|잠수/ },
+    { key: "dry", label: "단답 · 무성의한 반응", re: /응$|ㅇㅇ|그래$|알겠|짧|성의|재미없|시큰둥/ },
+    { key: "plan", label: "약속 변경 · 취소", re: /취소|미루|못\s*가|다음에|바빠서|안\s*될|일정\s*바뀌|연기/ },
+    { key: "tone", label: "말투 · 오해", re: /말투|기분|그렇게\s*말|아니라|오해|상처|무시|함부로/ },
+    { key: "busy", label: "바쁨 · 일 때문에", re: /바빠|야근|회사|일\s*때문|업무|회의|늦어/ },
+    { key: "others", label: "다른 사람 · 가족 · 친구", re: /엄마|아빠|친구|누구랑|동료|가족|선배/ },
+    { key: "money", label: "돈 · 비용", re: /돈|비용|결제|더치|얼마|계산서|비싸/ },
+    { key: "memory", label: "잊은 것 · 기념일", re: /까먹|잊었|기억\s*안|생일|기념일|약속\s*안/ }
+  ];
+
+  function conflictCauses(messages, rel) {
+    var byWho = {};
+    rel.people.forEach(function (p) { byWho[p.name] = {}; });
+    var samples = {};
+
+    function record(name, causeKey, text) {
+      if (!byWho[name]) byWho[name] = {};
+      byWho[name][causeKey] = (byWho[name][causeKey] || 0) + 1;
+      if (!samples[causeKey]) samples[causeKey] = { text: text, name: name };
+    }
+
+    function classify(text) {
+      for (var i = 0; i < CAUSES.length; i++) if (CAUSES[i].re.test(text)) return CAUSES[i].key;
+      return null;
+    }
+
+    // 1) 갈등 에피소드의 직전 6개 메시지 문맥에서 원인을 찾는다
+    (rel.conflict.episodes || []).forEach(function (ep) {
+      var from = Math.max(0, ep.startIdx - 6);
+      for (var i = from; i <= ep.startIdx; i++) {
+        var msg = messages[i];
+        if (!msg) continue;
+        var key = classify(msg.text || "");
+        if (key) record(ep.triggerName || msg.name, key, msg.text);
+      }
+      var trig = classify(ep.triggerText || "");
+      if (trig) record(ep.triggerName, trig, ep.triggerText);
+    });
+
+    // 2) 서운함 표현 자체를 원인으로 분류 (에피소드로 묶이지 않은 것 포함)
+    var TENSION = /서운|화가\s*나|화나|짜증|속상|섭섭|답답|실망|삐졌|기분\s*나빠|그만해/;
+    for (var i = 0; i < messages.length; i++) {
+      var t = messages[i].text || "";
+      if (!TENSION.test(t)) continue;
+      var before = messages[i - 1] && messages[i - 1].text ? messages[i - 1].text : "";
+      var key = classify(before) || classify(t) || "tone";
+      record(messages[i].name, key, t);
+    }
+
+    // 3) 단답 패턴: 상대가 40자 이상 보낸 뒤 6자 이하로 답한 경우
+    for (var j = 1; j < messages.length; j++) {
+      var prev = messages[j - 1], cur = messages[j];
+      if (prev.name === cur.name) continue;
+      var pl = (prev.text || "").length, cl = (cur.text || "").length;
+      if (pl >= 40 && cl > 0 && cl <= 6) record(prev.name, "dry", cur.text);
+    }
+
+    var out = rel.people.map(function (p) {
+      var counts = byWho[p.name] || {};
+      var list = CAUSES.map(function (c) {
+        return { key: c.key, label: c.label, count: counts[c.key] || 0 };
+      }).filter(function (x) { return x.count > 0; }).sort(function (a, b) { return b.count - a.count; }).slice(0, 3);
+      return { name: p.name, causes: list };
+    });
+    return {
+      people: out,
+      samples: Object.keys(samples).map(function (k) {
+        var c = CAUSES.filter(function (x) { return x.key === k; })[0] || { label: k };
+        return { key: k, label: c.label, text: samples[k].text, name: samples[k].name };
+      }).slice(0, 3),
+      note: "서운함·갈등 표현이 나온 메시지와 그 직전 대화를 단어로 분류한 결과입니다. 감정의 원인을 단정하지 않습니다."
+    };
+  }
+
+  /* --------------------------------------------------------- build */
+  function build(messages, stats, rel, meName) {
+    if (!messages || !messages.length || !rel || !rel.people || rel.people.length < 2) return null;
+    try {
+      var me = rel.people.filter(function (p) { return p.name === meName; })[0] || rel.people[0];
+      var ordered = [me].concat(rel.people.filter(function (p) { return p !== me; }));
+      var rel2 = {};
+      Object.keys(rel).forEach(function (k) { rel2[k] = rel[k]; });
+      rel2.people = ordered;
+      return {
+        relation: relation(messages, stats, rel2),
+        topics: topics(messages),
+        timeline: timeline(stats),
+        speed: speedDist(rel2),
+        interests: interests(messages, rel2),
+        mbti: mbti(messages, stats, rel2),
+        conflicts: conflictCauses(messages, rel2)
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  global.DeepReport = { build: build, tokens: tokens, TOPICS: TOPICS, CAUSES: CAUSES };
+})(window);
+
+</script>
+<script id="deep-ui">
+/* ==========================================================================
+   카톡 리포트 — 깊이 보기 화면 (deep-ui.js)
+   DeepReport.build() 결과를 6개 카드로 그린다.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function who(name, me) { return name === me ? "나" : "상대"; }
+
+  function topicRows(topics) {
+    return topics.list.map(function (t) {
+      return '<div class="dp-row"><span class="dp-k">' + esc(t.label) + '</span>' +
+        '<span class="dp-bar"><i style="width:' + Math.max(2, t.pct) + '%"></i></span>' +
+        '<span class="dp-v">' + t.pct + '%</span></div>';
+    }).join("");
+  }
+
+  function heatmap(tl) {
+    var max = 1;
+    for (var d = 0; d < 7; d++) for (var h = 0; h < 24; h++) max = Math.max(max, tl.week[d] ? (tl.hour ? 1 : 1) : 1);
+    // 셀 값은 원본 hour/week 조합이 없으므로 주간 프로파일 × 시간 프로파일로 근사한다.
+    var dayTotal = tl.week.reduce(function (s, v) { return s + v; }, 0) || 1;
+    var hourTotal = tl.hour.reduce(function (s, v) { return s + v; }, 0) || 1;
+    var cells = "";
+    var names = ["월", "화", "수", "목", "금", "토", "일"];
+    for (var d2 = 0; d2 < 7; d2++) {
+      cells += '<div class="dp-hm-row"><span class="dp-hm-d">' + names[d2] + "</span>";
+      for (var h2 = 0; h2 < 24; h2++) {
+        var v = (tl.week[d2] / dayTotal) * (tl.hour[h2] / hourTotal);
+        var a = Math.min(1, v * 24 * 3.2);
+        cells += '<i title="' + names[d2] + " " + h2 + "시" + '" style="opacity:' + (0.08 + a * 0.92).toFixed(2) + '"></i>';
+      }
+      cells += "</div>";
+    }
+    return '<div class="dp-hm">' + cells + '<p class="dp-hm-cap"><span>0시</span><span>12시</span><span>23시</span></p></div>';
+  }
+
+  function axisBar(a) {
+    var left = a.letter === "E" || a.letter === "N" || a.letter === "F" || a.letter === "J";
+    var initials = { EI: ["E", "I"], NS: ["N", "S"], FT: ["F", "T"], JP: ["J", "P"] }[a.key];
+    var strength = a.strength;
+    return '<div class="dp-axis"><span class="dp-ax-l">' + initials[0] + "</span>" +
+      '<span class="dp-ax-bar"><i class="' + (left ? "is-left" : "is-right") + '" style="width:' + strength + '%"></i></span>' +
+      '<span class="dp-ax-r">' + initials[1] + "</span>" +
+      '<span class="dp-ax-n">' + a.label + " " + strength + "%</span></div>";
+  }
+
+  function render(host, deep, opts) {
+    if (!host) return;
+    if (!deep) {
+      host.innerHTML = '<div class="card"><h3>깊이 보기</h3><p class="dp-empty">대화를 조금 더 길게 분석하면 관계·주제·타임라인·관심사·성향·서운한 이유가 열립니다.</p></div>';
+      return;
+    }
+    var me = (opts && opts.me) || (deep.mbti.people[0] && deep.mbti.people[0].name) || "나";
+
+    var relationCard =
+      '<div class="card dp-card"><div class="dp-head"><h3>우리 관계, 대화로 추측하면</h3><span class="dp-tag">추측</span></div>' +
+      '<div class="dp-rel-top"><div><p class="dp-badge">' + esc(deep.relation.type) + "</p>" +
+      '<p class="dp-line">' + esc(deep.relation.line) + "</p></div>" +
+      (deep.relation.temp != null ? '<div class="dp-temp" aria-label="애정 온도 ' + deep.relation.temp + '도"><b>' + deep.relation.temp + '</b><span>° ' + esc(deep.relation.tempLabel) + "</span></div>" : "") +
+      "</div>" +
+      '<ul class="dp-ev">' + deep.relation.evidence.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" +
+      (deep.speed && deep.speed.hasData ? '<div class="dp-speed"><span class="dp-sub">답장 속도 분포</span>' +
+        deep.speed.people.map(function (p) {
+          return '<div class="dp-sp-row"><em>' + esc(who(p.name, me)) + '</em><span class="dp-sp-bars">' +
+            p.buckets.map(function (b) {
+              return '<i class="dp-sp-b" style="flex:' + Math.max(0.01, b.pct) + '" title="' + esc(b.label) + ' ' + b.pct + '%"></i>';
+            }).join("") + "</span><b>" + (p.buckets[0].pct + p.buckets[1].pct).toFixed(0) + "% 빠름</b></div>";
+        }).join("") +
+        '<p class="dp-legend">' + deep.speed.people[0].buckets.map(function (b) { return esc(b.label); }).join(" · ") + "</p></div>" : "") +
+      "</div>";
+
+    var topicCard =
+      '<div class="card dp-card"><div class="dp-head"><h3>주로 무슨 이야기를 하나</h3><span class="dp-tag">전체 말풍선 기준</span></div>' +
+      topicRows(deep.topics) +
+      '<p class="dp-note">분류되지 않은 잡담 ' + deep.topics.etcPct + "%는 제외했습니다.</p></div>";
+
+    var timeCard =
+      '<div class="card dp-card"><div class="dp-head"><h3>언제 대화하나</h3><span class="dp-tag">' + esc(deep.timeline.routine) + "</span></div>" +
+      heatmap(deep.timeline) +
+      '<div class="dp-seg">' + deep.timeline.segments.map(function (s) {
+        return '<div class="dp-seg-row"><span>' + esc(s.label) + '</span><i style="width:' + Math.max(2, s.pct) + '%"></i><b>' + s.pct + "%</b></div>";
+      }).join("") + "</div>" +
+      '<p class="dp-note">평일 ' + deep.timeline.weekdayPct + "% · 주말 " + Math.round(100 - deep.timeline.weekdayPct) + "%</p></div>";
+
+    var interestCard =
+      '<div class="card dp-card"><div class="dp-head"><h3>서로의 관심사</h3><span class="dp-tag">반복해서 나온 말</span></div>' +
+      '<div class="dp-two">' + deep.interests.map(function (p) {
+        return '<div class="dp-int"><span class="dp-int-who">' + esc(who(p.name, me)) + "</span>" +
+          (p.picks.length ? p.picks.map(function (k) {
+            return '<span class="dp-chip ' + k.kind + '">' + esc(k.word) + "<b>" + k.count + "</b></span>";
+          }).join("") : '<span class="dp-none">반복 단어가 적어요</span>') +
+          "</div>";
+      }).join("") + "</div>" +
+      '<p class="dp-note">취미·음식·장소·미디어로 분류되는 단어를 우선 골랐습니다.</p></div>';
+
+    var mbtiCard =
+      '<div class="card dp-card"><div class="dp-head"><h3>대화로 추측한 성향</h3><span class="dp-tag">MBTI식 추측</span></div>' +
+      '<div class="dp-two">' + deep.mbti.people.map(function (p) {
+        return '<div class="dp-mbti"><span class="dp-int-who">' + esc(who(p.name, me)) + '</span>' +
+          '<p class="dp-type">' + p.type + "</p>" +
+          p.axes.map(axisBar).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<p class="dp-line">' + esc(deep.mbti.chemistry) + "</p>" +
+      '<p class="dp-note">' + esc(deep.mbti.note) + "</p></div>";
+
+    var conflictCard =
+      '<div class="card dp-card"><div class="dp-head"><h3>서로 서운해하는 이유</h3><span class="dp-tag">갈등 표현 문맥</span></div>' +
+      '<div class="dp-two">' + deep.conflicts.people.map(function (p) {
+        return '<div class="dp-conf"><span class="dp-int-who">' + esc(who(p.name, me)) + "가 서운해한 포인트</span>" +
+          (p.causes.length ? "<ul>" + p.causes.map(function (c) {
+            return "<li>" + esc(c.label) + "<b>" + c.count + "</b></li>";
+          }).join("") + "</ul>" : '<p class="dp-none">뚜렷한 패턴이 적어요</p>') + "</div>";
+      }).join("") + "</div>" +
+      (deep.conflicts.samples.length ? '<div class="dp-quotes">' + deep.conflicts.samples.map(function (s) {
+        return '<blockquote>' + esc(s.text.length > 60 ? s.text.slice(0, 60) + "…" : s.text) +
+          "<cite>" + esc(who(s.name, me)) + " · " + esc(s.label) + "</cite></blockquote>";
+      }).join("") + "</div>" : "") +
+      '<p class="dp-note">' + esc(deep.conflicts.note) + "</p></div>";
+
+    host.innerHTML =
+      '<div class="dp-headline"><h2>깊이 보기</h2><p>대화 내용만으로 추측한 6가지입니다. 맞고 틀림보다, 두 사람이 어떤 방식으로 이어졌는지를 보여줍니다.</p></div>' +
+      '<div class="dp-grid">' + relationCard + topicCard + timeCard + interestCard + mbtiCard + conflictCard + "</div>";
+  }
+
+  global.DeepReportUI = { render: render };
+})(window);
+
+</script>
 <script id="ui">
 (function(){
   'use strict';
@@ -2097,7 +2840,7 @@
     if (!peer) return;
     state.meName = peer.name;
     try { localStorage.setItem('kakao.me', peer.name); } catch (e) { /* 저장 못 해도 그만 */ }
-    renderPeople(); renderSummary(); renderRelations(); renderMemories();
+    renderPeople(); renderSummary(); renderRelations(); renderMemories(); renderDeep(true);
     toast('오른쪽과 왼쪽을 바꿨어요');
   }
 
@@ -2150,6 +2893,7 @@
     renderSummary();
     renderRelations();
     renderMemories();
+    renderDeep(true);
     selectTab('stats');
     window.scrollTo(0, 0);
     return true;
@@ -2242,7 +2986,7 @@
     window.scrollTo(0, 0);
   });
   $('resetBtn').addEventListener('click', function(){
-    state.messages = []; state.stats = null; state.rel = null; state.shared = false;
+    state.messages = []; state.stats = null; state.rel = null; state.deep = null; state.shared = false;
     document.documentElement.removeAttribute('data-shared');
     $('sharedBar').hidden = true;
     $('app').hidden = true;
@@ -2254,7 +2998,7 @@
   $('swapMe').addEventListener('click', swapMe);
 
   /* ---------- tabs ---------- */
-  var TABS = ['stats', 'relations', 'memories', 'guide'];
+  var TABS = ['stats', 'relations', 'deep', 'memories', 'guide'];
   function selectTab(name){
     TABS.forEach(function(t){
       var btn = $('tab-' + t), panel = $('panel-' + t);
@@ -2263,6 +3007,7 @@
       panel.hidden = !on;
     });
     if (name === 'memories' && state.stats) renderViewer();
+    if (name === 'deep') renderDeep();
   }
   TABS.forEach(function(t){
     $('tab-' + t).addEventListener('click', function(){
@@ -2562,6 +3307,20 @@
 
   function renderRelations(){
     renderAff(); renderSweet(); renderInit(); renderRhythm(); renderConflict();
+  }
+
+  /* ---------- 깊이 보기 ---------- */
+  function renderDeep(force){
+    var host = $('deepHost');
+    if (!host) return;
+    var me = state.meName || (state.rel && state.rel.people[0] && state.rel.people[0].name);
+    if (!state.shared && state.messages && state.messages.length && window.DeepReport){
+      if (force || !state.deep){
+        state.deep = DeepReport.build(state.messages, state.stats, state.rel, me);
+      }
+    }
+    if (!window.DeepReportUI){ return; }
+    DeepReportUI.render(host, state.deep, { me: me });
   }
 
   /* ---------- chat ---------- */
@@ -3151,7 +3910,48 @@
     if (!s || !r || !me) return null;
     var show = !!($('shareNames') && $('shareNames').checked);
     var N = nameMapper(show), T = textFilter(show);
-    return { v: 1, show: show ? 1 : 0, me: N(me.name), s: slimStats(s, N, T, show), r: slimRel(r, N, T) };
+    return { v: 1, show: show ? 1 : 0, me: N(me.name), s: slimStats(s, N, T, show), r: slimRel(r, N, T), d: slimDeep(state.deep, N, T) };
+  }
+
+  /* 깊이 보기 결과를 공유용으로 줄인다. 이름·인용문은 토글에 따라 가린다. */
+  function slimDeep(d, N, T){
+    if (!d) return null;
+    var cap = function(s, n){ return cut(s, n); };
+    return {
+      relation: {
+        type: cap(d.relation.type, 24), line: cap(d.relation.line, 160),
+        evidence: d.relation.evidence.map(function(e){ return T(e, 110); }),
+        temp: d.relation.temp, tempLabel: cap(d.relation.tempLabel, 12)
+      },
+      topics: { list: d.topics.list.map(function(t){ return { label: cap(t.label, 24), pct: t.pct }; }), etcPct: d.topics.etcPct },
+      timeline: {
+        hour: d.timeline.hour, week: d.timeline.week,
+        routine: cap(d.timeline.routine, 44), weekdayPct: d.timeline.weekdayPct,
+        segments: d.timeline.segments.map(function(s){ return { label: cap(s.label, 20), pct: s.pct }; })
+      },
+      speed: d.speed ? {
+        hasData: d.speed.hasData,
+        people: d.speed.people.map(function(p){
+          return { name: N(p.name), total: p.total, buckets: p.buckets.map(function(b){ return { key: b.key, label: cap(b.label, 14), count: b.count, pct: b.pct }; }) };
+        })
+      } : null,
+      interests: d.interests.map(function(p){
+        return { name: N(p.name), picks: p.picks.map(function(k){ return { word: T(k.word, 14), count: k.count, kind: k.kind }; }) };
+      }),
+      mbti: {
+        people: d.mbti.people.map(function(p){
+          return { name: N(p.name), type: p.type, axes: p.axes.map(function(a){ return { key: a.key, letter: a.letter, strength: a.strength, label: cap(a.label, 8) }; }) };
+        }),
+        chemistry: cap(d.mbti.chemistry, 160), note: cap(d.mbti.note, 90)
+      },
+      conflicts: {
+        people: d.conflicts.people.map(function(p){
+          return { name: N(p.name), causes: p.causes.map(function(c){ return { label: cap(c.label, 30), count: c.count }; }) };
+        }),
+        samples: d.conflicts.samples.map(function(s){ return { label: cap(s.label, 30), text: T(s.text, 90), name: N(s.name) }; }),
+        note: cap(d.conflicts.note, 100)
+      }
+    };
   }
 
   /* ---------- 바이트 ↔ base64url ---------- */
@@ -3389,6 +4189,7 @@
     state.stats = s;
     state.rel = r;
     state.meName = p.me || (r.people[0] ? r.people[0].name : '');
+    state.deep = p.d || null;
     state.source = '공유받은 리포트';
     state.filter = { q: '', tag: null, day: null };
     state.limit = 40;
@@ -3404,6 +4205,7 @@
     renderPeople();
     renderSummary();
     renderRelations();
+    renderDeep();
     renderMemories();
     selectTab('stats');
     window.scrollTo(0, 0);
@@ -3431,6 +4233,7 @@
     state.messages = [];
     state.stats = null;
     state.rel = null;
+    state.deep = null;
     state.meName = '';
     state.filter = { q: '', tag: null, day: null };
     document.documentElement.removeAttribute('data-shared');

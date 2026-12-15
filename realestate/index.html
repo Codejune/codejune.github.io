@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tools.css">
 <link rel="stylesheet" href="style.css?v=20261215i">
+<link rel="stylesheet" href="insight.css?v=20261215a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,6 +201,33 @@
       </p>
     </section>
 
+
+      <div class="official-links">
+        <span>공식 확인</span>
+        <a href="https://www.applyhome.co.kr/" target="_blank" rel="noopener noreferrer">청약홈</a>
+        <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer">국토부 실거래가</a>
+        <a href="https://www.khug.or.kr/" target="_blank" rel="noopener noreferrer">HUG 안심전세</a>
+        <a href="https://fine.fss.or.kr/" target="_blank" rel="noopener noreferrer">금감원 파인 대출 비교</a>
+      </div>
+
+    <!-- ============ 관심 지역 · 비교함 ============ -->
+    <section id="watch" aria-labelledby="watch-title">
+      <div class="section-head">
+        <h2 id="watch-title">관심 지역 · 비교함 <span class="head-badge">이 브라우저에 저장</span></h2>
+        <p>지역 상세에서 <b>☆ 관심</b>과 <b>⇄ 비교</b>를 누르면 여기에 모입니다. 비교는 3개 지역까지.</p>
+      </div>
+      <div class="calc-grid re-pair">
+        <div class="calc-card">
+          <h3>관심 지역 <span class="hintline re-inline-hint">청약 모니터의 ‘관심 지역’ 필터와 연결</span></h3>
+          <div id="re-watch" class="re-watch"></div>
+        </div>
+        <div class="calc-card">
+          <h3>비교함 <span class="hintline re-inline-hint">매매·전세·전세가율·변동</span></h3>
+          <div id="re-compare" class="re-compare"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 지도 ============ -->
     <section id="map" aria-labelledby="map-title">
       <div class="section-head">
@@ -249,6 +277,50 @@
         경계 테두리 색은 이번 주 매매 변동률(상승 빨강 · 조정 파랑 · 보합 청록, 또는 선택한 필터)이고, 안쪽 채색은 그 방향의 진하기입니다. 시세는 기준 시점 값에 한국부동산원 주간지수 변동을 반영한 참고값이며,
         개별 단지·층·향에 따라 크게 다릅니다.
       </p>
+    </section>
+
+
+    <!-- ============ 5년 총비용 ============ -->
+    <section id="cost" aria-labelledby="cost-title">
+      <div class="section-head">
+        <h2 id="cost-title">전세 vs 매매 vs 월세, 5년 총비용 <span class="head-badge">손익분기</span></h2>
+        <p>같은 집값에서 5년 동안 실제로 나가는 돈을 비교합니다. 보증금·자기자본 원금은 돌려받는 돈이라 비용에서 뺍니다.</p>
+      </div>
+      <div class="calc-card re-cost-card-wrap">
+        <form class="re-cost-form" id="re-cost-form" autocomplete="off">
+          <label class="field"><span class="lbl">지역에서 채우기</span>
+            <select id="re-cost-region"><option value="">지역 선택</option></select>
+          </label>
+          <label class="field"><span class="lbl">매매가 <em>만원</em></span>
+            <input type="number" data-key="buy" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">전세보증금 <em>만원</em></span>
+            <input type="number" data-key="jeonse" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">월세 보증금 <em>만원</em></span>
+            <input type="number" data-key="deposit" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">월세 <em>만원/월</em></span>
+            <input type="number" data-key="rent" min="0" step="5" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">매매 대출 비율 <em>%</em></span>
+            <input type="number" data-key="loanPct" min="0" max="90" step="5" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">대출 금리 <em>%</em></span>
+            <input type="number" data-key="rate" min="0" max="15" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span class="lbl">집값 상승률 <em>% / 년</em></span>
+            <input type="number" data-key="growth" min="-10" max="20" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span class="lbl">내 자본 기회비용 <em>% / 년</em></span>
+            <input type="number" data-key="alt" min="0" max="15" step="0.1" inputmode="decimal"></label>
+        </form>
+        <div id="re-cost" class="re-cost-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ 청약·분양 공고 ============ -->
+    <section id="subs" aria-labelledby="subs-title">
+      <div class="section-head">
+        <h2 id="subs-title">청약·분양 공고 모니터 <span class="head-badge">매일 갱신</span></h2>
+        <p>기사 제목 기준으로 모은 공고입니다. 자격·경쟁률·일정은 청약홈 원문에서 확인하세요.</p>
+      </div>
+      <div class="calc-card re-sub-card">
+        <div id="re-subs"></div>
+      </div>
     </section>
 
     <!-- ============ 실시간 뉴스 ============ -->
@@ -609,6 +681,7 @@
 <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=d0538b78613af39a75d9ea4a3cd07540&libraries=services&autoload=false" defer></script>
 <script src="data.js?v=20261215c" defer></script>
 <script src="app.js?v=20261215h" defer></script>
+<script src="insight.js?v=20261215" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

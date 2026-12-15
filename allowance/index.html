@@ -86,9 +86,6 @@
   </div>
 </header>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
 <main id="main">
   <div class="container">
     <p class="breadcrumb"><a href="/">홈</a> / 알바 계산기</p>
@@ -234,6 +231,25 @@
           <p class="result-label">연차수당 (미사용 연차 전액)</p>
           <p class="big-money" id="annualPay">0<span>원</span></p>
           <p class="sub" id="annualMeta"></p>
+        </div>
+      </div>
+    </section>
+
+
+    <section aria-labelledby="vs-title" style="padding-top:var(--s4)">
+      <div class="tool-label">
+        <span class="idx">04</span>
+        <h2 id="vs-title">주 15시간 경계 비교</h2>
+        <p>주휴수당이 붙는 순간</p>
+      </div>
+      <div class="tool-card">
+        <div class="vs-grid" id="hourVs" aria-live="polite"></div>
+        <p class="vs-foot" id="hourVsFoot">주 15시간이 넘으면 주휴수당과 고용보험이 함께 달라집니다.</p>
+        <div class="official-links">
+          <span>공식 확인</span>
+          <a href="https://www.work24.go.kr/" target="_blank" rel="noopener noreferrer">고용24 근로계약·급여</a>
+          <a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener noreferrer">최저임금위원회</a>
+          <a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부</a>
         </div>
       </div>
     </section>
@@ -503,6 +519,46 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  "use strict";
+  var W = 4.345;
+  function $(id){ return document.getElementById(id); }
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function n(id){ var v = Number(String($(id).value).replace(/[^0-9.]/g,"")); return isFinite(v) && v > 0 ? v : 0; }
+  function pay(hourly, hours, holiday){
+    var base = hourly * hours * W;
+    var hol = holiday && hours >= 15 ? hourly * (Math.min(hours,40)/40) * 8 * W : 0;
+    return base + hol;
+  }
+  function render(){
+    var hourly = n("hourly"), hours = n("weeklyHours");
+    var host = $("hourVs"); if (!host) return;
+    if (!hourly || !hours){ host.innerHTML = ""; return; }
+    var under = Math.min(hours, 14.9);
+    var a = pay(hourly, under, false);
+    var b = pay(hourly, hours, true);
+    var diff = b - a;
+    host.innerHTML =
+      '<div class="vs-card"><span class="vs-k">주 ' + under.toFixed(1) + '시간 (주휴 없음)</span>' +
+      '<p class="vs-v">' + won(a) + '<span>원</span></p><p class="vs-sub">세전 월급 · 주휴수당 0원</p></div>' +
+      '<div class="vs-delta"><span>월 차이</span><b>+' + won(diff) + '</b></div>' +
+      '<div class="vs-card is-b"><span class="vs-k">주 ' + hours + '시간 (주휴 포함)</span>' +
+      '<p class="vs-v">' + won(b) + '<span>원</span></p><p class="vs-sub">주휴 ' + won(b - pay(hourly, hours, false)) + '원 포함</p></div>';
+    $("hourVsFoot").innerHTML = hours < 15
+      ? '지금 입력한 주 ' + hours + '시간은 15시간 미만이라 주휴수당이 발생하지 않습니다. 15시간으로만 늘려도 월 <b>' + won(pay(hourly,15,true) - pay(hourly,hours,false)) + '원</b>이 늘어납니다.'
+      : '주 15시간 미만과 비교하면 주휴수당으로 월 <b>' + won(diff) + '원</b>이 더 붙습니다. 여기에 4대보험·세금은 따로 계산됩니다.';
+  }
+  ["hourly","weeklyHours"].forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

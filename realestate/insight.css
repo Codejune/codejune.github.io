@@ -1,0 +1,131 @@
+/* 부동산 — 관심 지역·비교함·5년 비용·주목 단지·청약 모니터 */
+.re-pair { align-items: start; }
+.re-inline-hint { font-weight: 400; }
+.re-watch { display: flex; flex-wrap: wrap; gap: 6px; min-height: 42px; }
+.re-chip {
+  display: inline-flex; align-items: center; gap: 2px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2);
+  padding: 2px 4px 2px 10px;
+}
+.re-chip-go {
+  border: 0; background: none; color: var(--text); font-family: inherit; font-size: .82rem;
+  font-weight: 600; cursor: pointer; padding: 4px 2px;
+}
+.re-chip-x {
+  border: 0; background: none; color: var(--text-4); cursor: pointer;
+  font-size: .72rem; padding: 4px 6px; border-radius: 999px;
+}
+.re-chip-x:hover { color: var(--danger, #b91c1c); }
+.re-empty { margin: 0; font-size: .82rem; line-height: 1.65; color: var(--text-3); }
+
+.re-cmp-wrap { overflow-x: auto; }
+.re-cmp { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.re-cmp th, .re-cmp td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.re-cmp thead th { text-align: center; font-size: .8rem; color: var(--text-2); vertical-align: bottom; }
+.re-cmp thead th span { display: block; font-weight: 700; color: var(--text); }
+.re-cmp thead th em { display: block; font-style: normal; font-size: .7rem; color: var(--text-4); }
+.re-cmp tbody th { text align: left; text-align: left; font-weight: 500; color: var(--text-3); }
+.re-cmp td { font-variant-numeric: tabular-nums; font-weight: 600; }
+.re-cmp td.is-up { color: var(--rise); }
+.re-cmp td.is-down { color: var(--fall); }
+.re-cmp td.is-warn { color: var(--danger); }
+.re-cmp td.is-good { color: var(--school); }
+.re-cmp-x { display: block; margin: 2px auto 0; border: 0; background: none; color: var(--text-4); cursor: pointer; font-size: .68rem; }
+.re-note { margin: 8px 0 0; font-size: .72rem; line-height: 1.6; color: var(--text-4); }
+.re-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* 지역 상세 추가 */
+.re-detail-extra { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.re-act { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.re-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--text-2);
+  border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: .78rem; font-weight: 600; cursor: pointer;
+}
+.re-btn:hover { border-color: var(--text-4); }
+.re-btn.is-on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft, rgba(0,0,0,.03)); }
+.re-block { margin-top: 12px; }
+.re-block h4 { margin: 0 0 6px; font-size: .84rem; font-weight: 700; }
+.re-hot, .re-caution { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.re-hot li, .re-caution li {
+  border: 1px solid var(--line); border-radius: var(--r-sm, 10px); padding: 9px 11px; background: var(--surface-2);
+}
+.re-hot b, .re-caution b { display: block; font-size: .82rem; font-weight: 650; }
+.re-hot p, .re-caution p { margin: 3px 0 0; font-size: .75rem; line-height: 1.6; color: var(--text-3); }
+.re-tagline { display: inline-flex; gap: 3px; margin-left: 5px; vertical-align: middle; }
+.re-tag { font-style: normal; font-size: .62rem; font-weight: 600; color: var(--text-3); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; }
+.re-links { display: inline-flex; gap: 8px; margin-left: 8px; }
+.re-links a, .re-official a { color: var(--accent); font-size: .73rem; font-weight: 600; text-decoration: none; }
+.re-links a:hover, .re-official a:hover { text-decoration: underline; }
+.re-caution li.is-data { border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
+.re-basis { display: inline-block; margin-left: 6px; font-size: .62rem; color: var(--text-4); }
+.re-official {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px;
+  padding-top: 10px; border-top: 1px dashed var(--line);
+}
+.re-official span { font-size: .68rem; font-weight: 700; color: var(--text-4); }
+
+/* 5년 총비용 */
+.re-cost-card-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.re-cost-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.re-cost-form .field { margin: 0; }
+.re-cost-form .lbl { font-size: .7rem; color: var(--text-3); display: block; margin-bottom: 3px; }
+.re-cost-form input, .re-cost-form select {
+  width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); font-family: inherit; font-size: .84rem;
+}
+.re-cost-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.re-cost-card { border: 1px solid var(--line); border-radius: var(--r-sm, 12px); padding: 10px 12px; background: var(--surface-2); min-width: 0; }
+.re-cost-card.is-best { border-color: var(--accent); background: var(--accent-soft, rgba(0,0,0,.03)); }
+.re-cost-card .k { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: .74rem; color: var(--text-3); }
+.re-cost-card .k em { font-style: normal; font-size: .6rem; font-weight: 700; color: var(--accent); }
+.re-cost-card .v { margin: 3px 0 0; font-size: 1.22rem; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.re-cost-card .s { margin: 3px 0 0; font-size: .68rem; line-height: 1.5; color: var(--text-4); }
+.re-cost-result { margin: 12px 0 0; font-size: .84rem; line-height: 1.65; color: var(--text-2); }
+.re-cost-result b { color: var(--accent); }
+.re-cost-detail { margin-top: 10px; font-size: .76rem; color: var(--text-3); }
+.re-cost-detail summary { cursor: pointer; font-weight: 600; }
+.re-cost-detail p { margin: 6px 0 0; line-height: 1.65; }
+
+/* 청약 모니터 */
+.re-sub-card { padding: 14px 16px; }
+.re-subfilter { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.re-fchip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--text-3);
+  border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: .76rem; cursor: pointer;
+}
+.re-fchip.is-on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.re-sub { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.re-sub li { border: 1px solid var(--line); border-radius: var(--r-sm, 10px); padding: 10px 12px; background: var(--surface-2); }
+.re-sub-top { display: flex; gap: 6px; align-items: flex-start; }
+.re-sub-top b { flex: 1; min-width: 0; }
+.re-sub-top b { font-size: .84rem; font-weight: 600; line-height: 1.5; }
+.re-sub-type { flex: none; font-size: .62rem; font-weight: 700; color: var(--text-3); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; margin-top: 2px; background: var(--surface); }
+.re-sub-type.public { color: #0a7b57; border-color: #9fd8c4; }
+.re-sub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: .7rem; color: var(--text-4); }
+.re-sub-region { border: 0; background: none; color: var(--accent); font-family: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; padding: 0; }
+.re-sub-link { display: inline-block; margin-top: 6px; margin-right: 10px; font-size: .72rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.re-sub-link:hover { text-decoration: underline; }
+.re-fit { display: inline-block; font-size: .68rem; font-weight: 700; border-radius: 999px; padding: 2px 7px; }
+.re-fit.ok { color: #0a7b57; background: #e7f6ef; }
+.re-fit.no { color: var(--text-3); background: var(--surface); border: 1px solid var(--line); }
+:root[data-theme="dark"] .re-fit.ok { background: #123027; }
+
+.re-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+  background: var(--text); color: var(--bg); font-size: .82rem; padding: 9px 15px;
+  border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 90;
+}
+.re-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 860px) {
+  .re-cost-card-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .re-cost-form { grid-template-columns: 1fr 1fr; }
+  .re-cost-grid { grid-template-columns: 1fr; }
+  .re-cost-card .v { font-size: 1.15rem; }
+  .re-cmp th, .re-cmp td { padding: 7px 8px; font-size: .78rem; }
+}
+
+.re-cost-sum { margin: 0 0 8px; font-size: .78rem; color: var(--text-3); }
+.re-cost-sum b { color: var(--text); }

@@ -389,7 +389,9 @@
       }).join("") + "</p>" : "") +
       news +
       (r.pros ? '<p class="sub" style="margin-top:10px;">' + r.pros + "</p>" : "") +
-      '<a class="more-link" href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가에서 실제 거래 확인 →</a>';
+      '<a class="more-link" href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가에서 실제 거래 확인 →</a>' +
+      (window.REInsight ? REInsight.detailHtml(r) : "");
+    if (window.REInsight) REInsight.sync();
   }
 
   /* ---------- 표 ---------- */
@@ -1510,6 +1512,13 @@
     calcConvert();
     calcYield();
   }
+
+  // 다른 스크립트(관심 지역·비교함·청약 모니터)가 지도 선택을 부를 수 있게 노출한다.
+  window.REApp = {
+    select: function (id) { selectRegion(id, true); },
+    budget: function () { return B; },
+    regions: function () { return state.regions; }
+  };
 
   function start() {
     loadData().then(boot).catch(function (err) {

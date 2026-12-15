@@ -100,9 +100,6 @@
   </div>
 </header>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
 <main id="main">
   <div class="container">
     <p class="breadcrumb"><a href="/">홈</a> / D-day 계산기</p>
@@ -148,6 +145,7 @@
           </div>
           <div class="btn-row">
             <button type="button" class="btn btn-ghost" id="todayBtn">오늘로 설정</button>
+            <button type="button" class="btn btn-ghost" id="icsBtn">캘린더에 저장 (.ics)</button>
             <button type="button" class="btn btn-primary" id="saveBtn">이 D-day 저장</button>
           </div>
         </div>
@@ -202,6 +200,9 @@
             저장 기능은 브라우저의 로컬 저장소(localStorage)만 사용합니다. 입력한 이름과 날짜는 서버로 전송되지 않고,
             브라우저 데이터를 지우면 함께 사라집니다.
           </p>
+
+          <h2>공식 확인</h2>
+          <p>캘린더 등록은 기기 기본 캘린더에 저장됩니다. 구글 캘린더를 쓴다면 <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">calendar.google.com</a>에서 같은 파일을 가져올 수 있고, 시험 일정은 주관 기관(예: <a href="https://www.q-net.or.kr/" target="_blank" rel="noopener noreferrer">Q-Net</a>) 공지를 확인하세요.</p>
 
           <h2>자주 묻는 질문</h2>
           <dl class="qa">
@@ -373,6 +374,36 @@
     }
   }
 
+  /* ---------- 캘린더(.ics) ---------- */
+  function icsEscape(t){
+    return String(t || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  }
+  function buildIcs(title, dateStr, note, yearly){
+    var now = new Date();
+    function p2(n){ return (n < 10 ? "0" : "") + n; }
+    var stamp = now.getUTCFullYear() + p2(now.getUTCMonth() + 1) + p2(now.getUTCDate()) + "T" +
+      p2(now.getUTCHours()) + p2(now.getUTCMinutes()) + p2(now.getUTCSeconds()) + "Z";
+    var d = dateStr.replace(/-/g, "");
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//머니셈//D-day//KO", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT", "UID:" + d + "-" + Math.random().toString(36).slice(2, 9) + "@codejune.github.io",
+      "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + d, "SUMMARY:" + icsEscape(title),
+      "DESCRIPTION:" + icsEscape(note || "머니셈 D-day 계산기에서 저장")];
+    if (yearly) lines.push("RRULE:FREQ=YEARLY");
+    lines.push("BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape(title), "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR");
+    return lines.join("\r\n") + "\r\n";
+  }
+  function downloadIcs(title, dateStr, note, yearly){
+    if (!parseInput(dateStr)) return;
+    var blob = new Blob([buildIcs(title, dateStr, note, yearly)], { type: "text/calendar;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = String(title || "dday").replace(/[\\/:*?"<>|]/g, "").slice(0, 40) + ".ics";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    $("calcNote").textContent = "캘린더 파일을 내려받았습니다. 열면 아이폰·구글 캘린더에 바로 등록됩니다.";
+  }
+
   /* ---------- 저장 ---------- */
   function load() {
     try {
@@ -451,6 +482,15 @@
       dd.className = 'dday' + (info2.past ? ' past' : '');
       dd.textContent = info2.text;
 
+      var ics = document.createElement('button');
+      ics.type = 'button';
+      ics.className = 'icon-btn ics';
+      ics.setAttribute('aria-label', name.textContent + ' 캘린더에 저장');
+      ics.textContent = '📅';
+      ics.addEventListener('click', function () {
+        downloadIcs(name.textContent, ev.date, (ev.mode === 'target' ? '목표일' : '기념일') + ' · 머니셈 D-day', ev.mode === 'anniv');
+      });
+
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'icon-btn';
@@ -464,6 +504,7 @@
 
       li.appendChild(info);
       li.appendChild(dd);
+      li.appendChild(ics);
       li.appendChild(del);
       li.addEventListener('dblclick', function () { loadIntoForm(ev); });
       list.appendChild(li);
@@ -512,6 +553,13 @@
     events = [];
     save(events);
     renderList();
+  });
+
+  $('icsBtn').addEventListener('click', function () {
+    var base = parseInput($('baseDate').value);
+    if (!base) { $('calcNote').textContent = '기준일을 먼저 골라 주세요.'; $('baseDate').focus(); return; }
+    var name = $('eventName').value.trim() || (mode() === 'target' ? '목표일' : '기념일');
+    downloadIcs(name, $('baseDate').value, (mode() === 'target' ? '목표일' : '기념일') + ' · 머니셈 D-day', mode() === 'anniv');
   });
 
   $('todayBtn').addEventListener('click', function () {

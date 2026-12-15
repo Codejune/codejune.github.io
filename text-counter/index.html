@@ -97,9 +97,6 @@
   </div>
 </header>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
 <main id="main">
   <div class="container">
     <p class="breadcrumb"><a href="/">홈</a> / 글자수 세기</p>
@@ -153,6 +150,8 @@
           </div>
         </div>
 
+        <div class="preset-goals" id="tcPresets" role="group" aria-label="제출처 프리셋"></div>
+
         <div class="goal-row">
           <div class="goal-head">
             <span>목표 분량 <strong id="goalLabel">1,000자</strong> · 지금 <strong id="goalPercent">0%</strong></span>
@@ -169,6 +168,23 @@
             <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">지우기</button>
           </div>
           <span class="status" id="status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tc-an-title">
+      <h2 id="tc-an-title" class="visually-hidden">키워드와 가독성 분석</h2>
+      <div class="analysis-grid">
+        <div class="an-card">
+          <div class="an-head"><h3>핵심 키워드 TOP 5</h3><span>조사 제거 · 2자 이상</span></div>
+          <ol class="kw-list" id="kwList"><li class="an-empty">글을 입력하면 반복된 단어가 나옵니다.</li></ol>
+          <p class="an-note">자기소개서·블로그에서 같은 단어가 3회 이상 반복되면 다른 표현으로 바꿔 보세요.</p>
+        </div>
+        <div class="an-card">
+          <div class="an-head"><h3>가독성 진단</h3><span id="readGrade">—</span></div>
+          <div class="read-score"><b id="readScore">0</b><span>점</span><i class="read-bar"><em id="readBar"></em></i></div>
+          <ul class="read-notes" id="readNotes"><li class="an-empty">문장 길이와 문단 구성을 보고 점수를 냅니다.</li></ul>
+          <a class="an-link" href="https://www.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 어문 규범 확인</a>
         </div>
       </div>
     </section>
@@ -267,7 +283,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var ta = $('text');
-  var goals = [500, 800, 1000, 1500, 2000, 3000, 5000];
+  var goals = [280, 500, 800, 1000, 1500, 2000, 2200, 3000, 5000];
   var goal = 1000;
 
   function chars(str) { return Array.from(str).length; }
@@ -399,5 +415,189 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+
+<style>
+.preset-goals{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s5)}
+.preset-goals button{
+  border:1px solid var(--border);background:var(--surface);color:var(--text-3);
+  border-radius:999px;padding:5px 11px;font-family:inherit;font-size:.76rem;cursor:pointer;
+}
+.preset-goals button.is-on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:var(--s4)}
+.an-card{border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;background:var(--surface);min-width:0}
+.an-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.an-head h3{margin:0;font-size:.9rem;font-weight:700}
+.an-head span{font-size:.68rem;color:var(--text-4)}
+.kw-list{list-style:none;counter-reset:kw;margin:0;padding:0;display:grid;gap:5px}
+.kw-list li{counter-increment:kw;display:grid;grid-template-columns:18px 1fr 58px;align-items:center;gap:7px;font-size:.84rem}
+.kw-list li::before{content:counter(kw);font-size:.7rem;font-weight:700;color:var(--accent)}
+.kw-list .kw-bar{height:7px;border-radius:999px;background:var(--surface-2);overflow:hidden;grid-column:2}
+.kw-list .kw-bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.kw-list .kw-n{grid-column:3;text-align:right;font-size:.72rem;color:var(--text-3);font-variant-numeric:tabular-nums}
+.kw-list .kw-w{grid-row:1;grid-column:2;font-weight:600}
+.an-empty{margin:0;font-size:.8rem;color:var(--text-3);list-style:none}
+.an-empty::before{content:none}
+.an-note{margin:10px 0 0;font-size:.7rem;line-height:1.6;color:var(--text-4)}
+.read-score{display:flex;align-items:center;gap:6px}
+.read-score b{font-size:1.8rem;font-weight:800;letter-spacing:-.04em;color:var(--accent)}
+.read-score span{font-size:.75rem;color:var(--text-3)}
+.read-bar{flex:1;height:7px;border-radius:999px;background:var(--surface-2);overflow:hidden;display:block}
+.read-bar em{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s}
+.read-notes{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.read-notes li{position:relative;padding-left:12px;font-size:.76rem;line-height:1.6;color:var(--text-2)}
+.read-notes li::before{content:"";position:absolute;left:2px;top:.55em;width:4px;height:4px;border-radius:50%;background:var(--border-strong)}
+.an-link{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:600;color:var(--accent);text-decoration:none}
+@media(max-width:720px){.analysis-grid{grid-template-columns:1fr}}
+</style>
+<script>
+/* ==========================================================================
+   글자수 페이지 — 제출처 프리셋 · 핵심 키워드 TOP 5 · 가독성 진단
+   의존 없음. 페이지 안에서 바로 호출한다.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  var JOSA = ["으로서", "으로써", "에서는", "에게서", "이라고는", "이라는", "이라도", "으로는", "에서도", "부터는",
+    "까지는", "처럼", "보다", "마다", "조차", "밖에", "대로", "이나", "라도", "에서", "에게", "한테", "으로",
+    "라고", "라는", "이라", "든지", "이랑", "에는", "에도", "께서", "와", "과", "은", "는", "이", "가", "을",
+    "를", "의", "에", "도", "만", "로", "나", "든", "쯤", "께"];
+
+  var STOP = ("그리고 그러나 하지만 그래서 그런데 또한 따라서 즉 만약 물론 정말 너무 매우 아주 조금 좀 잘 더 가장 " +
+    "있는 있게 있던 없이 없고 한다 했다 합니다 합니다만 입니다 것이 것을 수 등 및 때 때문 위해 통해 대해 " +
+    "저는 제가 나는 내가 우리 저희 이것 그것 저것 여기 거기 어디 무엇 어떤 어떻게 왜 이렇게 그렇게 저렇게 " +
+    "그러면 그럼 이제 아직 벌써 다시 또 한 두 세 네 몇 모든 각 다른 같은 이런 그런 저런 합니다").split(/\s+/);
+
+  function stripJosa(word) {
+    for (var i = 0; i < JOSA.length; i++) {
+      var j = JOSA[i];
+      if (word.length - j.length >= 2 && word.slice(-j.length) === j) return word.slice(0, -j.length);
+    }
+    return word;
+  }
+
+  function keywords(text, limit) {
+    var counts = {};
+    var raw = text.split(/[^0-9A-Za-z가-힣]+/);
+    for (var i = 0; i < raw.length; i++) {
+      var w = raw[i];
+      if (!w || w.length < 2) continue;
+      if (/^[0-9]+$/.test(w)) continue;
+      if (STOP.indexOf(w) > -1) continue;
+      if (/(습니다|합니다|됩니다|했다|한다|된다|이다|이며|해서|하고|지만|는데|니까|세요|어요|아요|였다|였다면)$/.test(w)) continue;
+      var base = stripJosa(w);
+      if (base.length < 2 || STOP.indexOf(base) > -1) continue;
+      counts[base] = (counts[base] || 0) + 1;
+    }
+    var list = Object.keys(counts).map(function (k) { return { word: k, count: counts[k] }; })
+      .sort(function (a, b) { return b.count - a.count || a.word.localeCompare(b.word, "ko"); });
+    var max = list.length ? list[0].count : 1;
+    return list.slice(0, limit || 5).map(function (x) {
+      return { word: x.word, count: x.count, ratio: max ? x.count / max : 0 };
+    });
+  }
+
+  function sentences(text) {
+    return text.split(/[.!?。？！\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 1; });
+  }
+
+  function readability(text) {
+    var ss = sentences(text);
+    var noSpace = text.replace(/\s/gu, "");
+    var avg = ss.length ? noSpace.length / ss.length : 0;
+    var longN = ss.filter(function (s) { return s.replace(/\s/gu, "").length >= 60; }).length;
+    var longRatio = ss.length ? longN / ss.length : 0;
+    var endings = {}, endingTop = { key: "", n: 0 };
+    ss.forEach(function (s) {
+      var tail = s.slice(-2);
+      endings[tail] = (endings[tail] || 0) + 1;
+      if (endings[tail] > endingTop.n) endingTop = { key: tail, n: endings[tail] };
+    });
+    var endRatio = ss.length ? endingTop.n / ss.length : 0;
+    var paras = text.trim() ? text.trim().split(/\n\s*\n/).filter(function (p) { return p.trim(); }).length : 0;
+    var commas = (text.match(/,/g) || []).length;
+    var commaPerSentence = ss.length ? commas / ss.length : 0;
+
+    var score = 100, notes = [];
+    if (avg >= 60) { score -= 18; notes.push("문장이 평균 " + Math.round(avg) + "자로 깁니다. 한 문장을 40자 안쪽으로 끊어 보세요."); }
+    else if (avg >= 45) { score -= 8; notes.push("문장이 조금 긴 편(" + Math.round(avg) + "자)입니다."); }
+    if (longRatio > 0.3) { score -= 16; notes.push("60자 넘는 문장이 " + Math.round(longRatio * 100) + "%입니다. 읽다가 한 번에 이해하기 어려운 분량이에요."); }
+    if (endRatio >= 0.6 && ss.length >= 6) { score -= 12; notes.push("문장 끝이 ‘" + endingTop.key + "’로 끝나는 문장이 " + Math.round(endRatio * 100) + "%입니다. 어미를 섞어 보세요."); }
+    if (paras <= 1 && ss.length >= 8) { score -= 8; notes.push("문단이 하나로 이어져 있습니다. 3~5문장마다 줄을 바꾸면 읽기 쉬워져요."); }
+    if (commaPerSentence >= 3) { score -= 6; notes.push("한 문장에 쉼표가 많습니다. 접속어를 줄이면 자연스럽게 짧아져요."); }
+    if (!notes.length) notes.push("문장 길이와 문단 구성이 고른 편입니다.");
+
+    score = Math.max(35, Math.min(100, score));
+    var grade = score >= 85 ? "읽기 편함" : score >= 70 ? "무난함" : score >= 55 ? "다듬을 만함" : "손볼 곳 많음";
+    return {
+      score: score, grade: grade, avg: avg, longRatio: longRatio,
+      endRatio: endRatio, endKey: endingTop.key, paras: paras, notes: notes, sentenceCount: ss.length
+    };
+  }
+
+  var PRESETS = [
+    { id: "resume", name: "자기소개서", goal: 1000, note: "항목별 500~1,200자", metric: "글자(공백 포함)" },
+    { id: "naver", name: "네이버 블로그", goal: 1500, note: "검색 유입은 1,500~3,000자", metric: "글자(공백 포함)" },
+    { id: "insta", name: "인스타그램", goal: 2200, note: "본문 2,200자까지", metric: "글자(공백 포함)" },
+    { id: "x", name: "X (트위터)", goal: 280, note: "한글 140자 안팎이 안전", metric: "글자(공백 포함)" },
+    { id: "cover", name: "자기소개 1분", goal: 500, note: "말하기 1분 ≈ 300~350자", metric: "글자(공백 포함)" }
+  ];
+
+  global.TextInsight = { keywords: keywords, readability: readability, PRESETS: PRESETS, stripJosa: stripJosa };
+})(window);
+
+(function(){
+  "use strict";
+  var ta = document.getElementById("text");
+  var presetBox = document.getElementById("tcPresets");
+  var active = null;
+  if (!ta || !presetBox) return;
+
+  TextInsight.PRESETS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.name;
+    b.title = p.goal.toLocaleString("ko-KR") + "자 · " + p.note;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){
+      active = p.id;
+      Array.prototype.forEach.call(presetBox.children, function(x){ x.classList.remove("is-on"); x.setAttribute("aria-pressed","false"); });
+      b.classList.add("is-on"); b.setAttribute("aria-pressed","true");
+      var chips = document.querySelectorAll("#goalChips .chip");
+      Array.prototype.forEach.call(chips, function(c){
+        if (c.textContent.replace(/[^0-9]/g,"") === String(p.goal)) c.click();
+      });
+      var note = document.getElementById("goalRemain");
+      if (note) note.textContent = p.name + " 기준 " + p.goal.toLocaleString("ko-KR") + "자 · " + p.note;
+      updateInsight();
+    });
+    presetBox.appendChild(b);
+  });
+
+  function updateInsight(){
+    var text = ta.value || "";
+    var kw = document.getElementById("kwList");
+    var words = TextInsight.keywords(text, 5);
+    var max = words.length ? words[0].count : 1;
+    kw.innerHTML = words.length ? words.map(function(w){
+      return "<li><span class=\"kw-w\">" + w.word.replace(/[&<>]/g, "") + "</span>" +
+        "<span class=\"kw-bar\"><i style=\"width:" + Math.round(w.count / max * 100) + "%\"></i></span>" +
+        "<span class=\"kw-n\">" + w.count + "회</span></li>";
+    }).join("") : '<li class="an-empty">글을 입력하면 반복된 단어가 나옵니다.</li>';
+
+    var r = TextInsight.readability(text);
+    var has = text.trim().length > 0;
+    document.getElementById("readScore").textContent = has ? r.score : 0;
+    document.getElementById("readGrade").textContent = has ? r.grade : "—";
+    document.getElementById("readBar").style.width = (has ? r.score : 0) + "%";
+    document.getElementById("readNotes").innerHTML = has
+      ? r.notes.map(function(n){ return "<li>" + n + "</li>"; }).join("")
+      : '<li class="an-empty">문장 길이와 문단 구성을 보고 점수를 냅니다.</li>';
+  }
+
+  ta.addEventListener("input", updateInsight);
+  ta.addEventListener("change", updateInsight);
+  updateInsight();
+})();
+</script>
 </body>
 </html>

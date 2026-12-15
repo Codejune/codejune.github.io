@@ -1,0 +1,56 @@
+/* 룰렛 — 주변 식당 · 프리셋 공유 · 팀 나누기 UI */
+.nb-card { max-width: 720px; }
+.nb-loc { display: flex; gap: 6px; margin-top: 12px; }
+.nb-loc input {
+  flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: .88rem;
+}
+.nb-loc input:focus { outline: none; border-color: var(--accent); }
+.nb-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; }
+.nb-lbl { flex: none; width: 34px; padding-top: 5px; font-size: .72rem; color: var(--ink-3); }
+.nb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.nb-chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-3);
+  border-radius: 999px; padding: 5px 10px; font-family: inherit; font-size: .74rem; cursor: pointer;
+}
+.nb-chip.is-on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.nb-status { margin: 12px 0 6px; font-size: .78rem; color: var(--ink-3); line-height: 1.6; }
+.nb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-height: 420px; overflow-y: auto; }
+.nb-item {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+}
+.nb-item.is-on { border-color: var(--accent); }
+.nb-check { position: relative; flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.nb-check input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.nb-check span { display: block; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--line-2, var(--line)); background: var(--surface); }
+.nb-check input:checked + span { background: var(--accent); border-color: var(--accent); }
+.nb-check input:checked + span::after { content: ""; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.nb-body { flex: 1; min-width: 0; }
+.nb-body b { display: block; font-size: .86rem; font-weight: 650; }
+.nb-cat { display: block; font-size: .72rem; color: var(--accent); margin-top: 1px; }
+.nb-addr { display: block; font-size: .7rem; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nb-links { flex: none; display: grid; gap: 3px; text-align: right; }
+.nb-links a { font-size: .68rem; font-weight: 600; color: var(--ink-3); text-decoration: none; }
+.nb-links a:hover { color: var(--accent); text-decoration: underline; }
+.nb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.nb-actions .btn { flex: 1 1 220px; }
+#nbNote { font-size: .68rem; color: var(--ink-4); line-height: 1.6; }
+
+.preset-share { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; }
+.preset-share #presetShareNote { font-size: .7rem; color: var(--accent); }
+.team-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .76rem; color: var(--ink-3); }
+.team-out { display: grid; gap: 8px; }
+.team-col { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface); text-align: left; }
+.team-col b { display: block; font-size: .74rem; color: var(--accent); margin-bottom: 4px; }
+.team-col span { display: flex; flex-wrap: wrap; gap: 4px; }
+.team-col i { font-style: normal; font-size: .8rem; background: var(--surface-2); border-radius: 999px; padding: 3px 9px; }
+.ticket-place { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); display: grid; gap: 6px; }
+.tp-meta { font-size: .72rem; color: var(--ink-3); line-height: 1.5; }
+.tp-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.tp-links a { font-size: .74rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.tp-links a:hover { text-decoration: underline; }
+@media (max-width: 420px) {
+  .nb-loc { flex-wrap: wrap; }
+  .nb-loc input { flex: 1 1 100%; order: -1; }
+}

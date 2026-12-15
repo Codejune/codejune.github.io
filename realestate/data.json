@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-15T19:59:47+09:00",
- "updatedAtKst": "2026-12-15 19:59 KST",
+ "updatedAt": "2026-12-15T21:19:52+09:00",
+ "updatedAtKst": "2026-12-15 21:19 KST",
  "indexAsOf": "2026-12-07",
  "metros": {
   "서울": {
@@ -42,12 +42,12 @@
   "Google News RSS (최근 7일 부동산·지역 키워드)"
  ],
  "summary": {
-  "headline": "122개 지역 · 최근 7일 부동산 기사 1465건 · 주간지수 2026-12-07 기준",
+  "headline": "122개 지역 · 최근 7일 부동산 기사 1466건 · 주간지수 2026-12-07 기준",
   "points": [
    "서울 아파트 매매는 2026-12-07 기준 전주 대비 -0.05%, 전세는 +0.10% 변동했습니다.",
    "경기 매매는 +0.10%, 전세는 +0.14%입니다.",
    "이번 주 매매 상승률 1위는 군포시 +0.45%입니다.",
-   "최근 7일 기사가 가장 많이 나온 지역은 노원구 (6건)입니다."
+   "최근 7일 기사가 가장 많이 나온 지역은 서초구 (6건)입니다."
   ]
  },
  "kpis": [
@@ -90,6 +90,41 @@
  ],
  "liveNews": [
   {
+   "title": "'분상제 적용' 서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9td0lzS1VHMVdsN1pSSWc2aC1KMndwZklhNGJRdktBUTVjQUp2REZ1MjZNODJSSGtFSTBTT0xwWUJfRXJ2TGhQNnNaRXdNUVFJSG80bUg1QnB6YTFIU2xndXU0ZV9heHpoSXJnSkNHMnF2akU?oc=5",
+   "source": "마켓인",
+   "date": "2026-12-15 20:51",
+   "query": "서초구 아파트"
+  },
+  {
+   "title": "배달기사 청담 아파트서 분신 시도…“걸어서 배달하라” 갈등 격화",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0yZ3BQOVZ1WVB2Yk9iNU5pZUgxWVFTZVBYVC05Z1hkQVVwOTdnV3pNSFltOG44cFpDbjlQRFlNcDhPUXRRQnV0eV9YdUxPWHhhMFdGanlEdkc2Wlk?oc=5",
+   "source": "경기일보",
+   "date": "2026-12-15 20:48",
+   "query": "강남구 아파트"
+  },
+  {
+   "title": "서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5kVUtUeGpVdjZOVFN2SmRIaU1vQkc5TTYtaWJUZlBKUjBzWW1fbHZOWjRlT1hfNEZablY0RUZKcUNVR0tmSmR3Z0ptbGRFQTl0aVE?oc=5",
+   "source": "매일경제 마켓",
+   "date": "2026-12-15 20:20",
+   "query": "서초구 아파트"
+  },
+  {
+   "title": "청담동 아파트서 배달기사 분신 시도…‘걸어와, 오토바이 금지’ 갑질",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ieWpaNkRQUGNFSEkxaTRtTjJMbzhaci1scXN5bUl5ZVNYZUxfc2VCZ1Vfcmg5NTZBczFQQ20wRjNRTUZyeGVzYnFCVTBCUVZiTDB3NDY1RVpockVXVDNvd05IVk54X0VtYTNtRzFSQTNkUQ?oc=5",
+   "source": "한겨레",
+   "date": "2026-12-15 20:12",
+   "query": "강남구 아파트"
+  },
+  {
+   "title": "집 값 못 잡은 토허구역…경기권 해제론 확산",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9PNkJtSEIyWlBQM2dNd2Zic3I2aFRzNFBDTi1lcmpiOExIXy1BbFlqa2ZxU05naUNwUHluQlpIVFpQQnhDRTYzLUZDOTlnUExDR3daaE5LVmtGbWh2enBWb2Nqa3FqREZ5SFRycFhpRjQ?oc=5",
+   "source": "인천일보",
+   "date": "2026-12-15 19:48",
+   "query": "광명시 아파트"
+  },
+  {
    "title": "태영건설, LH와 865억1223만원 규모 안산장상 A-1BL 아파트 건설공사 계약",
    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBzSTgySHc0YkVSby14Mmc1ampqRU85MDdYSDBmTjBHRWhWTXA5UWNYY2lRcTFPcmwtcjJFS0lzTGk4bkpoQXB5ZktjM0tqb1hDQW5fQkNsQmZTS21Jbm1xWlJhQ1BablNzSzR5Zi1udzNXZk1JZVJHM3Nlaw?oc=5",
    "source": "디지털투데이",
@@ -97,11 +132,18 @@
    "query": "안산시 아파트"
   },
   {
+   "title": "부동산 세제개편 확정…내년 서울 아파트 ‘급매’ 쏟아질까요?",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nVE51TlhpcGh0d2pxUUtpZUU1WGtlcXZETS1BMGhjSWlucXdDQXpGSXpfQVJ5VXNkdFhnTVR0VVp0dTZzMGZ4d3FyT0pvZE1Ja0JQVkF5REEzRlBJSkdXeUZya3NYbGhh?oc=5",
+   "source": "한겨레",
+   "date": "2026-12-15 19:16",
+   "query": "수도권 아파트 시세"
+  },
+  {
    "title": "매매 묶인 경기 5곳 폭등세… 서울 전세는 집값보다 더 뛰었다 [부동산 아토즈]",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1mdEFFcnlRSURZNUhpRVIzdEVBZUtQMU5RekNWdUZxUzUwZ3dkWlRFVU1uajNfZFZhVHdfNTBwbjBXZjdQaE0tbFAwcmc2a3NwYlhrX1hDMlRJWmFL?oc=5",
-   "source": "부산파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBFcnNUZ2tTUWIzYXNBaU1GcDllYkw2a0E3WS1qOXNvS1dRVFRZNExCaE52dlgxaTBBeWtSbVFqdzBvSnNicXN1RkVMZDBzWF9PSmVBa1hRVUxnQQ?oc=5",
+   "source": "파이낸셜뉴스",
    "date": "2026-12-15 18:52",
-   "query": "광명시 아파트"
+   "query": "서울 아파트 매매"
   },
   {
    "title": "인천 ‘재개발 후보지’ 65% 4년째 제자리…원도심, 구역 지정에 낡은채 방치 [현장, 그곳&]",
@@ -109,6 +151,13 @@
    "source": "경기일보",
    "date": "2026-12-15 18:51",
    "query": "인천 아파트"
+  },
+  {
+   "title": "착공 미루고 준공 늦추고…LH, 울산 다운2지구 공급 속도 조절 - 울산매일",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBPaGktM1BPTGQxbVQ3blczWHhRN2lkVUhMc1J0VG5JSXgtVFJFV3VNUU9DV0FrM1kwVXRUY0xub0tvZkVFTnkzaFJXZ3VDQjRCV2ZGYWoxbUVGV3hULURVLWZheVpURjJFYmfSAW5BVV95cUxQa1ZDc2VZRGQwNW9MTFpOTVVQcEVEZmlsdEtrYnl4NU42VVJwSmFOMlZheGNVbExGU0ZFTDJTb3o2UzFmXzBTTjNLSkZkdG5JSW9wcG1LekFwbWlocEhUNGVkZjViUS0yc0JqRVZ1Zw?oc=5",
+   "source": "울산매일 - 울산최초, 최고의 조간신문",
+   "date": "2026-12-15 18:37",
+   "query": "울산 아파트"
   },
   {
    "title": "김동호 세종시의원, 중앙행정기관 추가 이전 대비 전월세 공급대책 촉구",
@@ -153,6 +202,13 @@
    "query": "아파트 전세 시장"
   },
   {
+   "title": "김동호 의원 \"중앙행정기관 세종 이전, 전월세 주택부터 확보해야\"",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBtcU53Mm5UM0hwRl9GMmkwNEN0YWt1S1BSYUU2RlZMOUhBakQ1cFQ0S1BHVmdfLWhDaGQzU2dIb2VhWFdJODNHQ1F4Y1JNWmFWUjJoYXNkdkFEb1FlX3dEdFpXR0pYeUJMOHJubw?oc=5",
+   "source": "백제뉴스",
+   "date": "2026-12-15 17:57",
+   "query": "세종 아파트"
+  },
+  {
    "title": "[FOCUS] 대우건설, 양천구 재건축 대어 2곳 품었다…연간 수주 8조원 눈앞",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9mTEMtX3EzOHNaYXM0bjZGTTlXb1NyU1ZUUTBVbUk4V1FicWxKbkxKY3Nhd2dJdmFaaUM5dU85bmNDWm5LTlF1WmhVaWdnTTF4YUlSeFJTcnNxUW1HaEgyVjJxbEdqb1R5a0ttY2oxRko?oc=5",
    "source": "전국뉴스",
@@ -160,18 +216,25 @@
    "query": "양천구 아파트"
   },
   {
+   "title": "\"이웃말고 원수\" 반포 60억 아파트, '출입 금지!' 치졸한 싸움",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5TdHRBWXdMdTBWeUNJbTU2STBjNXBMS3U0S05CLWRET1RpLXg4Z2JRTXVVTE5WcGNJeWgzVUt4YTNvN05Rbzl4ZzZQMXVYMXdoYzlKbFpweVZDNU1aNExCQXExanFLd083SlBvWXJscEotcmVlMFVpX1E2clhnS2PSAXNBVV95cUxOb3lhV1BocWpSVlRnUDVqRW5nckg4WEFvbVJrYmVlUXNELVp5cXc3aUlob0lsMHF3ekp6dEQxSDNDWUY1aHpBeFFpWEtCWE5jZXdQTFgzd0Z5VHJfWW5CeHl5enE5MDZ1Tkg2QmVnSFZBdllV?oc=5",
+   "source": "땅집고",
+   "date": "2026-12-15 17:46",
+   "query": "서초구 아파트"
+  },
+  {
+   "title": "\"더 떨어질까 걱정에 못사요\" 서울 아파트 토허 신청 최저",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1FM0hTN1YyYlN0RUF6UGdZclo5aVU5dEY0bVFhb21TbzJ3UTBPeWIza1dUYjNaZFIwWEM1VmphT19WSWVKQURJcVlubGRGM3FVcng0ZnVYYnViaTE1SVNhNW92NmlmVXVB?oc=5",
+   "source": "매일경제TV",
+   "date": "2026-12-15 17:41",
+   "query": "은평구 아파트"
+  },
+  {
    "title": "서울 아파트값 작년 상승률 추월…전월세도 10% 육박",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41b3NoTUdhaDhHYVFUX1N3RGR2aWRvNktQRGg4WG5FT2pTVnpINDV5S1JDYkxwMnRTNVdpeFlhR3ZLaTJjSTZjTGZ0eHlmZXY2SVVKNGRLMjhmeXFOYXJoTmttNXpIUUJQQ0h2RNIBcEFVX3lxTE5JLTJLWDI1XzVnYVdpc1lGZHRfcUZDaVpsQWNtZ01NVHFTdGZXTWZobzItZEpTdjAwd3VSU0gzd3J3WjhPTG4wU2g5Snh1dWFKYTVUUHk5U2UwWURudlJqRl9hU0FYbENNUFNyQ1JPUW0?oc=5",
    "source": "미디어스",
    "date": "2026-12-15 17:40",
-   "query": "서울 아파트 매매"
-  },
-  {
-   "title": "\"더 떨어질까 걱정에 못사요\" 서울 아파트 토허 신청 최저",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ZMVZJUGlabVJ6aGgtTWZwUVBvZkxWZzh4cjFBVElyLTFtcGxWbEkzV0VBcDdIdW1zTFFWRXF4eFp3YTZKVmhySWVmSUJBNU1ueW9BM21IMVc?oc=5",
-   "source": "매일경제",
-   "date": "2026-12-15 17:39",
-   "query": "강북구 아파트"
+   "query": "수도권 아파트 시세"
   },
   {
    "title": "부원아파트에 부산요 찻사발 전시하는 까닭은?",
@@ -237,6 +300,13 @@
    "query": "성북구 아파트"
   },
   {
+   "title": "11월 전국 집값 0.23% 상승..서울 관망세 속 송파·강남 하락",
+   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1GaGZBRWc2ZzNCQXhGVVZGbE1jTktsQ1AzMmJxdkpybFN3cFRYNHU1Qjc1eThUUURqcVFmQTFQWmljdw?oc=5",
+   "source": "브레이크뉴스",
+   "date": "2026-12-15 17:16",
+   "query": "금천구 아파트"
+  },
+  {
    "title": "'두 집 살림' 김구라 \"일산 집 내놨는데 안 보러 와\"…부동산·주식 겹악재?",
    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdmRXdHpBN3U3cncxQ05Yc1J0NFJBOTVzUGpWQVJWZF9TQkdrTlZjMy03ejF4Sy1qNUxrMWNEMThkTHZHNEE3Vkt3OUlvSnhqVDVpYjJaNHIySWZEaGpDYjBoTjBuaGhSOFh1Uk1QOXF5amJuVUJ2Tk1EenNNdXdqNVlkRy0?oc=5",
    "source": "스포츠조선",
@@ -270,76 +340,6 @@
    "source": "www.hidomin.com",
    "date": "2026-12-15 17:01",
    "query": "중구 아파트"
-  },
-  {
-   "title": "평택 합정주공 재건축, 2억원 주택에 ‘추가분담금 4억원’…일반분양가 역전에 집단소송 움직임",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nclpIMHBJWmNnVjEwNlpmMWxXMkt5bjhUSWxtNjBjRU43c3J6cFEtdG1vcU9mdHBVUGNnN3ZOdkdyMnFpaW1mOE1Lak1iTjNHTXpxM3ZVbFM4eG5fa2xsNk1vZEhaTmZNb1Jib0EwZ9IBc0FVX3lxTE5FeVhwRmdkRTUzNnEta3FsOHhnZFVETGpqVDJhdlR6NmZYZHBnZDNJUExzaUdrZWdHbXN6ajB2M0t1V2pGNDZnS1U2YjJGYXNIT1JCbG85UWJhMy0wZDJCRE1iOHV1SXBJZ0d2RXAtNGp6SkE?oc=5",
-   "source": "시사저널",
-   "date": "2026-12-15 16:59",
-   "query": "평택시 아파트"
-  },
-  {
-   "title": "서울 아파트값 올해 9.16% 올라…지난해 연간 상승률 넘어",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1OTC0ycV95d1BiOXc2OG1CT3laeFZqb1RYVXRHQlVBNnpUQ0Q1UFZoTzVyalJYeEJ2NnVIbER6VjkyUWxkM3BKZTByVDBhZ3V3VHItbm5MSEFmN1VNWE1OWGxCNlVpdFJh0gFsQVVfeXFMTml1NVhGaDVfX0FIWC1SWnZlVllSV1c3RGxYSVkzQl91NV8tR3Y3b0dnNG9yNHQ3eXJkNEs3SU5LR1ExcS1LT2JsN1Y0NGxzeF92ZkZfNDdRTkloS3p5bV9sSkRhcG9zMUs2TTd0?oc=5",
-   "source": "직썰",
-   "date": "2026-12-15 16:58",
-   "query": "용산구 아파트"
-  },
-  {
-   "title": "올해 서울 아파트값 9.16%↑…작년 연간 수준 넘어",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sVy1oYVl6LWprUjZ0cy1MaWZUZXExY0FlTF82OVFQaWJ5dDRfeE9nZm5wb1BnNG1aY3RiTVJOSGltMG1TTUZiTzV3Sm1QOVdXY2h1NkFHYkV6SWEtU1JQbWV3ZHRucjQ?oc=5",
-   "source": "연합뉴스TV",
-   "date": "2026-12-15 16:55",
-   "query": "서울 아파트 매매"
-  },
-  {
-   "title": "‘부동산 정치공학’ 경험론 벗어난 집값 정공법에 강남 부자들 술렁",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE83ZHE0R3UxQWlCelk2VElYYXlKOU1fUzNSWG1Sb0xFcTBvZE1ldHEwaTdfU0hrSHZ2eUxHQWd3bjJmTkhGYjgySGo1Q1hNQlhQWkNOU0pR?oc=5",
-   "source": "르데스크",
-   "date": "2026-12-15 16:52",
-   "query": "강남구 아파트"
-  },
-  {
-   "title": "서울 아파트 평균 월세 170만원 넘었다…대단지 위주로 상승",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE00T29qZk11bS15VUdsVXpfRWFhVWdFMUhFRjgtOU1zZk82bTFWZzU2b2tIT3B3SVNDZFdWYTVhUlJuRTVsd3l5Y0drVk1ZUXUxdjlDaHNkVkFSWVo1OTFIQ0VOLVI4Rm90bFJ3cU8wQkliMjJkb0HSAWZBVV95cUxQY0s1amowQlVqQWtYQzlFQ3JkcE1MY2RiVVk5U19lZGlRSVgwU3FBSnJ2R2xUWHI1STlSaC1TTUhtRENZMmRJOHdPUDhGenBlVElPaEh5RHVOaE5hMDRGX1FtVG9VdFE?oc=5",
-   "source": "동아일보",
-   "date": "2026-12-15 16:52",
-   "query": "서울 아파트 매매"
-  },
-  {
-   "title": "김동호 세종시의원 \"중앙행정기관 이전 위해 전월세 주택 확보해야\"",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XbG9mUXFPLVJiaWlxVkRsSDVkRjBsbnZzWFVmUjdyQS15QjdGNkZQY0xWTjlzM2ZaWm5aVHFWTEpKNWhiNk16a1ZFekdmdVFHaG9BMldabDFmSnfSAVZBVV95cUxQUERZR1A5REpyM1FRbGhTZUotTGc3SmNCeXJvYUFNcHdzNHpSUjc4YnV0T3FaZjNWTVppa1Z6LUk2aWloNk5HR3Q5SEt3emVfM2hpM2ZrUQ?oc=5",
-   "source": "더팩트",
-   "date": "2026-12-15 16:50",
-   "query": "세종 아파트"
-  },
-  {
-   "title": "[5분 자유발언] 세종시의회 김동호 의원, “중앙행정기관 세종 이전, 전월세 주택부터 확보해야”",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BeUhrMmVTai1lM1NvSXRZLV95VXFzWGV1cEJWWUdPU3F1d2xma09tWmZIV3RvaXpwMVcwNGpQbFVtRFNkTWVFM1BQMU5uYXBwVXV2Tkl3NzJweGRxbjFMcnh0cm95ZTQteGhF?oc=5",
-   "source": "충청메시지",
-   "date": "2026-12-15 16:44",
-   "query": "세종 아파트"
-  },
-  {
-   "title": "데이터센터 위 아파트에서 생긴 일…수돗물 45도에 한겨울에도 에어컨",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9QTVloVTE5eldGcDllUC1pckNuck56T0s3TGVFVmxrX2xHWWRUeXlHWkRRaHJ0VS0xbzd4QnFHb2U4QXpRQlNubnpaTFVKb09LM1k4ZFZzeEJEeEtwSFhsQkU3TWdOSzdhUFVF?oc=5",
-   "source": "주간조선",
-   "date": "2026-12-15 16:38",
-   "query": "마포구 아파트"
-  },
-  {
-   "title": "노원구, 공동주택 82.8% 지하 휴게시설 운영…미화원 휴게환경 개선 추진",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1CRjZqa2pnX21tMXhTZWlPQktydVFsWFBGQ2ZhOFVzTHMyZDNPcW5PTnI0Wk1iVVN2X3lwenI2dlFOUVNzcW15MmNuUHQxNjNXem5aTDhLZUxNMlQ2NmpVQ0dkbS1feWNYZ3c?oc=5",
-   "source": "뉴스티앤티",
-   "date": "2026-12-15 16:31",
-   "query": "노원구 아파트"
-  },
-  {
-   "title": "서울 집값 상승폭 넉달째 둔화…매수심리도 내리막, 경기는 강세(종합)",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlNDZRV1VNMGc2elRLcWdJNlNhWm94VXFiQkFuWFE0VVNubEVWbmZkTWotZ1VsV1ctZGtqNTR1Y0o3OHdMZmlReWF1RzlXZ2FjMTZFQVQzOGpqdlE?oc=5",
-   "source": "뉴스1",
-   "date": "2026-12-15 16:30",
-   "query": "서울 아파트 매매"
   }
  ],
  "regions": [
@@ -364,7 +364,7 @@
    "pros": "광화문·종로 업무지구 배후, 1·3·5호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 4,
-   "hotScore": 3.96,
+   "hotScore": 3.95,
    "hotTags": [
     "재개발",
     "정비사업"
@@ -400,6 +400,25 @@
      "source": "국민일보",
      "date": "2026-12-11 07:20"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "종로구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.05% · 전세가율 49.6% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 4건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -423,7 +442,7 @@
    "pros": "명동·을지로 업무지구, 서울역·1·4호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.96,
+   "hotScore": 1.95,
    "hotTags": [],
    "news": [
     "12.15 동장 추천부터 동네 예산 결정까지… 대전 중구, 주민이 주인 되는 생활자치 (충청시사신문)",
@@ -441,6 +460,25 @@
      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5vdFRKVlJTblRVcmhaNTd0b280b2t2enU0elV3WUJZNnlWYjktRXRfV2JsRWFfald0SGM3X3VFRXZGdXcyY1pibFVBMUJfRmpaSVdsbGVnSEI3MzNfaE5TYmtmTi1qZWtGQklHcE1mQTBhUQ?oc=5",
      "source": "굿모닝충청",
      "date": "2026-12-13 13:00"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "중구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.04% · 전세가율 50.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 2건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -466,7 +504,7 @@
    "pros": "용산정비창·한남 재개발, 1·4호선·경의중강",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.97,
+   "hotScore": 5.96,
    "hotTags": [
     "토지거래허가"
    ],
@@ -514,6 +552,44 @@
      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBVVFRDV0ZTU0pJNXJPWlpiemRtNTBxU3doVktjdHh6VDFyaDFJQnRnYWEydl9mU1NLb1dPdkRORzRiTGNlNXFLclZnb2sweEIzNGtFRlZqVk9VbEZPS0lBaWxCQlltSEtS?oc=5",
      "source": "매일경제TV",
      "date": "2026-12-15 08:54"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "한남동·이태원 생활권",
+     "why": "재개발과 고급 주거 수요가 겹치는 구역. 거래 금액이 크고 매물이 적습니다.",
+     "tags": [
+      "재개발"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EB%82%A8%EB%8F%99%C2%B7%EC%9D%B4%ED%83%9C%EC%9B%90%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EB%82%A8%EB%8F%99%C2%B7%EC%9D%B4%ED%83%9C%EC%9B%90%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "용산역·한강로 생활권",
+     "why": "1호선·경의중앙선과 업무지구 배후. 정비사업이 진행 중입니다.",
+     "tags": [
+      "역세권",
+      "재개발"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9A%A9%EC%82%B0%EC%97%AD%C2%B7%ED%95%9C%EA%B0%95%EB%A1%9C%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9A%A9%EC%82%B0%EC%97%AD%C2%B7%ED%95%9C%EA%B0%95%EB%A1%9C%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "이촌동 한강변",
+     "why": "4호선과 한강공원 접근. 실수요 선호가 강한 구역입니다.",
+     "tags": [
+      "한강",
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%EC%B4%8C%EB%8F%99%20%ED%95%9C%EA%B0%95%EB%B3%80",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9D%B4%EC%B4%8C%EB%8F%99%20%ED%95%9C%EA%B0%95%EB%B3%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "정비사업 장기 구역",
+     "why": "구역 지정 후 사업시행까지 오래 걸린 곳이 있습니다. 이주·철거 일정과 조합 자금 계획을 확인하세요.",
+     "basis": "local"
     }
    ]
   },
@@ -576,6 +652,44 @@
      "source": "이데일리",
      "date": "2026-12-09 07:55"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "왕십리뉴타운(텐즈힐)",
+     "why": "2·5호선·경의중앙선 환승과 대단지 커뮤니티. 정비사업 완료 지역으로 선호가 꾸준합니다.",
+     "tags": [
+      "역세권",
+      "대단지"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%89%B4%ED%83%80%EC%9A%B4%28%ED%85%90%EC%A6%88%ED%9E%90%29",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%89%B4%ED%83%80%EC%9A%B4%28%ED%85%90%EC%A6%88%ED%9E%90%29%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "옥수동 한강변",
+     "why": "한강 조망과 3호선 접근. 평형 대비 가격대가 높은 편입니다.",
+     "tags": [
+      "한강"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%98%A5%EC%88%98%EB%8F%99%20%ED%95%9C%EA%B0%95%EB%B3%80",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%98%A5%EC%88%98%EB%8F%99%20%ED%95%9C%EA%B0%95%EB%B3%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "성수동 준공업지역",
+     "why": "업무·상업 전환과 신축 수요. 젊은 직장인 유입이 많습니다.",
+     "tags": [
+      "업무",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EB%8F%99%20%EC%A4%80%EA%B3%B5%EC%97%85%EC%A7%80%EC%97%AD",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EB%8F%99%20%EC%A4%80%EA%B3%B5%EC%97%85%EC%A7%80%EC%97%AD%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "성수동 준공업지역 인접 주거",
+     "why": "공장·물류가 섞여 있어 소음·분진이 생길 수 있습니다. 용도지역과 향후 개발 계획을 확인하세요.",
+     "basis": "local"
+    }
    ]
   },
   {
@@ -595,19 +709,26 @@
    "tags": [
     "school"
    ],
-   "headline": "고척 찍고 종로·광진까지…계룡건설, 정비사업 ‘1조 클럽’ 눈앞",
+   "headline": "서울 광진구 극동아파트",
    "pros": "건대입구 상권·2·7호선, 자양·구의 정비사업",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
-   "newsCount": 2,
-   "hotScore": 1.65,
+   "newsCount": 3,
+   "hotScore": 2.89,
    "hotTags": [
     "정비사업"
    ],
    "news": [
+    "12.15 서울 광진구 극동아파트 (브런치)",
     "12.13 고척 찍고 종로·광진까지…계룡건설, 정비사업 ‘1조 클럽’ 눈앞 (녹색경제신문)",
     "12.10 [12.10] 도봉구 아파트 매매가 하락 전환…광진구 · 영등포구 전세가도 나란히 하락 (르데스크)"
    ],
    "newsLinks": [
+    {
+     "title": "서울 광진구 극동아파트",
+     "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1oMWFfT3B0SzNUWnczRlJsbVM5MElFc1RuMFNjQ2F5TG1IelM3bkx5WHFsMEFSWVNBMmllbGFYZFNwYXYzOHZCVw?oc=5",
+     "source": "브런치",
+     "date": "2026-12-15 04:02"
+    },
     {
      "title": "고척 찍고 종로·광진까지…계룡건설, 정비사업 ‘1조 클럽’ 눈앞",
      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE02S2hrYS1halBtMkdBT0FPc2NOWElidnlNNk1IMUpoVG03Rng4RFJRbmcxcVJDRFc3ak9lNVcxZjdmd0tsbHNTZnl4MWxROUl5aGJHUU1WcVN6OFNjNFdUMGZNc3cxdWFR?oc=5",
@@ -619,6 +740,25 @@
      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00eVBnMGtPZW96WDU0ZlU5bU9XMGhfZTVXNlpERTFkN3VRSFFRWUpyeDN2RGhGcmpmd0gyRkZBNTlOcC1WVDFXOWpKLWt2UnZYc0t5dGV3?oc=5",
      "source": "르데스크",
      "date": "2026-12-10 14:25"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "광진구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 49.3% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 3건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -643,7 +783,7 @@
    "pros": "청량리 역세권·경의중앙, 1호선·2호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 3,
-   "hotScore": 2.37,
+   "hotScore": 2.36,
    "hotTags": [
     "재개발",
     "분양",
@@ -673,6 +813,25 @@
      "source": "뉴시스",
      "date": "2026-12-10 14:00"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "동대문구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.03% · 전세가율 57.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 3건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -694,7 +853,7 @@
    "pros": "면목·상봉 재개발 진행, 6·7호선·경의중앙",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 4,
-   "hotScore": 3.34,
+   "hotScore": 3.33,
    "hotTags": [
     "정비사업"
    ],
@@ -729,6 +888,25 @@
      "source": "매일경제",
      "date": "2026-12-09 09:19"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "중랑구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.11% · 전세가율 62.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 4건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -753,7 +931,7 @@
    "pros": "길음·정릉 재개발, 4호선·우이신설선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.97,
+   "hotScore": 5.96,
    "hotTags": [
     "집값"
    ],
@@ -802,6 +980,25 @@
      "source": "뉴시스",
      "date": "2026-12-10 14:00"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "성북구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.05% · 전세가율 58.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -823,7 +1020,7 @@
    "pros": "미아·수유 재개발, 4호선·우이신설선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.98,
+   "hotScore": 5.97,
    "hotTags": [
     "집값",
     "토지거래허가"
@@ -873,6 +1070,25 @@
      "source": "이투데이",
      "date": "2026-12-15 06:00"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "강북구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.08% · 전세가율 61.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B0%95%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B0%95%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -897,7 +1113,7 @@
    "pros": "GTX-C 창동역(2031년 목표), 1·4호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 5,
-   "hotScore": 4.96,
+   "hotScore": 4.95,
    "hotTags": [
     "재건축"
    ],
@@ -939,6 +1155,25 @@
      "source": "뉴시스",
      "date": "2026-12-09 10:58"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "도봉구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.18% · 전세가율 64.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 5건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -963,7 +1198,7 @@
    "pros": "중계·상계 학원가, 4·7호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.99,
+   "hotScore": 5.98,
    "hotTags": [],
    "news": [
     "12.15 노원구, 공동주택 미화원 휴게환경 개선 나선다…“주민과 함께 만드는 변화” (시정일보)",
@@ -1010,6 +1245,43 @@
      "source": "전국매일신문",
      "date": "2026-12-15 10:15"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "상계주공 5·7·8단지",
+     "why": "준공 30년 이상 노후 단지가 많아 재건축·리모델링 기대가 붙는 구역. 상계역·노원역 생활권과 학원가가 가깝습니다.",
+     "tags": [
+      "재건축",
+      "학군"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%85%B8%EC%9B%90%EA%B5%AC%20%EC%83%81%EA%B3%84%EC%A3%BC%EA%B3%B5%205%C2%B77%C2%B78%EB%8B%A8%EC%A7%80",
+     "kakao": "https://map.kakao.com/?q=%EB%85%B8%EC%9B%90%EA%B5%AC%20%EC%83%81%EA%B3%84%EC%A3%BC%EA%B3%B5%205%C2%B77%C2%B78%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "중계동 은행사거리 생활권",
+     "why": "중계·청담 학원가와 도보 거리. 학군 수요가 꾸준해 거래 회전이 빠른 편입니다.",
+     "tags": [
+      "학군"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%85%B8%EC%9B%90%EA%B5%AC%20%EC%A4%91%EA%B3%84%EB%8F%99%20%EC%9D%80%ED%96%89%EC%82%AC%EA%B1%B0%EB%A6%AC%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EB%85%B8%EC%9B%90%EA%B5%AC%20%EC%A4%91%EA%B3%84%EB%8F%99%20%EC%9D%80%ED%96%89%EC%82%AC%EA%B1%B0%EB%A6%AC%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "하계동·공릉동 역세권",
+     "why": "7호선·경춘선 환승과 대학가 수요가 겹치는 구역. 소형 평형 임대 수요가 안정적입니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%85%B8%EC%9B%90%EA%B5%AC%20%ED%95%98%EA%B3%84%EB%8F%99%C2%B7%EA%B3%B5%EB%A6%89%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EB%85%B8%EC%9B%90%EA%B5%AC%20%ED%95%98%EA%B3%84%EB%8F%99%C2%B7%EA%B3%B5%EB%A6%89%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "상계동 일대 노후 단지",
+     "why": "재건축 추진 단계가 단지마다 달라 기대만으로 가격이 붙은 매물이 있습니다. 사업시행자 지정·조합 설립 여부를 확인하세요.",
+     "basis": "local"
+    }
    ]
   },
   {
@@ -1033,7 +1305,7 @@
    "pros": "은평뉴타운·GTX-A 연신내, 3·6호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 1,
-   "hotScore": 0.04,
+   "hotScore": 0.03,
    "hotTags": [
     "재건축"
    ],
@@ -1046,6 +1318,25 @@
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FT0FMWmpSYmk5dXNLYWU4VHR4QUhKWHJuZVhkMlZnRi0wd1I0cm9HNi1KLXdTMkc0UjNjelJ1TUNNdUNNc2Z4OHpKZi1vclpnSlRwVUtWNl8xYkw3Z1ZCaDhZalBFNTNud3pxX0xIYk0?oc=5",
      "source": "하우징타임즈",
      "date": "2026-12-09 10:40"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "은평구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.05% · 전세가율 59.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 1건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -1070,7 +1361,7 @@
    "pros": "연희·신촌 학원가, 2·5호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 3,
-   "hotScore": 2.68,
+   "hotScore": 2.67,
    "hotTags": [
     "공급",
     "정비사업"
@@ -1099,6 +1390,25 @@
      "source": "문화일보",
      "date": "2026-12-09 10:55"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "서대문구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.11% · 전세가율 55.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 3건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -1123,7 +1433,7 @@
    "pros": "공덕·상암 업무지구, 5·6호선·공항철도",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.96,
+   "hotScore": 5.95,
    "hotTags": [
     "재개발",
     "분양"
@@ -1173,6 +1483,43 @@
      "source": "내외뉴스통신",
      "date": "2026-12-14 12:46"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "아현·신촌 생활권",
+     "why": "2·5호선과 대학가 수요. 소형 평형 임대 회전이 빠릅니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%95%84%ED%98%84%C2%B7%EC%8B%A0%EC%B4%8C%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%95%84%ED%98%84%C2%B7%EC%8B%A0%EC%B4%8C%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "성산동 시영아파트 일대",
+     "why": "재건축 추진과 월드컵공원 인접. 정비사업 진행에 따라 관심이 몰립니다.",
+     "tags": [
+      "재건축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%B1%EC%82%B0%EB%8F%99%20%EC%8B%9C%EC%98%81%EC%95%84%ED%8C%8C%ED%8A%B8%20%EC%9D%BC%EB%8C%80",
+     "kakao": "https://map.kakao.com/?q=%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%B1%EC%82%B0%EB%8F%99%20%EC%8B%9C%EC%98%81%EC%95%84%ED%8C%8C%ED%8A%B8%20%EC%9D%BC%EB%8C%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "공덕동 업무·주거 혼합 구역",
+     "why": "5·6호선·공항철도 환승. 직장 수요가 두텁습니다.",
+     "tags": [
+      "역세권",
+      "업무"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EA%B3%B5%EB%8D%95%EB%8F%99%20%EC%97%85%EB%AC%B4%C2%B7%EC%A3%BC%EA%B1%B0%20%ED%98%BC%ED%95%A9%20%EA%B5%AC%EC%97%AD",
+     "kakao": "https://map.kakao.com/?q=%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EA%B3%B5%EB%8D%95%EB%8F%99%20%EC%97%85%EB%AC%B4%C2%B7%EC%A3%BC%EA%B1%B0%20%ED%98%BC%ED%95%A9%20%EA%B5%AC%EC%97%AD%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "홍대·합정 상권 인접 주거지",
+     "why": "유동 인구가 많아 소음·주차 민원이 잦습니다. 주말 야간 소음을 직접 확인하세요.",
+     "basis": "local"
+    }
    ]
   },
   {
@@ -1196,19 +1543,18 @@
    "pros": "목동 학원가, 1~14단지 재건축, 5·9호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.99,
+   "hotScore": 5.98,
    "hotTags": [
     "재건축",
-    "재개발",
     "정비사업"
    ],
    "news": [
     "12.15 [FOCUS] 대우건설, 양천구 재건축 대어 2곳 품었다…연간 수주 8조원 눈앞 (전국뉴스)",
-    "12.15 IPARK현산, 양천구 신월7동 1구역 재개발 사업 수주 (Chosunbiz)",
     "12.15 대우건설, 서울 양천구 목동8단지·신월시영 재건축 동시 수주…총 2.4조 규모 (스트레이트뉴스)",
     "12.15 대우건설, 양천구 목동8단지·신월시영 재건축 시공사 선정 (한국경제)",
     "12.14 대우건설, 양천구 정비사업 ‘2.4조’ 잭팟…역대 최고 수주실적 경신 (데일리한국)",
-    "12.14 대우건설, 목동8단지·신월시영 동시 수주…양천 정비사업 보폭 넓혀 (한국건설경제뉴스)"
+    "12.14 대우건설, 목동8단지·신월시영 동시 수주…양천 정비사업 보폭 넓혀 (한국건설경제뉴스)",
+    "12.14 대우건설, 양천구 재건축 2곳 시공권 확보…공사비 2조4350억원 (컨슈머타임스)"
    ],
    "newsLinks": [
     {
@@ -1216,12 +1562,6 @@
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9mTEMtX3EzOHNaYXM0bjZGTTlXb1NyU1ZUUTBVbUk4V1FicWxKbkxKY3Nhd2dJdmFaaUM5dU85bmNDWm5LTlF1WmhVaWdnTTF4YUlSeFJTcnNxUW1HaEgyVjJxbEdqb1R5a0ttY2oxRko?oc=5",
      "source": "전국뉴스",
      "date": "2026-12-15 17:53"
-    },
-    {
-     "title": "IPARK현산, 양천구 신월7동 1구역 재개발 사업 수주",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOU1c4bXczSnZMaHZOdkthZk50ZEJBZkdiOGRURnlxVng5MVNZTFVNOU4ySFFtNXR6REl0eExIdzAyNDJ1bGlDTThIeUtjQUMyV29VR0ZpY1A3QTQzR0cxajloWnFHQWpXVDI5dTNaS0doUVU4aUdFRUwtNXBLTjMtVVhFM2tnemZNeFhOZzEyQ0t4M2ZKd3N6SzF2Y1VpdnUyTlRnUW1tUjAyU3BMSEJpLdIBrAFBVV95cUxOSVBqUzR0eHRKUVFuenVQVS1pbXVhSHI3TV90eC1lZnhJQlhZU1lPb2czLUhIdlluM3VxaVNGT0ZOSGFUZkYwV3lEQ1dsUENGOVZLcTBrUnBTYmt5WXJZeUE5VHRQRVJWQlBXYnpEcDZpTE96MkdYZEt0RlNqZ2pEOWRMS3A4NmFkNkx4RlpXeG5XNkh3Mm1UOGtTcHk1VTBTQUVUQl9kVU0xSGFf?oc=5",
-     "source": "Chosunbiz",
-     "date": "2026-12-15 14:58"
     },
     {
      "title": "대우건설, 서울 양천구 목동8단지·신월시영 재건축 동시 수주…총 2.4조 규모",
@@ -1246,6 +1586,40 @@
      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yN0VQaXBfYmNrN1dzUEx4Q1pVbDRjNUtWSmdsaEVlMUEyRjBNQkxXUnY1RmJmcFdJQkk4dUhuQzk2RFhidEpIa3Y2dTM1R0NLRXZMbGNKN19RVEViaDI40gFuQVVfeXFMTlFuZ0Nna0RSSlh3UnVmdkpod19IN29HU3Y3NHdKVV8zdl8xUWlub0JQVVlxcFpRaWdzc18xR3AwR2JHcXBQS2ZvWk5zWkx6Szlab2F0dnA2cEJsSUhlUW1GZXZ6b0pfY2lFRmdlREE?oc=5",
      "source": "한국건설경제뉴스",
      "date": "2026-12-14 16:24"
+    },
+    {
+     "title": "대우건설, 양천구 재건축 2곳 시공권 확보…공사비 2조4350억원",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5reEJndURaT19zSXNGTkxuM1lCR0NwMmVnYXQ4WDRtWGtWbm5PQnhBYzNSMUw5ejNRcDNQVXlIdXQ0OC1yRnQ4VFF0cEYwRlRPZHRPaUZFSFVYUVU1STlZS1d2RGVjT1g3Rnc?oc=5",
+     "source": "컨슈머타임스",
+     "date": "2026-12-14 15:53"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "목동 신시가지 1~14단지",
+     "why": "학원가와 대단지 커뮤니티. 학군 수요가 오래 유지된 구역입니다.",
+     "tags": [
+      "학군",
+      "대단지"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%96%91%EC%B2%9C%EA%B5%AC%20%EB%AA%A9%EB%8F%99%20%EC%8B%A0%EC%8B%9C%EA%B0%80%EC%A7%80%201~14%EB%8B%A8%EC%A7%80",
+     "kakao": "https://map.kakao.com/?q=%EC%96%91%EC%B2%9C%EA%B5%AC%20%EB%AA%A9%EB%8F%99%20%EC%8B%A0%EC%8B%9C%EA%B0%80%EC%A7%80%201~14%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "신월동·신정동 역세권",
+     "why": "2·5호선 접근과 상대적으로 낮은 진입 가격. 실수요가 많습니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%96%91%EC%B2%9C%EA%B5%AC%20%EC%8B%A0%EC%9B%94%EB%8F%99%C2%B7%EC%8B%A0%EC%A0%95%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EC%96%91%EC%B2%9C%EA%B5%AC%20%EC%8B%A0%EC%9B%94%EB%8F%99%C2%B7%EC%8B%A0%EC%A0%95%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "목동 재건축 추진 단지",
+     "why": "단지별 추진 속도 차이가 큽니다. 안전진단 통과 여부를 기준으로 보세요.",
+     "basis": "local"
     }
    ]
   },
@@ -1270,7 +1644,7 @@
    "pros": "마곡 업무지구, 5·9호선·공항철도",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.79,
+   "hotScore": 5.78,
    "hotTags": [
     "공급"
    ],
@@ -1319,6 +1693,25 @@
      "source": "이코노미스트",
      "date": "2026-12-11 17:33"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "강서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.04% · 전세가율 62.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -1342,7 +1735,7 @@
    "pros": "구로디지털단지, 1·2호선·신도림 환승",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.71,
+   "hotScore": 5.7,
    "hotTags": [],
    "news": [
     "12.13 [오늘(13일)의 사건·사고] 광주 술자리 흉기난동으로 3명 사상.. 서울 구로 빌라 화재로 50대 중상 (한국재난안전뉴스)",
@@ -1389,6 +1782,25 @@
      "source": "매일경제",
      "date": "2026-12-09 09:19"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "구로구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.09% · 전세가율 62.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -1412,7 +1824,7 @@
    "pros": "가산디지털단지, 1·7호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 4,
-   "hotScore": 3.95,
+   "hotScore": 3.94,
    "hotTags": [
     "재건축",
     "집값"
@@ -1447,6 +1859,25 @@
      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcGNSUnU5Y01KbEpqTzFuY0ltNW5PODRkb2hURFc2OFdmOVFuVy1DVzRjQUcxWFptNnBtTElCbGN2Y0FLaVk1Y2F3LUhLbFFvN1A5X3kxaFNGVEctRTg2N2lwdFRKdGhzZjlaTU5LWV9FUlBwbWVlVDdzMG1XR014NHhiN0RpTDluYmpFQzdUWWtGbXNYRmJLY9IBrAFBVV95cUxNUEROZW0xZ3lsOVZsMVpGb2Nxa0NzME00NENuZHlMbDBSaUxHS1BmS2FadDRTc3F0SXFYc1pWQVFNSWdoZHdoZWFiT3A0NllGVGE0a21Rc1J3MU5oZ2c4WnlFU2FfdFk3NUFGdUhSbHNld1RKWmt1dzBxTnZiWW5SVkRXVDQtTjg1dmVxSVNOR1l3YmgwV29TbGJtSEFSTXdBa2xLRGNfRHk5UVJw?oc=5",
      "source": "Chosunbiz",
      "date": "2026-12-10 06:00"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "금천구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.10% · 전세가율 64.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 4건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B8%88%EC%B2%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B8%88%EC%B2%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -1523,6 +1954,34 @@
      "source": "이코노미톡뉴스",
      "date": "2026-12-09 17:00"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "여의도 시범·공작아파트",
+     "why": "재건축 추진과 업무지구 배후. 직장 수요가 두텁습니다.",
+     "tags": [
+      "재건축",
+      "업무"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8F%84%20%EC%8B%9C%EB%B2%94%C2%B7%EA%B3%B5%EC%9E%91%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8F%84%20%EC%8B%9C%EB%B2%94%C2%B7%EA%B3%B5%EC%9E%91%EC%95%84%ED%8C%8C%ED%8A%B8%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "당산동·문래동 역세권",
+     "why": "2·9호선 환승과 신축 공급. 실수요·투자 문의가 함께 있습니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8B%B9%EC%82%B0%EB%8F%99%C2%B7%EB%AC%B8%EB%9E%98%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EB%8B%B9%EC%82%B0%EB%8F%99%C2%B7%EB%AC%B8%EB%9E%98%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "여의도 재건축 초기 단지",
+     "why": "용적률·층수 규제에 따라 사업성이 크게 달라집니다. 정비계획 결정 여부를 확인하세요.",
+     "basis": "local"
+    }
    ]
   },
   {
@@ -1546,7 +2005,7 @@
    "pros": "노량진·사당, 4·7·9호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 4,
-   "hotScore": 3.54,
+   "hotScore": 3.53,
    "hotTags": [
     "재건축"
    ],
@@ -1581,6 +2040,24 @@
      "source": "머니투데이",
      "date": "2026-12-09 09:00"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "동작구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.07% · 전세가율 53.6% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 4건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8F%99%EC%9E%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8F%99%EC%9E%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -1604,7 +2081,7 @@
    "pros": "서울대입구·2호선, 신림선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 1,
-   "hotScore": 0.16,
+   "hotScore": 0.15,
    "hotTags": [
     "재개발",
     "리모델링"
@@ -1618,6 +2095,25 @@
      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56M25EQ3J3WjBDdlk1RFF3cGpRcV96OFFOLTItVHAzUzYtaDgxNmI0aXY5YVRIS2RMTTBYYzhsN0dJN3UwLUkyYkVBVm02R0hzejRVZXRxZVhiT3RYSVpSY0FR?oc=5",
      "source": "미주중앙일보",
      "date": "2026-12-10 05:27"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "관악구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.10% · 전세가율 61.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 1건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%80%EC%95%85%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%80%EC%95%85%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -1640,23 +2136,36 @@
     "biz",
     "fall"
    ],
-   "headline": "'전부 임대' 약속 깨고 분양 전환…서초 롯데캐슬 아트팰리스 특공 38대 1",
+   "headline": "'분상제 적용' 서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1",
    "pros": "반포·서초 학원가, 9호선·반포 재건축",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.99,
+   "hotScore": 6.0,
    "hotTags": [
+    "청약",
     "분양"
    ],
    "news": [
+    "12.15 '분상제 적용' 서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1 (마켓인)",
+    "12.15 서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1 (매일경제 마켓)",
     "12.15 '전부 임대' 약속 깨고 분양 전환…서초 롯데캐슬 아트팰리스 특공 38대 1 (스트레이트뉴스)",
     "12.15 서초 ‘100년 마을’의 피눈물…“개발 막아놓더니 코앞엔 아파트 숲?” (매일경제)",
     "12.15 중도금 없는 '서초 롯데캐슬 아트팰리스' 내년 2월 입주 예정 (비욘드포스트)",
-    "12.15 서울 서초구 잠원 한신 아파트 (브런치)",
-    "12.14 '반값 분양' 서초 롯데캐슬 아트팰리스 특공 38대 1 (뉴스1)",
-    "12.14 당첨되면 로또급이라는데…'서초 롯데캐슬 아트팰리스' 분양가는? (위키트리)"
+    "12.15 서울 서초구 잠원 한신 아파트 (브런치)"
    ],
    "newsLinks": [
+    {
+     "title": "'분상제 적용' 서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9td0lzS1VHMVdsN1pSSWc2aC1KMndwZklhNGJRdktBUTVjQUp2REZ1MjZNODJSSGtFSTBTT0xwWUJfRXJ2TGhQNnNaRXdNUVFJSG80bUg1QnB6YTFIU2xndXU0ZV9heHpoSXJnSkNHMnF2akU?oc=5",
+     "source": "마켓인",
+     "date": "2026-12-15 20:51"
+    },
+    {
+     "title": "서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5kVUtUeGpVdjZOVFN2SmRIaU1vQkc5TTYtaWJUZlBKUjBzWW1fbHZOWjRlT1hfNEZablY0RUZKcUNVR0tmSmR3Z0ptbGRFQTl0aVE?oc=5",
+     "source": "매일경제 마켓",
+     "date": "2026-12-15 20:20"
+    },
     {
      "title": "'전부 임대' 약속 깨고 분양 전환…서초 롯데캐슬 아트팰리스 특공 38대 1",
      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1sLTdPWWJsc0lFSG1CMUZrbEluV0xfUE9GeWlBamluaEFPbXE2Z2o5Wjd1Ry0wZmdiZGhoMHlfdExrUi1CTG8tOHJxaG14R0VmM2FaS1RrSnBGY2lERmVqX2tQMGVBXzlxRzByMGhwTXNoYjjSAXdBVV95cUxOQ0VEQUJWY29acmU0NkI3VzZTV1lDVkx0WlBRWkhsMHFkVFlzU3lRMm93bUx4UFV5US0tQ2JTM29qaXlNVEp3V3BDaEhJY3FFaktDcHkxRkZ2Y2tubktmTkpvSFRxb1RENGlkS3Q2UG40akJPaHo3RQ?oc=5",
@@ -1680,18 +2189,24 @@
      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAxaFlHTXJXUWMwRUNGN2JZSDc4R0djRXpaalAtcllIbWRqTHhyZ1lqQmtsaVR4NFhRcFdfSng2d0RzMTFHSTRadA?oc=5",
      "source": "브런치",
      "date": "2026-12-15 00:00"
-    },
+    }
+   ],
+   "hotComplexes": [
     {
-     "title": "'반값 분양' 서초 롯데캐슬 아트팰리스 특공 38대 1",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1WUjd1XzNBT01aTTFoaEtsZGJwek5EaWJSUFdVLW1tZFJUczA4aDN3QmxpUDBOQ0dHcUJHT0tVeHVhSGVsVmFISlhiMm14OExJTUZvNTcybWtsQkk?oc=5",
-     "source": "뉴스1",
-     "date": "2026-12-14 19:46"
-    },
+     "name": "서초구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.23% · 전세가율 32.6% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
     {
-     "title": "당첨되면 로또급이라는데…'서초 롯데캐슬 아트팰리스' 분양가는?",
-     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE90M016UGhlWGVFUkNVSGNwUjRnZi1xS2k5YVJTdFd2dWpldHZQdzdUTWtPY0FmX3JZdTkydThJZjRKU3NfTHYxdGZneTZYRWtONmRUU1ZB?oc=5",
-     "source": "위키트리",
-     "date": "2026-12-14 11:23"
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -1725,9 +2240,9 @@
    "news": [
     "12.15 강남 초고가 아파트, 정문에 배달 기사 '감시 초소' 세웠다 (아시아경제)",
     "12.15 11월 전국 집값 0.23% 상승…서울은 강북·서남권 오르고 강남·송파 하락 ‘혼조’ (국토매일)",
+    "12.15 11월 전국 집값 0.23% 상승..서울 관망세 속 송파·강남 하락 (브레이크뉴스)",
     "12.15 ‘부동산 정치공학’ 경험론 벗어난 집값 정공법에 강남 부자들 술렁 (르데스크)",
     "12.15 서울 아파트값 올해 9.16% 올라…강남 지고 외곽 뛰었다 (중소기업신문)",
-    "12.15 서울 집값 상승폭 4개월째 둔화…강남3구 떨어졌다 (서울신문)",
     "12.15 수도권 주택시장 판도 변화 \"강남3구 집값 꺾이자 경기 들썩\" (프라임경제)"
    ],
    "newsLinks": [
@@ -1744,6 +2259,12 @@
      "date": "2026-12-15 17:18"
     },
     {
+     "title": "11월 전국 집값 0.23% 상승..서울 관망세 속 송파·강남 하락",
+     "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1GaGZBRWc2ZzNCQXhGVVZGbE1jTktsQ1AzMmJxdkpybFN3cFRYNHU1Qjc1eThUUURqcVFmQTFQWmljdw?oc=5",
+     "source": "브레이크뉴스",
+     "date": "2026-12-15 17:16"
+    },
+    {
      "title": "‘부동산 정치공학’ 경험론 벗어난 집값 정공법에 강남 부자들 술렁",
      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE83ZHE0R3UxQWlCelk2VElYYXlKOU1fUzNSWG1Sb0xFcTBvZE1ldHEwaTdfU0hrSHZ2eUxHQWd3bjJmTkhGYjgySGo1Q1hNQlhQWkNOU0pR?oc=5",
      "source": "르데스크",
@@ -1756,16 +2277,53 @@
      "date": "2026-12-15 16:29"
     },
     {
-     "title": "서울 집값 상승폭 4개월째 둔화…강남3구 떨어졌다",
-     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA3UmV2Y3VFOGtWa1BtdWxYelZzOHo4dS1PUXNFNl9ndlgtSnUydnR1SnRZTm4wRmJDcjRKU2JKa0NpM1g4VnVickI1TERJSG1feks3VlZmOGxreXRPcWxKSnlHV1FpdFE2WVcwM1NBcFFybnZ6U3ByOQ?oc=5",
-     "source": "서울신문",
-     "date": "2026-12-15 16:24"
-    },
-    {
      "title": "수도권 주택시장 판도 변화 \"강남3구 집값 꺾이자 경기 들썩\"",
      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBsRTlVNXVJY0lQWUlxVFdrcDRVcnZyVE05OGVpam9jU09HMjZrXzlxaHR1M0hxREhHY2x6NmQ5bXhjZGpvdHZtS0UydzdxU3NRVV9WU3l0LWRPU1pWdDlfTk1uYk1fQQ?oc=5",
      "source": "프라임경제",
      "date": "2026-12-15 16:06"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "대치동 은마·개포 주공",
+     "why": "재건축 사업이 구체화된 대표 단지. 학군과 정비사업 기대가 함께 붙는 구역입니다.",
+     "tags": [
+      "재건축",
+      "학군"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%B9%98%EB%8F%99%20%EC%9D%80%EB%A7%88%C2%B7%EA%B0%9C%ED%8F%AC%20%EC%A3%BC%EA%B3%B5",
+     "kakao": "https://map.kakao.com/?q=%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%B9%98%EB%8F%99%20%EC%9D%80%EB%A7%88%C2%B7%EA%B0%9C%ED%8F%AC%20%EC%A3%BC%EA%B3%B5%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "압구정동 현대아파트",
+     "why": "한강변 입지와 재건축 추진. 평형이 커 거래 금액은 높지만 회전은 느립니다.",
+     "tags": [
+      "재건축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%8F%99%20%ED%98%84%EB%8C%80%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%8F%99%20%ED%98%84%EB%8C%80%EC%95%84%ED%8C%8C%ED%8A%B8%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "삼성동·청담동 역세권",
+     "why": "9호선·수인분당선과 업무지구 배후. 실수요 임차 수요가 두텁습니다.",
+     "tags": [
+      "역세권",
+      "업무"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%C2%B7%EC%B2%AD%EB%8B%B4%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%C2%B7%EC%B2%AD%EB%8B%B4%EB%8F%99%20%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "재건축 초과이익·분담금 이슈 단지",
+     "why": "사업 단계별 분담금 추정치가 크게 달라집니다. 조합원 분양가와 예상 분담금을 함께 봐야 합니다.",
+     "basis": "local"
+    },
+    {
+     "name": "1년 하락 지역",
+     "why": "1년 변동 -3.01%. 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+     "basis": "data"
     }
    ]
   },
@@ -1792,7 +2350,7 @@
    "pros": "잠실 재건축, 2·8호선·석촌호수",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.98,
+   "hotScore": 5.97,
    "hotTags": [
     "집값",
     "정비사업",
@@ -1800,11 +2358,11 @@
    ],
    "news": [
     "12.15 11월 전국 집값 0.23% 상승…서울은 강북·서남권 오르고 강남·송파 하락 ‘혼조’ (국토매일)",
+    "12.15 11월 전국 집값 0.23% 상승..서울 관망세 속 송파·강남 하락 (브레이크뉴스)",
     "12.15 송파 집값 0.82% 떨어지고 성북 1.27% 올랐다…서울 부동산 ‘강남북 역전’ (에너지경제신문)",
     "12.15 압구정·성수 다음은 송파…내년 7조원대 정비사업 수주 시장 열린다 (에너지경제신문)",
     "12.14 송파구 잠실 장미1·2·3차아파트 재건축, 예정공사비 3조4478억…5129세대 시공자 입찰 (데일리하우징)",
-    "12.14 내년 서울 정비사업 격전지는 송파 … 장미·오금 등 7조 수주전 예고 (뉴데일리 경제)",
-    "12.14 '7조원 수주전 열린다'…내년 송파 정비사업에 건설사 집결 (뉴스1)"
+    "12.14 내년 서울 정비사업 격전지는 송파 … 장미·오금 등 7조 수주전 예고 (뉴데일리 경제)"
    ],
    "newsLinks": [
     {
@@ -1812,6 +2370,12 @@
      "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE05X2JJU1VIWnBmdld3SEJSdTRGWEdqUkIwS3dfZXJsVXpsZmZWU3ZjaGhfR3M5ZzdBV2xQMl8wNDA2TC1G?oc=5",
      "source": "국토매일",
      "date": "2026-12-15 17:18"
+    },
+    {
+     "title": "11월 전국 집값 0.23% 상승..서울 관망세 속 송파·강남 하락",
+     "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1GaGZBRWc2ZzNCQXhGVVZGbE1jTktsQ1AzMmJxdkpybFN3cFRYNHU1Qjc1eThUUURqcVFmQTFQWmljdw?oc=5",
+     "source": "브레이크뉴스",
+     "date": "2026-12-15 17:16"
     },
     {
      "title": "송파 집값 0.82% 떨어지고 성북 1.27% 올랐다…서울 부동산 ‘강남북 역전’",
@@ -1836,12 +2400,43 @@
      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUY5WjZ2WWRIOW9icm96ZXlBZ1NiTDFMM2YxRml1QkVuV0sxZVpDVmVobTNCNjU1azRGRnhzajRmRjJ3NzBYRmoxbnZ6Nk44NkRDNm4wYW82VV9Fc2RNSURXc24wY1lFU2FRcFBLeXhIUThzbmxQQ1Y1bVpzNnpDLdIBgAFBVV95cUxOaUY5WjZ2WWRIOW9icm96ZXlBZ1NiTDFMM2YxRml1QkVuV0sxZVpDVmVobTNCNjU1azRGRnhzajRmRjJ3NzBYRmoxbnZ6Nk44NkRDNm4wYW82VV9Fc2RNSURXc24wY1lFU2FRcFBLeXhIUThzbmxQQ1Y1bVpzNnpDLQ?oc=5",
      "source": "뉴데일리 경제",
      "date": "2026-12-14 15:05"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "잠실 엘스·리센츠·헬리오시티",
+     "why": "대단지 커뮤니티와 2·8호선 접근성. 거래량과 임대 수요가 모두 많은 대표 생활권입니다.",
+     "tags": [
+      "역세권",
+      "대단지"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%9E%A0%EC%8B%A4%20%EC%97%98%EC%8A%A4%C2%B7%EB%A6%AC%EC%84%BC%EC%B8%A0%C2%B7%ED%97%AC%EB%A6%AC%EC%98%A4%EC%8B%9C%ED%8B%B0",
+     "kakao": "https://map.kakao.com/?q=%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%9E%A0%EC%8B%A4%20%EC%97%98%EC%8A%A4%C2%B7%EB%A6%AC%EC%84%BC%EC%B8%A0%C2%B7%ED%97%AC%EB%A6%AC%EC%98%A4%EC%8B%9C%ED%8B%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8"
     },
     {
-     "title": "'7조원 수주전 열린다'…내년 송파 정비사업에 건설사 집결",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8yb0U3LWRjaHZNU0REYVI5bDBLOXVZSHFBRmtlR2NmdVlZQThPeFh6Q3BmZW5LRjVtNHJ4WmF2RThSYWNSRVVJVVF3QU1VU2RwRUZiR1NMdkh4UDA?oc=5",
-     "source": "뉴스1",
-     "date": "2026-12-14 05:30"
+     "name": "문정동 법조타운 배후",
+     "why": "업무 수요와 8호선 접근. 신축 오피스텔·아파트 혼합 지역입니다.",
+     "tags": [
+      "업무"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%AC%B8%EC%A0%95%EB%8F%99%20%EB%B2%95%EC%A1%B0%ED%83%80%EC%9A%B4%20%EB%B0%B0%ED%9B%84",
+     "kakao": "https://map.kakao.com/?q=%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%AC%B8%EC%A0%95%EB%8F%99%20%EB%B2%95%EC%A1%B0%ED%83%80%EC%9A%B4%20%EB%B0%B0%ED%9B%84%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "가락동·오금동 재건축 구역",
+     "why": "정비사업이 여러 구역에서 진행 중입니다. 진행 단계가 가격 차이를 만듭니다.",
+     "tags": [
+      "재건축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EA%B0%80%EB%9D%BD%EB%8F%99%C2%B7%EC%98%A4%EA%B8%88%EB%8F%99%20%EC%9E%AC%EA%B1%B4%EC%B6%95%20%EA%B5%AC%EC%97%AD",
+     "kakao": "https://map.kakao.com/?q=%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EA%B0%80%EB%9D%BD%EB%8F%99%C2%B7%EC%98%A4%EA%B8%88%EB%8F%99%20%EC%9E%AC%EA%B1%B4%EC%B6%95%20%EA%B5%AC%EC%97%AD%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "재건축 초기 단계 매물",
+     "why": "추진위 단계는 일정이 길고 무산 가능성도 있습니다. 사업시행인가 여부를 기준으로 보세요.",
+     "basis": "local"
     }
    ]
   },
@@ -1866,7 +2461,7 @@
    "pros": "고덕강일·둔촌주공 재건축, 5·8호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.79,
+   "hotScore": 5.78,
    "hotTags": [
     "정비사업",
     "재개발",
@@ -1917,6 +2512,24 @@
      "source": "매일경제",
      "date": "2026-12-10 09:28"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "강동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.09% · 전세가율 53.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B0%95%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B0%95%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -1941,7 +2554,7 @@
    "pros": "정부과천청사·4호선, GTX-C 과천(2031년 목표)",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.97,
+   "hotScore": 5.96,
    "hotTags": [
     "집값"
    ],
@@ -1990,6 +2603,24 @@
      "source": "컨슈머타임스",
      "date": "2026-12-12 08:26"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "과천시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.02% · 전세가율 48.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B3%BC%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B3%BC%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -2015,7 +2646,7 @@
    "pros": "평촌 학원가, 4호선·인덕원선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.78,
+   "hotScore": 1.77,
    "hotTags": [],
    "news": [
     "12.14 (사)안양시아파트입주자대표회의연합회, 창립 10주년 및 제6·7대 회장 이·취임식 성료 (안양신문)",
@@ -2033,6 +2664,25 @@
      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ibnZ4MklGcVVkcjF3MmdtZjMzbFpwQnJKZzJqWFFHN3Z2ME00dWMzQU9OOWNHczE3RDEzSDYyY3VkM0dZeV9kY0lWcTczRzVqZ0dIa3ZMNWhoV1JualdvMNIBeEFVX3lxTE5mMlVnaDJsbVhSWGdaZlpwMmdOdU9zMmtXWW5VOXhVdWM0VlBCV21DZjhCbVRXNGhNTFZpR3R2aXprbTF2Qk9saU1UeFc1VDZJNDVpQXpZRzhMeExKNS1QLWQyWkdrR0J6bGUyZnlsVFR1eUhsaEUzdw?oc=5",
      "source": "뉴시스",
      "date": "2026-12-10 14:31"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "안양시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.26% · 전세가율 57.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 2건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%96%91%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%96%91%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -2058,7 +2708,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "안양시 만안구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.10% · 전세가율 58.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%96%91%EC%8B%9C%20%EB%A7%8C%EC%95%88%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%96%91%EC%8B%9C%20%EB%A7%8C%EC%95%88%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "안양시-동안구",
@@ -2086,7 +2754,36 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "평촌 무궁화·초원·목련단지",
+     "why": "평촌 학원가와 4호선 범계역. 학군 수요가 꾸준합니다.",
+     "tags": [
+      "학군",
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%8F%89%EC%B4%8C%20%EB%AC%B4%EA%B6%81%ED%99%94%C2%B7%EC%B4%88%EC%9B%90%C2%B7%EB%AA%A9%EB%A0%A8%EB%8B%A8%EC%A7%80",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%8F%89%EC%B4%8C%20%EB%AC%B4%EA%B6%81%ED%99%94%C2%B7%EC%B4%88%EC%9B%90%C2%B7%EB%AA%A9%EB%A0%A8%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "관양동·인덕원역",
+     "why": "4호선·GTX-C 예정. 교통 호재 기대가 붙는 구역입니다.",
+     "tags": [
+      "역세권",
+      "호재"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EA%B4%80%EC%96%91%EB%8F%99%C2%B7%EC%9D%B8%EB%8D%95%EC%9B%90%EC%97%AD",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EA%B4%80%EC%96%91%EB%8F%99%C2%B7%EC%9D%B8%EB%8D%95%EC%9B%90%EC%97%AD%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "GTX 미개통 구간 인접",
+     "why": "개통 전 기대가 선반영된 가격일 수 있습니다. 공사 일정과 착공 여부를 확인하세요.",
+     "basis": "local"
+    }
+   ]
   },
   {
    "id": "군포시",
@@ -2110,7 +2807,7 @@
    "pros": "산본·4호선, GTX-C 금정",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 5,
-   "hotScore": 4.95,
+   "hotScore": 4.94,
    "hotTags": [
     "규제지역",
     "집값"
@@ -2153,6 +2850,25 @@
      "source": "데일리안",
      "date": "2026-12-11 07:29"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "군포시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.45% · 전세가율 62.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 5건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B5%B0%ED%8F%AC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B5%B0%ED%8F%AC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "이번 주 급등 구간",
+     "why": "주간 상승률이 +0.45%로 단기 급등했습니다. 호가와 실거래가 차이를 확인하고 추격 매수는 신중히.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -2177,7 +2893,7 @@
    "pros": "GTX-C 의왕·인덕원, 과천·평촌 생활권",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.95,
+   "hotScore": 5.94,
    "hotTags": [
     "규제지역",
     "집값"
@@ -2227,6 +2943,39 @@
      "source": "경기헤럴드",
      "date": "2026-12-13 13:33"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "포일동 인덕원 자이",
+     "why": "인덕원역 접근과 신축. 서울·분당 통근 수요가 있습니다.",
+     "tags": [
+      "역세권",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%98%EC%99%95%EC%8B%9C%20%ED%8F%AC%EC%9D%BC%EB%8F%99%20%EC%9D%B8%EB%8D%95%EC%9B%90%20%EC%9E%90%EC%9D%B4",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%98%EC%99%95%EC%8B%9C%20%ED%8F%AC%EC%9D%BC%EB%8F%99%20%EC%9D%B8%EB%8D%95%EC%9B%90%20%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "내손동·청계 생활권",
+     "why": "백운호수 인접과 조용한 주거환경. 가족 단위 수요가 있습니다.",
+     "tags": [
+      "자연"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%98%EC%99%95%EC%8B%9C%20%EB%82%B4%EC%86%90%EB%8F%99%C2%B7%EC%B2%AD%EA%B3%84%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%98%EC%99%95%EC%8B%9C%20%EB%82%B4%EC%86%90%EB%8F%99%C2%B7%EC%B2%AD%EA%B3%84%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "경사지·외곽 단지",
+     "why": "단지 진입로가 좁거나 경사가 급한 곳이 있습니다. 겨울철 접근성과 주차를 확인하세요.",
+     "basis": "local"
+    },
+    {
+     "name": "이번 주 급등 구간",
+     "why": "주간 상승률이 +0.37%로 단기 급등했습니다. 호가와 실거래가 차이를 확인하고 추격 매수는 신중히.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -2250,7 +2999,7 @@
    "pros": "분당·수정·중원, 신분당선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 5,
-   "hotScore": 4.94,
+   "hotScore": 4.93,
    "hotTags": [
     "재건축",
     "집값",
@@ -2294,6 +3043,25 @@
      "source": "한국금융신문",
      "date": "2026-12-09 18:13"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "성남시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.02% · 전세가율 53.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 5건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -2318,7 +3086,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "성남시 수정구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.02% · 전세가율 58.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%88%98%EC%A0%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%88%98%EC%A0%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "성남시-중원구",
@@ -2344,7 +3130,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "성남시 중원구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.17% · 전세가율 57.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%A4%91%EC%9B%90%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%A4%91%EC%9B%90%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "성남시-분당구",
@@ -2371,7 +3175,46 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "서현동 시범단지",
+     "why": "분당 중심 학원가와 서현역. 학군 수요가 오래 유지된 대표 구역입니다.",
+     "tags": [
+      "학군",
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%84%9C%ED%98%84%EB%8F%99%20%EC%8B%9C%EB%B2%94%EB%8B%A8%EC%A7%80",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%84%9C%ED%98%84%EB%8F%99%20%EC%8B%9C%EB%B2%94%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "정자동 상록·백궁",
+     "why": "판교 업무지구 배후와 정자역. 직장 수요가 두텁습니다.",
+     "tags": [
+      "업무",
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%A0%95%EC%9E%90%EB%8F%99%20%EC%83%81%EB%A1%9D%C2%B7%EB%B0%B1%EA%B6%81",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%A0%95%EC%9E%90%EB%8F%99%20%EC%83%81%EB%A1%9D%C2%B7%EB%B0%B1%EA%B6%81%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "판교동·운중동",
+     "why": "신축과 판교 테크노밸리 접근. 가격대가 높지만 수요가 꾸준합니다.",
+     "tags": [
+      "업무",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%ED%8C%90%EA%B5%90%EB%8F%99%C2%B7%EC%9A%B4%EC%A4%91%EB%8F%99",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%ED%8C%90%EA%B5%90%EB%8F%99%C2%B7%EC%9A%B4%EC%A4%91%EB%8F%99%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "1기 신도시 노후 단지",
+     "why": "특별법에 따른 정비 기대가 있으나 단지별 추진 편차가 큽니다. 안전진단·추진위 여부를 확인하세요.",
+     "basis": "local"
+    }
+   ]
   },
   {
    "id": "안성시",
@@ -2395,7 +3238,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "안성시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.07% · 전세가율 64.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "수원시",
@@ -2420,7 +3279,7 @@
    "pros": "수원역·광교, 1호선·신분당선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 3,
-   "hotScore": 2.92,
+   "hotScore": 2.91,
    "hotTags": [],
    "news": [
     "12.15 4주 살면 임대료 20% 깎아준다…대전·수원·서울 단기임대 10곳 (땅집고)",
@@ -2445,6 +3304,25 @@
      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1fWUc2TGItVktEcXR3TE5jelplS1JvV0NRZkVrcUZQOFhVaTZ0dnVoV3kyRkVRS09paklpWmo1MUN1M3huOHV3VEhCYmU5VzJmVDRTWUUwU3Jva3lUampIejdwUVVPOTlvMnYwTXVXUQ?oc=5",
      "source": "기호일보",
      "date": "2026-12-14 11:44"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "수원시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.31% · 전세가율 58.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 3건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -2472,7 +3350,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "수원시 장안구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.35% · 전세가율 58.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%9E%A5%EC%95%88%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%9E%A5%EC%95%88%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "이번 주 급등 구간",
+     "why": "주간 상승률이 +0.35%로 단기 급등했습니다. 호가와 실거래가 차이를 확인하고 추격 매수는 신중히.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "수원시-권선구",
@@ -2498,7 +3394,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "수원시 권선구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.24% · 전세가율 59.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "수원시-팔달구",
@@ -2525,7 +3439,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "수원시 팔달구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.31% · 전세가율 57.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "수원시-영통구",
@@ -2553,7 +3485,36 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "광교중앙역 인근",
+     "why": "신분당선 광교중앙역과 업무·상업 지구. 신축 대단지가 모여 있습니다.",
+     "tags": [
+      "역세권",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EA%B4%91%EA%B5%90%EC%A4%91%EC%95%99%EC%97%AD%20%EC%9D%B8%EA%B7%BC",
+     "kakao": "https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EA%B4%91%EA%B5%90%EC%A4%91%EC%95%99%EC%97%AD%20%EC%9D%B8%EA%B7%BC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "매탄동·영통동 생활권",
+     "why": "삼성전자 배후 수요와 학군. 임대 수요가 안정적입니다.",
+     "tags": [
+      "업무",
+      "학군"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EB%A7%A4%ED%83%84%EB%8F%99%C2%B7%EC%98%81%ED%86%B5%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EB%A7%A4%ED%83%84%EB%8F%99%C2%B7%EC%98%81%ED%86%B5%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "광교 오피스텔·상가 혼합 구역",
+     "why": "공실률이 오르면 임대 수익이 흔들립니다. 관리비와 공실 현황을 확인하세요.",
+     "basis": "local"
+    }
+   ]
   },
   {
    "id": "용인시",
@@ -2628,6 +3589,25 @@
      "source": "용인신문",
      "date": "2026-12-14 10:31"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "용인시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.21% · 전세가율 58.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -2652,7 +3632,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "용인시 처인구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.09% · 전세가율 60.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%B2%98%EC%9D%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%B2%98%EC%9D%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "용인시-기흥구",
@@ -2679,7 +3675,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "용인시 기흥구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.33% · 전세가율 57.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "용인시-수지구",
@@ -2706,7 +3720,35 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "풍덕천동 수지신정마을",
+     "why": "수지구청역과 학군. 오래된 대단지의 정비 기대가 있습니다.",
+     "tags": [
+      "학군"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%ED%92%8D%EB%8D%95%EC%B2%9C%EB%8F%99%20%EC%88%98%EC%A7%80%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%ED%92%8D%EB%8D%95%EC%B2%9C%EB%8F%99%20%EC%88%98%EC%A7%80%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "동천동·상현동",
+     "why": "신분당선 접근과 신축. 서울 강남 통근 수요가 있습니다.",
+     "tags": [
+      "역세권",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EB%8F%99%EC%B2%9C%EB%8F%99%C2%B7%EC%83%81%ED%98%84%EB%8F%99",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EB%8F%99%EC%B2%9C%EB%8F%99%C2%B7%EC%83%81%ED%98%84%EB%8F%99%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "수지 구축 단지",
+     "why": "준공 20년 이상 단지는 설비 노후로 관리비가 오르는 경우가 있습니다. 장기수선충당금을 확인하세요.",
+     "basis": "local"
+    }
+   ]
   },
   {
    "id": "부천시",
@@ -2739,7 +3781,7 @@
     "12.14 [부동산 인사이트] 30년 된 중동신도시, 부천의 미래는 새 아파트에 있다 (비즈한국)",
     "12.14 부천시 중동역 역세권 정비사업...세입자 주거와 상가 수요도 조사 (팩트공감)",
     "12.13 부천 아파트값 상승세 주춤…원미구 전셋값 0.31% 올라 (기호일보)",
-    "12.11 부천시 주택 화재 피해 최대 500만원 지원 조례 통과 (팩트공감)"
+    "12.11 부천시, 중동역 역세권 정비사업 주거·상가 실태조사 실시 (경인미래신문)"
    ],
    "newsLinks": [
     {
@@ -2773,10 +3815,29 @@
      "date": "2026-12-13 12:24"
     },
     {
-     "title": "부천시 주택 화재 피해 최대 500만원 지원 조례 통과",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5kVjFHVXp2RWQ2U0Vnb1liN2ZWYTRzRHVOMTBUdEJGYnhycDB4SVlwLVhDLXZ5QTdaUHh2MXlibWRrQmhTWnp1ZDN1eVdYYTYtbENIdzV0ZEFLRHAybWtDRFlDS0ZtdVBR?oc=5",
-     "source": "팩트공감",
-     "date": "2026-12-11 20:43"
+     "title": "부천시, 중동역 역세권 정비사업 주거·상가 실태조사 실시",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBYZzFwMmM2Rk9pdUlaWjM2Mi00WkV6eFlkZkRwcWljVGN5eFpYNTJjVnMwLUxZQUtHcm5YYTZWcVlnZEdnX3BhdjJaVDZrSGdkWjIxYWZJVWgxU0hHeHcxWVdB?oc=5",
+     "source": "경인미래신문",
+     "date": "2026-12-11 15:06"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "부천시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.08% · 전세가율 58.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -2804,7 +3865,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부천시 원미구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.17% · 전세가율 58.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%9B%90%EB%AF%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%9B%90%EB%AF%B8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부천시-소사구",
@@ -2828,7 +3907,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부천시 소사구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 59.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%86%8C%EC%82%AC%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%86%8C%EC%82%AC%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부천시-오정구",
@@ -2852,7 +3949,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부천시 오정구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.12% · 전세가율 59.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%98%A4%EC%A0%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%98%A4%EC%A0%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "광명시",
@@ -2876,7 +3989,7 @@
    "pros": "광명역·KTX, 철산·하안 재건축",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 1,
-   "hotScore": 0.81,
+   "hotScore": 0.8,
    "hotTags": [],
    "news": [
     "12.14 토허제에도 광명·수원 영통 아파트값 17% 뛰었다…경기 12곳 규제 연장 가능성 거론돼 (경기신문)"
@@ -2887,6 +4000,34 @@
      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9aX1JfTFdra3hCdXpuSEdYUGV1dWNJVWd3YnJmeXEyT1UzVEwzb0RYZHpaU0tILXFxMUdHZDByc1lRcDF3WVk3VnVLVmxORVlqQWFhbXlHcjNVUGVjd1QzWllB?oc=5",
      "source": "경기신문",
      "date": "2026-12-14 14:04"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "광명역세권",
+     "why": "KTX 광명역과 신축 단지. 서울·수도권 이동이 편리해 실수요가 있습니다.",
+     "tags": [
+      "역세권",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EB%AA%85%EC%8B%9C%20%EA%B4%91%EB%AA%85%EC%97%AD%EC%84%B8%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EB%AA%85%EC%8B%9C%20%EA%B4%91%EB%AA%85%EC%97%AD%EC%84%B8%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "철산동·하안동 생활권",
+     "why": "7호선 접근과 오래된 주거지의 정비 수요. 생활 편의시설이 밀집해 있습니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EB%AA%85%EC%8B%9C%20%EC%B2%A0%EC%82%B0%EB%8F%99%C2%B7%ED%95%98%EC%95%88%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EB%AA%85%EC%8B%9C%20%EC%B2%A0%EC%82%B0%EB%8F%99%C2%B7%ED%95%98%EC%95%88%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "광명역 배후 공실 구간",
+     "why": "오피스텔·상가 공실이 늘면 주거 수요도 함께 흔들립니다. 야간 조명과 공실률을 확인하세요.",
+     "basis": "local"
     }
    ]
   },
@@ -2911,7 +4052,7 @@
    "pros": "평택역·SRT, 삼성 반도체 배후",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.98,
+   "hotScore": 5.97,
    "hotTags": [
     "재건축",
     "분양",
@@ -2962,6 +4103,25 @@
      "source": "OBC 뉴스",
      "date": "2026-12-12 21:21"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "평택시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.03% · 전세가율 61.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%ED%8F%89%ED%83%9D%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%ED%8F%89%ED%83%9D%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -2983,7 +4143,7 @@
    "pros": "안산역·4호선, 반월공단 배후",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.94,
+   "hotScore": 5.93,
    "hotTags": [],
    "news": [
     "12.15 안산시 ‘상생아파트 공동선언식’ 개최 (SK브로드밴드 회사소개)",
@@ -3008,9 +4168,9 @@
     },
     {
      "title": "안산시, 함께 사니까 함께 지킨다…63개 단지 '상생 아파트' 약속",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9kSlZ5Qkp3dTlaUmRZclc5Y2tYcy1NY19GWFNLMk5oOFlON0JzMnRKU0RXSFdJaDR2LWdIZFNMaHVYamc5OW1HakJzMXRiblNEeDJfOS1EdXEtWGJpMzFLWXgwenpCT2pjM1NF0gFvQVVfeXFMUGVXUlVoQ0paT0VoNl82V0Jia3JJN2kwN1E1U0RySTlmUzlKdncxUW90b0tFTjdhTWt5UGh1Y2JYOXFybnVRNEtVNFpVY09lbEVHRmxWUUJFQXBWTmhlZTlLeC1XbjB1Q2UyNUp0R0lr?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBlV1JVaENKWk9FaDZfNldCYmtySTdpMDdRNVNEckk5ZlM5SnZ3MVFvdG9LRU43YU1reVBodWNiWDlxcm51UTRLVTRaVWNPZWxFR0ZsVlFCRUFwVk5oZWU5S3gtV24wdUNlMjVKdEdJa9IBb0FVX3lxTFBlV1JVaENKWk9FaDZfNldCYmtySTdpMDdRNVNEckk5ZlM5SnZ3MVFvdG9LRU43YU1reVBodWNiWDlxcm51UTRLVTRaVWNPZWxFR0ZsVlFCRUFwVk5oZWU5S3gtV24wdUNlMjVKdEdJaw?oc=5",
      "source": "더퍼블릭",
-     "date": "2026-12-14 21:37"
+     "date": "2026-12-14 21:53"
     },
     {
      "title": "[포토] 안산시 ‘상생 아파트’ 공동선언식",
@@ -3029,6 +4189,25 @@
      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSazJpT01PV3dRYUhKTnFoa2ZpN0FqMTNnNTNxa1hvYmlzTmZOR2tPd0UxU1Z6R2tFSHR0SHdsQTllVVhWU1VnRXlKeDRmdklBRnFGSUxnMU1YQXRLOGxqdA?oc=5",
      "source": "NSP통신",
      "date": "2026-12-14 18:56"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "안산시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 61.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -3054,7 +4233,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "안산시 상록구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.00% · 전세가율 61.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%83%81%EB%A1%9D%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%83%81%EB%A1%9D%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "안산시-단원구",
@@ -3078,7 +4273,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "안산시 단원구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 61.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "오산시",
@@ -3102,7 +4315,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "오산시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.00% · 전세가율 62.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%98%A4%EC%82%B0%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%98%A4%EC%82%B0%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "시흥시",
@@ -3139,6 +4368,25 @@
      "source": "뉴시스",
      "date": "2026-12-09 11:01"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "시흥시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.03% · 전세가율 61.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 1건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3163,7 +4411,7 @@
    "pros": "동탄·병점, SRT·1호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 1,
-   "hotScore": 0.16,
+   "hotScore": 0.15,
    "hotTags": [
     "재건축",
     "용적률"
@@ -3177,6 +4425,25 @@
      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE90bXFHNy1pRE1vVUlpQ0FWaGlrSDBQcUlXbVRJZVVVZVVSUEtJYzNGQkU0VHBjQ0d0S1g5MmRYQ0l2aFFEVXFtMVZnRUM4QnlJMVZEMUwzOEd2UXpKY21Wa3pkY2Y5ZnBIaXRyMlZSV2ZZekEyaTRkOTdiZW1KYkHSAXNBVV95cUxOWnB5ZExITXZJVXlXZ3FYZUJGUmxGUHhaOE5mQXdKVjdRblJXSWR5LVZSbWRyVk5sMHczQjhWOXRkbU8ydlc0VHR5X3RMRzNOOXRWUHJGd2dFc3hxdW52T3paZkJTYVFnLTRDdU5DMThSUjVF?oc=5",
      "source": "땅집고",
      "date": "2026-12-10 06:00"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "화성시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.20% · 전세가율 59.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 1건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%ED%99%94%EC%84%B1%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%ED%99%94%EC%84%B1%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -3201,7 +4468,7 @@
    "pros": "구리역·8호선 연장, 서울 동부 접근성",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.83,
+   "hotScore": 1.82,
    "hotTags": [],
    "news": [
     "12.14 [기획특집] 구리의 미래를 바꿀 토평2지구…주택도시인가, 자족도시인가 (경기헤드라인)",
@@ -3219,6 +4486,49 @@
      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GTl96UEswaUpBR2ppLXFEUFhUQXBwQ09wMDBtWG9KWHdTdEd1V3pfY3FMUkhnVndvMFpCaFRYWjUyUDhGYkVzazhHemd3NlpJQmliUDkzSndoU2tSeHF6SdIBeEFVX3lxTFBFZzBCQS1yOEpUQzdJMVp2UXltRVNCUXdSVTQ0Y0p6cndvb2xteGx4bjRidmxQeUYzWkgxSFdONlBqVTNZR1diWFhiUVM5UmwySjYwUVdURnl2MngwdnBCemdpRlp4ZXREd05TLW1NSHdPRngwaVc1Wg?oc=5",
      "source": "뉴시스",
      "date": "2026-12-11 15:14"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "갈매동 갈매지구",
+     "why": "경춘선 갈매역과 신축 대단지. 서울 접근성 대비 가격대가 낮아 실수요 유입이 이어집니다.",
+     "tags": [
+      "신축",
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EA%B0%88%EB%A7%A4%EB%8F%99%20%EA%B0%88%EB%A7%A4%EC%A7%80%EA%B5%AC",
+     "kakao": "https://map.kakao.com/?q=%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EA%B0%88%EB%A7%A4%EB%8F%99%20%EA%B0%88%EB%A7%A4%EC%A7%80%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "인창동 원일·삼호 생활권",
+     "why": "구리역·인창중앙공원 인접. 생활 인프라가 갖춰진 기존 주거지입니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EC%9D%B8%EC%B0%BD%EB%8F%99%20%EC%9B%90%EC%9D%BC%C2%B7%EC%82%BC%ED%98%B8%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EC%9D%B8%EC%B0%BD%EB%8F%99%20%EC%9B%90%EC%9D%BC%C2%B7%EC%82%BC%ED%98%B8%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "수택동 구리역 일대",
+     "why": "8호선 연장(별내선) 개통 이후 서울 접근성이 개선된 구역입니다. 역세권 정비 수요가 있습니다.",
+     "tags": [
+      "역세권",
+      "호재"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EC%88%98%ED%83%9D%EB%8F%99%20%EA%B5%AC%EB%A6%AC%EC%97%AD%20%EC%9D%BC%EB%8C%80",
+     "kakao": "https://map.kakao.com/?q=%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EC%88%98%ED%83%9D%EB%8F%99%20%EA%B5%AC%EB%A6%AC%EC%97%AD%20%EC%9D%BC%EB%8C%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "수택동·교문동 구축 다세대 밀집",
+     "why": "준공 20년 이상 빌라·다세대가 많고 전세가율이 높게 형성되는 구간이 있습니다. HUG 보증보험 가능 여부와 근저당을 먼저 확인하세요.",
+     "basis": "local"
+    },
+    {
+     "name": "재건축·재개발 초기 구역",
+     "why": "구리 일대 정비사업은 구역별 진행 편차가 큽니다. 사업시행자 지정 여부를 확인하세요.",
+     "basis": "local"
     }
    ]
   },
@@ -3243,7 +4553,7 @@
    "pros": "다산·별내, 8호선·경춘선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.75,
+   "hotScore": 5.74,
    "hotTags": [
     "집값",
     "호재",
@@ -3294,6 +4604,49 @@
      "source": "아시아경제",
      "date": "2026-12-11 15:22"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "다산동 다산신도시",
+     "why": "경춘선·8호선(별내선) 접근과 신축 대단지. 학군·공원이 함께 조성된 구역입니다.",
+     "tags": [
+      "신축",
+      "학군"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%8B%A4%EC%82%B0%EB%8F%99%20%EB%8B%A4%EC%82%B0%EC%8B%A0%EB%8F%84%EC%8B%9C",
+     "kakao": "https://map.kakao.com/?q=%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%8B%A4%EC%82%B0%EB%8F%99%20%EB%8B%A4%EC%82%B0%EC%8B%A0%EB%8F%84%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "별내동 별내지구",
+     "why": "별내역과 대단지. 서울 동북부 접근성이 좋아 실수요가 꾸준합니다.",
+     "tags": [
+      "역세권",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%B3%84%EB%82%B4%EB%8F%99%20%EB%B3%84%EB%82%B4%EC%A7%80%EA%B5%AC",
+     "kakao": "https://map.kakao.com/?q=%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%B3%84%EB%82%B4%EB%8F%99%20%EB%B3%84%EB%82%B4%EC%A7%80%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "화도읍·마석역 일대",
+     "why": "경춘선 접근과 상대적으로 낮은 가격. 원거리 통근 수요가 있습니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%ED%99%94%EB%8F%84%EC%9D%8D%C2%B7%EB%A7%88%EC%84%9D%EC%97%AD%20%EC%9D%BC%EB%8C%80",
+     "kakao": "https://map.kakao.com/?q=%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%ED%99%94%EB%8F%84%EC%9D%8D%C2%B7%EB%A7%88%EC%84%9D%EC%97%AD%20%EC%9D%BC%EB%8C%80%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "화도·수동 외곽 신축",
+     "why": "역과 거리가 먼 단지는 차량 의존도가 높고, 매도 시 회전이 느릴 수 있습니다. 출퇴근 시간을 직접 재 보세요.",
+     "basis": "local"
+    },
+    {
+     "name": "다산신도시 임대 물량 많은 단지",
+     "why": "같은 시기 입주 물량이 몰린 단지는 전세 가격이 약해질 수 있습니다. 인근 입주 예정 물량을 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3318,7 +4671,7 @@
    "pros": "미사강변·교산 신도시, 5호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.82,
+   "hotScore": 1.81,
    "hotTags": [
     "GTX-A",
     "GTX",
@@ -3340,6 +4693,34 @@
      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZcG0wdkYwNnFiOEo5S3FpT2ZDNk9aV1h6dW9MZkk3dllGVS1pUWdNY1RvbXJjeTVlU0lDRFdvaEhGU1lwYVpsT3h2N0twQ2VHcEpvLXRPeUo5NUZWVHhJcXNPMUMzdVR2cHNRMTVLRGdFbkJfM3fSAWZBVV95cUxQVXpLS0VNYXh3N25jLVBvcVpKRUU4MVZ3SXdXUTNhNkpzVnpVM0RXZ0tXTUVMcXk3LXNPU1FzWF9aU1R1MXVvWkFRNlJreFJybU1pX21vSlBIQjFEU1BQTG1oUFZHX0E?oc=5",
      "source": "동아일보",
      "date": "2026-12-09 10:28"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "미사강변도시",
+     "why": "5호선 미사역과 한강변 조망. 신축 대단지 커뮤니티가 잘 갖춰져 있습니다.",
+     "tags": [
+      "역세권",
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EB%8F%84%EC%8B%9C",
+     "kakao": "https://map.kakao.com/?q=%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EB%8F%84%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "망월동·풍산동 생활권",
+     "why": "미사·하남시청 인접. 생활 인프라가 빠르게 채워진 구역입니다.",
+     "tags": [
+      "신축"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%A7%9D%EC%9B%94%EB%8F%99%C2%B7%ED%92%8D%EC%82%B0%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%A7%9D%EC%9B%94%EB%8F%99%C2%B7%ED%92%8D%EC%82%B0%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "미사 초기 입주 단지",
+     "why": "입주 연차가 비슷한 단지가 많아 매물이 겹치면 가격 경쟁이 생깁니다. 동일 평형 시세를 여러 단지와 비교하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -3411,6 +4792,25 @@
      "source": "한국경제",
      "date": "2026-12-13 19:34"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "광주시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.13% · 전세가율 61.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3434,7 +4834,7 @@
    "pros": "이천역·SK하이닉스 배후",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.23,
+   "hotScore": 1.22,
    "hotTags": [
     "청약",
     "반도체",
@@ -3456,6 +4856,24 @@
      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBhM1FsMXpxZC1VaGFCWDhjZWNhZmZ3TktVR3BRNFNkRVB5cm5OSFBVNjJGUktRcmRPTUowM3lmTEJYVk9Qdko5NlJpN0xMMzJqU2NheWdrSEQzM1huWXRxZNIBeEFVX3lxTFBadWpza1BibjRhR2tiampOODA5TlRjcGVLNE43N3hIaWwxZlA4cTB6VTc4dUN1MEZzbkI2THRjckZGSFctREdleWowTFJpZ1E4b2tQLVBFbExYd1dsV09aRXNCVFJlUTJ1c3pTa295WEtvcVZZNC0yWQ?oc=5",
      "source": "뉴시스",
      "date": "2026-12-10 15:41"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "이천시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.39% · 전세가율 63.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 2건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%B4%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%B4%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "1년 하락 지역",
+     "why": "1년 변동 -7.63%. 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+     "basis": "data"
     }
    ]
   },
@@ -3481,7 +4899,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "여주시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.03% · 전세가율 64.6% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%97%AC%EC%A3%BC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%97%AC%EC%A3%BC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "고양시",
@@ -3504,7 +4938,7 @@
    "pros": "일산·덕양, 3호선·경의중앙",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.87,
+   "hotScore": 5.86,
    "hotTags": [
     "공급",
     "분양",
@@ -3555,6 +4989,24 @@
      "source": "월드장애인사랑뉴스",
      "date": "2026-12-09 09:09"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "고양시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.01% · 전세가율 59.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3579,7 +5031,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "고양시 덕양구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.05% · 전세가율 60.3% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "고양시-일산동구",
@@ -3605,7 +5075,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "고양시 일산동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.01% · 전세가율 58.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "고양시-일산서구",
@@ -3629,7 +5115,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "고양시 일산서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.07% · 전세가율 60.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "김포시",
@@ -3703,6 +5205,24 @@
      "source": "김포오늘뉴스",
      "date": "2026-12-09 12:36"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "김포시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 60.3% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B9%80%ED%8F%AC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B9%80%ED%8F%AC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3747,6 +5267,25 @@
      "source": "국제신문",
      "date": "2026-12-14 19:20"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "의정부시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.02% · 전세가율 61.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 2건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3771,7 +5310,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "동두천시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.01% · 전세가율 66.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "양주시",
@@ -3792,7 +5347,7 @@
    "pros": "양주역·1호선, 옥정신도시",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.82,
+   "hotScore": 1.81,
    "hotTags": [],
    "news": [
     "12.14 양주시·양주시공무직노동조합 2026년 임금협약 체결 (중부시사신문)",
@@ -3810,6 +5365,24 @@
      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBwQk5CN3d2czhvcW1VSWJWQjlIOE55UUdlaHNwWC12MjhpVV80dWVSZGhibHFoekRtanQxSzZ2cTBvVTg4MGVreWNOeTdEbDJ6bnE3blF1WEJMempmMDJaQtIBeEFVX3lxTFBQSnMybHYyTTZRYnVwNUREU01rQXQ5MTVCblk0Yk14VWVRVkdGX1E3TF93emRCd3drRllfYzFWNnlLLUN0b2t0VXk1R1BsU3ZJMXBLZlZDQk9SS2xZNWxNMDUwQXlzLXU2Sm9FaE40WGplSWZ6RmJaVg?oc=5",
      "source": "뉴시스",
      "date": "2026-12-10 16:38"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "양주시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.06% · 전세가율 65.3% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 2건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%96%91%EC%A3%BC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%96%91%EC%A3%BC%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -3835,7 +5408,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "포천시 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.02% · 전세가율 67.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%ED%8F%AC%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%ED%8F%AC%EC%B2%9C%EC%8B%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "인천",
@@ -3858,7 +5449,7 @@
    "pros": "송도·부평, 1·2호선·공항철도",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.99,
+   "hotScore": 5.98,
    "hotTags": [
     "재개발"
    ],
@@ -3907,6 +5498,24 @@
      "source": "인천in 시민의 손으로 만드는 인터넷신문",
      "date": "2026-12-14 16:34"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "인천 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.02% · 전세가율 64.6% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%B8%EC%B2%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3934,7 +5543,35 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "송도 센트럴파크 인근",
+     "why": "국제업무지구와 공원·학군. 신축 대단지가 밀집해 있습니다.",
+     "tags": [
+      "신축",
+      "학군"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%86%A1%EB%8F%84%20%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%20%EC%9D%B8%EA%B7%BC",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%86%A1%EB%8F%84%20%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%20%EC%9D%B8%EA%B7%BC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "송도 더샵 퍼스트월드",
+     "why": "1호선 송도역·국제업무지구 접근. 임대 수요가 꾸준합니다.",
+     "tags": [
+      "역세권"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%86%A1%EB%8F%84%20%EB%8D%94%EC%83%B5%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%EC%9B%94%EB%93%9C",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%86%A1%EB%8F%84%20%EB%8D%94%EC%83%B5%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%EC%9B%94%EB%93%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "송도 입주 물량 집중 구간",
+     "why": "비슷한 시기 입주 단지가 많아 전세 물량이 겹칩니다. 인근 입주 예정 물량을 함께 보세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "인천-남동구",
@@ -3969,6 +5606,24 @@
      "source": "톱스타뉴스",
      "date": "2026-12-15 09:27"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "인천 남동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.09% · 전세가율 66.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 1건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%B8%EC%B2%9C%20%EB%82%A8%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EB%82%A8%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -3993,7 +5648,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "인천 부평구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.05% · 전세가율 66.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "인천-계양구",
@@ -4014,7 +5687,7 @@
    "pros": "계양역·공항철도·9호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.94,
+   "hotScore": 1.93,
    "hotTags": [],
    "news": [
     "12.15 한신공영, 1051억1384만원 규모 인천계양·남동 아파트 건설공사 수주 (디지털투데이)",
@@ -4032,6 +5705,25 @@
      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ZLVFhOFh0MndlV0dWaG05Q2x6SVc2WVJHT2RHYUdUNmdNbVUzMWxDYkp1amNQNVZOM244MzRJcDdER0NpOGtkNTZSS29KVHRBanY3REpuRFN6OXlWc0ZtOUQxMnRzdU84eGctN1ZrNWhjdw?oc=5",
      "source": "톱스타뉴스",
      "date": "2026-12-15 09:27"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "인천 계양구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 66.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 2건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9D%B8%EC%B2%9C%20%EA%B3%84%EC%96%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EA%B3%84%EC%96%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -4056,7 +5748,7 @@
    "pros": "해운대·서면, 1~4호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.96,
+   "hotScore": 5.95,
    "hotTags": [
     "분양",
     "재건축",
@@ -4107,6 +5799,24 @@
      "source": "브릿지경제",
      "date": "2026-12-13 17:01"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "부산 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.03% · 전세가율 64.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -4131,7 +5841,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 중구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.04% · 전세가율 61.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-서구",
@@ -4152,7 +5878,7 @@
    "pros": "송도·서대신, 1호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 1,
-   "hotScore": 0.04,
+   "hotScore": 0.03,
    "hotTags": [
     "전세사기"
    ],
@@ -4165,6 +5891,24 @@
      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZZVFHczlyMFBpTVV3V0tEQzRMTlg0cFZuLTJLX21IU1pZLTJBNGJiUFMwN0NzMDBGZTNxYUN4T1BwUEpaTTFXblozOGliR29PQzJfNC16b2Z1aDNoc0RuYdIBeEFVX3lxTFBQNGtmRllhTFhHM2ZmNmszb0E3dXpGZWkyd2hjMFk1X05VdnQ4dFEyYnpuRnNqY0FmSUpnaDFZMFFvMGRWMDBLSlZxWWxnLS1VdjhMWTE5ZlR0ZFd5WVo4V29BX1RuNFRWdTZScDFyQXdUbUhkWU9HdA?oc=5",
      "source": "뉴시스",
      "date": "2026-12-09 10:00"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "부산 서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.00% · 전세가율 60.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 1건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -4190,7 +5934,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.01% · 전세가율 62.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-영도구",
@@ -4214,7 +5976,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 영도구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.07% · 전세가율 66.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%98%81%EB%8F%84%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%98%81%EB%8F%84%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "1년 하락 지역",
+     "why": "1년 변동 -4.71%. 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-남구",
@@ -4240,7 +6018,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 남구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.06% · 전세가율 54.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-부산진구",
@@ -4266,7 +6060,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 부산진구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.03% · 전세가율 55.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-연제구",
@@ -4292,7 +6102,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 연제구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.04% · 전세가율 54.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-수영구",
@@ -4318,7 +6144,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 수영구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.04% · 전세가율 53.3% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-동래구",
@@ -4344,7 +6186,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 동래구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.01% · 전세가율 54.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-해운대구",
@@ -4371,7 +6229,36 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "마린시티",
+     "why": "해안 조망과 고급 주거 수요. 거래 금액이 크고 매물이 적습니다.",
+     "tags": [
+      "한강",
+      "고가"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%A7%88%EB%A6%B0%EC%8B%9C%ED%8B%B0",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%A7%88%EB%A6%B0%EC%8B%9C%ED%8B%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    },
+    {
+     "name": "우동·중동 생활권",
+     "why": "2호선과 센텀시티 배후. 직장·상업 수요가 있습니다.",
+     "tags": [
+      "역세권",
+      "업무"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EC%9A%B0%EB%8F%99%C2%B7%EC%A4%91%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EC%9A%B0%EB%8F%99%C2%B7%EC%A4%91%EB%8F%99%20%EC%83%9D%ED%99%9C%EA%B6%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "마린시티 오피스텔·주상복합",
+     "why": "관리비와 공실률 편차가 큽니다. 실제 관리비 고지서를 확인하세요.",
+     "basis": "local"
+    }
+   ]
   },
   {
    "id": "부산-금정구",
@@ -4397,7 +6284,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 금정구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.02% · 전세가율 56.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-기장군",
@@ -4421,7 +6324,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 기장군 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.02% · 전세가율 60.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EA%B8%B0%EC%9E%A5%EA%B5%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EA%B8%B0%EC%9E%A5%EA%B5%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-북구",
@@ -4445,7 +6364,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 북구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 58.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-사하구",
@@ -4469,7 +6406,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 사하구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.06% · 전세가율 60.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-강서구",
@@ -4493,7 +6446,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 강서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.05% · 전세가율 62.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "1년 하락 지역",
+     "why": "1년 변동 -3.17%. 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "부산-사상구",
@@ -4517,7 +6486,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "부산 사상구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.04% · 전세가율 61.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%B6%80%EC%82%B0%20%EC%82%AC%EC%83%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%82%AC%EC%83%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "1년 하락 지역",
+     "why": "1년 변동 -3.03%. 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대구",
@@ -4540,7 +6525,7 @@
    "pros": "수성·달서, 1~3호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.98,
+   "hotScore": 5.97,
    "hotTags": [
     "집값"
    ],
@@ -4589,6 +6574,24 @@
      "source": "경북매일",
      "date": "2026-12-15 15:01"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "대구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.02% · 전세가율 64.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -4615,7 +6618,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대구 중구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.01% · 전세가율 58.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대구-동구",
@@ -4639,7 +6660,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대구 동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.01% · 전세가율 59.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대구-서구",
@@ -4660,7 +6697,7 @@
    "pros": "서구·평리, 3호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 2,
-   "hotScore": 1.94,
+   "hotScore": 1.93,
    "hotTags": [],
    "news": [
     "12.15 종부세 줄이려 아파트 명의신탁…대구서 법인 대표 등 2명 송치 (경북매일)",
@@ -4678,6 +6715,24 @@
      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9sY1hCb2M5NERSVUVjQVZtR2kwaV92aTNrYWFjV2hMUUNacU5VeUowOWZWTUVpQlc2cE15UHpQYnVoTTNXeDk0bGhnalpjV1NQMXhySDJKZElGN1N0V3E1ZGhsY2NwX2FDdXc?oc=5",
      "source": "경북도민일보",
      "date": "2026-12-09 16:40"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "대구 서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.03% · 전세가율 59.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 2건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "1년 하락 지역",
+     "why": "1년 변동 -3.33%. 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+     "basis": "data"
     }
    ]
   },
@@ -4703,7 +6758,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대구 남구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.06% · 전세가율 57.8% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대구-북구",
@@ -4727,7 +6798,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대구 북구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.04% · 전세가율 58.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대구-수성구",
@@ -4753,7 +6840,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대구 수성구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.01% · 전세가율 50.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대구-달서구",
@@ -4779,7 +6884,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대구 달서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.02% · 전세가율 55.6% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "1년 하락 지역",
+     "why": "1년 변동 -3.00%. 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대구-달성군",
@@ -4803,7 +6924,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대구 달성군 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.01% · 전세가율 59.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "광주",
@@ -4875,6 +7012,24 @@
      "source": "한국경제",
      "date": "2026-12-13 19:34"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "광주 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.07% · 전세가율 64.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A3%BC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -4899,7 +7054,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "광주 동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 61.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "광주-서구",
@@ -4925,7 +7098,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "광주 서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.06% · 전세가율 61.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "광주-남구",
@@ -4949,7 +7138,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "광주 남구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.03% · 전세가율 60.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A3%BC%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "광주-북구",
@@ -4976,7 +7181,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "광주 북구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.16% · 전세가율 60.9% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A3%BC%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "광주-광산구",
@@ -5002,7 +7223,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "광주 광산구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.02% · 전세가율 59.3% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EA%B4%91%EC%A3%BC%20%EA%B4%91%EC%82%B0%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EA%B4%91%EC%82%B0%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대전",
@@ -5025,7 +7262,7 @@
    "pros": "둔산·유성, 1호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.98,
+   "hotScore": 5.97,
    "hotTags": [],
    "news": [
     "12.15 대전시의회,“14년째 방치된 공동관리아파트 부지, ‘사이언스 비즈니스 메카’로 신속히 전환해야” (경남포스트)",
@@ -5072,6 +7309,25 @@
      "source": "땅집고",
      "date": "2026-12-15 07:41"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "대전 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.03% · 전세가율 63.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EC%A0%84%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   },
   {
@@ -5096,7 +7352,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대전 동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.06% · 전세가율 60.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EC%A0%84%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대전-중구",
@@ -5122,7 +7394,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대전 중구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 60.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대전-서구",
@@ -5148,7 +7438,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대전 서구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.09% · 전세가율 57.1% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대전-유성구",
@@ -5174,7 +7482,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대전 유성구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.01% · 전세가율 56.2% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "대전-대덕구",
@@ -5198,7 +7524,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "대전 대덕구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.01% · 전세가율 59.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EB%8C%80%EC%A0%84%20%EB%8C%80%EB%8D%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EB%8C%80%EB%8D%95%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "울산",
@@ -5217,23 +7561,31 @@
    "tags": [
     "biz"
    ],
-   "headline": "울산 동구 방어진국민아파트 보상 절차 본격화",
+   "headline": "착공 미루고 준공 늦추고…LH, 울산 다운2지구 공급 속도 조절 - 울산매일",
    "pros": "삼산·옥동, 1호선",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.85,
+   "hotScore": 5.98,
    "hotTags": [
+    "착공",
+    "준공",
     "공급"
    ],
    "news": [
+    "12.15 착공 미루고 준공 늦추고…LH, 울산 다운2지구 공급 속도 조절 - 울산매일 (울산매일 - 울산최초, 최고의 조간신문)",
     "12.14 울산 동구 방어진국민아파트 보상 절차 본격화 (울산신문)",
     "12.14 울산 북구 송정한아름어린이집·송정 LH 2단지 아파트, 111만원 전달 (울산신문)",
     "12.14 울산 북구, 부추 올해 첫 출하…내년 5월까지 전국 공급 (뉴시스)",
     "12.14 \"낡은 아파트 공용시설 고칩니다\"…울산 동구, 3억 투입 (뉴시스)",
-    "12.14 울산 동구, 공동주택 41곳 시설 개선에 4억 9725만 원 지원 (뉴스1)",
     "12.14 \"울산 금싸라기 땅에 아파트 대신 노인주택\"…DS네트웍스의 새 생존법 (땅집고)"
    ],
    "newsLinks": [
+    {
+     "title": "착공 미루고 준공 늦추고…LH, 울산 다운2지구 공급 속도 조절 - 울산매일",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBPaGktM1BPTGQxbVQ3blczWHhRN2lkVUhMc1J0VG5JSXgtVFJFV3VNUU9DV0FrM1kwVXRUY0xub0tvZkVFTnkzaFJXZ3VDQjRCV2ZGYWoxbUVGV3hULURVLWZheVpURjJFYmfSAW5BVV95cUxQa1ZDc2VZRGQwNW9MTFpOTVVQcEVEZmlsdEtrYnl4NU42VVJwSmFOMlZheGNVbExGU0ZFTDJTb3o2UzFmXzBTTjNLSkZkdG5JSW9wcG1LekFwbWlocEhUNGVkZjViUS0yc0JqRVZ1Zw?oc=5",
+     "source": "울산매일 - 울산최초, 최고의 조간신문",
+     "date": "2026-12-15 18:37"
+    },
     {
      "title": "울산 동구 방어진국민아파트 보상 절차 본격화",
      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5KOFZiR2VTNTNQenQ0eVpSMGlibVRvZ1VfQkxZN25ESjNIblptMWFjdFVjb2IzQ0ZNeDhtNlRtbHYycXpfTEhQbF9TMHkyaEVGTlRzU0c4emNXZC1KX1F2WnFCdC00TEQwY0xxemNB0gFyQVVfeXFMT0t2dHhPTzE1NUN3UDJtN2hXX0pZWnA2ajJ3VTRYZWczbi1TdVRtYk9sUUd5d05VcHlWSlU3OUUwQ3o4ekZzZk41QWV4T0k2WTdSb2x4TWduUzBrbUxndThqdFJjdjRPNldhWUFlV09QT2hR?oc=5",
@@ -5259,16 +7611,28 @@
      "date": "2026-12-14 13:35"
     },
     {
-     "title": "울산 동구, 공동주택 41곳 시설 개선에 4억 9725만 원 지원",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB0aEVfWDJlU09ObTBfRUtqTm1NNnlqcS1oT2o1aktSNmlyM3VWOXZ3c0dsVTF3UmxHdlNQSGJielRjOE5TY3lZZFQ3Sm9uN1ljYWc?oc=5",
-     "source": "뉴스1",
-     "date": "2026-12-14 10:39"
-    },
-    {
      "title": "\"울산 금싸라기 땅에 아파트 대신 노인주택\"…DS네트웍스의 새 생존법",
      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9BWFM0ZHpqWkJwU1FHSVZNRlpaUGRxQUNSZVVnMzZxOVZyb2NfdVRMaGdqTEFqd0RUS0twZm5jZ2xka241elNNV3NpLVZZdElfSDFXZ0t1ZkI5V2hNUVdnWVBoX0tpZy1Ed0w3WjVKdGp4SkZSdWdzSFc5SHhTNm_SAXNBVV95cUxOYUxKcHExWjJPZF9ZeFh1bUJrM29FTlBMci1aTzR0cFZveFNsYkl0bkdnT193akdXd2QyZkJydkJXdFh1dER4UkQyR1BDN2w4aW1yYk5JanhfV1dUZkdYZU1LbFVkSEk4azBQME81eXBTRDZv?oc=5",
      "source": "땅집고",
      "date": "2026-12-14 09:12"
+    }
+   ],
+   "hotComplexes": [
+    {
+     "name": "울산 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.01% · 전세가율 64.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%B8%EC%82%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
     }
    ]
   },
@@ -5296,7 +7660,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "울산 중구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.00% · 전세가율 61.4% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%B8%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "울산-남구",
@@ -5322,7 +7702,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "울산 남구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.00% · 전세가율 57.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "울산-동구",
@@ -5346,7 +7742,23 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "울산 동구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 -0.08% · 전세가율 60.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%B8%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "울산-북구",
@@ -5370,7 +7782,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "울산 북구 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.00% · 전세가율 59.5% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%B8%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "울산-울주군",
@@ -5394,7 +7824,25 @@
    "hotScore": 0.0,
    "hotTags": [],
    "news": [],
-   "newsLinks": []
+   "newsLinks": [],
+   "hotComplexes": [
+    {
+     "name": "울산 울주군 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.01% · 전세가율 60.0% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%9A%B8%EC%82%B0%20%EC%9A%B8%EC%A3%BC%EA%B5%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EC%9A%B8%EC%A3%BC%EA%B5%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
+   ]
   },
   {
    "id": "세종",
@@ -5417,14 +7865,14 @@
    "pros": "세종청사·BRT, 1호선(대전 연계)",
    "priceBasis": "참고 시세 · 2026-12-07 기준값에 부동산원 주간지수 변동 반영",
    "newsCount": 6,
-   "hotScore": 5.99,
+   "hotScore": 5.98,
    "hotTags": [
     "공급"
    ],
    "news": [
     "12.15 김동호 세종시의원, 중앙행정기관 추가 이전 대비 전월세 공급대책 촉구 (국제뉴스)",
+    "12.15 김동호 의원 \"중앙행정기관 세종 이전, 전월세 주택부터 확보해야\" (백제뉴스)",
     "12.15 김동호 세종시의원 \"중앙행정기관 이전 위해 전월세 주택 확보해야\" (더팩트)",
-    "12.15 [5분 자유발언] 세종시의회 김동호 의원, “중앙행정기관 세종 이전, 전월세 주택부터 확보해야” (충청메시지)",
     "12.15 김동호 세종시의원 “중앙행정기관 이전 앞두고 전월세 주택 확보해야” (뉴스홈(newshome))",
     "12.15 11월 세종 아파트값 상승률 서울 추월... 전셋값 전국 최고 (충청게릴라뉴스)",
     "12.15 중앙행정기관 세종 이전 앞서 전월세 주택부터 확보해야 (대전노컷)"
@@ -5437,16 +7885,16 @@
      "date": "2026-12-15 18:36"
     },
     {
+     "title": "김동호 의원 \"중앙행정기관 세종 이전, 전월세 주택부터 확보해야\"",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBtcU53Mm5UM0hwRl9GMmkwNEN0YWt1S1BSYUU2RlZMOUhBakQ1cFQ0S1BHVmdfLWhDaGQzU2dIb2VhWFdJODNHQ1F4Y1JNWmFWUjJoYXNkdkFEb1FlX3dEdFpXR0pYeUJMOHJubw?oc=5",
+     "source": "백제뉴스",
+     "date": "2026-12-15 17:57"
+    },
+    {
      "title": "김동호 세종시의원 \"중앙행정기관 이전 위해 전월세 주택 확보해야\"",
      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XbG9mUXFPLVJiaWlxVkRsSDVkRjBsbnZzWFVmUjdyQS15QjdGNkZQY0xWTjlzM2ZaWm5aVHFWTEpKNWhiNk16a1ZFekdmdVFHaG9BMldabDFmSnfSAVZBVV95cUxQUERZR1A5REpyM1FRbGhTZUotTGc3SmNCeXJvYUFNcHdzNHpSUjc4YnV0T3FaZjNWTVppa1Z6LUk2aWloNk5HR3Q5SEt3emVfM2hpM2ZrUQ?oc=5",
      "source": "더팩트",
      "date": "2026-12-15 16:50"
-    },
-    {
-     "title": "[5분 자유발언] 세종시의회 김동호 의원, “중앙행정기관 세종 이전, 전월세 주택부터 확보해야”",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BeUhrMmVTai1lM1NvSXRZLV95VXFzWGV1cEJWWUdPU3F1d2xma09tWmZIV3RvaXpwMVcwNGpQbFVtRFNkTWVFM1BQMU5uYXBwVXV2Tkl3NzJweGRxbjFMcnh0cm95ZTQteGhF?oc=5",
-     "source": "충청메시지",
-     "date": "2026-12-15 16:44"
     },
     {
      "title": "김동호 세종시의원 “중앙행정기관 이전 앞두고 전월세 주택 확보해야”",
@@ -5466,9 +7914,261 @@
      "source": "대전노컷",
      "date": "2026-12-15 14:48"
     }
+   ],
+   "hotComplexes": [
+    {
+     "name": "세종 중심 생활권",
+     "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. 이번 주 매매 +0.04% · 전세가율 56.7% · 실거래가는 국토부에서 확인하세요.",
+     "tags": [
+      "상승",
+      "뉴스 6건"
+     ],
+     "naver": "https://m.land.naver.com/search/result/%EC%84%B8%EC%A2%85%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+     "kakao": "https://map.kakao.com/?q=%EC%84%B8%EC%A2%85%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+    }
+   ],
+   "cautionZones": [
+    {
+     "name": "개별 단지·층·향 차이",
+     "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+     "basis": "data"
+    }
    ]
   }
  ],
+ "subscriptions": [
+  {
+   "id": "수도권아파트분양시장급랭청약10곳중7곳미달경기",
+   "title": "수도권 아파트 분양시장 급랭…청약 10곳 중 7곳 미달, 경기·인천 ‘빨간불’",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5WZXJZZ1A5c0I1MktoX19JRnl1R3ctd3IzTHZvRy1iTmQtbFFCRWFqYjk3eEJuSG5JcGVHb1dWZUo5UVdvM2pfdTZacm40d00?oc=5",
+   "source": "뉴스N연합",
+   "date": "2026-12-09 11:44",
+   "region": "인천",
+   "area": "인천",
+   "type": "분양",
+   "public": false,
+   "score": 3
+  },
+  {
+   "id": "전국아파트분양전망4개월째하락경기인천25p넘게",
+   "title": "전국 아파트 분양전망 4개월째 하락…경기·인천 25p 넘게 급락",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBqOEdNemFOVG12REVHRkdENzNwWkdNekc2U3lZOXN4NHJHX0tsRGI0bXdkUkN2UG5QTm9PZjRmVFhrRC1WbTVQSDJqejdaMWM4MlZ0U3d5NFJ4c1U?oc=5",
+   "source": "뉴스1",
+   "date": "2026-12-08 11:00",
+   "region": "인천",
+   "area": "인천",
+   "type": "분양",
+   "public": false,
+   "score": 3
+  },
+  {
+   "id": "인천시흥등수도권공공택지청약미달높아진분양가발목",
+   "title": "인천·시흥 등 수도권 공공택지 ‘청약 미달’…높아진 분양가 발목",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBnN2p0dVFIbXlVTUs3M0RfYTNWT1JndkkxTkg1RGlFX042LUl3VkEwOGV5Z09zQzRhVkdHMVIweFZReE1xY0QyV0s3NGlwWE1sLTB4b2pFUl81eS1wcWVnNFdUNFhmNFVj?oc=5",
+   "source": "한겨레",
+   "date": "2026-12-02 17:00",
+   "region": "인천",
+   "area": "인천",
+   "type": "분양",
+   "public": false,
+   "score": 3
+  },
+  {
+   "id": "은평구재개발9300가구공급가시화불광대조갈현아",
+   "title": "은평구 재개발 9300가구 공급 가시화, 불광·대조·갈현 아파트 분양 일정 확인하세요 > 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE52bHdWc0stYmttNGowMlkzVGllOWlYanJjUVlvdUl4Mmw0SGVfOTc0QTh5M3ZOVkRPUGZDS19PU0xzcG5BYVlodFFWUlNiYVNfYUFMRzQ0S0NIQVBVd25GZ1Q3cXFNMlM0eWx3ZWJfZ3Iyb0F0ckxXMnFOR2I?oc=5",
+   "source": "진해신문",
+   "date": "2026-11-28 13:36",
+   "region": "은평구",
+   "area": "서울",
+   "type": "분양",
+   "public": false,
+   "score": 3
+  },
+  {
+   "id": "부산행복주택예비입주자모집에1만명몰려759명선",
+   "title": "부산 행복주택 예비입주자 모집에 1만명 몰려… 759명 선정",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1EckJ1SUY3eXdmOGgwZGFMY3ZGWjFlV0I2bDZab1dBb1RydHV1ZDRDRkhwRTcyUng3VEtkd28wRkdIaHk3WldfQjhzMktGLTRtUE9Bcnhxdw?oc=5",
+   "source": "브릿지경제",
+   "date": "2026-11-27 17:00",
+   "region": "부산",
+   "area": "부산",
+   "type": "공공임대",
+   "public": true,
+   "score": 3
+  },
+  {
+   "id": "부산도시공사행복주택입주759명확정주거비걱정덜",
+   "title": "부산도시공사,\"행복주택 입주759명 확정\"...주거비걱정 덜어",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB2Q2ZCNHZQb1pSVGdCcDZGRFZLNTVRbmdvWDRHaXJocGF1aDlwT1NqRHNEOWs1NnFKcHpmdmw1bE01U3JSU3RXelNONlhucjQ5T0JRV0ZYRkdCM2VGaHNRdndMQVlFMjFQczFz?oc=5",
+   "source": "한스경제",
+   "date": "2026-11-26 17:00",
+   "region": "부산",
+   "area": "부산",
+   "type": "공공임대",
+   "public": true,
+   "score": 3
+  },
+  {
+   "id": "3기신도시부천대장청약경쟁률129대1인천계양은",
+   "title": "3기 신도시 부천대장 청약 경쟁률 129대 1, 인천계양은 왜 미달됐나? > 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1GcHdvQTBWRXkxMkh3Q0xGQm5yZmV6Y2dhc1g5OXl1aUk1NlkyTEc3ZGN1bXBxaHFsRGU3dTRTMHlYbFM1djF1cUVRRzhyclcyT2RpV1ZWT1cza2ZtZzRhQVMtRG1BWWpvcGtYZHZiMHlhMlBscDhRc0xFZzI?oc=5",
+   "source": "진해신문",
+   "date": "2026-11-25 17:00",
+   "region": "인천",
+   "area": "인천",
+   "type": "청약",
+   "public": false,
+   "score": 3
+  },
+  {
+   "id": "청약한파에빠진부산정비사업흥행안갯속",
+   "title": "청약 한파에 빠진 부산⋯정비사업 흥행 ‘안갯속’",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAtNmZaVFFfX0xPRGlCTndXazFNN2F0OXp2RkdkOE1EeHE1SHZoZFk2QWVmd3NyOGtRNmFTQlBKcklXMVR5eW5OcG1HaVJ1aFRNRmQ1SA?oc=5",
+   "source": "이투데이",
+   "date": "2026-12-13 17:00",
+   "region": "부산",
+   "area": "부산",
+   "type": "청약",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "세종스마트시티엘수자인등9666가구다음주청약",
+   "title": "'세종스마트시티 엘 수자인' 등 9666가구 다음주 청약",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ERVZlMkNoa1g4eTIzaUc5OHB5MUd2QmpMZUROUGZzeDJ2aGJrNVdIeUJmUHlnV1dGNkxzVndpV0JYSWhvRmswQVdwS190d2RPLTdOUE84TTh3WFBERDUyMtIBeEFVX3lxTFBUaWZwQkVULThqRkxMUlZSenM1bVpLcHV2LWxFTzFodXJKSmZxbjl4WVlLNjJWbzlCR09oSFBpNGJaSHJ5YXkxR19fdWRWNHhEWVc0T0R5bEZIWER6NjhHZ0N5czRDZHZzWkhoZEI5UnRMWnVudkIyNg?oc=5",
+   "source": "뉴시스",
+   "date": "2026-12-06 14:11",
+   "region": "세종",
+   "area": "세종",
+   "type": "청약",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "기준금리325시대대전부동산시장은미분양2329",
+   "title": "기준금리 3.25% 시대, 대전 부동산 시장은…미분양 2,329호에 내년 입주 1만 7천여 세대",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9ZT3hvQTNBQkJwWFZYQXZKdHlnemFDcU52T19RT3ZhYkw3MDQ0blc0UURLY3pOOEtrMk5iejVQU1NZcy0xSzU0SUlNSFJIZ3JSc3U3R1lxQkR2NXJvY0NsQ3B6LW9ERm1JWHJYYmFnbw?oc=5",
+   "source": "내외일보",
+   "date": "2026-11-30 12:05",
+   "region": "대전",
+   "area": "대전",
+   "type": "분양",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "세종스마트시티엘수자인평당분양가1935만원",
+   "title": "‘세종스마트시티 엘 수자인’ 평당 분양가 '1935만원'",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE02U3l5RjJhQlQ2YzI5MjBoRThqVGozNHpqUWFaTHBucTRqOTc3UGw0cmlCUHR1M3N4S2M2M0RrNERFODlNVnc0NE5HbnA0MGZubXhlV1cwZ2ltNjUxS2ZMOFA1ZjkyQVJ0dUdZ0gFvQVVfeXFMUHFxMEszSXlfNWpMVVRRT25xREZLc0daZXFRTU91OWNLSDhtV0VORmthTFRXYkExUWc5RnQ4dU80VS1iQnpsSGlHTGY4Wm5IVDFWWkVLNFd2Ri1tWXp6ak5VY0ZDUDlndGlhVzRPT3E4?oc=5",
+   "source": "메트로세종",
+   "date": "2026-11-29 17:00",
+   "region": "세종",
+   "area": "세종",
+   "type": "분양",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "세종51생활권스마트시티아파트2191세대분양1",
+   "title": "세종 5-1생활권 스마트시티 아파트 2,191세대 분양… 12월 7일 청약 시작",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBxMU1SUXp2WEpRc01rUWRuWWhsRVcyVnI0bldpV0dxZm1EWS1BdEtpS3NtbVRlTGEzR0tFczM3TjFWQmJQZ1plR2NFdGlidnlnSUpQRDgtSmRvSzVvNmQ0cVdhOUVvU3c?oc=5",
+   "source": "행정수도뉴스",
+   "date": "2026-11-28 17:00",
+   "region": "세종",
+   "area": "세종",
+   "type": "분양",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "세종시51생활권L6L7L8L11블록민영APT",
+   "title": "세종시,5-1생활권 L6·L7·L8·L11블록 민영 APT 단지 입주자 모집 공고 승인",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5CamZvOTFxNFgzZWNIak1zTk54ZVVHQVRIM3pLdnhyNEdrSEVpY3JCUUxteElscjd1TnhFNDhCQUdxc0NNMEgzNE11MGpSMEhhOUhmMnZjZHdhRHMwWnN2bFlsZHFSYkpC?oc=5",
+   "source": "세종인뉴스",
+   "date": "2026-11-27 21:28",
+   "region": "세종",
+   "area": "세종",
+   "type": "청약",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "세종스마트시티2191세대쏟아진다내달7일부터청",
+   "title": "세종 스마트시티 2191세대 쏟아진다…내달 7일부터 청약",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1VdndaTzJjRGpqdThYTmJ2cW9FMmw2cjBzTHloR1pwSC15cnpXcTBaeEZOa1BjQWxxcDNzRGotTF9zc0FLdEtkU2tBblZHR1pXbE9tNW4wNkNBNkkw?oc=5",
+   "source": "뉴스핌",
+   "date": "2026-11-27 17:00",
+   "region": "세종",
+   "area": "세종",
+   "type": "청약",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "세종51생활권스마트시티4개단지2191세대분양",
+   "title": "세종 5-1생활권 스마트시티 4개 단지 2191세대 분양",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5kT1ltbGpJSXNpcG9VVVVQSG9URHNCaWEtQVFfd3dQc1FKT3Vmd3AtQjM0Y0xsRThxYTExNi1nNDRTM19DMS02ZlV1U2JrQXM1YU5BeGUyNWhkTW5lRUYyR3JQUDFkU0Vf?oc=5",
+   "source": "충청타임즈",
+   "date": "2026-11-27 17:00",
+   "region": "세종",
+   "area": "세종",
+   "type": "분양",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "반포서만1801가구풀린다연말청약시장대단지대전",
+   "title": "반포서만 1801가구 풀린다…연말 청약시장 '대단지 대전'",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Balk3ejljVzJtYS1ZMk15cW0ycHF4QW4yQ0VZVWpiekExNjZNY1E4UURnMloxZ2dkdURuUlhqWktMNV9jbFc5dm5iM2RNTUFpRVJZaV8wdktMQnMxbnl5VHNXLW41Zll2?oc=5",
+   "source": "www.ebn.co.kr",
+   "date": "2026-11-27 17:00",
+   "region": "대전",
+   "area": "대전",
+   "type": "청약",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "부산일광THES청약공고",
+   "title": "부산 일광 THE S 청약공고",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5EcWxjQTR1OGJsY2pyZGpTSDhia0VhSEJpRGZEUlVQTzlqR19mRHRucDR3OWw0QUU1WkkxZVJ1T0tfd3JRMzFYeS1DZmlRNUNjRThDMERMQWZjZFZNOWRqTk5RazZrTl9uaHc?oc=5",
+   "source": "이즈보험",
+   "date": "2026-11-27 00:00",
+   "region": "부산",
+   "area": "부산",
+   "type": "청약",
+   "public": false,
+   "score": 2
+  },
+  {
+   "id": "경기평택고덕우미린더프리미어청약공고",
+   "title": "경기 평택 고덕 우미 린 더 프리미어 청약공고",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9fc21lZWhOVUJUdVlpTkRBc18yd3ZHbFhZQ1g4Vk1fZ0RsMFI2aXdCR2xScURKRVB2ZTdVOVM2ZXlQaVRlVlUtNkJBajFoVVpRZUJnN2JhOGFVRElOLUh5YnVoRFgyNjR2cFE?oc=5",
+   "source": "이즈보험",
+   "date": "2026-12-08 00:00",
+   "region": "",
+   "area": "경기",
+   "type": "청약",
+   "public": false,
+   "score": 1
+  }
+ ],
+ "subscriptionMeta": {
+  "updatedAt": "2026-12-15 21:19",
+  "queries": [
+   "아파트 청약 분양 공고",
+   "공공임대 행복주택 모집 공고",
+   "구리 남양주 아파트 청약",
+   "서울 아파트 청약 분양",
+   "경기 아파트 분양 청약",
+   "구리 아파트 청약 분양",
+   "남양주 아파트 청약 분양",
+   "인천 아파트 청약 분양"
+  ],
+  "source": "Google News RSS (청약·분양·공공임대 키워드)",
+  "note": "개별 단지의 실시간 경쟁률·자격은 청약홈에서 확인해야 합니다. 이 목록은 기사 제목 기준 참고용입니다."
+ },
  "rankings": {
   "rising": [
    {
@@ -5638,7 +8338,7 @@
     "jeonse84": 100000,
     "ratio": 32.6,
     "week": -0.234,
-    "headline": "'전부 임대' 약속 깨고 분양 전환…서초 롯데캐슬 아트팰리스 특공 38대 1",
+    "headline": "'분상제 적용' 서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1",
     "newsCount": 6
    },
    {
@@ -5716,11 +8416,26 @@
   ],
   "hot": [
    {
+    "id": "서초구",
+    "name": "서초구",
+    "area": "서울",
+    "value": [
+     6.0,
+     6
+    ],
+    "deal84": 307000,
+    "jeonse84": 100000,
+    "ratio": 32.6,
+    "week": -0.234,
+    "headline": "'분상제 적용' 서초 롯데캐슬 아트팰리스 1순위 청약 경쟁률 24.5대 1",
+    "newsCount": 6
+   },
+   {
     "id": "노원구",
     "name": "노원구",
     "area": "서울",
     "value": [
-     5.99,
+     5.98,
      6
     ],
     "deal84": 85000,
@@ -5735,7 +8450,7 @@
     "name": "양천구",
     "area": "서울",
     "value": [
-     5.99,
+     5.98,
      6
     ],
     "deal84": 120000,
@@ -5743,66 +8458,6 @@
     "ratio": 60.0,
     "week": 0.025,
     "headline": "[FOCUS] 대우건설, 양천구 재건축 대어 2곳 품었다…연간 수주 8조원 눈앞",
-    "newsCount": 6
-   },
-   {
-    "id": "서초구",
-    "name": "서초구",
-    "area": "서울",
-    "value": [
-     5.99,
-     6
-    ],
-    "deal84": 307000,
-    "jeonse84": 100000,
-    "ratio": 32.6,
-    "week": -0.234,
-    "headline": "'전부 임대' 약속 깨고 분양 전환…서초 롯데캐슬 아트팰리스 특공 38대 1",
-    "newsCount": 6
-   },
-   {
-    "id": "인천",
-    "name": "인천",
-    "area": "인천",
-    "value": [
-     5.99,
-     6
-    ],
-    "deal84": 65000,
-    "jeonse84": 42000,
-    "ratio": 64.6,
-    "week": -0.024,
-    "headline": "인천 ‘재개발 후보지’ 65% 4년째 제자리…원도심, 구역 지정에 낡은채 방치 [현장, 그곳&]",
-    "newsCount": 6
-   },
-   {
-    "id": "세종",
-    "name": "세종",
-    "area": "세종",
-    "value": [
-     5.99,
-     6
-    ],
-    "deal84": 60000,
-    "jeonse84": 34000,
-    "ratio": 56.7,
-    "week": 0.039,
-    "headline": "김동호 세종시의원, 중앙행정기관 추가 이전 대비 전월세 공급대책 촉구",
-    "newsCount": 6
-   },
-   {
-    "id": "강북구",
-    "name": "강북구",
-    "area": "서울",
-    "value": [
-     5.98,
-     6
-    ],
-    "deal84": 78000,
-    "jeonse84": 48000,
-    "ratio": 61.5,
-    "week": 0.084,
-    "headline": "11월 전국 집값 0.23% 상승…서울은 강북·서남권 오르고 강남·송파 하락 ‘혼조’",
     "newsCount": 6
    },
    {
@@ -5821,21 +8476,6 @@
     "newsCount": 6
    },
    {
-    "id": "송파구",
-    "name": "송파구",
-    "area": "서울",
-    "value": [
-     5.98,
-     6
-    ],
-    "deal84": 250000,
-    "jeonse84": 90000,
-    "ratio": 36.0,
-    "week": -0.582,
-    "headline": "11월 전국 집값 0.23% 상승…서울은 강북·서남권 오르고 강남·송파 하락 ‘혼조’",
-    "newsCount": 6
-   },
-   {
     "id": "용인시",
     "name": "용인시",
     "area": "경기",
@@ -5851,18 +8491,78 @@
     "newsCount": 6
    },
    {
-    "id": "평택시",
-    "name": "평택시",
-    "area": "경기",
+    "id": "인천",
+    "name": "인천",
+    "area": "인천",
     "value": [
      5.98,
      6
     ],
-    "deal84": 63000,
-    "jeonse84": 39000,
-    "ratio": 61.9,
-    "week": 0.026,
-    "headline": "평택 합정주공 재건축, 2억원 주택에 ‘추가분담금 4억원’…일반분양가 역전에 집단소송 움직임",
+    "deal84": 65000,
+    "jeonse84": 42000,
+    "ratio": 64.6,
+    "week": -0.024,
+    "headline": "인천 ‘재개발 후보지’ 65% 4년째 제자리…원도심, 구역 지정에 낡은채 방치 [현장, 그곳&]",
+    "newsCount": 6
+   },
+   {
+    "id": "울산",
+    "name": "울산",
+    "area": "울산",
+    "value": [
+     5.98,
+     6
+    ],
+    "deal84": 37500,
+    "jeonse84": 24000,
+    "ratio": 64.0,
+    "week": -0.011,
+    "headline": "착공 미루고 준공 늦추고…LH, 울산 다운2지구 공급 속도 조절 - 울산매일",
+    "newsCount": 6
+   },
+   {
+    "id": "세종",
+    "name": "세종",
+    "area": "세종",
+    "value": [
+     5.98,
+     6
+    ],
+    "deal84": 60000,
+    "jeonse84": 34000,
+    "ratio": 56.7,
+    "week": 0.039,
+    "headline": "김동호 세종시의원, 중앙행정기관 추가 이전 대비 전월세 공급대책 촉구",
+    "newsCount": 6
+   },
+   {
+    "id": "강북구",
+    "name": "강북구",
+    "area": "서울",
+    "value": [
+     5.97,
+     6
+    ],
+    "deal84": 78000,
+    "jeonse84": 48000,
+    "ratio": 61.5,
+    "week": 0.084,
+    "headline": "11월 전국 집값 0.23% 상승…서울은 강북·서남권 오르고 강남·송파 하락 ‘혼조’",
+    "newsCount": 6
+   },
+   {
+    "id": "송파구",
+    "name": "송파구",
+    "area": "서울",
+    "value": [
+     5.97,
+     6
+    ],
+    "deal84": 250000,
+    "jeonse84": 90000,
+    "ratio": 36.0,
+    "week": -0.582,
+    "headline": "11월 전국 집값 0.23% 상승…서울은 강북·서남권 오르고 강남·송파 하락 ‘혼조’",
     "newsCount": 6
    }
   ],
@@ -6114,8 +8814,8 @@
  "stats": {
   "regions": 122,
   "withPrice": 122,
-  "articles": 1465,
+  "articles": 1466,
   "indexRegions": 122,
-  "elapsedSec": 80.0
+  "elapsedSec": 68.5
  }
 }

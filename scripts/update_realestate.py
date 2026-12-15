@@ -36,6 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANCHORS_PATH = os.path.join(ROOT, "scripts", "realestate_anchors.json")
 GEO_PATH = os.path.join(ROOT, "realestate", "sigungu.geojson")
 OUT_PATH = os.path.join(ROOT, "realestate", "data.json")
+LOCAL_PATH = os.path.join(ROOT, "scripts", "realestate_local.json")
+
 
 KST = timezone(timedelta(hours=9))
 RONE = "https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do"
@@ -260,6 +262,114 @@ def news_query(query, days=7):
     return items
 
 
+
+# ------------------------------------------------------------ 청약·분양 공고
+SUB_QUERIES = (
+    "아파트 청약 분양 공고",
+    "공공임대 행복주택 모집 공고",
+    "구리 남양주 아파트 청약",
+    "서울 아파트 청약 분양",
+    "경기 아파트 분양 청약",
+    "구리 아파트 청약 분양",
+    "남양주 아파트 청약 분양",
+    "인천 아파트 청약 분양",
+)
+SUB_RE = re.compile(r"청약|분양|모집|공공임대|행복주택|입주자모집|당첨|경쟁률|무순위|사전청약|공급")
+PUBLIC_RE = re.compile(r"공공임대|행복주택|국민임대|LH|SH|매입임대|전세임대|청년주택")
+TYPE_RULES = (
+    ("공공임대", re.compile(r"공공임대|행복주택|국민임대|매입임대|전세임대|청년주택")),
+    ("사전청약", re.compile(r"사전청약")),
+    ("무순위", re.compile(r"무순위|줍줍")),
+    ("분양", re.compile(r"분양|일반공급|특별공급")),
+    ("청약", re.compile(r"청약|모집공고|입주자모집")),
+)
+
+
+def subscription_type(title):
+    for name, rx in TYPE_RULES:
+        if rx.search(title):
+            return name
+    return "청약"
+
+
+def collect_subscriptions(anchors, days=21):
+    """청약·분양·공공임대 공고를 구글뉴스 RSS에서 모아 지역·유형을 붙인다."""
+    items = []
+    for q in SUB_QUERIES:
+        items.extend(news_query(q, days=days))
+    names = sorted({r["name"] for r in anchors}, key=len, reverse=True)
+    area_of = {r["name"]: r.get("area", "") for r in anchors}
+    # '청약 일정 총정리' 같은 자동 요약 글은 공고가 아니므로 뺀다.
+    SKIP_RE = re.compile(r"정리|총정리|모아보기|한눈에|요약|브리핑|캘린더|일정표|계산기|방법|뜻|후기")
+    AREA_RE = re.compile(r"서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주")
+    seen, out = set(), []
+    for art in sorted(items, key=lambda a: a.get("ts", 0), reverse=True):
+        title = art["title"]
+        if not SUB_RE.search(title) or SKIP_RE.search(title):
+            continue
+        region_hit = next((n for n in names if n in title), "")
+        key = re.sub(r"[^가-힣A-Za-z0-9]", "", title)[:70]
+        if key in seen:
+            continue
+        # 지역명이나 '입주자모집공고'가 있는 실제 공고만 남긴다.
+        if not region_hit and not re.search(r"모집공고|입주자모집|분양공고|청약공고", title):
+            continue
+        seen.add(key)
+        area = area_of.get(region_hit, "")
+        if not area:
+            m = AREA_RE.search(title)
+            area = m.group(0) if m else ""
+        out.append({
+            "id": key[:24],
+            "title": title[:140],
+            "link": art["link"],
+            "source": art.get("source", ""),
+            "date": art.get("date", ""),
+            "region": region_hit,
+            "area": area,
+            "type": subscription_type(title),
+            "public": bool(PUBLIC_RE.search(title)),
+            "score": (2 if region_hit else 0) + (2 if re.search(r"모집공고|입주자모집", title) else 0)
+                     + (1 if PUBLIC_RE.search(title) else 0) + (1 if area in ("서울", "경기", "인천") else 0),
+        })
+    out.sort(key=lambda x: (-x.get("score", 0), x.get("date", "")), reverse=False)
+    out.sort(key=lambda x: (x.get("score", 0), x.get("date", "")), reverse=True)
+    return out[:40]
+
+
+def applyhome_api(api_key):
+    """공공데이터포털 청약홈 분양정보 API(선택). 키가 없거나 실패하면 빈 목록."""
+    if not api_key:
+        return []
+    url = ("https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail"
+           f"?page=1&perPage=40&serviceKey={urllib.parse.quote(api_key)}")
+    try:
+        raw = _get(url, timeout=20)
+        data = json.loads(raw.decode("utf-8"))
+        rows = data.get("data") or []
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! applyhome api: {exc}", file=sys.stderr)
+        return []
+    out = []
+    for row in rows:
+        name = row.get("HOUSE_NM") or ""
+        date = (row.get("RCRIT_PBLANC_DE") or "")[:10]
+        area = row.get("SUBSCRPT_AREA_CODE_NM") or ""
+        if not name:
+            continue
+        out.append({
+            "id": re.sub(r"[^가-힣A-Za-z0-9]", "", name)[:24],
+            "title": name + (" 입주자모집공고" if date else ""),
+            "link": "https://www.applyhome.co.kr/",
+            "source": "청약홈",
+            "date": date,
+            "region": "",
+            "area": area,
+            "type": "청약",
+            "public": False,
+        })
+    return out
+
 # 기사 제목에 이 단어가 없으면 부동산 기사로 보지 않는다
 RELEVANT = ("아파트", "집값", "매매", "전세", "월세", "재건축", "재개발", "정비사업",
             "분양", "청약", "시세", "부동산", "주택", "공시지가", "입주", "매물",
@@ -310,6 +420,79 @@ def hot_score(news_items):
 
 
 # ---------------------------------------------------------------- build
+
+# ---------------------------------------------------- 대표 단지 · 주의 구역
+def naver_land(name):
+    return "https://m.land.naver.com/search/result/" + urllib.parse.quote(name)
+
+
+def kakao_map(name):
+    return "https://map.kakao.com/?q=" + urllib.parse.quote(name + " 아파트")
+
+
+def insight_for(region, ratio_value, week, year, news_items, local_map):
+    """수기 메모(local)가 있으면 그대로, 없으면 시세·뉴스 지표로 만든다."""
+    name = region["name"]
+    memo = (local_map.get("regions") or {}).get(name) or {}
+    watch = []
+    for item in (memo.get("hot") or []):
+        watch.append({
+            "name": item["name"],
+            "why": item["why"],
+            "tags": item.get("tags", []),
+            "naver": naver_land(name + " " + item["name"]),
+            "kakao": kakao_map(name + " " + item["name"]),
+        })
+    caution = []
+    for item in (memo.get("caution") or []):
+        caution.append({"name": item["name"], "why": item["why"], "basis": item.get("basis", "local")})
+
+    # 데이터에서 자동으로 붙는 주의 신호
+    if ratio_value and ratio_value >= 80:
+        caution.append({
+            "name": "전세가율 " + f"{ratio_value:.1f}%" + " 구간",
+            "why": "전세가가 매매가의 80%를 넘습니다. 보증금을 돌려줄 여력(역전세)과 보증보험 가능 여부를 먼저 확인하세요.",
+            "basis": "data",
+        })
+    if week is not None and week >= 0.35:
+        caution.append({
+            "name": "이번 주 급등 구간",
+            "why": "주간 상승률이 " + f"{week:+.2f}%" + "로 단기 급등했습니다. 호가와 실거래가 차이를 확인하고 추격 매수는 신중히.",
+            "basis": "data",
+        })
+    if year is not None and year <= -3:
+        caution.append({
+            "name": "1년 하락 지역",
+            "why": "1년 변동 " + f"{year:+.2f}%" + ". 매도 시 회전이 느릴 수 있어 보유 기간을 길게 잡아야 합니다.",
+            "basis": "data",
+        })
+
+    if not watch:
+        tags = []
+        if week is not None and week > 0:
+            tags.append("상승")
+        if ratio_value and ratio_value >= 70:
+            tags.append("전세수요")
+        if news_items:
+            tags.append("뉴스 " + str(len(news_items)) + "건")
+        watch.append({
+            "name": name + " 중심 생활권",
+            "why": "이 지역의 대표 단지·생활권은 네이버부동산과 카카오맵에서 바로 확인할 수 있습니다. "
+                   + (f"이번 주 매매 {week:+.2f}% · " if week is not None else "")
+                   + (f"전세가율 {ratio_value:.1f}% · " if ratio_value else "")
+                   + "실거래가는 국토부에서 확인하세요.",
+            "tags": tags,
+            "naver": naver_land(name + " 아파트"),
+            "kakao": kakao_map(name),
+        })
+    if not caution:
+        caution.append({
+            "name": "개별 단지·층·향 차이",
+            "why": "지역 평균은 참고값입니다. 같은 구 안에서도 단지·층·향에 따라 가격과 전세가율이 크게 다르니 계약 전 등기부등본과 실거래를 확인하세요.",
+            "basis": "data",
+        })
+    return watch[:3], caution[:4]
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-news", action="store_true")
@@ -324,6 +507,10 @@ def main():
     today = datetime.now(KST)
     with open(ANCHORS_PATH, encoding="utf-8") as fp:
         anchor_meta = json.load(fp)
+    local_map = {}
+    if os.path.exists(LOCAL_PATH):
+        with open(LOCAL_PATH, encoding="utf-8") as fp:
+            local_map = json.load(fp)
     anchors = anchor_meta["regions"]
     if args.limit:
         anchors = anchors[: args.limit]
@@ -425,6 +612,23 @@ def main():
                                "ts": art["ts"],
                                "tags": boost_tags(art["title"])})
 
+    print("[3b/4] 청약·분양 공고 수집 …")
+    subscriptions = []
+    if not args.no_news:
+        try:
+            subscriptions = applyhome_api(os.environ.get("DATA_GO_KR_API_KEY"))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! applyhome: {exc}", file=sys.stderr)
+            subscriptions = []
+        try:
+            subscriptions += collect_subscriptions(anchors)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! subscriptions: {exc}", file=sys.stderr)
+        # id 중복 제거
+        seen_sub = set()
+        subscriptions = [x for x in subscriptions if not (x["id"] in seen_sub or seen_sub.add(x["id"]))][:40]
+        print(f"  청약·분양 {len(subscriptions)}건")
+
     print("[4/4] data.json 작성 …")
     regions_out = []
     for region, idx, mol in zip(anchors, indexes, molit):
@@ -494,6 +698,9 @@ def main():
             "newsLinks": [{"title": n["title"], "link": n["link"],
                            "source": n["source"], "date": n["date"]} for n in news_items],
         })
+        hot_list, caution_list = insight_for(region, ratio, week, year, news_items, local_map)
+        regions_out[-1]["hotComplexes"] = hot_list
+        regions_out[-1]["cautionZones"] = caution_list
 
     # 폴리곤 없는 상위 지역 중심점 보정
     for r in regions_out:
@@ -625,6 +832,13 @@ def main():
             for a in relevant_articles[:36]
         ],
         "regions": regions_out,
+        "subscriptions": subscriptions,
+        "subscriptionMeta": {
+            "updatedAt": today.strftime("%Y-%m-%d %H:%M"),
+            "queries": list(SUB_QUERIES),
+            "source": "Google News RSS (청약·분양·공공임대 키워드)" + (" + 청약홈 Open API" if api_key else ""),
+            "note": "개별 단지의 실시간 경쟁률·자격은 청약홈에서 확인해야 합니다. 이 목록은 기사 제목 기준 참고용입니다.",
+        },
         "rankings": rankings,
         "stats": {
             "regions": len(regions_out),
