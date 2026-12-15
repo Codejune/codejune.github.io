@@ -12,9 +12,8 @@
   --biz-soft: #f5f3ff;
   --danger: #991b1b;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --rise: #fca5a5;
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--rise: #fca5a5;
     --rise-soft: #2a1413;
     --fall: #93c5fd;
     --fall-soft: #142037;
@@ -24,9 +23,20 @@
     --school-soft: #0c2429;
     --biz: #c4b5fd;
     --biz-soft: #1f1a33;
-    --danger: #fda4a2;
-  }
+    --danger: #fda4a2;}
 }
+:root[data-theme="dark"]{--rise: #fca5a5;
+    --rise-soft: #2a1413;
+    --fall: #93c5fd;
+    --fall-soft: #142037;
+    --hope: #fcd34d;
+    --hope-soft: #2b2110;
+    --school: #67e8f9;
+    --school-soft: #0c2429;
+    --biz: #c4b5fd;
+    --biz-soft: #1f1a33;
+    --danger: #fda4a2;}
+
 
 [hidden] { display: none !important; }
 .up { color: var(--rise); }
@@ -367,11 +377,15 @@ section[id] { scroll-margin-top: 72px; }
   content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px;
   border: 5px solid transparent; border-top-color: #111827; border-bottom: 0;
 }
-@media (prefers-color-scheme: dark) {
-  .map-badge { background: rgba(24,24,27,.95); color: #f4f4f5; border-color: rgba(63,63,70,.9); }
-  .map-badge:hover { background: #f4f4f5; color: #111827; }
-  .map-badge:hover span { color: #111827; }
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .map-badge{background: rgba(24,24,27,.95); color: #f4f4f5; border-color: rgba(63,63,70,.9);}
+:root:not([data-theme="light"]) .map-badge:hover{background: #f4f4f5; color: #111827;}
+:root:not([data-theme="light"]) .map-badge:hover span{color: #111827;}
 }
+:root[data-theme="dark"] .map-badge{background: rgba(24,24,27,.95); color: #f4f4f5; border-color: rgba(63,63,70,.9);}
+:root[data-theme="dark"] .map-badge:hover{background: #f4f4f5; color: #111827;}
+:root[data-theme="dark"] .map-badge:hover span{color: #111827;}
+
 .detail ul.news li a { color: var(--text-1); text-decoration: none; border-bottom: 1px solid transparent; }
 .detail ul.news li a:hover { border-bottom-color: var(--text-3); }
 .detail ul.news .src { display: block; font-size: 0.6563rem; color: var(--text-4); }

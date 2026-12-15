@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('ms-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}</script>
 <meta name="color-scheme" content="light dark">
 <title>사주팔자 · 오늘의 운세 · 궁합 | 무료 만세력 사주 리포트</title>
 <meta name="description" content="생년월일만 넣으면 만세력으로 사주 원국을 세우고, 한 줄 캐릭터·2026 돈 터지는 달·연애 타이밍·찰떡궁합·오늘의 운명패·신살과 대운까지 무료로 봅니다. 회원가입 없이 브라우저에서 바로.">
@@ -46,13 +47,16 @@ html{-webkit-text-size-adjust:100%}
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0B0A09; --surface:#141210; --surface-2:#191613;
+:root:not([data-theme="light"]){--bg:#0B0A09; --surface:#141210; --surface-2:#191613;
     --ink:#F3EEE6; --ink2:#A9A093; --ink3:#8A8275;
     --line:rgba(243,238,230,.11); --line2:rgba(243,238,230,.06);
-    --accent:#E25540; --accent-soft:rgba(226,85,64,.13);
-  }
+    --accent:#E25540; --accent-soft:rgba(226,85,64,.13);}
 }
+:root[data-theme="dark"]{--bg:#0B0A09; --surface:#141210; --surface-2:#191613;
+    --ink:#F3EEE6; --ink2:#A9A093; --ink3:#8A8275;
+    --line:rgba(243,238,230,.11); --line2:rgba(243,238,230,.06);
+    --accent:#E25540; --accent-soft:rgba(226,85,64,.13);}
+
 body{
   font-variant-numeric:tabular-nums;
   font-family:var(--sans);color:var(--ink);background:var(--bg);
@@ -104,7 +108,11 @@ body{
   font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
 }
 .pri:active{opacity:.85}
-@media (prefers-color-scheme:dark){ .pri{background:var(--accent);color:#14100C} }
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .pri{background:var(--accent);color:#14100C}
+}
+:root[data-theme="dark"] .pri{background:var(--accent);color:#14100C}
+
 .sec-b{
   flex:0 0 auto;padding:13px 16px;border-radius:12px;border:1px solid var(--line);
   background:transparent;color:var(--ink2);font-family:inherit;font-size:13px;cursor:pointer;
@@ -192,7 +200,11 @@ body{
 }
 .btn:active{background:var(--line2)}
 .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
-@media (prefers-color-scheme:dark){ .btn.solid{background:var(--accent);border-color:var(--accent);color:#14100C} }
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .btn.solid{background:var(--accent);border-color:var(--accent);color:#14100C}
+}
+:root[data-theme="dark"] .btn.solid{background:var(--accent);border-color:var(--accent);color:#14100C}
+
 
 /* ── 막대 차트 ── */
 .mchart{display:flex;align-items:flex-end;gap:4px;height:104px;margin-top:4px}
@@ -225,7 +237,11 @@ body{
 .fcard .face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;text-align:center}
 .fcard .back{background:#16130F;color:#F3EEE6}
-@media (prefers-color-scheme:dark){ .fcard .back{background:#F3EEE6;color:#16130F} }
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .fcard .back{background:#F3EEE6;color:#16130F}
+}
+:root[data-theme="dark"] .fcard .back{background:#F3EEE6;color:#16130F}
+
 .fcard .back .bsym{font-family:var(--display);font-size:22px;color:var(--accent);line-height:1}
 .fcard .back .bno{position:absolute;bottom:7px;font-size:8px;letter-spacing:.16em;opacity:.55;font-family:var(--mono)}
 .fcard .back .bpat{position:absolute;inset:6px;border:1px solid currentColor;border-radius:8px;opacity:.18}
@@ -288,7 +304,11 @@ body{
 .seg input{position:absolute;opacity:0;inset:0}
 .seg label span{display:block;text-align:center;padding:11px 0;font-size:13px;color:var(--ink3);cursor:pointer}
 .seg input:checked+span{background:var(--ink);color:var(--bg);font-weight:600}
-@media (prefers-color-scheme:dark){ .seg input:checked+span{background:var(--accent);color:#14100C} }
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .seg input:checked+span{background:var(--accent);color:#14100C}
+}
+:root[data-theme="dark"] .seg input:checked+span{background:var(--accent);color:#14100C}
+
 .chk{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink3);margin:2px 0 12px}
 .chk input{width:15px;height:15px;accent-color:var(--accent)}
 .void{text-align:center;padding:26px 12px;color:var(--ink3);font-size:11.5px;line-height:1.6}
@@ -362,12 +382,6 @@ body{
     <section id="v-today" role="tabpanel" aria-labelledby="t-today" hidden><div id="b-today"></div></section>
     <section id="v-luck" role="tabpanel" aria-labelledby="t-luck" hidden><div id="b-luck"></div></section>
   </main>
-<script src="/assets/site.js" defer></script>
-<script src="/assets/site.js" defer></script>
-<script src="/assets/site.js" defer></script>
-<script src="/assets/site.js" defer></script>
-<script src="/assets/site.js" defer></script>
-<script src="/assets/site.js" defer></script>
 
   <p class="foot">만세력 기준 · 입력값은 이 브라우저에만 저장됩니다<br>재미로 보는 오락용 콘텐츠입니다</p>
 
@@ -400,7 +414,6 @@ body{
     </div>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
 </div>
 
 <div class="sheet" id="sheet" hidden>
@@ -1822,5 +1835,6 @@ try{
   ]
 }
 </script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
