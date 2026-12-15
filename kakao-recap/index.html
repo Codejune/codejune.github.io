@@ -475,6 +475,12 @@
   .linkacts .btn{min-height:46px}
   .linknote{margin:9px 1px 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
   .linknote b{color:var(--ink-2);font-weight:700}
+  .linkalt{
+    margin-left:8px;padding:2px 8px;border:1px solid var(--line-2);border-radius:999px;
+    background:var(--surface);color:var(--ink-3);font-size:10.5px;font-weight:700;
+    letter-spacing:-.01em;cursor:pointer;line-height:1.6;
+  }
+  .linkalt:hover{color:var(--ink-2)}
 
   /* 공유받은 리포트 안내 */
   .sharedbar{
@@ -1029,6 +1035,7 @@
       <div class="linkhead">
         <b>공유 링크</b>
         <span id="linkMeta">만드는 중…</span>
+        <button class="linkalt" type="button" id="linkAlt" hidden>원문 링크</button>
       </div>
       <textarea class="linkurl" id="linkUrl" readonly rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="리포트 공유 링크"></textarea>
       <div class="linkacts">
@@ -2390,6 +2397,7 @@
     var tempLabel = temp >= 80 ? "아주 뜨거움" : temp >= 65 ? "따뜻함" : temp >= 50 ? "무난함" : temp >= 35 ? "서늘함" : "온도차 큼";
 
     return { type: type, line: line, evidence: ev, honorPct: honorPct, perDay: perDay, calls: calls,
+      qTotal: qTotal, qMe: qMe,
       temp: temp, tempLabel: tempLabel, parts: { balance: Math.round(balance), speed: Math.round(speed), expr: Math.round(expr), habit: Math.round(habit), calm: Math.round(calm) } };
   }
 
@@ -2730,7 +2738,8 @@
     }
   }
 
-  global.DeepReport = { build: build, tokens: tokens, TOPICS: TOPICS, CAUSES: CAUSES };
+  global.DeepReport = { build: build, tokens: tokens, TOPICS: TOPICS, CAUSES: CAUSES,
+    timeline: timeline, SPEED_BUCKETS: SPEED_BUCKETS };
 })(window);
 
 </script>
@@ -4032,11 +4041,32 @@
   }
 
   /* ---------- 공유 링크 ----------
-     화면에 그려지는 값만 모아 JSON → 압축 → base64url 로 만들고
+     화면에 그려지는 값만 모아 JSON → 짧은 자리표(pack) → 압축 → base64url 로 만들고
      https://codejune.github.io/kakao-recap/#r=<압축본> 주소로 건넨다.
-     '#' 뒤쪽은 서버로 보내지지 않아서 리포트 내용이 서버에 남지 않는다. */
+     '#' 뒤쪽은 서버로 보내지지 않아서 리포트 내용이 서버에 남지 않는다.
+     링크가 길면 is.gd·v.gd 로 한 번 더 줄여 보고, 안 되면 압축 링크를 그대로 쓴다. */
   var SHARE_BASE = 'https://codejune.github.io/kakao-recap/';
-  var SHARE_SOFT_MAX = 12000;
+  var SHORT_AT = 480;      // 이보다 긴 링크만 단축을 시도한다
+  var SHORT_WAIT = 7000;   // 단축 응답을 기다리는 최대 시간(ms)
+
+  // 관계 유형은 정해진 6가지 중 하나라서 번호만 담고 여기서 되살린다.
+  var REL_KINDS = [
+    ['연인 · 부부', '애정 표현과 늦은 시간 대화가 함께 나타나는 조합입니다.'],
+    ['가족', '가족 호칭이 반복되고 안부형 대화가 많은 조합입니다.'],
+    ['동료 · 업무', '존댓말 비중과 낮 시간대 집중이 업무 대화의 특징입니다.'],
+    ['찐친 · 오래된 친구', '반말 위주에 웃음이 많고 기간이 긴 조합입니다.'],
+    ['썸 · 알아가는 단계', '애정 표현은 적지만 늦은 시간 대화와 빠른 답장이 겹칩니다.'],
+    ['편한 지인', '호칭·시간대·표현 어느 쪽으로도 강하게 치우치지 않습니다.']
+  ];
+  var MBTI_KEYS = ['EI', 'NS', 'FT', 'JP'];
+  var MBTI_LABELS = { E: '외향', I: '내향', N: '직관', S: '감각', F: '감정', T: '사고', J: '계획', P: '즉흥' };
+  var SPEED_FALLBACK = [
+    { key: 'm5', label: '5분 이내' }, { key: 'm30', label: '5~30분' }, { key: 'h1', label: '30분~1시간' },
+    { key: 'h3', label: '1~3시간' }, { key: 'long', label: '3시간 이상' }
+  ];
+  // 화면과 똑같은 안내 문장은 링크에 담지 않고 여기서 다시 쓴다.
+  var NOTE_MBTI = '대화 습관(발화량·시작 비율·단어 선택)으로 추측한 값이며 실제 성격 유형과 다를 수 있습니다.';
+  var NOTE_CONFLICT = '서운함·갈등 표현이 나온 메시지와 그 직전 대화를 단어로 분류한 결과입니다. 감정의 원인을 단정하지 않습니다.';
 
   function cut(s, n){
     s = String(s == null ? '' : s);
@@ -4181,9 +4211,10 @@
       relation: {
         type: cap(d.relation.type, 24), line: cap(d.relation.line, 160),
         evidence: d.relation.evidence.map(function(e){ return T(e, 110); }),
-        temp: d.relation.temp, tempLabel: cap(d.relation.tempLabel, 12)
+        temp: d.relation.temp, tempLabel: cap(d.relation.tempLabel, 12),
+        q: [r1(d.relation.honorPct), d.relation.qTotal || 0, d.relation.qMe || 0]
       },
-      topics: { list: d.topics.list.map(function(t){ return { label: cap(t.label, 24), pct: t.pct }; }), etcPct: d.topics.etcPct },
+      topics: { list: d.topics.list.map(function(t){ return { key: t.key, label: cap(t.label, 24), pct: t.pct }; }), etcPct: d.topics.etcPct },
       timeline: {
         hour: d.timeline.hour, week: d.timeline.week,
         routine: cap(d.timeline.routine, 44), weekdayPct: d.timeline.weekdayPct,
@@ -4206,12 +4237,208 @@
       },
       conflicts: {
         people: d.conflicts.people.map(function(p){
-          return { name: N(p.name), causes: p.causes.map(function(c){ return { label: cap(c.label, 30), count: c.count }; }) };
+          return { name: N(p.name), causes: p.causes.map(function(c){ return { key: c.key, label: cap(c.label, 30), count: c.count }; }) };
         }),
-        samples: d.conflicts.samples.map(function(s){ return { label: cap(s.label, 30), text: T(s.text, 90), name: N(s.name) }; }),
+        samples: d.conflicts.samples.map(function(s){ return { key: s.key, label: cap(s.label, 30), text: T(s.text, 90), name: N(s.name) }; }),
         note: cap(d.conflicts.note, 100)
       }
     };
+  }
+
+  /* ---------- 압축 형식 v2 ----------
+     v1 은 키 이름을 그대로 담아 3,500자까지 길어졌다. v2 는 화면이 그대로 되살릴 수 있는
+     값만 짧은 자리표로 담는다: 목록은 [값, 값] 배열, 관계 유형·분류 이름·MBTI 조합 설명·
+     안내 문구처럼 코드에 이미 있는 문장은 담지 않고 decode 쪽에서 다시 붙인다.
+     decodePayload 는 이것을 v1 과 같은 모양으로 되돌리므로 화면 코드는 그대로 쓴다. */
+  function x1(v){ return (v == null || v === '' || isNaN(v)) ? 0 : Math.round(v * 10) / 10; }
+
+  function packPayload(p){
+    if (!p || !p.s || !p.r) return null;
+    var s = p.s, r = p.r, d = p.d, o = { m: p.me }, i;
+    if (p.show) o.n = 1;
+    o.s = [
+      s.total,
+      s.participants.map(function(x){ return [x.name, x.count, x1(x.pct)]; }),
+      s.periodDays, s.activeDays, x1(s.avgPerDay),
+      s.hour.map(x1), s.week.map(x1), s.peakHour, s.peakWeek,
+      s.topDays.map(function(x){ return [x.date, x.count]; }),
+      s.words.map(function(x){ return [x.word, x.count]; }),
+      [s.first.date, s.first.y, s.first.mo, s.first.d],
+      [s.last.date, s.last.y, s.last.mo, s.last.d],
+      s.firstDayMessages.map(function(x){ return [x.name, x.text, x.date, x.hh, x.mm]; }),
+      s.emotions.map(function(x){ return [x.key, x.label, x.count]; }),
+      s.media.map(function(x){ return [x.key, x.label, x.unit, x.count]; }),
+      s.years
+    ];
+    o.r = [
+      r.total,
+      r.people.map(function(x){
+        return [x.name, x.msgs, x.love, x.miss, x.thanks, x1(x.laughPct), x.sessions,
+          x1(x.replyMedian), x1(x.replyMean), x1(x.qPct), x1(x.avgChars),
+          x.tensionMsgs, x1(x.tensionPct), x.apologyMsgs, x.lateNight, x1(x.latePct)];
+      }),
+      r.sessions ? r.sessions.total : 0,
+      [r.lateNight.total, x1(r.lateNight.pct)],
+      [r.streak.days, r.streak.start, r.streak.end, [r.streak.msg.name, r.streak.msg.count]],
+      [r.sweet.love, r.sweet.miss, r.sweet.thanks, r.sweet.days.map(function(x){
+        return [x.date, x1(x.score), x.love, x.miss, x.thanks, x.best ? [x.best.name, x.best.text] : 0];
+      })],
+      [r.conflict.episodes.map(function(e){
+        return [e.date, e.hh, e.mm, e.triggerName, e.triggerText, e.hits, x1(e.weight), e.sides,
+          e.reconcile ? [e.reconcile.name, e.reconcile.text, x1(e.reconcile.minutes)] : 0,
+          x1(e.silenceMin), e.laughDrop ? 1 : 0];
+      }), r.conflict.episodeCount, r.conflict.tensionMsgs, x1(r.conflict.tensionPct),
+        r.conflict.apologyFirst || {}, r.conflict.apologyFirstTotal, r.conflict.apologyMsgs,
+        r.conflict.mild.map(function(x){ return [x.date, x.hh, x.mm, x.name, x.text, x1(x.weight)]; })]
+    ];
+    if (!d) return o;
+    var kind = 9;
+    for (i = 0; i < REL_KINDS.length; i++) if (REL_KINDS[i][0] === d.relation.type){ kind = i; break; }
+    var q = d.relation.q || [0, 0, 0];
+    var Y = [kind, d.relation.temp == null ? 0 : d.relation.temp, x1(q[0]), q[1], q[2]];
+    if (kind === 9) Y.push(d.relation.type, d.relation.line);
+    o.d = {
+      y: Y,
+      t: d.topics.list.map(function(x){ return [x.key || x.label, x1(x.pct)]; }),
+      e: x1(d.topics.etcPct),
+      p: (d.speed && d.speed.hasData) ? d.speed.people.map(function(x){
+        return [x.name, x.total, x.buckets.map(function(b){ return [b.count, x1(b.pct)]; })];
+      }) : 0,
+      i: d.interests.map(function(x){
+        return [x.name, x.picks.map(function(k){ return [k.word, k.count, k.kind]; })];
+      }),
+      b: d.mbti.people.map(function(x){
+        return [x.name, x.type, x.axes.map(function(a){ return a.strength; })];
+      }),
+      c: [d.conflicts.people.map(function(x){
+          return [x.name, x.causes.map(function(c){ return [c.key || c.label, c.count]; })];
+        }),
+        d.conflicts.samples.map(function(x){ return [x.key || x.label, x.label, x.text, x.name]; })]
+    };
+    return o;
+  }
+
+  function topicLabel(key){
+    var T = (window.DeepReport && DeepReport.TOPICS) || [];
+    for (var i = 0; i < T.length; i++) if (T[i].key === key) return T[i].label;
+    return String(key);
+  }
+  function causeLabel(key){
+    var C = (window.DeepReport && DeepReport.CAUSES) || [];
+    for (var i = 0; i < C.length; i++) if (C[i].key === key) return C[i].label;
+    return String(key);
+  }
+  function tempLabelOf(t){
+    return t >= 80 ? '아주 뜨거움' : t >= 65 ? '따뜻함' : t >= 50 ? '무난함' : t >= 35 ? '서늘함' : '온도차 큼';
+  }
+  function mbtiAxesOf(type, strengths){
+    var out = [];
+    for (var i = 0; i < 4; i++){
+      var letter = String(type || '').charAt(i) || '-';
+      out.push({ key: MBTI_KEYS[i], letter: letter, strength: strengths[i], label: MBTI_LABELS[letter] || '' });
+    }
+    return out;
+  }
+  function chemOf(a, b){
+    if (!a || !b) return '';
+    var same = 0, diff = 0;
+    for (var i = 0; i < 4; i++){ if (a.charAt(i) === b.charAt(i)) same++; else diff++; }
+    if (diff >= 3) return '네 글자 중 ' + diff + '개가 달라 서로의 빈 곳을 채우는 조합입니다. 다만 말하는 속도가 달라 오해가 생기기 쉬워요.';
+    if (same >= 3) return '네 글자 중 ' + same + '개가 같아 설명이 필요 없는 편안함이 있습니다. 대신 같은 약점이 함께 커질 수 있어요.';
+    return '절반은 닮고 절반은 달라, 역할을 나누면 편한 조합입니다.';
+  }
+
+  function unpackPayload(o){
+    if (!o || !o.s || !o.r) return null;
+    var S = o.s, R = o.r, D = o.d || null, i;
+    var stats = {
+      total: S[0],
+      participants: S[1].map(function(x){ return { name: x[0], count: x[1], pct: x[2] }; }),
+      periodDays: S[2], activeDays: S[3], avgPerDay: S[4],
+      hour: S[5].slice(), week: S[6].slice(), peakHour: S[7], peakWeek: S[8],
+      topDays: S[9].map(function(x){ return { date: x[0], count: x[1] }; }),
+      words: S[10].map(function(x){ return { word: x[0], count: x[1] }; }),
+      first: { date: S[11][0], y: S[11][1], mo: S[11][2], d: S[11][3] },
+      last: { date: S[12][0], y: S[12][1], mo: S[12][2], d: S[12][3] },
+      firstDayMessages: S[13].map(function(x){ return { name: x[0], text: x[1], date: x[2], hh: x[3], mm: x[4] }; }),
+      emotions: S[14].map(function(x){ return { key: x[0], label: x[1], count: x[2] }; }),
+      media: S[15].map(function(x){ return { key: x[0], label: x[1], unit: x[2], count: x[3] }; }),
+      years: S[16]
+    };
+    var rel = {
+      total: R[0],
+      people: R[1].map(function(x){
+        return { name: x[0], msgs: x[1], love: x[2], miss: x[3], thanks: x[4], laughPct: x[5], sessions: x[6],
+          replyMedian: x[7], replyMean: x[8], qPct: x[9], avgChars: x[10], tensionMsgs: x[11], tensionPct: x[12],
+          apologyMsgs: x[13], lateNight: x[14], latePct: x[15] };
+      }),
+      sessions: { total: R[2] },
+      lateNight: { total: R[3][0], pct: R[3][1] },
+      streak: { days: R[4][0], start: R[4][1], end: R[4][2], msg: { name: R[4][3][0], count: R[4][3][1] } },
+      sweet: { love: R[5][0], miss: R[5][1], thanks: R[5][2], days: R[5][3].map(function(x){
+        return { date: x[0], score: x[1], love: x[2], miss: x[3], thanks: x[4],
+          best: x[5] ? { name: x[5][0], text: x[5][1] } : null };
+      }) },
+      conflict: {
+        episodes: R[6][0].map(function(e){
+          return { date: e[0], hh: e[1], mm: e[2], triggerName: e[3], triggerText: e[4], hits: e[5], weight: e[6], sides: e[7],
+            reconcile: e[8] ? { name: e[8][0], text: e[8][1], minutes: e[8][2] } : null,
+            silenceMin: e[9], laughDrop: !!e[10] };
+        }),
+        episodeCount: R[6][1], tensionMsgs: R[6][2], tensionPct: R[6][3],
+        apologyFirst: R[6][4] || {}, apologyFirstTotal: R[6][5], apologyMsgs: R[6][6],
+        mild: R[6][7].map(function(x){ return { date: x[0], hh: x[1], mm: x[2], name: x[3], text: x[4], weight: x[5] }; })
+      }
+    };
+    var out = { v: 2, show: o.n ? 1 : 0, me: o.m || '', s: stats, r: rel, d: null };
+    if (!D) return out;
+    var known = REL_KINDS[D.y[0]] || REL_KINDS[5];
+    var love = rel.sweet.love, miss = rel.sweet.miss, thanks = rel.sweet.thanks;
+    var perDay = stats.activeDays ? Math.round(stats.total / stats.activeDays * 10) / 10 : 0;
+    var spB = (window.DeepReport && DeepReport.SPEED_BUCKETS) || SPEED_FALLBACK;
+    out.d = {
+      relation: {
+        type: (D.y.length > 5 && D.y[5]) ? D.y[5] : known[0],
+        line: (D.y.length > 6 && D.y[6]) ? D.y[6] : known[1],
+        evidence: [
+          '애정 표현 ' + (love + miss + thanks) + '회(사랑 ' + love + '·보고싶다 ' + miss + '·고마움 ' + thanks + '), 하루 평균 ' + perDay + '개',
+          '존댓말 비중 ' + D.y[2] + '% · 가장 붐빈 시간 ' + stats.peakHour + '시 · 심야 대화 ' + (Math.round(rel.lateNight.pct * 10) / 10) + '%',
+          '대화한 날 ' + stats.activeDays + '일, 최장 연속 ' + rel.streak.days + '일 · 질문 ' + D.y[3] + '회(내가 ' + D.y[4] + '회)'
+        ],
+        temp: D.y[1] || null,
+        tempLabel: tempLabelOf(D.y[1] || 0)
+      },
+      topics: {
+        list: D.t.map(function(x){ return { key: x[0], label: topicLabel(x[0]), pct: x[1] }; }),
+        etcPct: D.e
+      },
+      timeline: (window.DeepReport && DeepReport.timeline) ? DeepReport.timeline(stats) : null,
+      speed: D.p ? {
+        hasData: D.p.length > 0,
+        people: D.p.map(function(x){
+          return { name: x[0], total: x[1], buckets: x[2].map(function(b, k){
+            var def = spB[k] || SPEED_FALLBACK[k] || { key: '', label: '' };
+            return { key: def.key, label: def.label, count: b[0], pct: b[1] };
+          }) };
+        })
+      } : null,
+      interests: D.i.map(function(x){
+        return { name: x[0], picks: x[1].map(function(k){ return { word: k[0], count: k[1], kind: k[2] }; }) };
+      }),
+      mbti: {
+        people: D.b.map(function(x){ return { name: x[0], type: x[1], axes: mbtiAxesOf(x[1], x[2]) }; }),
+        chemistry: chemOf(D.b[0] && D.b[0][1], D.b[1] && D.b[1][1]),
+        note: NOTE_MBTI
+      },
+      conflicts: {
+        people: D.c[0].map(function(x){
+          return { name: x[0], causes: x[1].map(function(c){ return { key: c[0], label: causeLabel(c[0]), count: c[1] }; }) };
+        }),
+        samples: D.c[1].map(function(x){ return { key: x[0], label: x[1] || causeLabel(x[0]), text: x[2], name: x[3] }; }),
+        note: NOTE_CONFLICT
+      }
+    };
+    return out;
   }
 
   /* ---------- 바이트 ↔ base64url ---------- */
@@ -4305,34 +4532,38 @@
       typeof Blob.prototype.stream === 'function';
   }
   async function encodePayload(obj){
-    var json = JSON.stringify(obj);
-    if (typeof TextEncoder !== 'function') return '';
-    var bytes = new TextEncoder().encode(json);
+    var pack = packPayload(obj);
+    if (!pack || typeof TextEncoder !== 'function') return '';
+    var bytes = new TextEncoder().encode(JSON.stringify(pack));
     if (canStream()){
       try {
         var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
         var buf = await new Response(stream).arrayBuffer();
-        return 'd' + b64u(new Uint8Array(buf));
+        return '2d' + b64u(new Uint8Array(buf));
       } catch (e){ /* 아래 폴백으로 */ }
     }
-    return 'l' + b64u(lzPack(bytes));
+    return '2l' + b64u(lzPack(bytes));
   }
+  // '2d'/'2l' = 압축 형식 v2, 'd'/'l' = 예전 링크(그대로 열린다).
   async function decodePayload(str){
-    var bytes = unb64u(str.slice(1)), kind = str.charAt(0);
-    if (kind === 'd'){
+    var kind = str.charAt(0), method = kind, body = str.slice(1);
+    if (kind === '2'){ method = str.charAt(1); body = str.slice(2); }
+    var bytes = unb64u(body);
+    if (method === 'd'){
       if (!canStream()) throw new Error('no-decompress');
       var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
       bytes = new Uint8Array(await new Response(stream).arrayBuffer());
-    } else if (kind === 'l'){
+    } else if (method === 'l'){
       bytes = lzUnpack(bytes);
     } else {
       throw new Error('bad-format');
     }
-    return JSON.parse(new TextDecoder().decode(bytes));
+    var obj = JSON.parse(new TextDecoder().decode(bytes));
+    return kind === '2' ? unpackPayload(obj) : obj;
   }
 
   /* ---------- 공유 시트 ---------- */
-  var linkState = { key: '', url: '', busy: '' };
+  var linkState = { key: '', url: '', full: '', short: '', view: 'short', busy: '', shortBusy: '', shortFailed: false };
 
   function shareKey(){
     var s = state.stats;
@@ -4344,19 +4575,33 @@
     if (el) el.textContent = t;
   }
   function applyLink(){
-    var ta = $('linkUrl'), btn = $('linkCopy'), note = $('linkNote');
+    var ta = $('linkUrl'), btn = $('linkCopy'), note = $('linkNote'), alt = $('linkAlt');
     if (!ta || !linkState.url) return;
     if (ta.value !== linkState.url) ta.value = linkState.url;
     if (btn) btn.removeAttribute('aria-disabled');
-    setLinkMeta(fmtNum(linkState.url.length) + '자');
+    var short = !!linkState.short;
+    var onShort = short && linkState.view !== 'long';
+    if (onShort) setLinkMeta('짧은 링크 ' + fmtNum(linkState.url.length) + '자');
+    else setLinkMeta(fmtNum(linkState.url.length) + '자' + (short ? ' · 짧은 링크 있음' : ''));
+    if (alt){
+      alt.hidden = !short;
+      alt.textContent = linkState.view === 'long' ? '짧은 링크' : '원문 링크';
+    }
     if (!note) return;
     var show = !!($('shareNames') && $('shareNames').checked);
-    var head = linkState.url.length > SHARE_SOFT_MAX
-      ? '<b>링크가 조금 길어요.</b> 앱에 따라 일부가 잘릴 수 있으니 복사해서 붙여넣는 편이 안전해요. '
-      : '<b>받는 사람은 링크만 열면 돼요.</b> ';
+    var head;
+    if (onShort){
+      head = '<b>짧은 링크는 외부 단축 서비스(is.gd)에 보관돼요.</b> 링크 안의 리포트(가린 이름·인용 문구)도 함께 저장되고, 링크를 열 때만 복원돼요. ';
+    } else if (linkState.shortFailed){
+      head = '<b>짧은 링크를 못 만들어서 압축 링크로 준비했어요.</b> 그대로 열리니 복사해서 보내 주세요. ';
+    } else if (linkState.url.length > 2500){
+      head = '<b>링크가 조금 길어요.</b> 앱에 따라 일부가 잘릴 수 있으니 복사해서 붙여넣는 편이 안전해요. ';
+    } else {
+      head = '<b>받는 사람은 링크만 열면 돼요.</b> ';
+    }
     note.innerHTML = head + (show
       ? '이름이 그대로 담겨 있어요. 보내기 전에 한 번 확인해 주세요.'
-      : '이름은 나·상대로 가려져 있고, 링크는 서버로 가지 않아요.') +
+      : (onShort ? '이름은 나·상대로 가려져 있어요.' : '이름은 나·상대로 가려져 있고, 링크는 서버로 가지 않아요.')) +
       ' 전화번호 같은 숫자는 가려서 담아요.';
   }
   async function prepareLink(){
@@ -4381,13 +4626,65 @@
       var body = await encodePayload(payload);
       if (!body) throw new Error('encode-failed');
       if (linkState.busy !== key) return;    // 그 사이 토글을 다시 바꿨다
-      linkState = { key: key, url: SHARE_BASE + '#r=' + body, busy: '' };
+      var full = SHARE_BASE + '#r=' + body;
+      linkState = { key: key, url: full, full: full, short: '', view: 'short',
+        busy: '', shortBusy: '', shortFailed: false };
       applyLink();
+      if (full.length > SHORT_AT) shortenFor(key, full);
     } catch (e){
       linkState.busy = '';
       setLinkMeta('링크를 만들지 못했어요. 다시 열어 주세요');
     }
   }
+
+  /* ---------- 짧은 링크 (is.gd → v.gd) ----------
+     두 서비스 모두 CORS 를 열어 두어 브라우저에서 바로 부를 수 있다.
+     응답이 없거나 오류면 빈 문자열로 끝나고, 화면은 압축 링크를 그대로 쓴다.
+     링크 안에 든 리포트(이름은 가림)가 단축 서비스에 저장된다는 점은 화면에 적어 둔다. */
+  function fetchShort(url){
+    return new Promise(function(resolve){
+      var done = false, timer = null;
+      function finish(v){ if (done) return; done = true; if (timer) clearTimeout(timer); resolve(v || ''); }
+      timer = setTimeout(function(){ finish(''); }, SHORT_WAIT);
+      (function attempt(i){
+        if (done) return;
+        if (i > 1){ finish(''); return; }
+        var api = i === 0 ? 'https://is.gd/create.php' : 'https://v.gd/create.php';
+        var go;
+        try {
+          go = fetch(api + '?format=json&url=' + encodeURIComponent(url), { mode: 'cors', credentials: 'omit' });
+        } catch (e){ attempt(i + 1); return; }
+        go.then(function(r){
+          if (!r.ok) throw new Error('http');
+          return r.json();
+        }).then(function(j){
+          var s = j && j.shorturl;
+          if (!s || !/^https?:\/\//.test(s)) throw new Error('noshort');
+          finish(s);
+        }).catch(function(){ attempt(i + 1); });
+      })(0);
+    });
+  }
+  function shortenFor(key, full){
+    if (linkState.shortBusy === key) return;
+    linkState.shortBusy = key;
+    setLinkMeta('짧은 링크 만드는 중…');
+    fetchShort(full).then(function(s){
+      if (linkState.key !== key) return;
+      linkState.shortBusy = '';
+      if (s){
+        linkState.short = s;
+        linkState.url = s;
+        linkState.view = 'short';
+      } else {
+        linkState.shortFailed = true;
+        linkState.url = full;
+        linkState.view = 'long';
+      }
+      applyLink();
+    });
+  }
+
   // 아이폰 웹뷰는 clipboard.writeText 를 거절하니, 실패하면 고를 수 있는 칸으로 내보인다.
   function copyLink(){
     var ta = $('linkUrl');
@@ -4732,6 +5029,13 @@
     if (sheetEl && !sheetEl.hidden) prepareLink();
   });
   $('shareSend').addEventListener('click', shareCard);
+  var linkAltEl = $('linkAlt');
+  if (linkAltEl) linkAltEl.addEventListener('click', function(){
+    if (!linkState.full) return;
+    linkState.view = linkState.view === 'long' ? 'short' : 'long';
+    linkState.url = linkState.view === 'long' ? linkState.full : (linkState.short || linkState.full);
+    applyLink();
+  });
   $('linkCopy').addEventListener('click', copyLink);
   $('linkShare').addEventListener('click', shareLink);
   $('linkUrl').addEventListener('focus', function(){ try { this.setSelectionRange(0, this.value.length); } catch (e){ /* 선택만 못 해도 보인다 */ } });
