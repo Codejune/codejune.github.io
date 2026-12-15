@@ -258,3 +258,130 @@ section[id] { scroll-margin-top: 72px; }
 @media (max-width: 620px) { section[id] { scroll-margin-top: 12px; } }
 
 @media (max-width: 560px) { .legend { display: none; } }
+
+/* ================= 매일 갱신 배지 ================= */
+.live-bar {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 6px 12px 6px 10px; margin-bottom: 10px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); font-size: 0.8125rem;
+}
+.live-bar strong { font-weight: 650; letter-spacing: -0.01em; }
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #16a34a;
+  box-shadow: 0 0 0 0 rgba(22,163,74,.6); animation: live-pulse 2.4s infinite;
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(22,163,74,.55); }
+  70% { box-shadow: 0 0 0 7px rgba(22,163,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); }
+}
+.live-note { color: var(--text-4); font-size: 0.75rem; }
+.summary-points { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: 4px; max-width: 72ch; }
+.summary-points li { position: relative; padding-left: 14px; font-size: 0.8438rem; line-height: 1.6; color: var(--text-2); }
+.summary-points li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.head-badge {
+  display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 0.6563rem; font-weight: 700; letter-spacing: 0.02em; vertical-align: 3px;
+}
+
+/* ================= 랭킹 ================= */
+.rank-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s2); }
+.rank-tab {
+  padding: 8px 13px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text-2);
+  font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: .15s;
+}
+.rank-tab:hover { border-color: var(--accent); color: var(--accent); }
+.rank-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rank-list {
+  list-style: none; margin: 0; padding: 4px;
+  display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+}
+.rank-item { min-width: 0; }
+.rank-btn {
+  display: grid; grid-template-columns: 22px minmax(0,1fr) auto; grid-template-areas: "rk nm val" "rk sub sub";
+  align-items: center; gap: 2px 10px; width: 100%; text-align: left;
+  padding: 9px 10px; border: 0; border-radius: var(--r-md);
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.rank-btn:hover { background: var(--surface-2); }
+.rank-btn .rk { grid-area: rk; font-size: 0.8125rem; font-weight: 800; color: var(--text-4); font-variant-numeric: tabular-nums; }
+.rank-btn .nm { grid-area: nm; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 0.9063rem; font-weight: 650; letter-spacing: -0.01em; min-width: 0; }
+.rank-btn .nm .area { font-size: 0.6563rem; font-weight: 600; color: var(--text-4); font-style: normal; }
+.rank-btn .nm .why {
+  flex-basis: 100%; font-size: 0.7188rem; font-weight: 400; color: var(--text-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rank-btn .val { grid-area: val; font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rank-btn .sub { grid-area: sub; font-size: 0.6875rem; color: var(--text-4); }
+.rank-empty { padding: 16px; grid-column: 1 / -1; list-style: none; color: var(--text-3); font-size: 0.875rem; }
+
+/* ================= 뉴스 피드 ================= */
+.news-feed {
+  list-style: none; margin: 0; padding: 6px;
+  display: grid; gap: 2px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  max-height: 420px; overflow-y: auto; overscroll-behavior: contain;
+}
+.news-item a {
+  display: grid; gap: 2px; padding: 9px 10px; border-radius: var(--r-md);
+  color: inherit; text-decoration: none;
+}
+.news-item a:hover { background: var(--surface-2); }
+.news-item .t { font-size: 0.8438rem; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
+.news-item .m { font-size: 0.6875rem; color: var(--text-4); }
+
+/* ================= 지도 ================= */
+#map-canvas { position: relative; }
+.map-hint {
+  position: absolute; left: 10px; bottom: 10px; z-index: 4;
+  padding: 5px 9px; border-radius: 8px;
+  background: rgba(17,24,39,.78); color: #fff; font-size: 0.6875rem; line-height: 1.4;
+  max-width: calc(100% - 20px); pointer-events: none;
+}
+.legend { z-index: 4; }
+.map-badge-wrap { position: relative; }
+.map-badge {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0;
+  padding: 3px 7px; border: 1px solid rgba(255,255,255,.9); border-radius: 7px;
+  background: rgba(255,255,255,.94); color: #111827;
+  box-shadow: 0 1px 4px rgba(15,23,42,.18); cursor: pointer;
+  font: inherit; line-height: 1.15; white-space: nowrap;
+}
+.map-badge b { font-size: 0.6875rem; font-weight: 700; letter-spacing: -0.02em; }
+.map-badge span { font-size: 0.625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.map-badge.up span { color: #b3261e; }
+.map-badge.down span { color: #1a5fb4; }
+.map-badge.flat span { color: #6b7280; }
+.map-badge:hover { background: #111827; color: #fff; }
+.map-badge:hover span { color: #fff; }
+.map-pin {
+  padding: 5px 9px; border-radius: 8px; background: #111827; color: #fff;
+  font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3); transform: translateY(-6px);
+}
+.map-pin::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px;
+  border: 5px solid transparent; border-top-color: #111827; border-bottom: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .map-badge { background: rgba(24,24,27,.95); color: #f4f4f5; border-color: rgba(63,63,70,.9); }
+  .map-badge:hover { background: #f4f4f5; color: #111827; }
+  .map-badge:hover span { color: #111827; }
+}
+.detail ul.news li a { color: var(--text-1); text-decoration: none; border-bottom: 1px solid transparent; }
+.detail ul.news li a:hover { border-bottom-color: var(--text-3); }
+.detail ul.news .src { display: block; font-size: 0.6563rem; color: var(--text-4); }
+.chips-line { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; }
+.mini-chip {
+  padding: 2px 7px; border-radius: 999px; background: var(--hope-soft); color: var(--hope);
+  font-size: 0.6563rem; font-weight: 700;
+}
+.link-btn {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  font-weight: 650; cursor: pointer; text-align: left;
+}
+.link-btn:hover { color: var(--accent); text-decoration: underline; }
