@@ -386,6 +386,69 @@
   details.faq>summary::-webkit-details-marker{display:none}
   details.faq p{margin:6px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.55}
 
+  /* ---------- share card ---------- */
+  .sharebar{
+    display:flex;align-items:center;gap:10px;margin-top:8px;padding:13px 14px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .sharebar .sbt{flex:1;min-width:0}
+  .sharebar .sbt b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em}
+  .sharebar .sbt span{display:block;font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sharebar .sbb{
+    appearance:none;border:0;background:var(--ink);color:var(--bg);flex:none;
+    display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 13px;
+    border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;letter-spacing:-.02em;
+  }
+  .sharebar .sbb:active{transform:translateY(1px)}
+  .sharebar .sbb svg{width:14px;height:14px;flex:none}
+
+  .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  .sheet .scrim{position:absolute;inset:0;background:rgba(15,18,22,.44);animation:scrimIn .18s ease both}
+  @keyframes scrimIn{from{opacity:0}to{opacity:1}}
+  .sheet .pan{
+    position:relative;width:100%;max-width:460px;max-height:94vh;overflow:auto;
+    background:var(--surface);border-radius:22px 22px 0 0;
+    padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 44px rgba(17,24,39,.22);animation:sheetUp .26s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes sheetUp{from{transform:translateY(26px);opacity:.5}to{transform:translateY(0);opacity:1}}
+  .sheet .shh{display:flex;align-items:center;gap:8px}
+  .sheet .shh b{font-size:14.5px;font-weight:700;letter-spacing:-.03em}
+  .sheet .shh .x{
+    margin-left:auto;appearance:none;border:0;background:var(--surface-2);color:var(--ink-3);
+    width:28px;height:28px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer;flex:none;
+  }
+  .shprev{display:grid;place-items:center;margin:10px 0 8px;min-width:0}
+  .shprev canvas{
+    height:min(48vh,404px);width:auto;max-width:100%;border-radius:14px;background:#fff;
+    box-shadow:0 10px 30px -16px rgba(17,24,39,.5);border:1px solid var(--line);
+  }
+  .shtog{display:flex;align-items:flex-start;gap:8px;padding:6px 2px 12px;cursor:pointer}
+  .shtog input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--me);flex:none}
+  .shtog span{min-width:0}
+  .shtog b{display:block;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .shtog em{display:block;font-style:normal;font-size:11px;color:var(--ink-3);margin-top:1px}
+  .shacts{display:grid;gap:8px}
+  .shacts .btn{min-height:46px}
+  .shacts a.btn{text-decoration:none;cursor:pointer}
+  .shacts a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .shline{margin-top:2px;background:var(--surface-2);border-radius:12px;padding:10px 12px}
+  .shline .shlk{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+  .shline .shlt{
+    margin-top:3px;font-size:12px;line-height:1.5;color:var(--ink-2);
+    user-select:text;-webkit-user-select:text;word-break:break-all;
+  }
+  .shcopy{
+    display:block;width:100%;margin-top:4px;padding:11px;appearance:none;border:0;background:none;
+    font-family:inherit;font-size:12px;font-weight:600;color:var(--ink-3);cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  @media (min-width:720px){
+    .sheet{align-items:center;padding:24px}
+    .sheet .pan{border-radius:22px;max-height:90vh}
+    .shprev canvas{height:min(46vh,380px)}
+  }
+
   /* toast / loader */
   .toast{
     position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
@@ -479,6 +542,14 @@
       <div id="panel-stats" role="tabpanel" aria-labelledby="tab-stats">
         <div class="bento" id="bento"></div>
         <div class="trio" id="trio"></div>
+
+        <div class="sharebar">
+          <div class="sbt"><b>공유 카드</b><span>이름은 가리고 숫자만 담았어요</span></div>
+          <button class="sbb" type="button" id="shareOpen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4m0 0L8 8m4-4 4 4"/><path d="M5 13.5v4.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg>
+            공유하기
+          </button>
+        </div>
         <details class="more">
           <summary>시간대 · 요일 · 자주 쓴 말</summary>
           <div class="in" id="detailBody"></div>
@@ -588,6 +659,27 @@
     <div>카카오톡은 카카오의 상표이며, 이 도구는 카카오와 관계없이 만든 페이지입니다.</div>
     <div class="links"><a href="https://codejune.github.io/">홈</a><a href="/finance-calc/about.html">사이트 소개</a><a href="/finance-calc/privacy.html">개인정보처리방침</a></div>
   </footer>
+</div>
+
+<div class="sheet" id="shareSheet" hidden>
+  <div class="scrim" data-share-close></div>
+  <div class="pan" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="shh"><b id="shareTitle">공유 카드</b><button class="x" type="button" data-share-close aria-label="닫기">✕</button></div>
+    <div class="shprev"><canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="공유 카드 미리보기"></canvas></div>
+    <label class="shtog">
+      <input type="checkbox" id="shareNames">
+      <span><b>이름 그대로 표시</b><em>끄면 ‘나 · 상대’로 나와요</em></span>
+    </label>
+    <div class="shacts">
+      <button class="btn" type="button" id="shareSend" hidden>공유하기</button>
+      <a class="btn" id="shareSaveA" href="#" download="kakao-recap.png" role="button">공유하기</a>
+    </div>
+    <button class="shcopy" type="button" id="shareCopy">한 줄 요약 복사</button>
+    <div class="shline" id="shareLineBox" hidden>
+      <span class="shlk">한 줄 요약</span>
+      <div class="shlt" id="shareLineText"></div>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2573,6 +2665,361 @@
     state.limit = 40;
     renderViewer();
     $('searchInput').focus();
+  });
+
+  /* ---------- share card (1080 x 1350 PNG) ---------- */
+  var CW = 1080, CH = 1350, CP = 80;
+  var CFONT = "'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif";
+  var CC = {
+    ink: '#191F28', ink2: '#4E5968', ink3: '#8B95A1', ink4: '#B0B8C1', line: '#ECEFF2',
+    tile: '#F2F4F6', me: '#DC3B4A', peer: '#3B82F6', white: '#FFFFFF'
+  };
+
+  function cRR(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+  function cFill(ctx, x, y, w, h, r, color){
+    cRR(ctx, x, y, w, h, r);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  function cText(ctx, s, x, y, size, weight, color, align){
+    ctx.font = weight + ' ' + size + 'px ' + CFONT;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(String(s), x, y);
+  }
+  function cW(ctx, s, size, weight){
+    ctx.font = weight + ' ' + size + 'px ' + CFONT;
+    return ctx.measureText(String(s)).width;
+  }
+  function cFit(ctx, s, x, y, size, weight, color, maxW){
+    var sz = size;
+    while (sz > 14 && cW(ctx, s, sz, weight) > maxW) sz--;
+    cText(ctx, s, x, y, sz, weight, color);
+  }
+  function cRight(ctx, y, items, rightX, size){
+    var x = rightX;
+    for (var i = items.length - 1; i >= 0; i--){
+      var it = items[i];
+      var w = cW(ctx, it.t, it.s || size, it.wt || 800);
+      cText(ctx, it.t, x - w, y, it.s || size, it.wt || 800, it.c);
+      x -= w + (it.pad == null ? 12 : it.pad);
+    }
+  }
+
+  function hourWord(h){
+    var ap = h < 12 ? '오전' : '오후';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return ap + ' ' + h12 + '시';
+  }
+
+  function cardData(){
+    var s = state.stats, r = state.rel, me = getMe(), peer = getPeer();
+    if (!s || !r || !me) return null;
+    var f = s.first, l = s.last;
+    var period = f.y + '. ' + f.mo + '. ' + f.d;
+    if (l.date !== f.date) period += ' – ' + (l.y !== f.y ? l.y + '. ' : '') + l.mo + '. ' + l.d;
+
+    var sess = r.sessions.total || 0;
+    var myS = me.sessions || 0;
+    var initShare = (peer && sess) ? myS / sess : -1;
+
+    var love = me.love || 0, loveP = peer ? (peer.love || 0) : 0;
+    var loveShare = (love + loveP) ? love / (love + loveP) : -1;
+    var miss = me.miss || 0, missP = peer ? (peer.miss || 0) : 0;
+    var missShare = (miss + missP) ? miss / (miss + missP) : -1;
+
+    var C = r.conflict || { episodeCount: 0, apologyFirst: {} };
+    var epi = C.episodeCount || 0;
+    var apMe = (C.apologyFirst && C.apologyFirst[me.name]) || 0;
+    var apP = (peer && C.apologyFirst && C.apologyFirst[peer.name]) || 0;
+
+    var showNames = !!($('shareNames') && $('shareNames').checked);
+    var nmMe = showNames ? shortName(me.name, 7) : '나';
+    var nmP = (showNames && peer) ? shortName(peer.name, 7) : '상대';
+
+    return {
+      period: period,
+      periodSub: s.periodDays + '일 동안 · ' + (s.activeDays >= s.periodDays ? '하루도 빠짐없이' : s.activeDays + '일 대화'),
+      total: fmtNum(s.total),
+      heroSub: '하루 평균 ' + Math.round(s.avgPerDay) + '개 · ' + hourWord(s.peakHour) + '에 가장 활발',
+      initShare: initShare,
+      initA: initShare < 0 ? '—' : nmMe + ' ' + Math.round(initShare * 100) + '%',
+      initB: initShare < 0 ? '—' : nmP + ' ' + Math.round((1 - initShare) * 100) + '%',
+      loveShare: loveShare,
+      loveA: nmMe + ' ' + fmtNum(love) + '회',
+      loveB: peer ? nmP + ' ' + fmtNum(loveP) + '회' : '—',
+      missShare: missShare,
+      missA: nmMe + ' ' + fmtNum(miss) + '회',
+      missB: peer ? nmP + ' ' + fmtNum(missP) + '회' : '—',
+      replyA: me.replyMedian == null ? '—' : fmtDur(me.replyMedian),
+      replyB: peer ? (peer.replyMedian == null ? '—' : fmtDur(peer.replyMedian)) : '—',
+      epi: epi,
+      apMe: apMe,
+      apP: apP,
+      epiSub: epi ? '먼저 사과 ' + nmMe + ' ' + apMe + ' : ' + nmP + ' ' + apP : '큰 말다툼 없음',
+      late: Math.round(r.lateNight.pct) + '%',
+      lateN: fmtNum(r.lateNight.total) + '개',
+      streak: (r.streak.days || 0) + '일',
+      streakRange: (r.streak.start && r.streak.end)
+        ? E.formatShortDate(r.streak.start) + ' – ' + E.formatShortDate(r.streak.end) : '이어진 날 없음',
+      nmMe: nmMe, nmP: nmP
+    };
+  }
+
+  function cardBarRow(ctx, y, label, aText, bText, share){
+    cText(ctx, label, CP, y, 30, 700, CC.ink2);
+    cRight(ctx, y, [{ t: aText, c: CC.me }, { t: bText, c: CC.peer, pad: 18 }], CW - CP, 30);
+    var w = CW - CP * 2, h = 14, gap = 6, top = y + 22;
+    cFill(ctx, CP, top, w, h, h / 2, CC.tile);
+    var aw, bw;
+    if (share < 0){ return; }
+    if (share <= 0){ aw = 0; bw = w; }
+    else if (share >= 1){ aw = w; bw = 0; }
+    else {
+      aw = Math.max(18, Math.round((w - gap) * share));
+      aw = Math.min(aw, w - gap - 18);
+      bw = w - gap - aw;
+    }
+    if (aw > 0) cFill(ctx, CP, top, aw, h, h / 2, CC.me);
+    if (bw > 0) cFill(ctx, CP + w - bw, top, bw, h, h / 2, CC.peer);
+  }
+  function cardStatTile(ctx, x, y, w, h, label, big, sub){
+    cFill(ctx, x, y, w, h, 24, CC.tile);
+    cText(ctx, label, x + 26, y + 42, 25, 700, CC.ink3);
+    cFit(ctx, big, x + 26, y + 104, 44, 800, CC.ink, w - 52);
+    if (sub) cFit(ctx, sub, x + 26, y + 140, 24, 600, CC.ink3, w - 52);
+  }
+  function cardReplyTile(ctx, x, y, w, h, d){
+    cFill(ctx, x, y, w, h, 24, CC.tile);
+    cText(ctx, '답장 중간값', x + 26, y + 42, 25, 700, CC.ink3);
+    ctx.beginPath(); ctx.arc(x + 32, y + 78, 6, 0, Math.PI * 2); ctx.fillStyle = CC.me; ctx.fill();
+    cFit(ctx, d.nmMe + ' ' + d.replyA, x + 50, y + 89, 32, 800, CC.ink, w - 76);
+    ctx.beginPath(); ctx.arc(x + 32, y + 126, 6, 0, Math.PI * 2); ctx.fillStyle = CC.peer; ctx.fill();
+    cFit(ctx, d.nmP + ' ' + d.replyB, x + 50, y + 137, 32, 800, CC.ink, w - 76);
+  }
+
+  function drawCard(){
+    var cv = $('shareCanvas'), d = cardData();
+    if (!cv || !d) return;
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, CW, CH);
+    ctx.fillStyle = CC.white;
+    ctx.fillRect(0, 0, CW, CH);
+
+    var wash = ctx.createLinearGradient(0, 0, 0, 560);
+    wash.addColorStop(0, 'rgba(220,59,74,.13)');
+    wash.addColorStop(.5, 'rgba(220,59,74,.035)');
+    wash.addColorStop(1, 'rgba(220,59,74,0)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, CW, 560);
+
+    ctx.beginPath(); ctx.arc(CP + 9, 97, 9, 0, Math.PI * 2); ctx.fillStyle = CC.me; ctx.fill();
+    cText(ctx, '카톡 대화 리포트', CP + 32, 108, 31, 700, CC.ink3);
+    cText(ctx, '두 사람의 기록', CW - CP, 108, 29, 600, CC.ink4, 'right');
+
+    cFit(ctx, d.period, CP, 218, 50, 800, CC.ink, CW - CP * 2);
+    cFit(ctx, d.periodSub, CP, 268, 30, 600, CC.ink3, CW - CP * 2);
+
+    cText(ctx, '총 말풍선', CP, 352, 28, 700, CC.ink3);
+    var nw = cW(ctx, d.total, 118, 800);
+    cText(ctx, d.total, CP, 468, 118, 800, CC.ink);
+    cText(ctx, '개', CP + nw + 14, 468, 40, 700, CC.ink3);
+    cText(ctx, d.heroSub, CP, 524, 30, 600, CC.ink2);
+
+    ctx.fillStyle = CC.line;
+    ctx.fillRect(CP, 572, CW - CP * 2, 2);
+
+    cardBarRow(ctx, 616, '선톡 비율', d.initA, d.initB, d.initShare);
+    cardBarRow(ctx, 698, '사랑 표현', d.loveA, d.loveB, d.loveShare);
+    cardBarRow(ctx, 780, '보고 싶음', d.missA, d.missB, d.missShare);
+
+    var tw = (CW - CP * 2 - 20) / 2, th = 160;
+    cardReplyTile(ctx, CP, 860, tw, th, d);
+    cardStatTile(ctx, CP + tw + 20, 860, tw, th, '갈등 · 화해', d.epi + '번', d.epiSub);
+    cardStatTile(ctx, CP, 1038, tw, th, '새벽 0~5시', d.late, d.lateN);
+    cardStatTile(ctx, CP + tw + 20, 1038, tw, th, '최장 연속 대화', d.streak, d.streakRange);
+
+    ctx.fillStyle = CC.line;
+    ctx.fillRect(CP, 1240, CW - CP * 2, 2);
+    cText(ctx, '대화 내용은 내 폰 안에서만 분석했어요', CP, 1286, 26, 600, CC.ink3);
+    cText(ctx, 'codejune.github.io/kakao-recap', CP, 1324, 28, 700, CC.ink2);
+    cText(ctx, '무료 · 설치 없음', CW - CP, 1324, 26, 600, CC.ink4, 'right');
+
+    refreshSaveLink();
+  }
+
+  var sheetEl = $('shareSheet');
+  function openSheet(){
+    if (!state.stats || !state.rel){
+      toast('먼저 대화 파일을 올려 주세요');
+      return;
+    }
+    // 이 화면(아이폰 웹뷰)에서는 navigator.share 가 없어서, 저장 링크가 곧 공유 시트다.
+    var canFiles = !!(navigator.share && navigator.canShare && window.File);
+    $('shareSend').hidden = !canFiles;
+    var sa = $('shareSaveA');
+    sa.className = 'btn' + (canFiles ? ' ghost' : '');
+    sa.textContent = canFiles ? '이미지로 저장' : '공유하기';
+    $('shareLineBox').hidden = true;
+    sheetEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    drawCard();
+    var xb = sheetEl.querySelector('.x');
+    if (xb && xb.focus) xb.focus();
+  }
+  function closeSheet(){
+    if (!sheetEl || sheetEl.hidden) return;
+    sheetEl.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function cardFileName(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return 'kakao-recap-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.png';
+  }
+  function cardBlob(cb){
+    var cv = $('shareCanvas');
+    if (!cv) return cb(null);
+    try {
+      if (cv.toBlob){
+        cv.toBlob(function(b){ cb(b); }, 'image/png');
+        return;
+      }
+      var url = cv.toDataURL('image/png');
+      var bin = atob(url.split(',')[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], { type: 'image/png' }));
+    } catch (e){ cb(null); }
+  }
+  var saveUrl = null, cardFile = null;
+  function refreshSaveLink(){
+    var a = $('shareSaveA');
+    cardBlob(function(blob){
+      if (!blob){
+        if (a) a.setAttribute('aria-disabled', 'true');
+        return;
+      }
+      if (saveUrl){
+        try { URL.revokeObjectURL(saveUrl); } catch (e){ /* 그냥 둔다 */ }
+      }
+      saveUrl = URL.createObjectURL(blob);
+      try { cardFile = new File([blob], cardFileName(), { type: 'image/png' }); } catch (e){ cardFile = null; }
+      if (!a) return;
+      a.href = saveUrl;
+      a.setAttribute('download', cardFileName());
+      a.removeAttribute('aria-disabled');
+    });
+  }
+  function shareLine(){
+    var d = cardData();
+    if (!d) return '';
+    return '우리 카톡 ' + state.stats.periodDays + '일 · 말풍선 ' + d.total + '개 · 선톡 ' + d.initA +
+      ' : ' + d.initB + ' · 사랑 표현 ' + d.loveA + ' : ' + d.loveB +
+      ' — codejune.github.io/kakao-recap';
+  }
+  function legacyCopy(t){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, t.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e){ return false; }
+  }
+  function pickLine(){
+    try {
+      var el = $('shareLineText');
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e){ /* 선택만 못 해도 글자는 보인다 */ }
+  }
+  // 아이폰 웹뷰는 clipboard.writeText 를 거절하니, 실패하면 고를 수 있는 글로 내보인다.
+  function copyLine(){
+    var t = shareLine();
+    var box = $('shareLineBox'), tx = $('shareLineText');
+    if (tx) tx.textContent = t;
+    if (box){
+      box.hidden = false;
+      try { box.scrollIntoView({ block: 'nearest' }); } catch (e){ /* 못 옮겨도 글자는 보인다 */ }
+    }
+    var soft = function(){
+      toast('문구를 길게 눌러 복사해 주세요');
+      pickLine();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try {
+        var pr = navigator.clipboard.writeText(t);
+        if (pr && pr.then) pr.then(function(){ toast('한 줄 요약을 복사했어요'); }, soft);
+        else soft();
+        return;
+      } catch (e){ /* 아래 예비 방법으로 */ }
+    }
+    if (legacyCopy(t)) toast('한 줄 요약을 복사했어요');
+    else soft();
+  }
+  function shareCard(){
+    var text = shareLine();
+    if (cardFile && navigator.canShare && navigator.canShare({ files: [cardFile] })){
+      navigator.share({ files: [cardFile], text: text }).then(function(){ closeSheet(); }, function(err){
+        if (err && err.name === 'AbortError') return;
+        toast('공유가 안 돼요. ‘이미지로 저장’을 눌러 주세요');
+      });
+      return;
+    }
+    if (navigator.share){
+      navigator.share({ title: '카톡 대화 리포트', text: text }).then(function(){ closeSheet(); }, function(err){
+        if (!err || err.name !== 'AbortError') copyLine();
+      });
+      return;
+    }
+    copyLine();
+  }
+
+  $('shareOpen').addEventListener('click', openSheet);
+  $('shareNames').addEventListener('change', drawCard);
+  $('shareSend').addEventListener('click', shareCard);
+  $('shareSaveA').addEventListener('click', function(e){
+    if (!this.getAttribute('href') || this.getAttribute('href') === '#'){
+      e.preventDefault();
+      toast('카드를 만드는 중이에요. 잠깐 뒤 다시 눌러 주세요');
+    }
+  });
+  $('shareCopy').addEventListener('click', copyLine);
+  Array.prototype.forEach.call(sheetEl.querySelectorAll('[data-share-close]'), function(el){
+    el.addEventListener('click', closeSheet);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeSheet();
+  });
+  $('resetBtn').addEventListener('click', closeSheet);
+  $('swapMe').addEventListener('click', function(){
+    if (sheetEl && !sheetEl.hidden) setTimeout(drawCard, 0);
   });
 
   /* ---------- delegated taps ---------- */
