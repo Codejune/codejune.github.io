@@ -649,6 +649,7 @@
   window.MS.setTheme = applyTheme;
   window.MS.setLang = function (l) { applyLang(l, { persist: true }); };
   window.MS.translate = translate;
+  window.MS.apply = function () { if (langState === "en") { applying = true; try { scan(doc.body); } finally { applying = false; } } };
   window.MS.money = money;
   window.MS.lang = function () { return langState; };
 

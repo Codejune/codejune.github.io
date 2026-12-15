@@ -784,6 +784,16 @@
   }
   function saveHistory(){ writeJSON(KEY_HISTORY, history.slice(0,10)); }
 
+  /* 언어 전환: 캔버스에 그리는 글자는 DOM 번역이 닿지 않아 직접 바꾼다. */
+  function L(s){
+    try{
+      if(window.MS && window.MS.lang && window.MS.lang() === 'en' && window.MS.translate){
+        return window.MS.translate(String(s)) || s;
+      }
+    }catch(e){}
+    return s;
+  }
+
   function drawWheel(){
     var rect = wheelCanvas.getBoundingClientRect();
     var size = Math.round(rect.width);
@@ -822,8 +832,8 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = '600 13px Pretendard, sans-serif';
-      ctx.fillText('항목을 2개 이상', 0, -9);
-      ctx.fillText('넣어 주세요', 0, 10);
+      ctx.fillText(L('항목을 2개 이상'), 0, -9);
+      ctx.fillText(L('넣어 주세요'), 0, 10);
       ctx.restore();
       return;
     }
@@ -859,7 +869,7 @@
       ctx.font = '700 ' + fs + 'px Pretendard, sans-serif';
       ctx.fillStyle = textOn(PALETTE[j % PALETTE.length]);
       var lx = (innerR * 0.6) * (flip ? -1 : 1);
-      ctx.fillText(truncate(items[j], maxChars), lx, 0);
+      ctx.fillText(truncate(L(items[j]), maxChars), lx, 0);
       ctx.restore();
     }
 
@@ -874,6 +884,8 @@
 
     ctx.restore();
   }
+
+  document.addEventListener('ms-langchange', function(){ try{ updateHint(); drawWheel(); renderLegend(); renderPresetChips(); renderHistory(); if(window.MS && window.MS.apply) window.MS.apply(); }catch(e){} });
 
   function setHint(msg){ wheelHint.textContent = msg || ''; }
 
@@ -1766,7 +1778,7 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = '600 13px Pretendard, sans-serif';
-      ctx.fillText('2개 이상 넣으면 사다리가 그려져요', W/2, H*0.85);
+      ctx.fillText(L('2개 이상 넣으면 사다리가 그려져요'), W/2, H*0.85);
       return;
     }
 
@@ -1880,7 +1892,7 @@
       }else{
         ctx.fillStyle = line;
       }
-      ctx.fillText(truncate(st.items[i2], maxChars), colX(i2), ny);
+      ctx.fillText(truncate(L(st.items[i2]), maxChars), colX(i2), ny);
     }
   }
 

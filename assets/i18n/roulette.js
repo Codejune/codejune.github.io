@@ -325,7 +325,7 @@
   t["팔짱. 어깨가 닿는 쪽이 더 편한 타입."] = "Arm in arm, shoulders touching.";
   var p = window.MS_I18N_PATTERNS || (window.MS_I18N_PATTERNS = []);
   var __MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  p.push([/^오늘 뭐 먹지 · 항목 (\d+)개$/, function (m, p1) { return "What to eat · " + p1 + " items"; }]);
+  p.push([/^오늘 뭐 먹지\s*·\s*항목\s*(\d+)개$/, function (m, p1) { return "What to eat \u00b7 " + p1 + " items"; }]);
   p.push([/^(.+) (고치기|삭제)$/, function (m, p1, p2) { var tr = (window.MS && window.MS.translate) ? window.MS.translate(p1) : p1; return (p2 === "고치기" ? "Edit " : "Delete ") + (tr || p1); }]);
   p.push([/^([\d,]+)개$/, function (m, p1) { return p1 + (p1 === "0" ? "" : " picked"); }]);
   p.push([/^([\d,]+)곳$/, function (m, p1) { return p1 + " places"; }]);
