@@ -468,6 +468,47 @@
     }).reduce(function (acc, cur) { return acc.concat(cur); }, []);
   }
 
+  /* 경계선을 흰색으로 두면 카카오 지도 밝은 배경 위에서 구역이 사라져 보인다.
+     그래서 테두리는 변동 방향별 진한 색, 채우기는 지도 도로가 비칠 만큼만 옅게 준다. */
+  var POLY = {
+    weight: 2.2, hoverWeight: 3.2, selectedWeight: 3.8,
+    fill: 0.42, fillHover: 0.55, fillSelected: 0.60
+  };
+
+  function strokeFor(r) {
+    if (state.filter === "danger") return "#7f1d1d";
+    if (state.filter !== "all" && CAT[state.filter]) return CAT[state.filter].color;
+    var w = r.week;
+    if (w === null || w === undefined || !isFinite(w)) return "#0f766e";
+    if (w > 0.0001) return "#dc2626";
+    if (w < -0.0001) return "#2563eb";
+    return "#0f766e";
+  }
+
+  function paintPolygon(r) {
+    var poly = MapView.polygons[r.id];
+    if (!poly) return;
+    var shown = match(r);
+    if (!shown) {
+      poly.setMap(null);
+      return;
+    }
+    poly.setMap(MapView.map);
+    if (r.id === state.selected) {
+      poly.setOptions({
+        strokeColor: "#111827", strokeWeight: POLY.selectedWeight, strokeOpacity: 1,
+        fillColor: colorFor(r), fillOpacity: POLY.fillSelected
+      });
+      poly.setZIndex(5);
+    } else {
+      poly.setOptions({
+        strokeColor: strokeFor(r), strokeWeight: POLY.weight, strokeOpacity: 0.92,
+        fillColor: colorFor(r), fillOpacity: POLY.fill
+      });
+      poly.setZIndex(1);
+    }
+  }
+
   function drawPolygons() {
     if (!MapView.ready || !MapView.geo) return;
     MapView.geo.features.forEach(function (f) {
@@ -476,40 +517,32 @@
       if (!region) return;
       var path = pathsOf(f);
       var polygon = new kakao.maps.Polygon({
-        map: match(region) ? MapView.map : null,
+        map: null,
         path: path,
-        strokeWeight: 1.4,
-        strokeColor: "#ffffff",
-        strokeOpacity: 0.9,
+        strokeWeight: POLY.weight,
+        strokeColor: strokeFor(region),
+        strokeOpacity: 0.92,
         fillColor: colorFor(region),
-        fillOpacity: 0.72
+        fillOpacity: POLY.fill
       });
       polygon.__regionId = region.id;
       kakao.maps.event.addListener(polygon, "mouseover", function () {
-        polygon.setOptions({ fillOpacity: 0.92, strokeWeight: 2.5 });
+        if (!match(region)) return;
+        polygon.setOptions({ fillOpacity: POLY.fillHover, strokeWeight: POLY.hoverWeight, strokeOpacity: 1 });
       });
       kakao.maps.event.addListener(polygon, "mouseout", function () {
-        polygon.setOptions({ fillOpacity: 0.72, strokeWeight: 1.4 });
+        paintPolygon(region);
       });
       kakao.maps.event.addListener(polygon, "click", function () {
         selectRegion(region.id, false);
       });
       MapView.polygons[region.id] = polygon;
     });
-    toggleBadges();
+    recolorPolygons();
   }
 
   function recolorPolygons() {
-    state.regions.forEach(function (r) {
-      var poly = MapView.polygons[r.id];
-      if (!poly) return;
-      if (!match(r)) {
-        poly.setMap(null);
-        return;
-      }
-      poly.setMap(MapView.map);
-      poly.setOptions({ fillColor: colorFor(r), fillOpacity: 0.72 });
-    });
+    state.regions.forEach(paintPolygon);
     highlightSelected();
     toggleBadges();
   }
@@ -586,19 +619,7 @@
   }
 
   function highlightSelected() {
-    Object.keys(MapView.polygons).forEach(function (id) {
-      var poly = MapView.polygons[id];
-      var region = findRegion(id);
-      if (!region) return;
-      if (!match(region) && id !== state.selected) {
-        poly.setMap(null);
-        return;
-      }
-      poly.setMap(MapView.map);
-      poly.setOptions(id === state.selected
-        ? { strokeColor: "#111827", strokeWeight: 3.5, strokeOpacity: 1, fillOpacity: 0.95 }
-        : { strokeColor: "#ffffff", strokeWeight: 1.4, strokeOpacity: 0.9, fillOpacity: 0.72 });
-    });
+    state.regions.forEach(paintPolygon);
   }
 
   function selectRegion(id, pan) {
@@ -696,7 +717,40 @@
     });
     MapView.tempMarker.setMap(MapView.map);
     var hint = document.getElementById("map-hint");
+    /* 동·역·단지로 이동해도 그 지점이 속한 행정구역 경계를 바로 강조한다 */
+    var inside = regionAt(lat, lng);
+    if (inside) {
+      selectRegion(inside.id, false);
+      if (hint) hint.textContent = "‘" + label + "’은(는) " + inside.name + " 안에 있습니다 · 경계를 강조했습니다.";
+      return;
+    }
     if (hint) hint.textContent = "‘" + label + "’ 위치로 이동했습니다. (지역 데이터 없음)";
+  }
+
+  /* 지도 좌표가 어느 폴리곤 안에 있는지 (레이·캐스팅) */
+  function ringContains(ring, x, y) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+
+  function regionAt(lat, lng) {
+    if (!MapView.geo) return null;
+    var code = null;
+    MapView.geo.features.some(function (f) {
+      var polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+      var hit = polys.some(function (rings) {
+        if (!ringContains(rings[0], lng, lat)) return false;
+        return !rings.slice(1).some(function (hole) { return ringContains(hole, lng, lat); });
+      });
+      if (hit) code = String(f.properties.code);
+      return hit;
+    });
+    if (!code) return null;
+    return state.regions.filter(function (r) { return String(r.rebCode) === code; })[0] || null;
   }
 
   function fillDatalist() {
