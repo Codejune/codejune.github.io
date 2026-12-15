@@ -512,3 +512,7 @@ section[id] { scroll-margin-top: 72px; }
 }
 :root[data-theme="dark"] .map-cluster { background: rgba(24,24,27,.95); color: #f4f4f5; }
 :root[data-theme="dark"] .map-cluster:hover { background: #f4f4f5; color: #111827; }
+
+/* 카카오 지도는 행정구역 경계를 인라인 width(예: 3030px)를 가진 SVG로 그린다.
+   공통 css의 `svg { max-width: 100% }`가 이를 0px로 눌러 폴리곤이 통째로 사라지므로 되돌린다. */
+#map-canvas svg { max-width: none; }
