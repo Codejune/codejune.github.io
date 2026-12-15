@@ -38,7 +38,7 @@
        'coupang:AF1234567' 처럼 쓰면 링크를 조립합니다.
        (제휴사가 완성된 URL 을 주면 그 URL 을 offer 에 그대로 넣으세요 — 더 안전합니다) */
     partner: {
-      coupang: '',    // 쿠팡 파트너스 추적 코드
+      coupang: 'AF1917853',    // 쿠팡 파트너스 추적 코드
       linkprice: '',  // 링크프라이스 ID
       adpick: '',     // 애드픽 코드
       toss: '',       // 토스 제휴 코드
@@ -59,7 +59,7 @@
     },
 
     note: {
-      ad: '제휴 링크가 포함돼 있어요. 구매해도 가격은 같고, 사이트가 일부 수수료를 받아 운영에 보탬이 됩니다.',
+      ad: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
       official: '공식 기관·서비스 안내로 바로 이동해요. 가입·결제는 그 사이트에서 진행됩니다.'
     },
 
@@ -244,7 +244,7 @@
             desc: '100일·1주년은 미리 주문할수록 좋아요. 배송일을 날짜에 맞춰 지정할 수 있습니다.',
             cta: '선물 보기', cert: '선물',
             official: { label: '카카오톡 선물하기', url: 'https://gift.kakao.com' },
-            offer: ''
+            offer: 'https://link.coupang.com/a/jvuWlilgvk'
           },
           {
             id: 'table', name: '그날 식당 예약',
@@ -265,7 +265,7 @@
             desc: '배달이 안 되는 동네라면 장보기로. 재료를 미리 담아 두면 저녁이 빨라집니다.',
             cta: '메뉴 보기', cert: '주문',
             official: { label: '쿠팡', url: 'https://www.coupang.com' },
-            offer: ''
+            offer: 'https://link.coupang.com/a/jvuXgEMskC'
           },
           {
             id: 'table', name: '근처 맛집 예약',
