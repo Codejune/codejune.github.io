@@ -7,8 +7,8 @@
 <meta name="description" content="기준일만 넣으면 D-day와 100일·200일·1주년·1000일 날짜를 바로 계산합니다. 커플 기념일, 시험일, 전역일, 프로젝트 마감까지 브라우저에 저장해 두고 매일 확인하세요. 회원가입 없이 무료.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="머니셈">
-<meta name="theme-color" content="#1c4e8a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="google-adsense-account" content="ca-pub-8915416445618165" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
 <meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
@@ -27,32 +27,57 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tools.css">
 <style>
-  .dday-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
-  .dday-hero .result { flex: 1 1 260px; margin-top: 0; }
-  .dday-big { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
-  .dday-big span { font-size: .45em; font-weight: 700; margin-left: 4px; }
-  .dday-meta { margin: 8px 0 0; font-size: .95rem; color: var(--text-soft); }
-  .seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
-  .seg label { position: relative; }
+  .dday-result { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4); margin-top: var(--s5); }
+  .dday-result .result { flex: 1 1 260px; margin-top: 0; }
+  .dday-big {
+    font-size: clamp(2.25rem, 8vw, 3rem); font-weight: 700; letter-spacing: -0.04em;
+    line-height: 1.1; margin: 2px 0 0; font-variant-numeric: tabular-nums; color: var(--text);
+  }
+  .dday-big span { font-size: .42em; font-weight: 600; margin-left: 4px; color: var(--text-3); }
+  .dday-meta { margin: 6px 0 0; font-size: 0.8125rem; color: var(--text-3); }
+  .seg {
+    display: inline-flex; gap: 2px; padding: 3px;
+    background: var(--surface-2); border-radius: var(--r); min-height: 40px;
+  }
+  .seg label { position: relative; display: flex; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg span { display: block; padding: 8px 14px; border-radius: 9px; font-size: .9rem; color: var(--text-soft); cursor: pointer; }
-  .seg input:checked + span { background: var(--surface); color: var(--brand); font-weight: 700; box-shadow: 0 1px 3px rgba(16,32,58,.12); }
-  .seg input:focus-visible + span { outline: 2px solid var(--brand); }
-  .event-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-  .event { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+  .seg span {
+    display: flex; align-items: center; padding: 0 12px; border-radius: 7px;
+    font-size: 0.8438rem; color: var(--text-3); cursor: pointer; white-space: nowrap;
+  }
+  .seg input:checked + span { background: var(--surface); color: var(--text); font-weight: 600; }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .event-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+  .event {
+    display: flex; align-items: center; gap: var(--s3);
+    padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r);
+    background: var(--surface-2);
+  }
   .event .info { flex: 1; min-width: 0; }
-  .event .name { display: block; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .event .date { display: block; font-size: .82rem; color: var(--muted); }
-  .event .dday { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); font-size: 1.02rem; }
-  .event .dday.past { color: var(--muted); }
-  .icon-btn { flex: none; border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 9px; width: 32px; height: 32px; cursor: pointer; font-size: .9rem; line-height: 1; }
-  .icon-btn:hover { border-color: var(--warn); color: var(--warn); }
-  .empty { margin: 14px 0 0; padding: 18px; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); font-size: .92rem; text-align: center; }
-  .milestone-table td:first-child { white-space: nowrap; font-weight: 650; }
-  .badge-past { font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .event .name { display: block; font-weight: 600; font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .event .date { display: block; font-size: 0.75rem; color: var(--text-3); }
+  .event .dday {
+    flex: none; font-weight: 700; font-variant-numeric: tabular-nums;
+    color: var(--accent); font-size: 0.9375rem;
+  }
+  .event .dday.past { color: var(--text-4); }
+  .icon-btn {
+    flex: none; width: 28px; height: 28px; border-radius: var(--r-sm);
+    border: 1px solid transparent; background: none; color: var(--text-4);
+    cursor: pointer; font-size: 0.8125rem; line-height: 1;
+  }
+  .icon-btn:hover { border-color: var(--border); color: var(--warn); background: var(--surface); }
+  .empty {
+    margin: 0; padding: 20px; border: 1px dashed var(--border); border-radius: var(--r);
+    color: var(--text-3); font-size: 0.875rem; text-align: center;
+  }
+  .milestone-table td:first-child { white-space: nowrap; font-weight: 600; }
+  .badge-past { font-size: 0.75rem; color: var(--text-4); font-weight: 600; }
+  .millestone-caption { margin: var(--s4) 0 0; font-size: 0.75rem; font-weight: 650; letter-spacing: .04em; color: var(--text-4); }
   @media (max-width: 520px) {
     .event { flex-wrap: wrap; }
-    .event .dday { font-size: .95rem; }
+    .dday-result .btn-row { width: 100%; }
+    .dday-result .btn-row .btn { flex: 1; }
   }
 </style>
 </head>
@@ -62,10 +87,15 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="머니셈 홈">
-      <span class="brand-mark" aria-hidden="true">₩</span>
-      <span>머니셈<small>생활 계산기 · 미니 도구</small></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/>
+        </svg>
+      </span>
+      <span>머니셈<span class="brand-meta">생활 도구 스튜디오</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
       <a href="/roulette/">룰렛</a>
       <a href="/dday/" aria-current="page">D-day</a>
       <a href="/text-counter/">글자수</a>
@@ -82,18 +112,11 @@
     <div class="page-head">
       <p class="eyebrow">기념일 · 시험일 · 전역일</p>
       <h1>D-day 계산기</h1>
-      <p class="lead">
-        기준일을 넣으면 오늘까지 며칠 남았는지(D-), 며칠 지났는지(D+)를 바로 계산합니다.
-        100일·200일·1주년·1000일 날짜까지 한 번에 확인하고, 자주 보는 날짜는 브라우저에 저장해 두세요.
-      </p>
+      <p class="lead">기준일만 넣으면 D-·D+와 100일·1주년 날짜가 바로 나옵니다.</p>
     </div>
 
     <section aria-labelledby="calc-title">
-      <div class="section-head">
-        <h2 id="calc-title">오늘의 D-day 계산</h2>
-        <p>입력하는 즉시 결과가 바뀝니다.</p>
-      </div>
-
+      <h2 id="calc-title" class="visually-hidden">오늘의 D-day 계산</h2>
       <div class="tool-card">
         <div class="form-grid">
           <div class="field">
@@ -107,10 +130,10 @@
               <label><input type="radio" name="mode" value="anniv" checked><span>기념일 (시작일)</span></label>
               <label><input type="radio" name="mode" value="target"><span>목표일 (남은 날)</span></label>
             </div>
-            <div class="check" style="margin-top:6px">
+            <label class="check" style="margin-top:4px">
               <input type="checkbox" id="includeStart" checked>
-              <label for="includeStart">시작한 날을 1일로 세기 (한국식)</label>
-            </div>
+              <span>시작한 날을 1일로 세기 (한국식)</span>
+            </label>
           </div>
           <div class="field">
             <label for="eventName">이름 <span class="hint" style="font-weight:400">(선택)</span></label>
@@ -119,19 +142,20 @@
           </div>
         </div>
 
-        <div class="dday-hero">
+        <div class="dday-result">
           <div class="result" aria-live="polite">
             <p class="result-label" id="resultLabel">오늘은</p>
             <p class="dday-big" id="ddayBig">-</p>
             <p class="dday-meta" id="ddayMeta"></p>
           </div>
-          <div class="btn-row" style="margin-top:0">
+          <div class="btn-row">
             <button type="button" class="btn btn-ghost" id="todayBtn">오늘로 설정</button>
             <button type="button" class="btn btn-primary" id="saveBtn">이 D-day 저장</button>
           </div>
         </div>
 
-        <div class="table-wrap" id="milestoneWrap">
+        <p class="millestone-caption" id="milestoneCaption">주요 날짜</p>
+        <div class="table-wrap" id="milestoneWrap" style="margin-top:var(--s2)">
           <table class="milestone-table">
             <caption class="visually-hidden">기념일 주요 날짜</caption>
             <thead>
@@ -144,84 +168,65 @@
       </div>
     </section>
 
-    <section aria-labelledby="saved-title">
-      <div class="section-head">
-        <h2 id="saved-title">저장한 D-day</h2>
-        <p>이 브라우저에만 저장됩니다. 다른 기기와 공유되지 않습니다.</p>
+    <section aria-labelledby="saved-title" style="padding-top:var(--s4)">
+      <div class="section-head" style="margin-bottom:var(--s2)">
+        <h2 id="saved-title" style="font-size:0.9375rem">저장한 D-day</h2>
+        <p>이 브라우저에만 저장됩니다</p>
       </div>
       <div class="tool-card">
         <ul class="event-list" id="eventList"></ul>
         <p class="empty" id="emptyMsg">아직 저장한 D-day가 없습니다. 위에서 날짜를 고르고 <strong>이 D-day 저장</strong>을 눌러 보세요.</p>
-        <div class="btn-row">
-          <button type="button" class="btn btn-ghost" id="clearAllBtn">저장한 항목 모두 지우기</button>
+        <div class="btn-row" style="margin-top:var(--s3)">
+          <button type="button" class="btn btn-ghost btn-sm" id="clearAllBtn">저장한 항목 모두 지우기</button>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="how-title">
-      <div class="section-head">
-        <h2 id="how-title">D-day는 이렇게 계산합니다</h2>
-      </div>
-      <div class="prose">
-        <p>
-          D-day 계산의 핵심은 <strong>날짜의 차이</strong>를 구하는 것입니다. 오늘 날짜와 기준일의 차이를 일 단위로 계산하면
-          남은 날(D-)과 지난 날(D+)이 나옵니다. 이 계산기는 시각(시·분)을 버리고 날짜만 비교하므로,
-          밤 11시에 열든 아침 9시에 열든 같은 결과가 나옵니다.
-        </p>
-        <p>
-          <strong>100일 계산에서 흔히 갈리는 부분</strong>이 시작한 날을 1일로 세는지입니다. 한국에서는 만난 날을 1일로 세는 방식이
-          일반적이라, 2026년 1월 1일이 시작일이면 100일째는 4월 10일이 됩니다. 반면 시작일을 0일로 두면 4월 11일이 됩니다.
-          위 계산기의 <em>시작한 날을 1일로 세기</em>를 끄면 0일부터 세는 방식으로 바뀝니다.
-        </p>
-        <p>
-          <strong>시험일·전역일·마감일</strong>처럼 앞으로 다가오는 날은 <em>목표일</em> 방식으로 두고 보면 남은 날만 깔끔하게 나옵니다.
-          달력에서 며칠 남았는지 세는 대신 날짜 차이로 계산하기 때문에, 30일·31일이 섞인 달이나 윤년(2월 29일)도 따로 신경 쓰지 않아도 됩니다.
-        </p>
-        <p>
-          저장 기능은 브라우저의 로컬 저장소(localStorage)만 사용합니다. 입력한 이름과 날짜는 서버로 전송되지 않고,
-          브라우저 데이터를 지우면 함께 사라집니다. 이름 대신 <em>우리 100일</em>, <em>기사 시험</em>처럼 기억하기 쉬운 표기를 쓰면 됩니다.
-        </p>
-      </div>
-    </section>
+    <div class="more-block">
+      <details>
+        <summary>자세히 보기 · 계산 기준 &amp; FAQ</summary>
+        <div class="details-body">
+          <h2>D-day는 이렇게 계산합니다</h2>
+          <p>
+            D-day 계산의 핵심은 <strong>날짜의 차이</strong>를 구하는 것입니다. 오늘 날짜와 기준일의 차이를 일 단위로 계산하면
+            남은 날(D-)과 지난 날(D+)이 나옵니다. 시각(시·분)을 버리고 날짜만 비교하므로, 밤 11시에 열든 아침 9시에 열든 같은 결과가 나옵니다.
+          </p>
+          <p>
+            <strong>100일 계산에서 흔히 갈리는 부분</strong>이 시작한 날을 1일로 세는지입니다. 한국에서는 만난 날을 1일로 세는 방식이
+            일반적이라, 2026년 1월 1일이 시작일이면 100일째는 4월 10일이 됩니다. 시작일을 0일로 두면 4월 11일이 됩니다.
+            위 계산기의 <em>시작한 날을 1일로 세기</em>를 끄면 0일부터 세는 방식으로 바뀝니다.
+          </p>
+          <p>
+            <strong>시험일·전역일·마감일</strong>처럼 앞으로 다가오는 날은 <em>목표일</em> 방식으로 두면 남은 날만 깔끔하게 나옵니다.
+            달력에서 며칠 남았는지 세는 대신 날짜 차이로 계산하기 때문에, 30일·31일이 섞인 달이나 윤년(2월 29일)도 따로 신경 쓰지 않아도 됩니다.
+          </p>
+          <p>
+            저장 기능은 브라우저의 로컬 저장소(localStorage)만 사용합니다. 입력한 이름과 날짜는 서버로 전송되지 않고,
+            브라우저 데이터를 지우면 함께 사라집니다.
+          </p>
 
-    <section aria-labelledby="faq-title">
-      <div class="section-head">
-        <h2 id="faq-title">자주 묻는 질문</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>100일은 시작일을 포함해서 세나요?</summary>
-          <p>정해진 법은 없고 관습의 문제입니다. 한국에서는 시작한 날을 1일로 세는 방식이 흔합니다. 이 계산기는 기본값이 ‘시작일 포함’이며, 체크를 해제하면 시작일을 0일로 두고 계산합니다. 약속한 날짜가 있다면 두 방식의 날짜 차이(하루)를 확인해 두세요.</p>
-        </details>
-        <details>
-          <summary>D-day와 D+는 어떻게 다른가요?</summary>
-          <p>D-day는 기준일과 오늘이 같은 날, D-30은 30일 남은 상태, D+30은 30일 지난 상태입니다. 기념일은 D+로 계속 늘어나고, 시험이나 전역일은 D-가 줄어들다가 당일이 되면 D-day가 됩니다.</p>
-        </details>
-        <details>
-          <summary>1주년은 365일인가요, 366일인가요?</summary>
-          <p>1주년은 같은 월·같은 일이 돌아오는 날을 말하므로 1년이 윤년을 품으면 366일이 됩니다. 이 계산기의 표는 365일째와 실제 1주년 날짜를 함께 보여 주니, 둘이 하루 차이 나는 해에는 달력 기준 날짜를 선택하면 됩니다.</p>
-        </details>
-        <details>
-          <summary>시험이나 전역일도 계산할 수 있나요?</summary>
-          <p>네. 계산 방식을 ‘목표일’로 바꾸고 해당 날짜를 넣으면 남은 날이 D-로 표시됩니다. 저장해 두면 다음에 열었을 때 남은 날이 자동으로 줄어 있습니다.</p>
-        </details>
-        <details>
-          <summary>저장한 D-day가 사라졌어요.</summary>
-          <p>저장은 브라우저 로컬 저장소에만 됩니다. 시크릿(비공개) 모드에서는 창을 닫으면 사라지고, 브라우저의 쿠키·사이트 데이터 삭제, 다른 기기나 다른 브라우저에서는 보이지 않습니다. 중요한 날짜는 휴대폰 캘린더에도 함께 등록해 두는 것이 안전합니다.</p>
-        </details>
-        <details>
-          <summary>날짜가 하루씩 어긋나 보여요.</summary>
-          <p>기기의 날짜·시간대 설정이 한국(Asia/Seoul)이 아닐 때 생길 수 있습니다. 이 계산기는 기기 시각의 ‘오늘’을 기준으로 하므로, 자정 무렵이나 해외 시간대에서는 하루 차이가 날 수 있습니다.</p>
-        </details>
-      </div>
-    </section>
+          <h2>자주 묻는 질문</h2>
+          <dl class="qa">
+            <dt>100일은 시작일을 포함해서 세나요?</dt>
+            <dd>정해진 법은 없고 관습의 문제입니다. 한국에서는 시작한 날을 1일로 세는 방식이 흔합니다. 이 계산기는 기본값이 ‘시작일 포함’이며, 체크를 해제하면 시작일을 0일로 두고 계산합니다. 약속한 날짜가 있다면 두 방식의 날짜 차이(하루)를 확인해 두세요.</dd>
+            <dt>D-day와 D+는 어떻게 다른가요?</dt>
+            <dd>D-day는 기준일과 오늘이 같은 날, D-30은 30일 남은 상태, D+30은 30일 지난 상태입니다. 기념일은 D+로 계속 늘어나고, 시험이나 전역일은 D-가 줄어들다가 당일이 되면 D-day가 됩니다.</dd>
+            <dt>1주년은 365일인가요, 366일인가요?</dt>
+            <dd>1주년은 같은 월·같은 일이 돌아오는 날을 말하므로 1년이 윤년을 품으면 366일이 됩니다. 이 계산기의 표는 365일째와 실제 1주년 날짜를 함께 보여 주니, 둘이 하루 차이 나는 해에는 달력 기준 날짜를 선택하면 됩니다.</dd>
+            <dt>시험이나 전역일도 계산할 수 있나요?</dt>
+            <dd>네. 계산 방식을 ‘목표일’로 바꾸고 해당 날짜를 넣으면 남은 날이 D-로 표시됩니다. 저장해 두면 다음에 열었을 때 남은 날이 자동으로 줄어 있습니다.</dd>
+            <dt>저장한 D-day가 사라졌어요.</dt>
+            <dd>저장은 브라우저 로컬 저장소에만 됩니다. 시크릿(비공개) 모드에서는 창을 닫으면 사라지고, 브라우저의 쿠키·사이트 데이터 삭제, 다른 기기나 다른 브라우저에서는 보이지 않습니다. 중요한 날짜는 휴대폰 캘린더에도 함께 등록해 두는 것이 안전합니다.</dd>
+            <dt>날짜가 하루씩 어긋나 보여요.</dt>
+            <dd>기기의 날짜·시간대 설정이 한국(Asia/Seoul)이 아닐 때 생길 수 있습니다. 이 계산기는 기기 시각의 ‘오늘’을 기준으로 하므로, 자정 무렵이나 해외 시간대에서는 하루 차이가 날 수 있습니다.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
 
     <div class="contact">
       <h2>문의</h2>
-      <p>
-        계산 오류 제보나 기능 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a> 으로 보내 주세요.
-        개인정보 처리에 대한 내용은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.
-      </p>
+      <p>계산 오류 제보나 기능 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a>으로 보내 주세요. 개인정보 처리 내용은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     </div>
   </div>
 </main>
@@ -229,9 +234,9 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
-      <div>
-        <strong>머니셈</strong>
-        <p style="margin:6px 0 0;color:var(--muted);font-size:.9rem;">생활 계산기 · 미니 도구</p>
+      <div class="footer-brand">
+        머니셈
+        <p>생활 도구 스튜디오 · 2026년 기준</p>
       </div>
       <ul class="footer-nav">
         <li><a href="/">홈</a></li>

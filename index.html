@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생활 계산기 · 미니 도구 모음 | 머니셈</title>
-<meta name="description" content="2026년 기준 금융 계산기 4종(연말정산·연봉 실수령액·대출 이자·퇴직금)과 생활 도구(룰렛·D-day·글자수 세기·알바 실수령액)를 한곳에 모았습니다. 회원가입 없이 브라우저에서 바로 쓰는 무료 도구입니다.">
+<meta name="description" content="연말정산·연봉 실수령액·대출 이자·퇴직금 계산기와 룰렛·D-day·글자수 세기·알바 실수령액까지. 회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 모음입니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="머니셈">
-<meta name="theme-color" content="#1c4e8a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="google-adsense-account" content="ca-pub-8915416445618165" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
 <meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
@@ -17,151 +17,42 @@
 <meta property="og:site_name" content="머니셈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="생활 계산기 · 미니 도구 모음">
-<meta property="og:description" content="2026년 기준 금융 계산기 4종과 생활 도구를 회원가입 없이 무료로 쓰는 도구 모음입니다.">
+<meta property="og:description" content="돈 계산부터 오늘 뭐 먹을지까지. 회원가입 없이 바로 쓰는 무료 생활 도구 모음.">
 <meta property="og:url" content="https://codejune.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="생활 계산기 · 미니 도구 모음">
-<meta name="twitter:description" content="금융 계산기 4종과 생활 도구를 한곳에서. 회원가입 없는 무료 도구 모음.">
+<meta name="twitter:description" content="돈 계산부터 오늘 뭐 먹을지까지. 회원가입 없이 바로 쓰는 무료 도구 모음.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/tools.css">
 <style>
-:root {
-  --maxw: 1040px;
-  --gutter: 20px;
-  --bg: #f4f6fa;
-  --surface: #ffffff;
-  --surface-2: #f7f9fc;
-  --border: #dde4ee;
-  --text: #10203a;
-  --text-soft: #33455f;
-  --muted: #64748b;
-  --brand: #1c4e8a;
-  --brand-strong: #143a68;
-  --brand-soft: #e8f0fb;
-  --accent: #0f7b6c;
-  --accent-soft: #e3f4f1;
-  --radius: 16px;
-  --shadow: 0 1px 2px rgba(16, 32, 58, .04), 0 8px 24px rgba(16, 32, 58, .06);
-  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-          "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1520;
-    --surface: #151f2e;
-    --surface-2: #1a2637;
-    --border: #263449;
-    --text: #e9eef7;
-    --text-soft: #cbd6e6;
-    --muted: #93a3b8;
-    --brand: #7fb0ea;
-    --brand-strong: #a9c9f2;
-    --brand-soft: #1b2c44;
-    --accent: #5fd3c0;
-    --accent-soft: #16302d;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  .hero { padding: var(--s7) 0 var(--s6); border-bottom: 1px solid var(--border); }
+  .hero h1 { margin: 10px 0 0; max-width: 20ch; }
+  .hero .lead { margin-top: var(--s3); max-width: 46ch; font-size: 1rem; color: var(--text-2); }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--s5) 0 0;
+    padding: 0; list-style: none; font-size: 0.8125rem; color: var(--text-3);
   }
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.7;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-a { color: var(--brand); text-underline-offset: 3px; }
-a:hover { color: var(--brand-strong); }
-.container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
-.skip-link {
-  position: absolute; left: -9999px; top: 0; background: var(--surface);
-  padding: 10px 16px; border-radius: 8px; z-index: 10;
-}
-.skip-link:focus { left: 12px; top: 12px; }
-.site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 5;
-}
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.05rem; }
-.brand-mark {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
-  background: var(--brand-soft); color: var(--brand); font-weight: 800;
-}
-.brand small { display: block; font-size: .72rem; font-weight: 500; color: var(--muted); letter-spacing: .01em; }
-.nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: .92rem; }
-.nav a { padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--text-soft); }
-.nav a:hover { background: var(--surface-2); color: var(--brand); }
-.hero { padding: 56px 0 8px; }
-.eyebrow {
-  display: inline-block; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px;
-  background: var(--brand-soft); color: var(--brand); font-size: .82rem; font-weight: 600;
-}
-h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.3; letter-spacing: -.02em; }
-.hero p.lead { margin: 0; max-width: 62ch; font-size: 1.06rem; color: var(--text-soft); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.btn {
-  display: inline-block; padding: 13px 22px; border-radius: 12px; text-decoration: none;
-  font-weight: 650; font-size: .98rem; border: 1px solid transparent;
-}
-.btn-primary { background: var(--brand); color: #fff; }
-.btn-primary:hover { background: var(--brand-strong); color: #fff; }
-.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
-.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
-section { padding: 46px 0 0; }
-.section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 18px; }
-h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.01em; }
-.section-head p { margin: 0; color: var(--muted); font-size: .94rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 16px; }
-.card {
-  display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 20px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow); text-decoration: none; color: inherit;
-}
-.card:hover { border-color: var(--brand); }
-.card .tag { font-size: .76rem; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
-.card h3 { margin: 0; font-size: 1.1rem; }
-.card p { margin: 0; font-size: .94rem; color: var(--text-soft); }
-.card .more { margin-top: auto; padding-top: 10px; font-size: .9rem; font-weight: 600; color: var(--brand); }
-.all-link { margin: 18px 0 0; font-size: .95rem; }
-.cards.single { grid-template-columns: minmax(0, 380px); }
-.prose { max-width: 70ch; }
-.prose p { margin: 0 0 14px; color: var(--text-soft); }
-.prose strong { color: var(--text); }
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 8px; }
-.note { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.note h3 { margin: 0 0 6px; font-size: 1rem; }
-.note p { margin: 0; font-size: .93rem; color: var(--text-soft); }
-.faq { display: grid; gap: 10px; }
-details {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
-}
-details summary { cursor: pointer; font-weight: 650; }
-details[open] summary { color: var(--brand); }
-details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
-.contact {
-  margin-top: 46px; padding: 26px; border-radius: var(--radius);
-  background: var(--surface); border: 1px solid var(--border);
-}
-.contact h2 { margin: 0 0 8px; }
-.contact p { margin: 0; color: var(--text-soft); }
-.contact a { font-weight: 600; }
-.site-footer { margin-top: 56px; padding: 30px 0 40px; border-top: 1px solid var(--border); background: var(--surface); }
-.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
-.footer-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: .93rem; }
-.footer-bottom { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .86rem; }
-.footer-bottom p { margin: 0 0 6px; }
-@media (max-width: 620px) {
-  .hero { padding-top: 38px; }
-  .brand small { display: none; }
-  section { padding-top: 36px; }
-}
+  .hero-meta li { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-meta li::before {
+    content: ""; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+  .all-row {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+    margin-top: var(--s3); padding: 14px 18px;
+    border: 1px solid var(--border); border-radius: var(--r-lg);
+    background: var(--surface); color: var(--text-2); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+  }
+  .all-row:hover { border-color: var(--accent-line); color: var(--text); }
+  .all-row span:last-child { color: var(--accent); font-weight: 600; font-size: 0.8125rem; }
+  .more-block { margin-top: var(--s7); }
+  @media (max-width: 620px) {
+    .hero { padding: var(--s5) 0 var(--s5); }
+    .hero h1 { font-size: 1.6875rem; }
+  }
 </style>
 </head>
 <body>
@@ -170,191 +61,188 @@ details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="머니셈 홈">
-      <span class="brand-mark" aria-hidden="true">₩</span>
-      <span>머니셈<small>생활 계산기 · 미니 도구</small></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/>
+        </svg>
+      </span>
+      <span>머니셈<span class="brand-meta">생활 도구 스튜디오</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#money">돈 계산기</a>
       <a href="#life">생활 도구</a>
       <a href="/saju/">사주·운세</a>
       <a href="/finance-calc/">금융 계산기 전체</a>
-      <a href="/finance-calc/privacy.html">개인정보처리방침</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <div class="container">
-    <div class="hero">
-      <p class="eyebrow">2026년 기준 · 회원가입 없이 무료</p>
-      <h1>생활 계산기 &amp; 미니 도구</h1>
-      <p class="lead">
-        연말정산 환급액, 연봉 실수령액, 대출 이자, 퇴직금 같은 돈 계산부터
-        오늘 뭐 먹을지 정하는 룰렛, 100일 계산, 글자수 세기, 알바 실수령액까지 —
-        매일 쓰는 작은 도구를 한곳에 모았습니다.
-        입력한 값은 브라우저에서만 처리되고 서버로 전송되지 않습니다.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#money">돈 계산기 보기</a>
-        <a class="btn btn-ghost" href="#life">생활 도구 보기</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">2026년 기준 · 무료</p>
+      <h1 id="hero-title">돈과 결정, 넣으면 바로 답.</h1>
+      <p class="lead">생활 계산기와 작은 도구를 한곳에 모았습니다. 고르고, 넣고, 결과만 보면 됩니다.</p>
+      <ul class="hero-meta">
+        <li>회원가입 없음</li>
+        <li>서버 저장 없음</li>
+        <li>휴대폰에서도 같은 화면</li>
+      </ul>
+    </section>
+
+    <section id="money" aria-labelledby="money-title" style="padding-top:var(--s6)">
+      <div class="bento-label">
+        <h2 id="money-title"><span>돈 계산기</span></h2>
+        <a href="/finance-calc/" style="font-size:0.8125rem;font-weight:600;text-decoration:none">전체 보기</a>
       </div>
+      <div class="bento-4">
+        <a class="tile" href="/finance-calc/salary.html">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </span>
+          <h3 class="tile-title">연봉 실수령액</h3>
+          <p class="tile-hook">세금과 4대보험을 뺀 월 통장 입금액.</p>
+          <span class="tile-foot"><span class="tile-meta">월급</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/finance-calc/yearend.html">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
+          </span>
+          <h3 class="tile-title">연말정산 환급액</h3>
+          <p class="tile-hook">결정세액과 예상 환급·추납액을 계산.</p>
+          <span class="tile-foot"><span class="tile-meta">환급</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/finance-calc/loan.html">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 4-6"/></svg>
+          </span>
+          <h3 class="tile-title">대출 이자</h3>
+          <p class="tile-hook">상환 방식별 월 상환액과 총 이자 비교.</p>
+          <span class="tile-foot"><span class="tile-meta">이자</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/finance-calc/severance.html">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18"/></svg>
+          </span>
+          <h3 class="tile-title">퇴직금</h3>
+          <p class="tile-hook">재직 기간과 평균임금으로 법정 퇴직금.</p>
+          <span class="tile-foot"><span class="tile-meta">퇴사</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="life" aria-labelledby="life-title">
+      <div class="bento-label">
+        <h2 id="life-title"><span>생활 도구</span></h2>
+        <p>고르기 · 세기 · 기다리기</p>
+      </div>
+      <div class="bento-4">
+        <a class="tile wide feature" href="/roulette/">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>
+          </span>
+          <svg class="tile-feature-art" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/>
+            <path d="M60 60L60 8A52 52 0 0 1 96.77 23.23Z" fill="currentColor" fill-opacity=".14"/>
+            <path d="M60 60L60 8M60 60L96.77 23.23M60 60L112 60M60 60L96.77 96.77M60 60L60 112M60 60L23.23 96.77M60 60L8 60M60 60L23.23 23.23" stroke="currentColor" stroke-opacity=".38" stroke-width="1.5"/>
+            <circle cx="60" cy="60" r="6" fill="currentColor"/>
+          </svg>
+          <h3 class="tile-title">오늘 뭐 먹지</h3>
+          <p class="tile-hook">원판 한 번에 메뉴 결정. 밸런스 게임과 사다리 뽑기도 함께.</p>
+          <span class="tile-foot"><span class="tile-meta">룰렛 · 결정</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/dday/">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h2M13.5 14.5h2M8.5 17.5h2"/></svg>
+          </span>
+          <h3 class="tile-title">D-day 계산</h3>
+          <p class="tile-hook">100일·1주년·시험일까지 남은 날.</p>
+          <span class="tile-foot"><span class="tile-meta">기념일</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/text-counter/">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg>
+          </span>
+          <h3 class="tile-title">글자수 세기</h3>
+          <p class="tile-hook">공백·바이트·원고지 매수 실시간 확인.</p>
+          <span class="tile-foot"><span class="tile-meta">자소서</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/allowance/">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3 class="tile-title">알바 실수령액</h3>
+          <p class="tile-hook">2026 최저임금 기준 주휴수당·공제 반영.</p>
+          <span class="tile-foot"><span class="tile-meta">시급</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/kakao-recap/">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5c0 4.1-3.8 7.4-8.5 7.4-1 0-2-.2-2.9-.5L4.5 20l1.2-3.4c-1.4-1.3-2.2-3.1-2.2-5.1 0-4.1 3.8-7.4 8.5-7.4s8.5 3.3 8.5 7.4Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+          </span>
+          <h3 class="tile-title">카톡 대화 분석</h3>
+          <p class="tile-hook">대화 파일로 선톡·답장·감정 흐름을 비교.</p>
+          <span class="tile-foot"><span class="tile-meta">관계</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="tile" href="/saju/">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M7.5 7.5l1.5 1.5M15 15l1.5 1.5M16.5 7.5L15 9M9 15l-1.5 1.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </span>
+          <h3 class="tile-title">사주 · 오늘의 운세</h3>
+          <p class="tile-hook">생년월일로 사주 원국과 궁합.</p>
+          <span class="tile-foot"><span class="tile-meta">재미</span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <div class="tile quiet">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14v3"/></svg>
+          </span>
+          <h3 class="tile-title">서버 저장 없음</h3>
+          <p class="tile-hook">입력한 값은 브라우저에서만 처리되고 전송되지 않습니다.</p>
+          <span class="tile-foot"><span class="tile-meta">개인정보</span></span>
+        </div>
+      </div>
+      <a class="all-row" href="/finance-calc/">
+        <span>금융 계산기 전체 — 적용 요율과 계산식 공개</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <div class="more-block">
+      <details>
+        <summary>머니셈 소개 · 자주 묻는 질문</summary>
+        <div class="details-body">
+          <h2>어떤 사이트인가요</h2>
+          <p>
+            머니셈은 한국에서 자주 쓰는 계산과 결정을 모아 둔 무료 도구 모음입니다. 금융 계산기 4종은 2026년 귀속
+            소득세법·조세특례제한법과 2026년 4대보험 요율을 반영했고, 알바 계산기는 2026년 최저임금 고시(시급 10,320원)를
+            기준으로 삼았습니다. 적용한 요율과 계산식은 각 페이지에 함께 공개합니다.
+          </p>
+          <p>
+            모든 계산과 저장은 이용자의 브라우저 안에서만 이루어집니다. 급여, 대출 금액, 재직 기간, 저장한 D-day 같은
+            입력값은 서버로 전송되지 않습니다. 회원가입이나 앱 설치 없이 링크만 열면 바로 쓸 수 있고 이용 요금도 없습니다.
+          </p>
+
+          <h2>자주 묻는 질문</h2>
+          <dl class="qa">
+            <dt>어떤 도구가 있나요?</dt>
+            <dd>금융 계산기 4종(연말정산 환급액, 연봉 실수령액, 대출 이자, 퇴직금), 생활 도구(룰렛, D-day 계산기, 글자수 세기, 알바 실수령액·주휴수당·연차수당 계산기), 카톡 대화 분석기, 사주·운세 페이지가 있습니다. 모두 무료이고 회원가입이 필요 없습니다.</dd>
+            <dt>계산 결과를 그대로 신고에 써도 되나요?</dt>
+            <dd>계산 결과는 참고용 예상값입니다. 실제 세액과 보험료는 공제 항목, 부양가족, 회사 규정, 금융기관 약정에 따라 달라질 수 있습니다. 신고나 계약 전에는 홈택스, 회사 인사팀, 금융기관의 공식 안내를 확인해 주세요.</dd>
+            <dt>입력한 값이 저장되거나 전송되나요?</dt>
+            <dd>아니요. 계산은 브라우저에서 자바스크립트로 처리되며 입력값을 서버로 보내지 않습니다. 페이지를 닫으면 사라집니다. D-day처럼 저장 기능이 있는 도구는 이용자가 저장을 누른 항목만 브라우저에 남고, 브라우저 데이터를 지우면 함께 사라집니다.</dd>
+            <dt>어떤 요율과 기준으로 계산하나요?</dt>
+            <dd>금융 계산기는 2026년 귀속 소득세법·조세특례제한법과 2026년 4대보험 요율을, 알바 계산기는 2026년 최저임금 고시(시급 10,320원)를 기준으로 합니다. 페이지마다 적용한 요율과 계산식을 정리해 두었습니다.</dd>
+            <dt>모바일에서도 쓸 수 있나요?</dt>
+            <dd>네. 휴대폰 브라우저에서 화면 폭에 맞춰 표시되며 다크 모드도 지원합니다. 홈 화면에 추가하면 앱처럼 열 수 있습니다.</dd>
+          </dl>
+        </div>
+      </details>
     </div>
-
-    <section id="money" aria-labelledby="calcs">
-      <div class="section-head">
-        <h2 id="calcs">돈 계산기 4종</h2>
-        <p>필요한 계산기를 골라 숫자만 입력하세요. 결과는 화면에서 바로 나옵니다.</p>
-      </div>
-      <div class="cards">
-        <a class="card" href="/finance-calc/yearend.html">
-          <span class="tag">연말정산</span>
-          <h3>연말정산 환급액 계산기</h3>
-          <p>총급여와 공제 항목을 넣으면 결정세액과 예상 환급·추납액을 계산합니다.</p>
-          <span class="more">계산해 보기 →</span>
-        </a>
-        <a class="card" href="/finance-calc/salary.html">
-          <span class="tag">월급</span>
-          <h3>연봉 실수령액 계산기</h3>
-          <p>연봉에서 소득세·지방소득세·4대보험을 빼고 매달 통장에 들어오는 금액을 보여줍니다.</p>
-          <span class="more">계산해 보기 →</span>
-        </a>
-        <a class="card" href="/finance-calc/loan.html">
-          <span class="tag">대출</span>
-          <h3>대출 이자 계산기</h3>
-          <p>원리금균등·원금균등 상환 방식별 월 상환액과 총 이자를 비교합니다.</p>
-          <span class="more">계산해 보기 →</span>
-        </a>
-        <a class="card" href="/finance-calc/severance.html">
-          <span class="tag">퇴직금</span>
-          <h3>퇴직금 계산기</h3>
-          <p>재직 기간과 평균임금으로 법정 퇴직금과 예상 퇴직소득세를 함께 계산합니다.</p>
-          <span class="more">계산해 보기 →</span>
-        </a>
-      </div>
-      <p class="all-link"><a href="/finance-calc/">금융 계산기 전체 목록과 사용 안내 보기</a></p>
-    </section>
-
-    <section id="life" aria-labelledby="life-tools">
-      <div class="section-head">
-        <h2 id="life-tools">생활 도구</h2>
-        <p>고르기·세기·기다리기처럼 매일 반복되는 일을 대신해 주는 작은 도구입니다.</p>
-      </div>
-      <div class="cards">
-        <a class="card" href="/roulette/">
-          <span class="tag">결정</span>
-          <h3>오늘 뭐 먹지 룰렛</h3>
-          <p>메뉴·데이트 코스·벌칙을 원판에 올려 한 번에 정합니다. 밸런스 게임 27문항과 사다리 타기도 함께.</p>
-          <span class="more">돌려 보기 →</span>
-        </a>
-        <a class="card" href="/dday/">
-          <span class="tag">기념일</span>
-          <h3>D-day 계산기</h3>
-          <p>기준일만 넣으면 D-·D+와 100일, 1주년, 1000일 날짜를 계산합니다. 시험일·전역일도 저장해 둘 수 있습니다.</p>
-          <span class="more">계산해 보기 →</span>
-        </a>
-        <a class="card" href="/text-counter/">
-          <span class="tag">자소서</span>
-          <h3>글자수 세기</h3>
-          <p>공백 포함·제외 글자수, 단어·줄 수, UTF-8·EUC-KR 바이트, 200자 원고지 매수를 실시간으로 확인합니다.</p>
-          <span class="more">세어 보기 →</span>
-        </a>
-        <a class="card" href="/allowance/">
-          <span class="tag">2026 시급</span>
-          <h3>알바 실수령액 계산기</h3>
-          <p>2026년 최저임금 10,320원 기준. 주휴수당과 4대보험·소득세를 반영한 실수령액, 연차수당을 계산합니다.</p>
-          <span class="more">계산해 보기 →</span>
-        </a>
-        <a class="card" href="/kakao-recap/">
-          <span class="tag">카톡</span>
-          <h3>카톡 대화 분석기</h3>
-          <p>카카오톡 대화 내보내기 파일(.txt·.csv·.zip)을 올리면 총 대화 수, 시간대·요일 통계, 자주 쓴 말, 그날의 말풍선까지 한 번에 정리합니다. 파일은 브라우저 안에서만 분석되고 서버로 전송되지 않습니다.</p>
-          <span class="more">대화 분석해 보기 →</span>
-        </a>
-      </div>
-      <p class="all-link">2026년 최저임금은 시급 <strong>10,320원</strong>, 월 환산 <strong>2,156,880원</strong>(주 40시간·209시간 기준)입니다. <a href="/allowance/">알바 계산기에서 내 시급으로 계산해 보기</a></p>
-    </section>
-
-    <section id="fortune" aria-labelledby="fortune-tools">
-      <div class="section-head">
-        <h2 id="fortune-tools">운세 · 재미</h2>
-        <p>만세력으로 세운 사주로 오늘의 기운을 재미로 읽어 보는 도구입니다.</p>
-      </div>
-      <div class="cards single">
-        <a class="card" href="/saju/">
-          <span class="tag">사주</span>
-          <h3>사주팔자 · 오늘의 운세 · 궁합</h3>
-          <p>생년월일과 태어난 시간으로 사주 원국과 오행 분포를 세우고, 오늘의 운세·올해의 흐름·두 사람의 궁합을 봅니다. 이름과 생일은 이 브라우저에만 저장됩니다.</p>
-          <span class="more">사주 보기 →</span>
-        </a>
-      </div>
-    </section>
-
-    <section aria-labelledby="about">
-      <div class="section-head">
-        <h2 id="about">머니셈은 어떤 사이트인가요</h2>
-      </div>
-      <div class="prose">
-        <p>
-          <strong>머니셈</strong>은 한국에서 자주 쓰는 계산과 결정을 모아 둔 무료 도구 모음입니다.
-          금융 계산기 4종은 2026년 귀속 소득세법·조세특례제한법과 2026년 4대보험 요율을 반영했고,
-          알바 계산기는 2026년 최저임금 고시(시급 10,320원)를 기준으로 삼았습니다.
-          적용한 요율과 계산 공식은 각 페이지에 표로 함께 공개합니다.
-        </p>
-        <p>
-          모든 계산과 저장은 <strong>이용자의 브라우저 안에서만</strong> 이루어집니다. 급여, 대출 금액, 재직 기간,
-          저장한 D-day 같은 입력값은 서버로 전송되지 않고 어디에도 남지 않습니다.
-          회원가입이나 앱 설치 없이 링크만 열면 바로 쓸 수 있고, 이용 요금도 없습니다.
-        </p>
-      </div>
-      <div class="notes">
-        <div class="note">
-          <h3>2026년 기준 반영</h3>
-          <p>소득세율 구간, 근로소득공제, 4대보험 요율, 최저임금을 2026년 기준으로 적용했습니다.</p>
-        </div>
-        <div class="note">
-          <h3>서버 저장 없음</h3>
-          <p>입력값은 화면을 닫으면 사라집니다. 계산을 위해 개인정보를 받지 않습니다.</p>
-        </div>
-        <div class="note">
-          <h3>회원가입 없음</h3>
-          <p>로그인이나 앱 설치 없이 브라우저에서 바로 열어 쓸 수 있습니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="faq">
-      <div class="section-head">
-        <h2 id="faq">자주 묻는 질문</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>어떤 도구가 있나요?</summary>
-          <p>금융 계산기 4종(연말정산 환급액, 연봉 실수령액, 대출 이자, 퇴직금)과 생활 도구(룰렛, D-day 계산기, 글자수 세기, 알바 실수령액·주휴수당·연차수당 계산기), 카톡 대화 분석기, 사주·운세 페이지를 제공합니다. 모두 무료이고 회원가입이 필요 없습니다.</p>
-        </details>
-        <details>
-          <summary>계산 결과를 그대로 신고에 써도 되나요?</summary>
-          <p>계산 결과는 참고용 예상값입니다. 실제 세액과 보험료는 공제 항목, 부양가족, 회사 규정, 금융기관 약정에 따라 달라질 수 있습니다. 신고나 계약 전에는 국세청 홈택스, 회사 인사팀, 금융기관의 공식 안내를 확인해 주세요.</p>
-        </details>
-        <details>
-          <summary>입력한 값이 저장되거나 전송되나요?</summary>
-          <p>아니요. 계산은 브라우저에서 자바스크립트로 처리되며 입력값을 서버로 보내지 않습니다. 페이지를 닫으면 입력값도 사라집니다. 다만 D-day 계산기처럼 저장 기능이 있는 도구는 이용자가 저장을 누른 항목만 브라우저에 남고, 브라우저 데이터를 지우면 함께 사라집니다.</p>
-        </details>
-        <details>
-          <summary>어떤 요율과 기준으로 계산하나요?</summary>
-          <p>금융 계산기는 2026년 귀속 소득세법·조세특례제한법과 2026년 4대보험 요율을, 알바 계산기는 2026년 최저임금 고시(시급 10,320원)를 기준으로 합니다. 각 페이지 하단에 적용한 요율과 계산식을 정리해 두었습니다.</p>
-        </details>
-        <details>
-          <summary>모바일에서도 쓸 수 있나요?</summary>
-          <p>네. 휴대폰 브라우저에서 화면 폭에 맞춰 표시되며, 다크 모드도 지원합니다. 홈 화면에 추가하면 앱처럼 열 수 있습니다.</p>
-        </details>
-      </div>
-    </section>
 
     <div class="contact">
       <h2>문의</h2>
       <p>
-        계산 오류 제보, 요율 수정 요청, 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a> 으로 보내 주세요.
-        사이트 운영과 개인정보 처리에 대한 자세한 내용은 <a href="/finance-calc/about.html">사이트 소개</a>와
+        계산 오류 제보, 요율 수정 요청, 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a>으로 보내 주세요.
+        운영과 개인정보 처리 내용은 <a href="/finance-calc/about.html">사이트 소개</a>와
         <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.
       </p>
     </div>
@@ -364,9 +252,9 @@ details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
-      <div>
-        <strong>머니셈</strong>
-        <p style="margin:6px 0 0;color:var(--muted);font-size:.9rem;">생활 계산기 · 미니 도구</p>
+      <div class="footer-brand">
+        머니셈
+        <p>생활 도구 스튜디오 · 2026년 기준</p>
       </div>
       <ul class="footer-nav">
         <li><a href="/finance-calc/">금융 계산기</a></li>
@@ -381,7 +269,7 @@ details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
       </ul>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 머니셈. 본 사이트의 계산 결과는 참고용이며 법적 효력이 없습니다.</p>
+      <p>© 2026 머니셈. 계산 결과는 참고용이며 법적 효력이 없습니다.</p>
       <p>기준: 2026년 귀속 소득세법·조세특례제한법·사회보험법령·최저임금 고시 · 문의: kbj9704@gmail.com</p>
     </div>
   </div>

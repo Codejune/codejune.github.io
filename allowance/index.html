@@ -7,8 +7,8 @@
 <meta name="description" content="2026년 최저임금 시급 10,320원 기준. 주휴수당, 4대보험(국민연금 4.75%·건강보험 3.595%·장기요양·고용보험 0.9%), 소득세를 반영한 알바·단기 근로 실수령액과 연차수당을 계산합니다. 계산 공식과 조건을 함께 공개합니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="머니셈">
-<meta name="theme-color" content="#1c4e8a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="google-adsense-account" content="ca-pub-8915416445618165" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
 <meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
@@ -27,38 +27,43 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tools.css">
 <style>
-  .calc-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 4px; }
-  .calc-hero .result { flex: 1 1 280px; }
-  .big-money { font-size: clamp(1.9rem, 7vw, 2.7rem); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
-  .big-money span { font-size: .5em; font-weight: 700; margin-left: 4px; color: var(--text-soft); }
-  .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .quick button {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
-    border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: .82rem; cursor: pointer;
+  .big-money {
+    font-size: clamp(1.875rem, 6.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums; margin: 2px 0 0; line-height: 1.15; color: var(--text);
   }
-  .quick button:hover { border-color: var(--brand); color: var(--brand); }
-  .subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-  .subhead h2 { font-size: 1.2rem; }
-  .subhead p { margin: 0; font-size: .86rem; color: var(--muted); }
-  .formula { font-size: .88rem; color: var(--text-soft); background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 14px; line-height: 1.9; }
-  .formula code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86rem; color: var(--brand); background: transparent; }
-  .inline-check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: .9rem; color: var(--text-soft); }
-  .inline-check input { width: 18px; height: 18px; accent-color: var(--brand); }
-  .warn-line { margin: 10px 0 0; font-size: .86rem; color: var(--warn); }
-  .mw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 6px; }
-  .mw { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
-  .mw .k { display: block; font-size: .8rem; color: var(--muted); }
-  .mw .v { display: block; font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .mw .s { display: block; font-size: .76rem; color: var(--muted); }
-  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .num-line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: .94rem; }
-  .num-line:last-child { border-bottom: 0; }
-  .num-line b { font-variant-numeric: tabular-nums; }
-  .num-line.total { border-top: 2px solid var(--border); border-bottom: 0; margin-top: 4px; padding-top: 12px; font-weight: 750; }
-  .num-line .muted { color: var(--muted); font-size: .85rem; }
+  .big-money span { font-size: .45em; font-weight: 600; margin-left: 4px; color: var(--text-3); }
+  .quick { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .quick button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-3);
+    border-radius: 999px; padding: 3px 9px; font-family: inherit; font-size: 0.75rem; cursor: pointer;
+  }
+  .quick button:hover { border-color: var(--border-strong); color: var(--text); }
+  .inline-check {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-top: var(--s4); font-size: 0.875rem; color: var(--text-2); cursor: pointer;
+  }
+  .inline-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .warn-line { margin: var(--s2) 0 0; font-size: 0.8125rem; color: var(--warn); }
+  .formula {
+    font-size: 0.8125rem; color: var(--text-3); background: var(--surface-2);
+    border-radius: var(--r); padding: 12px 14px; margin-top: var(--s4); line-height: 1.9;
+  }
+  .formula code { font-family: var(--mono); font-size: 0.8125rem; color: var(--text-2); }
+  .inline-details {
+    margin-top: var(--s4); background: var(--surface-2); border-color: transparent;
+  }
+  .inline-details > summary { font-size: 0.8125rem; padding: 10px 14px; color: var(--text-2); }
+  .inline-details[open] { background: var(--surface); border-color: var(--border); }
+  .inline-details[open] > summary { border-bottom-color: var(--border); }
+  .inline-details .table-wrap { margin-top: 0; padding: 0 4px 4px; }
+  .mw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+  .mw { background: var(--surface-2); border-radius: var(--r); padding: 12px; text-align: center; }
+  .mw .k { display: block; font-size: 0.75rem; color: var(--text-3); }
+  .mw .v { display: block; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .mw .s { display: block; font-size: 0.6875rem; color: var(--text-4); margin-top: 2px; }
   @media (max-width: 560px) {
-    th, td { padding: 7px 6px; font-size: .83rem; }
-    .big-money { font-size: 1.9rem; }
+    .big-money { font-size: 1.75rem; }
+    .mw-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -68,10 +73,15 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="머니셈 홈">
-      <span class="brand-mark" aria-hidden="true">₩</span>
-      <span>머니셈<small>생활 계산기 · 미니 도구</small></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/>
+        </svg>
+      </span>
+      <span>머니셈<span class="brand-meta">생활 도구 스튜디오</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
       <a href="/roulette/">룰렛</a>
       <a href="/dday/">D-day</a>
       <a href="/text-counter/">글자수</a>
@@ -87,17 +97,15 @@
 
     <div class="page-head">
       <p class="eyebrow">2026년 최저임금 10,320원 기준</p>
-      <h1>알바 실수령액 · 주휴수당 · 연차수당 계산기</h1>
-      <p class="lead">
-        시급과 주 근무시간만 넣으면 주휴수당, 4대보험, 소득세를 반영한 이번 달 예상 실수령액이 나옵니다.
-        주휴수당·연차수당은 따로 계산할 수 있고, 적용한 요율과 공식도 모두 공개합니다.
-      </p>
+      <h1>알바 실수령액 계산기</h1>
+      <p class="lead">시급과 주 근무시간만 넣으면 주휴수당·4대보험·소득세를 뺀 실수령액이 나옵니다.</p>
     </div>
 
-    <section aria-labelledby="pay-title">
-      <div class="section-head">
-        <h2 id="pay-title">1. 알바 실수령액</h2>
-        <p>2026년 4대보험 근로자 부담률을 적용합니다.</p>
+    <section aria-labelledby="pay-title" style="padding-top:0">
+      <div class="tool-label">
+        <span class="idx">01</span>
+        <h2 id="pay-title">이번 달 실수령액</h2>
+        <p>4대보험 근로자 부담률 적용</p>
       </div>
 
       <div class="tool-card">
@@ -139,12 +147,10 @@
         </label>
         <p class="warn-line" id="insuranceWarn" hidden></p>
 
-        <div class="calc-hero">
-          <div class="result" aria-live="polite">
-            <p class="result-label">이번 달 예상 실수령액</p>
-            <p class="big-money" id="netPay">0<span>원</span></p>
-            <p class="sub" id="netSub">세전 0원 · 공제 0원</p>
-          </div>
+        <div class="result">
+          <p class="result-label">이번 달 예상 실수령액</p>
+          <p class="big-money" id="netPay">0<span>원</span></p>
+          <p class="sub" id="netSub">세전 0원 · 공제 0원</p>
         </div>
 
         <div class="result-grid">
@@ -154,34 +160,29 @@
           <div class="stat"><span class="k">공제 합계</span><span class="v" id="totalDeduct">0원</span></div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <caption class="visually-hidden">공제 내역</caption>
-            <thead>
-              <tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col" class="num">금액</th></tr>
-            </thead>
-            <tbody id="deductBody"></tbody>
-            <tfoot>
-              <tr><td colspan="2">예상 실수령액</td><td class="num" id="netFooter">0원</td></tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <div class="formula">
-          월 환산 근로시간 <code>주 소정근로시간 × 4.345주</code> · 주휴수당 <code>시급 × (주 소정근로시간 ÷ 40) × 8시간</code><br>
-          국민연금 <code>세전 × 4.75%</code> · 건강보험 <code>세전 × 3.595%</code> · 장기요양 <code>건강보험료 × 13.14%</code> · 고용보험 <code>세전 × 0.9%</code>
-        </div>
-        <p class="note">
-          한 달을 4.345주(365÷7÷12)로 환산했습니다. 실제 급여는 회사의 급여 계산 방식(월 209시간 기준, 주 단위 지급 등)과
-          근무일수에 따라 달라질 수 있습니다. 보험료는 항목별로 10원 미만을 버렸습니다.
-        </p>
+        <details class="inline-details">
+          <summary>공제 내역 보기</summary>
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">공제 내역</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col" class="num">금액</th></tr>
+              </thead>
+              <tbody id="deductBody"></tbody>
+              <tfoot>
+                <tr><td colspan="2">예상 실수령액</td><td class="num" id="netFooter">0원</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
     <section aria-labelledby="holiday-title">
-      <div class="section-head">
-        <h2 id="holiday-title">2. 주휴수당 계산기</h2>
-        <p>주 15시간 이상, 소정근로일을 개근하면 받을 수 있습니다.</p>
+      <div class="tool-label">
+        <span class="idx">02</span>
+        <h2 id="holiday-title">주휴수당</h2>
+        <p>주 15시간 이상 · 개근 시</p>
       </div>
       <div class="tool-card">
         <div class="form-grid">
@@ -200,20 +201,14 @@
           <p class="sub" id="holidayMeta">한 달(4.345주) 환산 0원</p>
         </div>
         <p class="warn-line" id="holidayWarn" hidden></p>
-        <div class="formula">
-          주휴수당 <code>시급 × (주 소정근로시간 ÷ 40) × 8시간</code> — 주 40시간을 넘는 시간은 계산에 넣지 않습니다(최대 8시간분).
-        </div>
-        <p class="note">
-          주 15시간 미만이면 주휴수당이 발생하지 않습니다. 주 15시간 이상이어도 소정근로일을 결근하면 그 주의 주휴수당은 지급되지 않습니다.
-          지각·조퇴는 회사 규정에 따라 다를 수 있습니다.
-        </p>
       </div>
     </section>
 
     <section aria-labelledby="annual-title">
-      <div class="section-head">
-        <h2 id="annual-title">3. 연차수당 계산기</h2>
-        <p>남은 연차를 돈으로 환산한 금액입니다.</p>
+      <div class="tool-label">
+        <span class="idx">03</span>
+        <h2 id="annual-title">연차수당</h2>
+        <p>남은 연차를 돈으로 환산</p>
       </div>
       <div class="tool-card">
         <div class="form-grid">
@@ -242,116 +237,85 @@
           <p class="big-money" id="annualPay">0<span>원</span></p>
           <p class="sub" id="annualMeta"></p>
         </div>
-        <div class="formula">
-          연차수당 <code>미사용 연차일수 × 1일 통상임금</code> · 1일 통상임금 <code>통상시급 × 8시간</code> · 통상시급 <code>월급 ÷ 209시간</code>
-        </div>
-        <p class="note">
-          연차 발생일수는 근로기준법 기준의 일반적인 값입니다. 1년 미만은 1개월 개근 시 1일(최대 11일), 1년 이상은 15일,
-          3년 이상은 2년마다 1일씩 늘어 최대 25일입니다. 회사 취업규칙이 법보다 유리하면 그 규정을 따릅니다.
-        </p>
       </div>
     </section>
 
-    <section aria-labelledby="minwage-title">
-      <div class="section-head">
-        <h2 id="minwage-title">2026년 최저임금</h2>
-        <p>고용노동부 고시 제2025-47호</p>
-      </div>
-      <div class="tool-card">
-        <div class="mw-grid">
-          <div class="mw"><span class="k">시간급</span><span class="v">10,320원</span><span class="s">2025년 10,030원 → 2.9% 인상</span></div>
-          <div class="mw"><span class="k">일급</span><span class="v">82,560원</span><span class="s">1일 8시간 기준</span></div>
-          <div class="mw"><span class="k">월급</span><span class="v">2,156,880원</span><span class="s">주 40시간 · 월 209시간</span></div>
-        </div>
-        <div class="prose" style="margin-top:16px">
-          <p>
+    <div class="more-block">
+      <details>
+        <summary>자세히 보기 · 2026 요율 &amp; FAQ</summary>
+        <div class="details-body">
+          <h2>2026년 최저임금</h2>
+          <div class="mw-grid">
+            <div class="mw"><span class="k">시간급</span><span class="v">10,320원</span><span class="s">2025년 10,030원 → 2.9% 인상</span></div>
+            <div class="mw"><span class="k">일급</span><span class="v">82,560원</span><span class="s">1일 8시간 기준</span></div>
+            <div class="mw"><span class="k">월급</span><span class="v">2,156,880원</span><span class="s">주 40시간 · 월 209시간</span></div>
+          </div>
+          <p style="margin-top:var(--s4)">
             2026년 최저임금은 업종 구분 없이 모든 사업장에 같은 금액이 적용됩니다. 수습 근로자라도 1년 이상 근로계약을 맺고
             수습 시작 후 3개월 이내인 경우에만 10%를 감액할 수 있고, 단순 노무직은 감액 대상이 아닙니다.
             주휴수당을 포함한 월급이 최저임금에 못 미치면 법 위반이므로, 급여명세서의 기본급과 주휴수당을 함께 확인해야 합니다.
           </p>
-        </div>
-        <p class="note">
-          출처: 고용노동부 「2026년 적용 최저임금 고시」·최저임금위원회. 요율과 제도는 이후 개정될 수 있으므로
-          급여·신고에 사용할 때는 <a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부</a>와
-          <a href="https://www.nps.or.kr/" target="_blank" rel="noopener noreferrer">국민연금공단</a> 안내를 함께 확인하세요.
-        </p>
-      </div>
-    </section>
+          <p>
+            출처: 고용노동부 「2026년 적용 최저임금 고시」·최저임금위원회(고용노동부 고시 제2025-47호). 요율과 제도는 이후 개정될 수 있으므로
+            급여·신고에 사용할 때는 <a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부</a>와
+            <a href="https://www.nps.or.kr/" target="_blank" rel="noopener noreferrer">국민연금공단</a> 안내를 함께 확인하세요.
+          </p>
 
-    <section aria-labelledby="how-title">
-      <div class="section-head">
-        <h2 id="how-title">계산 조건과 적용 요율</h2>
-      </div>
-      <div class="tool-card">
-        <div class="table-wrap">
-          <table>
-            <caption class="visually-hidden">2026년 4대보험 근로자·사업주 부담률</caption>
-            <thead>
-              <tr><th scope="col">항목</th><th scope="col" class="num">근로자</th><th scope="col" class="num">사업주</th><th scope="col">메모</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>국민연금</td><td class="num">4.75%</td><td class="num">4.75%</td><td>총 9.5%. 기준소득월액 하한 41만 원</td></tr>
-              <tr><td>건강보험</td><td class="num">3.595%</td><td class="num">3.595%</td><td>총 7.19%</td></tr>
-              <tr><td>장기요양</td><td class="num">건강보험료의 13.14%</td><td class="num">건강보험료의 13.14%</td><td>보수의 약 0.47%</td></tr>
-              <tr><td>고용보험</td><td class="num">0.9%</td><td class="num">0.9% 이상</td><td>실업급여분. 고용안정·직업능력개발분은 사업주만</td></tr>
-              <tr><td>산재보험</td><td class="num">0%</td><td class="num">업종별</td><td>전액 사업주 부담</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">
-          근로자 부담 합계는 보수의 약 9.72%(국민연금 4.75 + 건강보험 3.595 + 장기요양 0.472 + 고용보험 0.9)입니다.
-          보험 가입 여부는 근무 시간과 계약 기간에 따라 달라집니다. 주 15시간 미만이면 고용보험이 적용되지 않고,
-          월 60시간 미만(또는 월 8일 미만)이면 국민연금·건강보험 대상이 아닐 수 있습니다.
-        </p>
-      </div>
-    </section>
+          <h2>계산 조건과 적용 요율</h2>
+          <p>한 달을 4.345주(365÷7÷12)로 환산했습니다. 실제 급여는 회사의 급여 계산 방식(월 209시간 기준, 주 단위 지급 등)과 근무일수에 따라 달라질 수 있고, 보험료는 항목별로 10원 미만을 버렸습니다.</p>
+          <p>주휴수당은 <code>시급 × (주 소정근로시간 ÷ 40) × 8시간</code>이며, 주 40시간을 넘는 시간은 계산에 넣지 않습니다(최대 8시간분). 연차 발생일수는 근로기준법 기준의 일반적인 값입니다. 1년 미만은 1개월 개근 시 1일(최대 11일), 1년 이상은 15일, 3년 이상은 2년마다 1일씩 늘어 최대 25일입니다. 회사 취업규칙이 법보다 유리하면 그 규정을 따릅니다.</p>
+          <div class="table-wrap" style="margin-top:var(--s4)">
+            <table>
+              <caption class="visually-hidden">2026년 4대보험 근로자·사업주 부담률</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col" class="num">근로자</th><th scope="col" class="num">사업주</th><th scope="col">메모</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>국민연금</td><td class="num">4.75%</td><td class="num">4.75%</td><td>총 9.5%. 기준소득월액 하한 41만 원</td></tr>
+                <tr><td>건강보험</td><td class="num">3.595%</td><td class="num">3.595%</td><td>총 7.19%</td></tr>
+                <tr><td>장기요양</td><td class="num">건강보험료의 13.14%</td><td class="num">건강보험료의 13.14%</td><td>보수의 약 0.47%</td></tr>
+                <tr><td>고용보험</td><td class="num">0.9%</td><td class="num">0.9% 이상</td><td>실업급여분. 고용안정·직업능력개발분은 사업주만</td></tr>
+                <tr><td>산재보험</td><td class="num">0%</td><td class="num">업종별</td><td>전액 사업주 부담</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula" style="margin-top:var(--s4)">
+            월 환산 근로시간 <code>주 소정근로시간 × 4.345주</code> · 주휴수당 <code>시급 × (주 소정근로시간 ÷ 40) × 8시간</code><br>
+            국민연금 <code>세전 × 4.75%</code> · 건강보험 <code>세전 × 3.595%</code> · 장기요양 <code>건강보험료 × 13.14%</code> · 고용보험 <code>세전 × 0.9%</code><br>
+            연차수당 <code>미사용 연차일수 × 1일 통상임금</code> · 1일 통상임금 <code>통상시급 × 8시간</code> · 통상시급 <code>월급 ÷ 209시간</code>
+          </div>
+          <p class="note">
+            근로자 부담 합계는 보수의 약 9.72%(국민연금 4.75 + 건강보험 3.595 + 장기요양 0.472 + 고용보험 0.9)입니다.
+            보험 가입 여부는 근무 시간과 계약 기간에 따라 달라집니다. 주 15시간 미만이면 고용보험이 적용되지 않고,
+            월 60시간 미만(또는 월 8일 미만)이면 국민연금·건강보험 대상이 아닐 수 있습니다.
+          </p>
 
-    <section aria-labelledby="faq-title">
-      <div class="section-head">
-        <h2 id="faq-title">자주 묻는 질문</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>주휴수당은 어떤 조건에서 받나요?</summary>
-          <p>① 1주 소정근로시간이 15시간 이상, ② 그 주의 소정근로일을 모두 출근(개근)했을 때 발생합니다. 두 조건을 모두 채우면 시급 × (주 소정근로시간 ÷ 40) × 8시간이 주휴수당입니다. 주 20시간 근무라면 시급의 4시간분, 주 40시간이면 8시간분입니다. 마지막 근무 주에도 조건을 채우면 지급 대상입니다.</p>
-        </details>
-        <details>
-          <summary>알바도 4대보험이 떼나요?</summary>
-          <p>근무 시간과 기간에 따라 다릅니다. 주 15시간 이상이면 고용보험이, 1개월 이상 근무하면서 월 60시간(또는 월 8일) 이상이면 국민연금·건강보험이 적용됩니다. 산재보험은 근무 시간과 관계없이 적용되고 전액 사업주가 부담합니다. 3개월 미만 단기 계약이라도 실제로 그 기간 이상 일하면 가입 대상이 될 수 있습니다.</p>
-        </details>
-        <details>
-          <summary>3.3%와 근로소득세는 어떻게 다른가요?</summary>
-          <p>3.3%는 사업소득(프리랜서·용역)에 원천징수되는 소득세 3%와 지방소득세 0.3%입니다. 근로계약을 맺은 아르바이트는 근로소득으로 간이세액표에 따라 세금이 정해지고, 보통 3.3%보다 적으며 연말정산에서 돌려받을 수 있습니다. 이 계산기의 ‘소득세 없음’이나 ‘직접 입력’을 쓰면 급여명세서의 실제 공제액에 가깝게 맞출 수 있습니다.</p>
-        </details>
-        <details>
-          <summary>연차수당은 어떤 임금으로 계산하나요?</summary>
-          <p>미사용 연차일수 × 1일 통상임금입니다. 통상임금은 정기적·일률적으로 지급되는 기본급과 수당을 기준으로 하며, 월급제라면 통상시급을 월 소정근로시간(209시간)으로 나눠 구하는 방법이 흔합니다. 사업장마다 통상임금에 포함되는 수당이 달라 실제 금액은 급여명세서와 취업규칙을 확인해야 합니다.</p>
-        </details>
-        <details>
-          <summary>연차는 며칠 발생하나요?</summary>
-          <p>1년 미만 근로자는 1개월 개근 시 1일씩(최대 11일), 1년 이상 근무하면 15일이 발생합니다. 3년 이상 근무하면 최초 1년을 초과하는 매 2년마다 1일씩 더해져 최대 25일까지 늘어납니다. 회계연도 기준으로 일괄 부여하는 회사도 많으므로 입사일 기준인지 회계연도 기준인지 확인하세요.</p>
-        </details>
-        <details>
-          <summary>주휴수당을 안 주면 어떻게 하나요?</summary>
-          <p>주휴수당은 근로기준법상 임금이므로 주지 않으면 임금 체불에 해당합니다. 급여명세서와 근무 기록을 남기고, 사업장 관할 고용노동청에 진정을 제기할 수 있습니다. 퇴사 후에도 3년 이내라면 청구할 수 있으니 근무표·출퇴근 기록을 보관해 두세요.</p>
-        </details>
-        <details>
-          <summary>계산 결과를 급여 이의제기에 써도 되나요?</summary>
-          <p>참고용 예상값입니다. 실제 금액은 계약서의 소정근로시간, 회사 급여 계산 방식, 보험료 고지액, 통상임금 범위에 따라 달라집니다. 이의를 제기할 때는 계산 결과와 함께 근로계약서, 급여명세서, 출퇴근 기록을 근거로 삼고, 필요하면 고용노동부 상담(1350)이나 공인노무사 상담을 이용하세요.</p>
-        </details>
-        <details>
-          <summary>입력한 급여 정보가 저장되나요?</summary>
-          <p>아니요. 모든 계산은 브라우저에서만 이루어지고 입력값을 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력한 금액도 사라집니다.</p>
-        </details>
-      </div>
-    </section>
+          <h2>자주 묻는 질문</h2>
+          <dl class="qa">
+            <dt>주휴수당은 어떤 조건에서 받나요?</dt>
+            <dd>① 1주 소정근로시간이 15시간 이상, ② 그 주의 소정근로일을 모두 출근(개근)했을 때 발생합니다. 두 조건을 모두 채우면 시급 × (주 소정근로시간 ÷ 40) × 8시간이 주휴수당입니다. 주 20시간 근무라면 시급의 4시간분, 주 40시간이면 8시간분입니다. 마지막 근무 주에도 조건을 채우면 지급 대상입니다.</dd>
+            <dt>알바도 4대보험이 떼나요?</dt>
+            <dd>근무 시간과 기간에 따라 다릅니다. 주 15시간 이상이면 고용보험이, 1개월 이상 근무하면서 월 60시간(또는 월 8일) 이상이면 국민연금·건강보험이 적용됩니다. 산재보험은 근무 시간과 관계없이 적용되고 전액 사업주가 부담합니다. 3개월 미만 단기 계약이라도 실제로 그 기간 이상 일하면 가입 대상이 될 수 있습니다.</dd>
+            <dt>3.3%와 근로소득세는 어떻게 다른가요?</dt>
+            <dd>3.3%는 사업소득(프리랜서·용역)에 원천징수되는 소득세 3%와 지방소득세 0.3%입니다. 근로계약을 맺은 아르바이트는 근로소득으로 간이세액표에 따라 세금이 정해지고, 보통 3.3%보다 적으며 연말정산에서 돌려받을 수 있습니다. 이 계산기의 ‘소득세 없음’이나 ‘직접 입력’을 쓰면 급여명세서의 실제 공제액에 가깝게 맞출 수 있습니다.</dd>
+            <dt>연차수당은 어떤 임금으로 계산하나요?</dt>
+            <dd>미사용 연차일수 × 1일 통상임금입니다. 통상임금은 정기적·일률적으로 지급되는 기본급과 수당을 기준으로 하며, 월급제라면 통상시급을 월 소정근로시간(209시간)으로 나눠 구하는 방법이 흔합니다. 사업장마다 통상임금에 포함되는 수당이 달라 실제 금액은 급여명세서와 취업규칙을 확인해야 합니다.</dd>
+            <dt>연차는 며칠 발생하나요?</dt>
+            <dd>1년 미만 근로자는 1개월 개근 시 1일씩(최대 11일), 1년 이상 근무하면 15일이 발생합니다. 3년 이상 근무하면 최초 1년을 초과하는 매 2년마다 1일씩 더해져 최대 25일까지 늘어납니다. 회계연도 기준으로 일괄 부여하는 회사도 많으므로 입사일 기준인지 회계연도 기준인지 확인하세요.</dd>
+            <dt>주휴수당을 안 주면 어떻게 하나요?</dt>
+            <dd>주휴수당은 근로기준법상 임금이므로 주지 않으면 임금 체불에 해당합니다. 급여명세서와 근무 기록을 남기고, 사업장 관할 고용노동청에 진정을 제기할 수 있습니다. 퇴사 후에도 3년 이내라면 청구할 수 있으니 근무표·출퇴근 기록을 보관해 두세요.</dd>
+            <dt>계산 결과를 급여 이의제기에 써도 되나요?</dt>
+            <dd>참고용 예상값입니다. 실제 금액은 계약서의 소정근로시간, 회사 급여 계산 방식, 보험료 고지액, 통상임금 범위에 따라 달라집니다. 이의를 제기할 때는 계산 결과와 함께 근로계약서, 급여명세서, 출퇴근 기록을 근거로 삼고, 필요하면 고용노동부 상담(1350)이나 공인노무사 상담을 이용하세요.</dd>
+            <dt>입력한 급여 정보가 저장되나요?</dt>
+            <dd>아니요. 모든 계산은 브라우저에서만 이루어지고 입력값을 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력한 금액도 사라집니다.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
 
     <div class="contact">
       <h2>문의</h2>
-      <p>
-        계산 오류 제보나 요율 수정 요청은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a> 으로 보내 주세요.
-        개인정보 처리에 대한 내용은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.
-      </p>
+      <p>계산 오류 제보나 요율 수정 요청은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a>으로 보내 주세요. 개인정보 처리 내용은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     </div>
   </div>
 </main>
@@ -359,9 +323,9 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
-      <div>
-        <strong>머니셈</strong>
-        <p style="margin:6px 0 0;color:var(--muted);font-size:.9rem;">생활 계산기 · 미니 도구</p>
+      <div class="footer-brand">
+        머니셈
+        <p>생활 도구 스튜디오 · 2026년 기준</p>
       </div>
       <ul class="footer-nav">
         <li><a href="/">홈</a></li>

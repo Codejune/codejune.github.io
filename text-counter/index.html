@@ -7,8 +7,8 @@
 <meta name="description" content="한국어 글자수를 실시간으로 세어 줍니다. 공백 포함·제외 글자수, 단어 수, 줄 수, UTF-8·EUC-KR 바이트, 200자 원고지 매수까지 한 화면에서 확인하고 자기소개서·블로그 분량을 맞춰 보세요.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="머니셈">
-<meta name="theme-color" content="#1c4e8a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="google-adsense-account" content="ca-pub-8915416445618165" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
 <meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
@@ -27,28 +27,55 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tools.css">
 <style>
-  .counter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 12px; margin-top: 16px; }
-  .metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-  .metric .k { display: block; font-size: .8rem; color: var(--muted); }
-  .metric .v { display: block; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3; }
-  .metric .u { font-size: .68em; font-weight: 600; color: var(--muted); margin-left: 2px; }
-  .metric.main { background: var(--accent-soft); border-color: transparent; }
+  .counter-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s2); margin-top: var(--s4);
+  }
+  .metric {
+    background: var(--surface-2); border-radius: var(--r); padding: 10px 12px;
+    min-width: 0;
+  }
+  .metric .k { display: block; font-size: 0.75rem; color: var(--text-3); line-height: 1.4; }
+  .metric .v {
+    display: block; margin-top: 2px; font-size: 1.1875rem; font-weight: 650;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+  .metric .u { font-size: 0.72em; font-weight: 500; color: var(--text-3); margin-left: 2px; }
+  .metric.main { background: var(--accent-soft); }
   .metric.main .v { color: var(--accent); }
-  .goal-row { margin-top: 18px; }
-  .goal-row .goal-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; font-size: .92rem; }
-  .goal-row .goal-head strong { font-variant-numeric: tabular-nums; }
-  .bar { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-top: 8px; }
-  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .2s ease; }
+  .goal-row { margin-top: var(--s5); }
+  .goal-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 4px 12px; font-size: 0.8125rem; color: var(--text-3);
+  }
+  .goal-head strong { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 650; }
+  .bar {
+    height: 6px; border-radius: 999px; background: var(--surface-2);
+    overflow: hidden; margin-top: var(--s2);
+  }
+  .bar > i {
+    display: block; height: 100%; width: 0; background: var(--accent);
+    border-radius: 999px; transition: width .2s ease;
+  }
   .bar.over > i { background: var(--warn); }
-  .tool-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 14px; }
-  .tool-row .left { display: flex; flex-wrap: wrap; gap: 8px; }
-  .status { font-size: .86rem; color: var(--muted); }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
-  .pair div { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: .93rem; }
+  .tool-row {
+    display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center;
+    justify-content: space-between; margin-top: var(--s4);
+  }
+  .tool-row .left { display: flex; flex-wrap: wrap; gap: 6px; }
+  .status { font-size: 0.8125rem; color: var(--text-3); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s4); }
+  .pair div {
+    padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2);
+    font-size: 0.875rem; line-height: 1.6;
+  }
   .pair .wrong { color: var(--warn); text-decoration: line-through; text-decoration-thickness: 1px; }
-  .pair .right { color: var(--accent); font-weight: 700; }
-  .chart-note { font-size: .84rem; color: var(--muted); margin-top: 10px; }
-  @media (max-width: 520px) { .pair { grid-template-columns: 1fr; } textarea { min-height: 180px; } }
+  .pair .right { color: var(--accent); font-weight: 650; }
+  @media (max-width: 720px) {
+    .counter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pair { grid-template-columns: 1fr; }
+    textarea { min-height: 160px; }
+  }
 </style>
 </head>
 <body>
@@ -57,10 +84,15 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="머니셈 홈">
-      <span class="brand-mark" aria-hidden="true">₩</span>
-      <span>머니셈<small>생활 계산기 • 미니 도구</small></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 13h2M14 13h2M8 17h2M14 17h2"/>
+        </svg>
+      </span>
+      <span>머니셈<span class="brand-meta">생활 도구 스튜디오</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
       <a href="/roulette/">룰렛</a>
       <a href="/dday/">D-day</a>
       <a href="/text-counter/" aria-current="page">글자수</a>
@@ -77,22 +109,15 @@
     <div class="page-head">
       <p class="eyebrow">자기소개서 · 블로그 · 과제</p>
       <h1>글자수 세기</h1>
-      <p class="lead">
-        붙여 넣는 순간 공백 포함·제외 글자수, 단어 수, 줄 수, 바이트, 원고지 매수가 함께 갱신됩니다.
-        제출처가 요구하는 기준(공백 포함 1,000자, 200자 원고지 3매, EUC-KR 2,000바이트)에 맞춰 분량을 확인하세요.
-      </p>
+      <p class="lead">붙여 넣으면 공백 포함·제외 글자수와 바이트, 원고지 매수가 바로 갱신됩니다.</p>
     </div>
 
     <section aria-labelledby="counter-title">
-      <div class="section-head">
-        <h2 id="counter-title">글자수 계산기</h2>
-        <p>입력한 글은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</p>
-      </div>
-
+      <h2 id="counter-title" class="visually-hidden">글자수 계산기</h2>
       <div class="tool-card">
         <div class="field">
           <label for="text">글 입력</label>
-          <textarea id="text" placeholder="여기에 자기소개서나 블로그 글을 붙여 넣으세요. 입력하는 동안 아래 숫자가 실시간으로 바뀝니다." spellcheck="false"></textarea>
+          <textarea id="text" placeholder="자기소개서나 블로그 글을 붙여 넣으세요. 입력하는 동안 아래 숫자가 실시간으로 바뀝니다." spellcheck="false"></textarea>
         </div>
 
         <div class="counter-grid" aria-live="polite">
@@ -141,145 +166,100 @@
 
         <div class="tool-row">
           <div class="left">
-            <button type="button" class="btn btn-ghost" id="copyBtn">전체 복사</button>
-            <button type="button" class="btn btn-ghost" id="trimBtn">앞뒤 공백 정리</button>
-            <button type="button" class="btn btn-ghost" id="clearBtn">지우기</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyBtn">전체 복사</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="trimBtn">앞뒤 공백 정리</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">지우기</button>
           </div>
           <span class="status" id="status" role="status"></span>
         </div>
-        <p class="chart-note">
-          글자수는 유니코드 문자 단위로 셉니다(이모지 1자). 공백 제외는 스페이스·탭·줄바꿈을 모두 빼고 세며,
-          원고지 매수는 공백 포함 글자수를 200으로 나눠 올림한 값입니다.
-        </p>
       </div>
     </section>
 
-    <section aria-labelledby="target-title">
-      <div class="section-head">
-        <h2 id="target-title">제출처별 기준 빠른 확인</h2>
-        <p>같은 글도 기준에 따라 숫자가 달라집니다.</p>
-      </div>
-      <div class="tool-card">
-        <div class="table-wrap">
-          <table>
-            <caption class="visually-hidden">제출처별 글자수 기준 예시</caption>
-            <thead>
-              <tr><th scope="col">상황</th><th scope="col">주로 쓰는 기준</th><th scope="col">이 계산기에서 볼 값</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>자기소개서 (온라인 입력)</td><td>공백 포함 500~1,500자</td><td>공백 포함</td></tr>
-              <tr><td>자기소개서 (붙여넣기 검사)</td><td>공백 제외 또는 바이트 제한</td><td>공백 제외 · 바이트</td></tr>
-              <tr><td>블로그·뉴스레터</td><td>공백 포함 1,500~3,000자</td><td>공백 포함 · 단어 수</td></tr>
-              <tr><td>학교 과제·논술</td><td>200자 원고지 매수</td><td>원고지 매수</td></tr>
-              <tr><td>정부·공공 양식 (구 시스템)</td><td>EUC-KR 기준 1,000바이트</td><td>EUC-KR 바이트</td></tr>
-              <tr><td>SNS·문자</td><td>공백 포함 글자수 제한</td><td>공백 포함</td></tr>
-            </tbody>
-          </table>
+    <div class="more-block">
+      <details>
+        <summary>자세히 보기 · 기준 &amp; 맞춤법 &amp; FAQ</summary>
+        <div class="details-body">
+          <h2>글자수는 이렇게 세요</h2>
+          <p>글자수는 유니코드 문자 단위(이모지 1자)로 셉니다. 공백 제외는 스페이스·탭·줄바꿈을 모두 빼고 세며, 200자 원고지 매수는 공백 포함 글자수를 200으로 나눠 올림한 값입니다.</p>
+
+          <h2>제출처별 기준</h2>
+          <div class="table-wrap" style="margin-top:0">
+            <table>
+              <caption class="visually-hidden">제출처별 글자수 기준 예시</caption>
+              <thead>
+                <tr><th scope="col">상황</th><th scope="col">주로 쓰는 기준</th><th scope="col">이 계산기에서 볼 값</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>자기소개서 (온라인 입력)</td><td>공백 포함 500~1,500자</td><td>공백 포함</td></tr>
+                <tr><td>자기소개서 (붙여넣기 검사)</td><td>공백 제외 또는 바이트 제한</td><td>공백 제외 · 바이트</td></tr>
+                <tr><td>블로그·뉴스레터</td><td>공백 포함 1,500~3,000자</td><td>공백 포함 · 단어 수</td></tr>
+                <tr><td>학교 과제·논술</td><td>200자 원고지 매수</td><td>원고지 매수</td></tr>
+                <tr><td>정부·공공 양식 (구 시스템)</td><td>EUC-KR 기준 1,000바이트</td><td>EUC-KR 바이트</td></tr>
+                <tr><td>SNS·문자</td><td>공백 포함 글자수 제한</td><td>공백 포함</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">위 기준은 일반적인 예시입니다. 실제 제한은 지원하는 회사·학교·플랫폼의 안내문 값을 따르세요. “1,000자 이내”처럼 상한만 정한 경우가 많으므로 마지막 문장이 잘리지 않도록 50~100자 여유를 두는 편이 안전합니다.</p>
+
+          <h2>자기소개서 분량 가이드</h2>
+          <div class="table-wrap" style="margin-top:0">
+            <table>
+              <caption class="visually-hidden">자기소개서 항목별 권장 분량</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col" class="num">권장 분량</th><th scope="col">구성 팁</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>성장과정</td><td class="num">600~1,000자</td><td>사건 하나를 골라 결론(배운 점)을 먼저 쓰고 근거를 붙입니다.</td></tr>
+                <tr><td>성격의 장단점</td><td class="num">500~800자</td><td>장점은 결과로, 단점은 보완하려는 행동으로 마무리합니다.</td></tr>
+                <tr><td>지원동기</td><td class="num">600~900자</td><td>회사가 하는 일 → 내 경험 → 그래서 내가 할 수 있는 일 순서로 씁니다.</td></tr>
+                <tr><td>입사 후 포부</td><td class="num">500~800자</td><td>1년·3년·5년처럼 시점을 나누면 분량이 자연스럽게 채워집니다.</td></tr>
+                <tr><td>직무 관련 경험</td><td class="num">800~1,200자</td><td>상황-행동-결과(STAR) 구조로 숫자를 한두 개 넣습니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">분량이 모자랄 때는 형용사를 늘리는 대신 <strong>구체적인 숫자·기간·역할</strong>을 넣으세요. 넘칠 때는 “~라는 점에서”, “~을 통해” 같은 군더더기 연결어를 지우면 같은 내용을 100~200자 줄일 수 있습니다.</p>
+
+          <h2>자주 틀리는 맞춤법</h2>
+          <div class="pair">
+            <div><span class="wrong">되요 / 안되요</span> → <span class="right">돼요 / 안 돼요</span></div>
+            <div><span class="wrong">않 해요</span> → <span class="right">안 해요</span> — ‘안’은 부사, ‘않-’은 ‘아니하-’의 줄임</div>
+            <div><span class="wrong">웬지</span> → <span class="right">왠지</span> — ‘왠지’는 ‘왜인지’의 줄임, ‘웬’은 ‘어찌 된’</div>
+            <div><span class="wrong">몇일</span> → <span class="right">며칠</span></div>
+            <div><span class="wrong">금새</span> → <span class="right">금세</span></div>
+            <div><span class="wrong">오랫만에</span> → <span class="right">오랜만에</span></div>
+            <div><span class="wrong">할께요</span> → <span class="right">할게요</span></div>
+            <div><span class="wrong">역활</span> → <span class="right">역할</span></div>
+            <div><span class="wrong">어떻해</span> → <span class="right">어떡해 / 어떻게 해</span></div>
+            <div><span class="wrong">바램</span> → <span class="right">바람</span></div>
+            <div><span class="right">로서</span>는 자격, <span class="right">로써</span>는 수단 — 둘 다 맞지만 쓰임이 다릅니다</div>
+            <div><span class="wrong">데로</span> → <span class="right">대로</span></div>
+          </div>
+          <p class="note">받침 유무로 갈리는 경우가 많습니다. ‘되’와 ‘돼’는 각각 ‘하’와 ‘해’를 넣어 보면 구분됩니다. ‘안’과 ‘않’도 ‘아니’로 바꿔 말이 되면 ‘않’입니다.</p>
+
+          <h2>자주 묻는 질문</h2>
+          <dl class="qa">
+            <dt>공백 포함 글자수와 공백 제외 글자수 중 무엇을 봐야 하나요?</dt>
+            <dd>제출처가 정한 기준을 따라야 합니다. 온라인 입력창은 보통 공백 포함 글자수로 제한하고, 붙여넣기 검사기 중에는 공백 제외로 세는 곳도 있습니다. 안내문에 “공백 포함”, “공백 제외”, “byte” 중 무엇이라고 적혀 있는지 먼저 확인하세요.</dd>
+            <dt>줄바꿈(엔터)도 글자수에 포함되나요?</dt>
+            <dd>이 계산기의 ‘공백 포함’ 글자수에는 줄바꿈도 1자로 들어갑니다. ‘공백 제외’에서는 스페이스·탭·줄바꿈을 모두 빼고 셉니다. 사이트마다 처리 방식이 조금씩 다르므로, 제한에 딱 맞춰 쓰기보다 20~30자 여유를 두는 것이 안전합니다.</dd>
+            <dt>EUC-KR 바이트는 어떻게 세나요?</dt>
+            <dd>EUC-KR(CP949) 환경에서는 한글이 2바이트, 영문·숫자·기본 기호가 1바이트입니다. 이 계산기는 한글 2바이트, 그 밖의 문자 2바이트, 이모지 4바이트로 추정 계산합니다. 실제 시스템이 CP949 확장 영역이나 특수문자를 다르게 처리하면 1~2바이트 차이가 날 수 있습니다.</dd>
+            <dt>200자 원고지 매수는 어떻게 계산하나요?</dt>
+            <dd>공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 예를 들어 1,050자면 5.25매이므로 6매로 표시됩니다. 원고지 기준은 띄어쓰기도 한 칸으로 세는 것이 원칙입니다.</dd>
+            <dt>이모지나 특수문자도 1자로 세나요?</dt>
+            <dd>네. 글자수는 화면에 보이는 문자 단위(유니코드 코드 포인트)로 셉니다. 다만 일부 시스템은 이모지를 2자로 세거나 바이트로 환산해 더 크게 잡기도 합니다. 이모지가 많은 글은 바이트 값도 함께 확인하세요.</dd>
+            <dt>입력한 글이 저장되거나 전송되나요?</dt>
+            <dd>아니요. 모든 계산은 브라우저에서 자바스크립트로 처리되며, 입력한 글은 서버로 보내지 않고 어디에도 저장하지 않습니다. 새로고침하거나 창을 닫으면 입력값은 사라집니다. 중요한 글은 별도로 저장해 두세요.</dd>
+            <dt>블로그 글은 몇 자가 적당한가요?</dt>
+            <dd>정해진 기준은 없지만 검색 유입을 노리는 글이면 1,500~3,000자 정도가 무난합니다. 다만 분량을 채우려고 같은 말을 반복하면 읽는 사람이 먼저 이탈합니다. 소제목으로 내용을 나누고, 실제 경험이나 수치를 넣는 편이 낫습니다.</dd>
+          </dl>
         </div>
-        <p class="note">
-          위 기준은 일반적인 예시입니다. 실제 제한은 지원하는 회사·학교·플랫폼의 안내문에 적힌 값을 따르세요.
-          “1,000자 이내”처럼 상한만 정한 경우가 많으므로, 마지막 문장이 잘리지 않도록 50~100자 여유를 두는 편이 안전합니다.
-        </p>
-      </div>
-    </section>
-
-    <section aria-labelledby="guide-title">
-      <div class="section-head">
-        <h2 id="guide-title">자기소개서 분량 가이드</h2>
-        <p>항목별로 어느 정도가 적당한지 감을 잡아 보세요.</p>
-      </div>
-      <div class="tool-card">
-        <div class="table-wrap">
-          <table>
-            <caption class="visually-hidden">자기소개서 항목별 권장 분량</caption>
-            <thead>
-              <tr><th scope="col">항목</th><th scope="col" class="num">권장 분량</th><th scope="col">구성 팁</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>성장과정</td><td class="num">600~1,000자</td><td>사건 하나를 골라 결론(배운 점)을 먼저 쓰고 근거를 붙입니다.</td></tr>
-              <tr><td>성격의 장단점</td><td class="num">500~800자</td><td>장점은 결과로, 단점은 보완하려는 행동으로 마무리합니다.</td></tr>
-              <tr><td>지원동기</td><td class="num">600~900자</td><td>회사가 하는 일 → 내 경험 → 그래서 내가 할 수 있는 일 순서로 씁니다.</td></tr>
-              <tr><td>입사 후 포부</td><td class="num">500~800자</td><td>1년·3년·5년처럼 시점을 나누면 분량이 자연스럽게 채워집니다.</td></tr>
-              <tr><td>직무 관련 경험</td><td class="num">800~1,200자</td><td>상황-행동-결과(STAR) 구조로 숫자를 한두 개 넣습니다.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">
-          분량이 모자랄 때는 형용사를 늘리는 대신 <strong>구체적인 숫자·기간·역할</strong>을 넣으세요. 넘칠 때는
-          “~라는 점에서”, “~을 통해” 같은 군더더기 연결어를 지우면 같은 내용을 100~200자 줄일 수 있습니다.
-        </p>
-      </div>
-    </section>
-
-    <section aria-labelledby="spell-title">
-      <div class="section-head">
-        <h2 id="spell-title">자주 틀리는 맞춤법</h2>
-        <p>제출 전에 검색(Ctrl+F)으로 한 번 훑어보세요.</p>
-      </div>
-      <div class="tool-card">
-        <div class="pair">
-          <div><span class="wrong">되요 / 안되요</span> → <span class="right">돼요 / 안 돼요</span></div>
-          <div><span class="wrong">않 해요</span> → <span class="right">안 해요</span> — ‘안’은 부사, ‘않-’은 ‘아니하-’의 줄임</div>
-          <div><span class="wrong">웬지</span> → <span class="right">왠지</span> — ‘왠지’는 ‘왜인지’의 줄임, ‘웬’은 ‘어찌 된’</div>
-          <div><span class="wrong">몇일</span> → <span class="right">며칠</span></div>
-          <div><span class="wrong">금새</span> → <span class="right">금세</span></div>
-          <div><span class="wrong">오랫만에</span> → <span class="right">오랜만에</span></div>
-          <div><span class="wrong">할께요</span> → <span class="right">할게요</span></div>
-          <div><span class="wrong">역활</span> → <span class="right">역할</span></div>
-          <div><span class="wrong">어떻해</span> → <span class="right">어떡해 / 어떻게 해</span></div>
-          <div><span class="wrong">바램</span> → <span class="right">바람</span></div>
-          <div><span class="right">로서</span>는 자격, <span class="right">로써</span>는 수단 — 둘 다 맞지만 쓰임이 다릅니다</div>
-          <div><span class="wrong">데로</span> → <span class="right">대로</span></div>
-        </div>
-        <p class="note">
-          받침 유무로 갈리는 경우가 많습니다. ‘되’와 ‘돼’는 각각 ‘하’와 ‘해’를 넣어 보면 구분됩니다.
-          ‘안’과 ‘않’도 ‘아니’로 바꿔 말이 되면 ‘않’입니다.
-        </p>
-      </div>
-    </section>
-
-    <section aria-labelledby="faq-title">
-      <div class="section-head">
-        <h2 id="faq-title">자주 묻는 질문</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>공백 포함 글자수와 공백 제외 글자수 중 무엇을 봐야 하나요?</summary>
-          <p>제출처가 정한 기준을 따라야 합니다. 온라인 입력창은 보통 공백 포함 글자수로 제한하고, 붙여넣기 검사기 중에는 공백 제외로 세는 곳도 있습니다. 안내문에 “공백 포함”, “공백 제외”, “byte” 중 무엇이라고 적혀 있는지 먼저 확인하세요.</p>
-        </details>
-        <details>
-          <summary>줄바꿈(엔터)도 글자수에 포함되나요?</summary>
-          <p>이 계산기의 ‘공백 포함’ 글자수에는 줄바꿈도 1자로 들어갑니다. ‘공백 제외’에서는 스페이스·탭·줄바꿈을 모두 빼고 셉니다. 사이트마다 처리 방식이 조금씩 다르므로, 제한에 딱 맞춰 쓰기보다 20~30자 여유를 두는 것이 안전합니다.</p>
-        </details>
-        <details>
-          <summary>EUC-KR 바이트는 어떻게 세나요?</summary>
-          <p>EUC-KR(CP949) 환경에서는 한글이 2바이트, 영문·숫자·기본 기호가 1바이트입니다. 이 계산기는 한글 2바이트, 그 밖의 문자 2바이트, 이모지 4바이트로 추정 계산합니다. 실제 시스템이 CP949 확장 영역이나 특수문자를 다르게 처리하면 1~2바이트 차이가 날 수 있습니다.</p>
-        </details>
-        <details>
-          <summary>200자 원고지 매수는 어떻게 계산하나요?</summary>
-          <p>공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 예를 들어 1,050자면 5.25매이므로 6매로 표시됩니다. 원고지 기준은 띄어쓰기도 한 칸으로 세는 것이 원칙입니다.</p>
-        </details>
-        <details>
-          <summary>이모지나 특수문자도 1자로 세나요?</summary>
-          <p>네. 글자수는 화면에 보이는 문자 단위(유니코드 코드 포인트)로 셉니다. 다만 일부 시스템은 이모지를 2자로 세거나 바이트로 환산해 더 크게 잡기도 합니다. 이모지가 많은 글은 바이트 값도 함께 확인하세요.</p>
-        </details>
-        <details>
-          <summary>입력한 글이 저장되거나 전송되나요?</summary>
-          <p>아니요. 모든 계산은 브라우저에서 자바스크립트로 처리되며, 입력한 글은 서버로 보내지 않고 어디에도 저장하지 않습니다. 새로고침하거나 창을 닫으면 입력값은 사라집니다. 중요한 글은 별도로 저장해 두세요.</p>
-        </details>
-        <details>
-          <summary>블로그 글은 몇 자가 적당한가요?</summary>
-          <p>정해진 기준은 없지만 검색 유입을 노리는 글이면 1,500~3,000자 정도가 무난합니다. 다만 분량을 채우려고 같은 말을 반복하면 읽는 사람이 먼저 이탈합니다. 소제목으로 내용을 나누고, 실제 경험이나 수치를 넣는 편이 낫습니다.</p>
-        </details>
-      </div>
-    </section>
+      </details>
+    </div>
 
     <div class="contact">
       <h2>문의</h2>
-      <p>
-        계산 오류 제보나 기능 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a> 으로 보내 주세요.
-        개인정보 처리에 대한 내용은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.
-      </p>
+      <p>계산 오류 제보나 기능 제안은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a>으로 보내 주세요. 개인정보 처리 내용은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     </div>
   </div>
 </main>
@@ -287,9 +267,9 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
-      <div>
-        <strong>머니셈</strong>
-        <p style="margin:6px 0 0;color:var(--muted);font-size:.9rem;">생활 계산기 · 미니 도구</p>
+      <div class="footer-brand">
+        머니셈
+        <p>생활 도구 스튜디오 · 2026년 기준</p>
       </div>
       <ul class="footer-nav">
         <li><a href="/">홈</a></li>
