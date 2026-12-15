@@ -184,6 +184,7 @@
   .pchip.peer i{background:var(--peer)}
   .pchip b{font-weight:700;color:var(--ink)}
   .pchip b::after{content:'·';margin:0 4px;color:var(--ink-4);font-weight:500}
+  .pchip.noname b::after{content:none}
   .swap{
     margin-left:auto;appearance:none;background:none;border:0;padding:6px 2px;flex:none;
     font-size:11.5px;font-weight:600;color:var(--ink-3);text-decoration:underline;text-underline-offset:2px;cursor:pointer;
@@ -453,33 +454,69 @@
   .shacts .btn{min-height:46px}
   .shacts a.btn{text-decoration:none;cursor:pointer}
   .shacts a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
-  .pdfbox{
+  /* 공유 링크 */
+  .linkcard{
     margin:12px 0 2px;border:1px solid var(--line);border-radius:14px;padding:12px;
     background:var(--surface-2);
   }
-  .pdfhead{display:flex;align-items:center;gap:10px}
-  .pdfthumb{
-    width:48px;height:68px;flex:none;border-radius:5px;border:1px solid var(--line);
-    background:#fff;object-fit:cover;display:block;
+  .linkhead{display:flex;align-items:baseline;gap:8px}
+  .linkhead b{font-size:13px;font-weight:700;letter-spacing:-.02em}
+  .linkhead span{margin-left:auto;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .linkurl{
+    display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:9px 10px;
+    border:1px solid var(--line-2);border-radius:10px;background:var(--surface);
+    color:var(--ink-2);font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:10.5px;line-height:1.45;height:56px;resize:none;overflow:auto;
+    word-break:break-all;user-select:text;-webkit-user-select:text;
   }
-  .pdfthumb[hidden]{display:none}
-  .pdfph{
-    width:48px;height:68px;flex:none;border-radius:5px;border:1px dashed var(--line-2);
-    display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--ink-4);letter-spacing:.04em;
+  .linkurl:focus{outline:none;border-color:var(--me)}
+  .linkacts{display:grid;gap:8px;margin-top:10px}
+  .linkacts .btn{min-height:46px}
+  .linknote{margin:9px 1px 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
+  .linknote b{color:var(--ink-2);font-weight:700}
+
+  /* 공유받은 리포트 안내 */
+  .sharedbar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:11px 12px;
+    background:var(--me-soft);border:1px solid var(--line);border-radius:var(--radius);
   }
-  .pdfph[hidden]{display:none}
-  .pdftx{flex:1;min-width:0}
-  .pdftx b{display:block;font-size:13px;font-weight:700;letter-spacing:-.02em}
-  .pdftx span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
-  .pdfacts{display:grid;gap:8px;margin-top:10px}
-  .pdfacts .btn{min-height:46px}
-  .pdfacts a.btn{text-decoration:none;cursor:pointer}
-  .pdfacts a.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
-  .sectlabel{
-    display:flex;align-items:baseline;gap:6px;margin:16px 2px 0;
-    font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;
+  .sharedbar .sbi{
+    width:28px;height:28px;flex:none;border-radius:9px;background:var(--surface);
+    display:grid;place-items:center;color:var(--me);
   }
-  .sectlabel em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink-3)}
+  .sharedbar .sbi svg{width:15px;height:15px}
+  .sharedbar .sbtx{flex:1 1 130px;min-width:0}
+  .sharedbar .sbtx b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em}
+  .sharedbar .sbtx span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px;font-variant-numeric:tabular-nums}
+  .sharedbar .sbbtn{
+    flex:none;appearance:none;border:0;background:var(--ink);color:var(--bg);
+    min-height:34px;padding:0 12px;border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;
+    letter-spacing:-.02em;cursor:pointer;
+  }
+  .sharedbar .sbbtn:active{transform:translateY(1px)}
+  html[data-shared] .sharebar{display:none}
+  html[data-shared] .swap{display:none}
+  .sharednote{
+    display:grid;gap:4px;margin-top:4px;padding:13px 14px;border-radius:12px;
+    background:var(--surface-2);color:var(--ink-2);font-size:12px;line-height:1.55;
+  }
+  .sharednote[hidden]{display:none}
+  .sharednote b{font-size:12.5px;font-weight:700;color:var(--ink)}
+  .rowbtn.static{cursor:default}
+  .chip.static{cursor:default}
+  @media (max-width:430px){
+    .sharedbar .sbbtn{width:100%}
+  }
+  .shmore{margin-top:14px;border-top:1px solid var(--line);padding-top:2px}
+  .shmore>summary{
+    display:flex;align-items:baseline;gap:6px;padding:12px 2px;cursor:pointer;list-style:none;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;
+  }
+  .shmore>summary::-webkit-details-marker{display:none}
+  .shmore>summary::after{content:'＋';margin-left:auto;color:var(--ink-4);font-weight:600;font-size:12px}
+  .shmore[open]>summary::after{content:'−'}
+  .shmore>summary em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink-3)}
+  .shmore .shacts{margin-top:2px}
   .shline{margin-top:2px;background:var(--surface-2);border-radius:12px;padding:10px 12px}
   .shline .shlk{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
   .shline .shlt{
@@ -572,6 +609,11 @@
 
     <!-- ============ APP ============ -->
     <section id="app" hidden>
+      <div class="sharedbar" id="sharedBar" hidden>
+        <span class="sbi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4m0 0L8 8m4-4 4 4"/><path d="M5 13.5v4.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg></span>
+        <span class="sbtx"><b>공유받은 카톡 관계 리포트</b><span id="sharedMeta">보낸 사람이 본 그대로예요</span></span>
+        <button class="sbbtn" type="button" id="sharedMine">내 카톡도 분석해 보기</button>
+      </div>
       <div class="filebar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
         <span class="fn" id="fileName">샘플 대화</span>
@@ -597,7 +639,7 @@
         <div class="trio" id="trio"></div>
 
         <div class="sharebar">
-          <div class="sbt"><b>리포트 공유</b><span>전체 내용 PDF · SNS 카드 이미지</span></div>
+          <div class="sbt"><b>리포트 공유</b><span>링크 하나로 전체 내용 그대로</span></div>
           <button class="sbb" type="button" id="shareOpen">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4m0 0L8 8m4-4 4 4"/><path d="M5 13.5v4.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg>
             공유하기
@@ -660,6 +702,10 @@
 
         <div class="card" id="viewerCard">
           <h3>말풍선 뷰어</h3>
+          <div class="sharednote" id="viewerNote" hidden>
+            <b>대화 원문은 공유 링크에 담기지 않아요</b>
+            <span>링크에는 두 사람의 숫자와 분석만 담겨요. 대화 내용은 보낸 사람 기기에만 남습니다.</span>
+          </div>
           <div class="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
             <input id="searchInput" type="search" placeholder="날짜나 단어로 찾기" autocomplete="off" aria-label="날짜나 단어로 대화 찾기">
@@ -717,26 +763,26 @@
       <input type="checkbox" id="shareNames">
       <span><b>이름 그대로 표시</b><em>끄면 ‘나 · 상대’로 나와요</em></span>
     </label>
-    <div class="pdfbox">
-      <div class="pdfhead">
-        <img class="pdfthumb" id="pdfThumb" alt="전체 리포트 PDF 첫 장 미리보기" hidden>
-        <div class="pdfph" id="pdfThumbPh" aria-hidden="true">A4</div>
-        <div class="pdftx">
-          <b>전체 리포트 PDF</b>
-          <span id="pdfMeta">A4 여러 장 · 만드는 중…</span>
-        </div>
+    <div class="linkcard">
+      <div class="linkhead">
+        <b>공유 링크</b>
+        <span id="linkMeta">만드는 중…</span>
       </div>
-      <div class="pdfacts">
-        <a class="btn" id="pdfSave" href="#" download="카톡-관계리포트.pdf" role="button" aria-disabled="true">PDF로 저장</a>
-        <button class="btn ghost" type="button" id="pdfShare" hidden>PDF 공유하기</button>
+      <textarea class="linkurl" id="linkUrl" readonly rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="리포트 공유 링크"></textarea>
+      <div class="linkacts">
+        <button class="btn" type="button" id="linkCopy" aria-disabled="true">공유 링크 복사</button>
+        <button class="btn ghost" type="button" id="linkShare" hidden>링크 공유하기</button>
       </div>
+      <p class="linknote" id="linkNote"><b>받는 사람은 링크만 열면 돼요.</b> 보낸 화면 그대로 열리고, 링크는 서버로 가지 않아요.</p>
     </div>
-    <div class="sectlabel">SNS 카드 이미지 <em>1080×1350 · 숫자만</em></div>
-    <div class="shprev"><canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="공유 카드 미리보기"></canvas></div>
-    <div class="shacts">
-      <button class="btn" type="button" id="shareSend" hidden>공유하기</button>
-      <a class="btn" id="shareSaveA" href="#" download="kakao-recap.png" role="button">공유하기</a>
-    </div>
+    <details class="shmore" id="shMore">
+      <summary><b>SNS 카드 이미지</b><em>1080×1350 · 숫자만</em></summary>
+      <div class="shprev"><canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="공유 카드 미리보기"></canvas></div>
+      <div class="shacts">
+        <button class="btn" type="button" id="shareSend" hidden>공유하기</button>
+        <a class="btn" id="shareSaveA" href="#" download="kakao-recap.png" role="button">공유하기</a>
+      </div>
+    </details>
     <button class="shcopy" type="button" id="shareCopy">한 줄 요약 복사</button>
     <div class="shline" id="shareLineBox" hidden>
       <span class="shlk">한 줄 요약</span>
@@ -1926,7 +1972,7 @@
   'use strict';
   var E = window.KakaoEngine;
   var $ = function(id){ return document.getElementById(id); };
-  var state = { messages: [], stats: null, rel: null, source: '', filter: { q: '', tag: null, day: null }, limit: 40, meName: '' };
+  var state = { messages: [], stats: null, rel: null, source: '', filter: { q: '', tag: null, day: null }, limit: 40, meName: '', shared: false };
 
   var ICON = {
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 15.3 4 10.2A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 8 2.6C20 15.3 12 20 12 20Z"/></svg>',
@@ -2037,9 +2083,14 @@
   }
   function renderPeople(){
     var me = getMe(), peer = getPeer();
-    $('meName').textContent = me ? shortName(me.name, 11) : '—';
-    $('peerName').textContent = peer ? shortName(peer.name, 11) : '—';
-    $('swapMe').hidden = !peer;
+    // 공유 리포트에서 이름을 가린 경우 '나 · 나'처럼 겹쳐 보이지 않게 이름은 비운다.
+    var meTxt = me ? (me.name === '나' ? '' : shortName(me.name, 11)) : '—';
+    var peerTxt = peer ? (peer.name === '상대' ? '' : shortName(peer.name, 11)) : '—';
+    $('meName').textContent = meTxt;
+    $('peerName').textContent = peerTxt;
+    if ($('meName').parentNode) $('meName').parentNode.classList.toggle('noname', !meTxt);
+    if ($('peerName').parentNode) $('peerName').parentNode.classList.toggle('noname', !peerTxt);
+    $('swapMe').hidden = !peer || state.shared;
   }
   function swapMe(){
     var peer = getPeer();
@@ -2191,7 +2242,9 @@
     window.scrollTo(0, 0);
   });
   $('resetBtn').addEventListener('click', function(){
-    state.messages = []; state.stats = null; state.rel = null;
+    state.messages = []; state.stats = null; state.rel = null; state.shared = false;
+    document.documentElement.removeAttribute('data-shared');
+    $('sharedBar').hidden = true;
     $('app').hidden = true;
     $('landing').hidden = false;
     $('resetBtn').hidden = true;
@@ -2419,7 +2472,8 @@
       return;
     }
     $('sweetList').innerHTML = days.map(function(d){
-      return '<button class="rowbtn" type="button" data-jump="' + d.best.idx + '">' +
+      var jump = state.shared ? '' : ' data-jump="' + d.best.idx + '"';
+      return '<button class="rowbtn" type="button"' + jump + '>' +
         '<span class="d">' + esc(E.formatShortDate(d.date)) + '<em>' + weekday(d.date) + ' · ' + d.score + '번</em></span>' +
         '<q><b>' + who(d.best.name) + '</b>' + esc(clip(d.best.text, 48)) + '</q>' +
         '<span class="go" aria-hidden="true">›</span></button>';
@@ -2494,8 +2548,8 @@
     } else {
       out += '<div class="epi-l"><i class="dot"></i><b>—</b><q>사과 없이 지나감</q></div>';
     }
-    out += '<button class="jump" type="button" data-jump="' + e.startIdx + '">대화 보기</button></div>';
-    return out;
+    if (!state.shared) out += '<button class="jump" type="button" data-jump="' + e.startIdx + '">대화 보기</button>';
+    return out + '</div>';
   }
 
   function mildHTML(x){
@@ -2503,7 +2557,7 @@
       '<span class="pill" style="color:var(--ink-3);background:var(--surface-2)">약한 신호</span></div>' +
       '<div class="epi-l"><i class="dot ' + sideOf(x.name) + '"></i><b>' + who(x.name) + '</b>' +
       '<q>' + esc(clip(x.text, 54)) + '</q></div>' +
-      '<button class="jump" type="button" data-jump="' + x.startIdx + '">대화 보기</button></div>';
+      (state.shared ? '' : '<button class="jump" type="button" data-jump="' + x.startIdx + '">대화 보기</button>') + '</div>';
   }
 
   function renderRelations(){
@@ -2551,35 +2605,66 @@
   function renderMemories(){
     if (!state.stats) return;
     var s = state.stats;
-    $('firstSub').textContent = E.formatKoDate(s.first.date) + ' · ' + fmtNum(s.firstDayMessages.length) + '개';
-    $('firstThread').innerHTML = threadHTML(s.firstDayMessages.slice(0, 6), myName(), { alwaysName: true });
-    $('firstFade').hidden = s.firstDayMessages.length <= 6;
-    $('firstMore').innerHTML = s.firstDayMessages.length > 6
-      ? '<button class="btn ghost" type="button" id="firstAll" style="min-height:40px;width:auto;padding:0 16px;font-size:12.5px">그날 대화 전부 보기</button>'
-      : '';
-    var fa = $('firstAll');
-    if (fa) fa.addEventListener('click', function(){ setDay(s.first.date); });
+    if (state.shared && !s.firstDayMessages.length){
+      $('firstSub').textContent = E.formatKoDate(s.first.date);
+      $('firstThread').innerHTML = '<div class="sharednote"><b>첫 대화 원문은 링크에 담기지 않았어요</b>' +
+        '<span>이름을 가리면 대화 원문도 함께 빠져요. ‘이름 그대로 표시’를 켠 링크에는 담깁니다.</span></div>';
+      $('firstFade').hidden = true;
+      $('firstMore').innerHTML = '';
+    } else {
+      $('firstSub').textContent = E.formatKoDate(s.first.date) + ' · ' + fmtNum(s.firstDayMessages.length) + '개';
+      $('firstThread').innerHTML = threadHTML(s.firstDayMessages.slice(0, 6), myName(), { alwaysName: true });
+      $('firstFade').hidden = s.firstDayMessages.length <= 6;
+      $('firstMore').innerHTML = s.firstDayMessages.length > 6
+        ? '<button class="btn ghost" type="button" id="firstAll" style="min-height:40px;width:auto;padding:0 16px;font-size:12.5px">그날 대화 전부 보기</button>'
+        : '';
+      var fa = $('firstAll');
+      if (fa) fa.addEventListener('click', function(){ setDay(s.first.date); });
+    }
 
-    $('hotList').innerHTML = s.topDays.map(function(d, i){
-      return '<button class="rowbtn" type="button" data-day="' + d.date + '">' +
-        '<span class="d">' + esc(E.formatShortDate(d.date)) + '<em>' + weekday(d.date) + '요일</em></span>' +
-        '<q>' + fmtNum(d.count) + '개</q><span class="go" aria-hidden="true">›</span></button>';
-    }).join('');
-    Array.prototype.forEach.call($('hotList').querySelectorAll('[data-day]'), function(btn){
-      btn.addEventListener('click', function(){ setDay(btn.getAttribute('data-day')); });
-    });
+    if (state.shared){
+      $('hotList').innerHTML = s.topDays.map(function(d){
+        return '<div class="rowbtn static">' +
+          '<span class="d">' + esc(E.formatShortDate(d.date)) + '<em>' + weekday(d.date) + '요일</em></span>' +
+          '<q>' + fmtNum(d.count) + '개</q><span class="go"></span></div>';
+      }).join('');
+    } else {
+      $('hotList').innerHTML = s.topDays.map(function(d, i){
+        return '<button class="rowbtn" type="button" data-day="' + d.date + '">' +
+          '<span class="d">' + esc(E.formatShortDate(d.date)) + '<em>' + weekday(d.date) + '요일</em></span>' +
+          '<q>' + fmtNum(d.count) + '개</q><span class="go" aria-hidden="true">›</span></button>';
+      }).join('');
+      Array.prototype.forEach.call($('hotList').querySelectorAll('[data-day]'), function(btn){
+        btn.addEventListener('click', function(){ setDay(btn.getAttribute('data-day')); });
+      });
+    }
 
     var total = s.emotions.reduce(function(a, e){ return a + e.count; }, 0);
     $('emoN').textContent = total ? fmtNum(total) + '개' : '';
-    var chips = '<button class="chip" type="button" data-tag="" aria-pressed="' + (state.filter.tag ? 'false' : 'true') + '">전체</button>';
-    chips += s.emotions.map(function(e){
-      return '<button class="chip" type="button" data-tag="' + e.key + '" aria-pressed="' +
-        (state.filter.tag === e.key ? 'true' : 'false') + '">' + esc(e.label) +
-        '<span class="n">' + fmtNum(e.count) + '</span></button>';
-    }).join('');
-    $('emoChips').innerHTML = chips;
+    if (state.shared){
+      $('emoChips').innerHTML = s.emotions.map(function(e){
+        return '<span class="chip static">' + esc(e.label) +
+          '<span class="n">' + fmtNum(e.count) + '</span></span>';
+      }).join('');
+    } else {
+      var chips = '<button class="chip" type="button" data-tag="" aria-pressed="' + (state.filter.tag ? 'false' : 'true') + '">전체</button>';
+      chips += s.emotions.map(function(e){
+        return '<button class="chip" type="button" data-tag="' + e.key + '" aria-pressed="' +
+          (state.filter.tag === e.key ? 'true' : 'false') + '">' + esc(e.label) +
+          '<span class="n">' + fmtNum(e.count) + '</span></button>';
+      }).join('');
+      $('emoChips').innerHTML = chips;
+    }
 
-    renderViewer();
+    var vc = $('viewerCard');
+    if (vc){
+      Array.prototype.forEach.call(vc.querySelectorAll('.search, .legend, #viewer, #viewerMore, #filterLine'), function(el){
+        el.hidden = state.shared;
+      });
+    }
+    var vn = $('viewerNote');
+    if (vn) vn.hidden = !state.shared;
+    if (!state.shared) renderViewer();
   }
 
   function setTag(tag){
@@ -2638,6 +2723,7 @@
 
   function renderViewer(){
     if (!state.stats) return;
+    if (state.shared) return;
     var f = state.filter;
     var list = filteredMessages();
     var ps = state.stats.participants;
@@ -2926,785 +3012,433 @@
     refreshSaveLink();
   }
 
-  /* ---------- 전체 리포트 PDF (A4 여러 장) ----------
-     jsPDF 같은 도구의 기본 폰트로는 한글이 깨진다. 그래서 A4 한 장을
-     브라우저 캔버스에 시스템 한글 폰트로 그리고, 그 그림(JPEG)들을
-     표준 PDF(DCTDecode)로 묶는다. 폰트 파일을 받지 않아도 되고
-     아이폰 웹뷰·데스크톱 어디서나 글자가 선명하게 나온다. */
+  /* ---------- 공유 링크 ----------
+     화면에 그려지는 값만 모아 JSON → 압축 → base64url 로 만들고
+     https://codejune.github.io/kakao-recap/#r=<압축본> 주소로 건넨다.
+     '#' 뒤쪽은 서버로 보내지지 않아서 리포트 내용이 서버에 남지 않는다. */
+  var SHARE_BASE = 'https://codejune.github.io/kakao-recap/';
+  var SHARE_SOFT_MAX = 12000;
 
-  var PDF_W = 1240, PDF_H = 1754, PM = 96;          // A4 @ 약 150dpi
-  var PDF_CW = PDF_W - PM * 2;
-  var PDF_TOP = 176, PDF_BOT = 1620;                // 내용 영역
-  var PDF_MW = '595.28', PDF_MH = '841.89';         // A4 포인트
-  var PDF_FILE = '카톡-관계리포트.pdf';
-  var PDF_SITE = 'codejune.github.io/kakao-recap';
-
-  var PC = {
-    ink: '#191F28', ink2: '#4E5968', ink3: '#8B95A1', ink4: '#B7BFC9',
-    line: '#E6EAEF', tile: '#F2F4F7', me: '#DC3B4A', peer: '#3B82F6', white: '#FFFFFF'
-  };
-
-  function fmtBytes(b){
-    if (b >= 1048576) return (b / 1048576).toFixed(1) + 'MB';
-    return Math.max(1, Math.round(b / 1024)) + 'KB';
+  function cut(s, n){
+    s = String(s == null ? '' : s);
+    return s.length > n ? s.slice(0, n) : s;
+  }
+  function r1(n){
+    return (n == null || isNaN(n)) ? null : Math.round(n * 10) / 10;
+  }
+  function r2(n){
+    return (n == null || isNaN(n)) ? null : Math.round(n * 1000) / 1000;
   }
 
-  /* ---------- 페이지 한 장 ---------- */
-  function PdfDoc(dry, total){
-    this.dry = !!dry;              // true 면 그리지 않고 자리만 재는 패스
-    this.total = total || 0;
-    this.n = 0;
-    this.images = [];
-    this.cv = null;
-    this.ctx = null;
-    this.mcv = document.createElement('canvas');
-    this.mcv.width = 8;
-    this.mcv.height = 8;
-    this.mcx = this.mcv.getContext('2d');
-    this.y = PDF_TOP;
-    this.run = '';
+  // 토글을 끄면 실제 이름이 링크에 남지 않도록 처음부터 '나 · 상대'로 바꿔 담는다.
+  function nameMapper(show){
+    var map = {}, me = getMe(), peer = getPeer();
+    if (me) map[me.name] = show ? shortName(me.name, 14) : '나';
+    if (peer) map[peer.name] = show ? shortName(peer.name, 14) : '상대';
+    var parts = (state.stats && state.stats.participants) || [];
+    for (var i = 0; i < parts.length; i++){
+      if (map[parts[i].name]) continue;
+      map[parts[i].name] = show ? shortName(parts[i].name, 14) : '참여자' + (Object.keys(map).length + 1);
+    }
+    return function(n){ return map[n] || (show ? shortName(n, 14) : '참여자'); };
   }
-  PdfDoc.prototype.mw = function(s, size, weight){
-    var c = this.dry ? this.mcx : this.ctx;
-    c.font = weight + ' ' + size + 'px ' + CFONT;
-    return c.measureText(String(s == null ? '' : s)).width;
-  };
-  PdfDoc.prototype.tx = function(s, x, y, size, weight, color, align){
-    if (this.dry) return;
-    var c = this.ctx;
-    c.font = weight + ' ' + size + 'px ' + CFONT;
-    c.fillStyle = color || PC.ink;
-    c.textAlign = align || 'left';
-    c.textBaseline = 'alphabetic';
-    c.fillText(String(s == null ? '' : s), x, y);
-  };
-  PdfDoc.prototype.fit = function(s, x, y, size, weight, color, maxW, align){
-    var sz = size;
-    while (sz > 12 && this.mw(s, sz, weight) > maxW) sz -= 1;
-    this.tx(s, x, y, sz, weight, color, align);
-    return sz;
-  };
-  PdfDoc.prototype.box = function(x, y, w, h, r, color){
-    cFill(this.ctx, x, y, w, h, r, color);
-  };
-  PdfDoc.prototype.open = function(first){
-    if (!this.dry && !this.cv){
-      this.cv = document.createElement('canvas');
-      this.cv.width = PDF_W;
-      this.cv.height = PDF_H;
-      this.ctx = this.cv.getContext('2d');
-    }
-    this.n++;
-    if (!this.dry) this.head(first);
-    this.y = first ? PDF_TOP + 108 : PDF_TOP + 12;
-  };
-  PdfDoc.prototype.head = function(first){
-    var c = this.ctx;
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, PDF_W, PDF_H);
-    c.fillStyle = PC.white;
-    c.fillRect(0, 0, PDF_W, PDF_H);
-    if (first){
-      var g = c.createLinearGradient(0, 0, 0, 470);
-      g.addColorStop(0, 'rgba(220,59,74,.12)');
-      g.addColorStop(.55, 'rgba(220,59,74,.03)');
-      g.addColorStop(1, 'rgba(220,59,74,0)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, PDF_W, 470);
-      c.beginPath();
-      c.arc(PM + 8, 92, 8, 0, Math.PI * 2);
-      c.fillStyle = PC.me;
-      c.fill();
-      this.tx('카톡 대화 리포트', PM + 26, 101, 27, 700, PC.ink2);
-      this.tx(PDF_SITE, PDF_W - PM, 101, 22, 600, PC.ink4, 'right');
-    } else {
-      this.tx('카톡 대화 리포트', PM, 100, 23, 700, PC.ink3);
-      this.tx(this.run, PDF_W - PM, 100, 21, 600, PC.ink4, 'right');
-      c.fillStyle = PC.line;
-      c.fillRect(PM, 128, PDF_CW, 1.5);
-    }
-  };
-  PdfDoc.prototype.close = function(){
-    if (this.dry) return;
-    var c = this.ctx;
-    c.fillStyle = PC.line;
-    c.fillRect(PM, PDF_H - 92, PDF_CW, 1.5);
-    this.tx('대화는 기기 안에서만 분석했어요', PM, PDF_H - 52, 21, 600, PC.ink3);
-    this.tx(PDF_SITE, PDF_W / 2, PDF_H - 52, 21, 700, PC.ink3, 'center');
-    this.tx(this.n + (this.total ? ' / ' + this.total : ''), PDF_W - PM, PDF_H - 52, 21, 700, PC.ink4, 'right');
-    this.images.push(this.cv.toDataURL('image/jpeg', 0.94));
-  };
-  PdfDoc.prototype.next = function(){ this.close(); this.open(false); };
-  PdfDoc.prototype.need = function(h){ if (this.y + h > PDF_BOT) this.next(); };
-  PdfDoc.prototype.finish = function(){ this.close(); };
-  PdfDoc.prototype.hr = function(gap){
-    if (!this.dry){
-      this.ctx.fillStyle = PC.line;
-      this.ctx.fillRect(PM, this.y, PDF_CW, 1.5);
-    }
-    this.y += (gap || 26);
-  };
-  PdfDoc.prototype.h2 = function(title, sub, minAfter){
-    this.need(96 + (minAfter || 0));
-    if (!this.dry){
-      var c = this.ctx;
-      c.fillStyle = PC.me;
-      cRR(c, PM, this.y + 2, 6, 30, 3);
-      c.fill();
-      this.tx(title, PM + 20, this.y + 27, 33, 800, PC.ink);
-      if (sub) this.tx(sub, PDF_W - PM, this.y + 27, 21, 600, PC.ink3, 'right');
-    }
-    this.y += 66;
-  };
-  PdfDoc.prototype.h3 = function(title, sub, minAfter){
-    this.need(64 + (minAfter || 0));
-    this.tx(title, PM, this.y + 20, 24, 700, PC.ink2);
-    if (sub) this.tx(sub, PDF_W - PM, this.y + 20, 20, 600, PC.ink3, 'right');
-    this.y += 42;
-  };
-  PdfDoc.prototype.lines = function(text, size, weight, maxW){
-    var self = this;
-    var out = [];
-    String(text == null ? '' : text).split(/\n/).forEach(function(par){
-      if (!par.trim()){ out.push(''); return; }
-      var toks = par.replace(/\s+/g, ' ').trim().split(' ');
-      var line = '';
-      for (var i = 0; i < toks.length; i++){
-        var t = toks[i];
-        if (!t) continue;
-        var cand = line ? line + ' ' + t : t;
-        if (self.mw(cand, size, weight) <= maxW){ line = cand; continue; }
-        if (line){ out.push(line); line = ''; }
-        while (t.length > 1 && self.mw(t, size, weight) > maxW){
-          var k = t.length - 1;
-          while (k > 1 && self.mw(t.slice(0, k), size, weight) > maxW) k--;
-          out.push(t.slice(0, k));
-          t = t.slice(k);
-        }
-        line = t;
-      }
-      if (line) out.push(line);
-    });
-    return out;
-  };
-  PdfDoc.prototype.block = function(text, opt){
-    opt = opt || {};
-    var size = opt.size || 26, weight = opt.weight || 600;
-    var color = opt.color || PC.ink2;
-    var lh = opt.lh || Math.round(size * 1.6);
-    var maxW = opt.maxW || PDF_CW;
-    var x = opt.x == null ? PM : opt.x;
-    var ls = this.lines(text, size, weight, maxW);
-    for (var i = 0; i < ls.length; i++){
-      this.need(lh);
-      if (!this.dry) this.tx(ls[i], x, this.y + size * 0.82, size, weight, color);
-      this.y += lh;
-    }
-    if (opt.after) this.y += opt.after;
-    return ls.length;
-  };
-  PdfDoc.prototype.tiles = function(items, opt){
-    opt = opt || {};
-    var cols = opt.cols || Math.min(items.length, 4);
-    var gap = 16, h = opt.h || 138;
-    var w = (PDF_CW - gap * (cols - 1)) / cols;
-    for (var r = 0; r * cols < items.length; r++){
-      this.need(h + 14);
-      for (var i = 0; i < cols; i++){
-        var it = items[r * cols + i];
-        if (!it) break;
-        var x = PM + i * (w + gap), y = this.y;
-        if (!this.dry){
-          this.box(x, y, w, h, 20, PC.tile);
-          this.tx(it.k, x + 22, y + 40, 21, 700, PC.ink3);
-          this.fit(it.v, x + 22, y + 94, 34, 800, it.c || PC.ink, w - 44);
-          if (it.s) this.fit(it.s, x + 22, y + 126, 19, 600, PC.ink3, w - 44);
-        }
-      }
-      this.y += h + 14;
-    }
-  };
-  PdfDoc.prototype.balance = function(label, aText, bText, share){
-    var h = 94;
-    this.need(h);
-    var y = this.y, barH = 15, barTop = y + 46;
-    if (!this.dry){
-      var c = this.ctx;
-      this.tx(label, PM, y + 28, 25, 700, PC.ink2);
-      var right = PDF_W - PM;
-      if (bText){
-        var bw2 = this.mw(bText, 22, 800);
-        this.tx(bText, right - bw2, y + 28, 22, 800, PC.peer);
-        right -= bw2 + 18;
-      }
-      if (aText){
-        var aw2 = this.mw(aText, 22, 800);
-        this.tx(aText, right - aw2, y + 28, 22, 800, PC.me);
-      }
-      c.fillStyle = PC.tile;
-      cRR(c, PM, barTop, PDF_CW, barH, barH / 2);
-      c.fill();
-      if (share != null && share >= 0 && isFinite(share)){
-        var W = PDF_CW, gapv = 6, aw, bw;
-        if (share <= 0){ aw = 0; bw = W; }
-        else if (share >= 1){ aw = W; bw = 0; }
-        else {
-          aw = Math.max(16, Math.floor((W - gapv) * share));
-          aw = Math.min(aw, W - gapv - 16);
-          bw = W - gapv - aw;
-        }
-        if (aw > 0){ cRR(c, PM, barTop, aw, barH, barH / 2); c.fillStyle = PC.me; c.fill(); }
-        if (bw > 0){ cRR(c, PM + W - bw, barTop, bw, barH, barH / 2); c.fillStyle = PC.peer; c.fill(); }
-      }
-    }
-    this.y += h;
-  };
-  PdfDoc.prototype.shareRow = function(label, value, share, color){
-    var h = 84;
-    this.need(h);
-    var y = this.y;
-    if (!this.dry){
-      this.tx(label, PM, y + 26, 24, 700, PC.ink2);
-      var w = this.mw(value, 22, 800);
-      this.tx(value, PDF_W - PM - w, y + 26, 22, 800, PC.ink3);
-      cFill(this.ctx, PM, y + 42, PDF_CW, 12, 6, PC.tile);
-      var bw = Math.max(6, Math.round(PDF_CW * Math.max(0, Math.min(1, share))));
-      cFill(this.ctx, PM, y + 42, bw, 12, 6, color || PC.me);
-    }
-    this.y += h;
-  };
-  PdfDoc.prototype.chart = function(values, opt){
-    opt = opt || {};
-    var h = opt.h || 232, base = h - 48, top = 58;
-    this.need(h + 28);
-    var n = values.length, max = 0, peak = 0, i;
-    for (i = 0; i < n; i++) if (values[i] > max){ max = values[i]; peak = i; }
-    if (!max) max = 1;
-    var slot = PDF_CW / n, bw = Math.min(opt.barW || 26, slot * 0.64);
-    if (!this.dry){
-      var c = this.ctx;
-      if (opt.title) this.tx(opt.title, PM, this.y + 22, 23, 700, PC.ink2);
-      if (opt.note) this.tx(opt.note, PDF_W - PM, this.y + 22, 21, 600, PC.ink3, 'right');
-      for (i = 0; i < n; i++){
-        var v = values[i];
-        var bh = Math.max(v > 0 ? 4 : 0, v / max * (base - top));
-        var x = PM + i * slot + (slot - bw) / 2;
-        c.fillStyle = (i === peak) ? PC.me : '#DFE4EA';
-        cRR(c, x, this.y + base - bh, bw, bh, Math.min(6, bw / 2));
-        c.fill();
-      }
-      c.fillStyle = PC.line;
-      c.fillRect(PM, this.y + base, PDF_CW, 1.5);
-      for (i = 0; i < n; i++){
-        var lab = opt.labels ? opt.labels[i] : null;
-        if (lab == null) continue;
-        this.tx(lab, PM + i * slot + slot / 2, this.y + base + 30, 19, 600, i === peak ? PC.ink2 : PC.ink4, 'center');
-      }
-      var px = PM + peak * slot + slot / 2;
-      px = Math.max(PM + 26, Math.min(PDF_W - PM - 26, px));
-      this.tx(opt.fmt ? opt.fmt(values[peak]) : fmtNum(values[peak]),
-        px, this.y + top - 14, 20, 800, PC.me, 'center');
-    }
-    this.y += h + (opt.gap || 8);
-  };
 
-  /* ---------- 리포트 데이터 ---------- */
-  function reportData(){
-    var s = state.stats, r = state.rel, me = getMe(), peer = getPeer();
-    if (!s || !r || !me) return null;
-    var show = !!($('shareNames') && $('shareNames').checked);
-    var nmMe = show ? shortName(me.name, 7) : '나';
-    var nmP = (show && peer) ? shortName(peer.name, 7) : '상대';
-
-    var f = s.first, l = s.last;
-    var period = f.y + '. ' + f.mo + '. ' + f.d + '.';
-    if (l.date !== f.date) period += ' – ' + (l.y !== f.y ? l.y + '. ' : '') + l.mo + '. ' + l.d + '.';
-
-    var myMsgs = [], peerMsgs = [];
-    for (var i = 0; i < state.messages.length; i++){
-      if (isMe(state.messages[i].name)) myMsgs.push(state.messages[i]);
-      else peerMsgs.push(state.messages[i]);
+  // 인용 문구 속 전화번호 같은 숫자는 늘 가리고, 이름을 가릴 때는 이름도 함께 가린다.
+  function textFilter(show){
+    var names = [], seen = {};
+    function add(n){
+      n = String(n == null ? '' : n).trim();
+      if (n.length > 1 && !seen[n]){ seen[n] = 1; names.push(n); }
     }
-    var C = r.conflict || { episodeCount: 0, episodes: [], apologyFirst: {}, mild: [] };
-    var sess = r.sessions.total || 0;
-    var love = me.love || 0, loveP = peer ? (peer.love || 0) : 0;
-    var miss = me.miss || 0, missP = peer ? (peer.miss || 0) : 0;
-    var thanks = me.thanks || 0, thanksP = peer ? (peer.thanks || 0) : 0;
-
-    return {
-      s: s, r: r, me: me, peer: peer, C: C,
-      nmMe: nmMe, nmP: nmP, show: show, period: period,
-      periodSub: s.periodDays + '일 동안 · ' + (s.activeDays >= s.periodDays ? '하루도 빠짐없이' : s.activeDays + '일 대화'),
-      total: fmtNum(s.total),
-      heroSub: '대화한 날 하루 평균 ' + Math.round(s.avgPerDay) + '개 · ' + hourWord(s.peakHour) + '에 가장 활발',
-      sess: sess,
-      initShare: (peer && sess) ? me.sessions / sess : -1,
-      loveShare: (love + loveP) ? love / (love + loveP) : -1,
-      missShare: (miss + missP) ? miss / (miss + missP) : -1,
-      thanksShare: (thanks + thanksP) ? thanks / (thanks + thanksP) : -1,
-      myWords: E.extractWords(myMsgs).slice(0, 10),
-      peerWords: peer ? E.extractWords(peerMsgs).slice(0, 10) : []
+    if (!show){
+      var ps = (state.rel && state.rel.people) || [];
+      for (var i = 0; i < ps.length; i++) add(ps[i].name);
+      var sp = (state.stats && state.stats.participants) || [];
+      for (var j = 0; j < sp.length; j++) add(sp[j].name);
+      names.sort(function(a, b){ return b.length - a.length; });
+    }
+    return function(t, n){
+      var s = cut(t, n);
+      for (var k = 0; k < names.length; k++) s = s.split(names[k]).join('○○');
+      s = s.replace(/\d[\d\-–]{6,}/g, '○○');
+      return s;
     };
   }
 
-  function pdfName(d, name){
-    if (!d.show) return isMe(name) ? '나' : '상대';
-    if (d.me && name === d.me.name) return d.nmMe;
-    if (d.peer && name === d.peer.name) return d.nmP;
-    return shortName(name, 7);
-  }
-
-  /* ---------- 1. 표지 · 요약 ---------- */
-  function pdfCover(doc, d){
-    var s = d.s, r = d.r;
-    doc.tx('전체 리포트', PM, doc.y, 22, 800, PC.me);
-    doc.y += 36;
-    doc.fit(d.period, PM, doc.y + 42, 52, 800, PC.ink, PDF_CW);
-    doc.y += 66;
-    doc.block(d.periodSub, { size: 27, weight: 600, color: PC.ink3, lh: 40 });
-    doc.y += 12;
-    doc.hr(44);
-
-    doc.tx('총 말풍선', PM, doc.y + 22, 24, 700, PC.ink3);
-    doc.y += 46;
-    var nw = doc.mw(d.total, 108, 800);
-    doc.tx(d.total, PM, doc.y + 88, 108, 800, PC.ink);
-    doc.tx('개', PM + nw + 14, doc.y + 88, 34, 700, PC.ink3);
-    doc.y += 122;
-    doc.block(d.heroSub, { size: 27, weight: 600, color: PC.ink2, lh: 40 });
-    doc.y += 20;
-
-    doc.tiles([
-      { k: '대화한 날', v: fmtNum(s.activeDays) + '일', s: '기간 ' + fmtNum(s.periodDays) + '일 중' },
-      { k: '하루 평균', v: Math.round(s.avgPerDay) + '개', s: '대화한 날 기준' },
-      { k: '가장 활발한 시간', v: hourWord(s.peakHour), s: fmtNum(s.hour[s.peakHour]) + '개' },
-      { k: '가장 활발한 요일', v: E.WEEK_KO[s.peakWeek] + '요일', s: fmtNum(s.week[s.peakWeek]) + '개' }
-    ], { cols: 4 });
-
-    doc.h2('참여자', '말풍선 기준', 200);
-    var parts = s.participants.slice(0, 3);
-    for (var i = 0; i < parts.length; i++){
-      var p = parts[i];
-      var mine = d.me && p.name === d.me.name;
-      doc.shareRow(pdfName(d, p.name), fmtNum(p.count) + '개 · ' + Math.round(p.pct) + '%',
-        p.pct / 100, mine ? PC.me : PC.peer);
-    }
-    if (s.participants.length > 3){
-      doc.block('그 밖에 ' + (s.participants.length - 3) + '명이 함께한 대화예요.',
-        { size: 21, weight: 600, color: PC.ink3, lh: 32, after: 10 });
-    }
-
-    doc.h2('관계 밸런스', d.nmMe + ' vs ' + d.nmP, 200);
-    doc.balance('선톡 비율',
-      d.initShare < 0 ? null : d.nmMe + ' ' + fmtNum(d.me.sessions) + '번',
-      d.initShare < 0 ? null : d.nmP + ' ' + fmtNum(d.peer ? d.peer.sessions : 0) + '번',
-      d.initShare);
-    doc.block('2시간 이상 끊긴 뒤 먼저 말을 건 횟수예요. 총 ' + fmtNum(d.sess) + '번.',
-      { size: 21, weight: 600, color: PC.ink3, lh: 32, after: 12 });
-
-    doc.balance('사랑 표현', d.nmMe + ' ' + fmtNum(d.me.love) + '회',
-      d.peer ? d.nmP + ' ' + fmtNum(d.peer.love) + '회' : null, d.loveShare);
-    doc.balance('보고 싶음', d.nmMe + ' ' + fmtNum(d.me.miss) + '회',
-      d.peer ? d.nmP + ' ' + fmtNum(d.peer.miss) + '회' : null, d.missShare);
-    doc.balance('고마움', d.nmMe + ' ' + fmtNum(d.me.thanks) + '회',
-      d.peer ? d.nmP + ' ' + fmtNum(d.peer.thanks) + '회' : null, d.thanksShare);
-  }
-
-  /* ---------- 2. 애정 표현과 답장 리듬 ---------- */
-  function pdfAffection(doc, d){
-    var me = d.me, peer = d.peer, r = d.r;
-    doc.need(120);
-    doc.h2('애정 표현', '무엇을 얼마나 자주 말했나', 300);
-    doc.balance('사랑 표현', d.nmMe + ' ' + fmtNum(me.love) + '회',
-      peer ? d.nmP + ' ' + fmtNum(peer.love) + '회' : null, d.loveShare);
-    doc.balance('보고 싶음', d.nmMe + ' ' + fmtNum(me.miss) + '회',
-      peer ? d.nmP + ' ' + fmtNum(peer.miss) + '회' : null, d.missShare);
-    doc.balance('고마움·다정함', d.nmMe + ' ' + fmtNum(me.thanks) + '회',
-      peer ? d.nmP + ' ' + fmtNum(peer.thanks) + '회' : null, d.thanksShare);
-    doc.balance('웃음 온도', d.nmMe + ' ' + round1(me.laughPct) + '%',
-      peer ? d.nmP + ' ' + round1(peer.laughPct) + '%' : null,
-      (me.laughPct + (peer ? peer.laughPct : 0)) ? me.laughPct / (me.laughPct + (peer ? peer.laughPct : 0)) : -1);
-    doc.block('웃음 온도는 ㅋ·ㅎ·하하가 들어간 말풍선의 비율이에요. 사랑은 ‘사랑해·❤’, 보고 싶음은 ‘보고 싶어·그리워’, 고마움은 ‘고마워·다행·수고했’ 같은 말을 셌어요.',
-      { size: 21, weight: 600, color: PC.ink3, lh: 33, after: 18 });
-
-    doc.hr(34);
-    doc.h2('답장 리듬', '6시간 넘게 끊긴 공백은 빼고 계산', 360);
-    doc.tiles([
-      { k: d.nmMe + ' 답장 중간값', v: me.replyMedian == null ? '—' : fmtDur(me.replyMedian), s: me.replyMedian == null ? '기록이 적어요' : '평균 ' + fmtDur(me.replyMean) },
-      { k: d.nmP + ' 답장 중간값', v: !peer ? '—' : (peer.replyMedian == null ? '—' : fmtDur(peer.replyMedian)), s: !peer ? '' : (peer.replyMedian == null ? '기록이 적어요' : '평균 ' + fmtDur(peer.replyMean)) }
-    ], { cols: 2, h: 148 });
-    doc.tiles([
-      { k: '최장 연속 대화', v: (r.streak.days || 0) + '일', s: (r.streak.start && r.streak.end) ? E.formatShortDate(r.streak.start) + ' – ' + E.formatShortDate(r.streak.end) : '이어진 날 없음' },
-      { k: '새벽 0~5시', v: Math.round(r.lateNight.pct) + '%', s: fmtNum(r.lateNight.total) + '개' }
-    ], { cols: 2, h: 148 });
-
-    doc.balance('질문 비율', d.nmMe + ' ' + round1(me.qPct) + '%',
-      peer ? d.nmP + ' ' + round1(peer.qPct) + '%' : null,
-      (me.qPct + (peer ? peer.qPct : 0)) ? me.qPct / (me.qPct + (peer ? peer.qPct : 0)) : -1);
-    doc.balance('말풍선 길이', d.nmMe + ' ' + Math.round(me.avgChars) + '자',
-      peer ? d.nmP + ' ' + Math.round(peer.avgChars) + '자' : null,
-      (me.avgChars + (peer ? peer.avgChars : 0)) ? me.avgChars / (me.avgChars + (peer ? peer.avgChars : 0)) : -1);
-    if (r.streak.msg && r.streak.msg.count){
-      doc.block('한 번에 가장 길게 이어진 말풍선은 ' + pdfName(d, r.streak.msg.name) + '의 ' + fmtNum(r.streak.msg.count) + '개예요.',
-        { size: 21, weight: 600, color: PC.ink3, lh: 32, after: 6 });
-    }
-  }
-
-  /* ---------- 3. 달달했던 순간 ---------- */
-  function pdfSweet(doc, d){
-    var days = d.r.sweet.days || [];
-    doc.need(230);
-    doc.h2('달달했던 순간', days.length ? 'TOP ' + days.length : '', 300);
-    if (!days.length){
-      doc.block('사랑·보고 싶음·고마움이 담긴 날이 아직 없어요.',
-        { size: 26, weight: 600, color: PC.ink3, lh: 40, after: 20 });
-      return;
-    }
-    for (var i = 0; i < days.length; i++){
-      var x = days[i];
-      var q = clip(x.best.text, 120);
-      var ls = doc.lines(q, 24, 600, PDF_CW - 96);
-      var hh = 58 + ls.length * 34 + 18;
-      doc.need(hh);
-      var y0 = doc.y;
-      if (!doc.dry){
-        doc.tx(String(i + 1), PM, y0 + 32, 34, 800, PC.me);
-        doc.tx(E.formatShortDate(x.date) + ' ' + weekday(x.date) + '요일', PM + 54, y0 + 25, 24, 800, PC.ink);
-        doc.tx('애정 신호 ' + x.score + '번', PDF_W - PM, y0 + 25, 20, 700, PC.ink3, 'right');
-        doc.tx(pdfName(d, x.best.name) + ' ·', PM + 54, y0 + 57, 21, 700, isMe(x.best.name) ? PC.me : PC.peer);
-        var qx = PM + 54 + doc.mw(pdfName(d, x.best.name) + ' ·', 21, 700) + 8;
-        for (var j = 0; j < ls.length; j++){
-          doc.tx(ls[j], j === 0 ? qx : PM + 54, y0 + 57 + j * 34, 24, 600, PC.ink2);
-        }
+  // 요약·관계·상세 화면이 쓰는 값만. 말풍선 전체와 감정별 원문 목록은 담지 않는다.
+  function slimStats(s, N, T, show){
+    // 첫 대화 원문은 이름을 가린 공유에는 담지 않는다(인사말에 이름·번호가 섞이기 쉽다).
+    var firstMsgs = [];
+    if (show){
+      for (var i = 0; i < s.firstDayMessages.length && i < 6; i++){
+        var m = s.firstDayMessages[i];
+        firstMsgs.push({ name: N(m.name), text: T(m.text, 200), date: m.date, hh: m.hh, mm: m.mm });
       }
-      doc.y = y0 + hh - 18;
-      doc.hr(18);
     }
+    return {
+      total: s.total,
+      participants: s.participants.map(function(p){ return { name: N(p.name), count: p.count, pct: r2(p.pct) }; }),
+      periodDays: s.periodDays, activeDays: s.activeDays, avgPerDay: r1(s.avgPerDay),
+      hour: s.hour, week: s.week, peakHour: s.peakHour, peakWeek: s.peakWeek,
+      topDays: s.topDays,
+      words: s.words.slice(0, 10).map(function(w){ return { word: T(w.word, 24), count: w.count }; }),
+      first: { date: s.first.date, y: s.first.y, mo: s.first.mo, d: s.first.d },
+      last: { date: s.last.date, y: s.last.y, mo: s.last.mo, d: s.last.d },
+      firstDayMessages: firstMsgs,
+      emotions: s.emotions.map(function(e){ return { key: e.key, label: e.label, count: e.count }; }),
+      media: s.media.map(function(x){ return { key: x.key, label: x.label, unit: x.unit, count: x.count }; }),
+      years: s.years
+    };
   }
 
-  /* ---------- 4. 갈등과 화해 ---------- */
-  function pdfConflict(doc, d){
-    var C = d.C, me = d.me, peer = d.peer;
-    doc.need(260);
-    doc.h2('갈등 · 화해', C.episodeCount ? C.episodeCount + '번' : '큰 말다툼 없음', 340);
-    var apMe = (C.apologyFirst && C.apologyFirst[me.name]) || 0;
-    var apP = (peer && C.apologyFirst && C.apologyFirst[peer.name]) || 0;
-    doc.tiles([
-      { k: '긴장 구간', v: fmtNum(C.episodeCount) + '번', s: '3시간 안에 몰린 신호' },
-      { k: '먼저 사과', v: apMe + ' : ' + apP, s: d.nmMe + ' ' + apMe + ' · ' + d.nmP + ' ' + apP },
-      { k: '서운·짜증 표현', v: fmtNum(C.tensionMsgs) + '번', s: round1(C.tensionPct) + '%' },
-      { k: '사과 표현', v: fmtNum(C.apologyMsgs) + '번', s: '미안·잘못 기준' }
-    ], { cols: 4, h: 144 });
-
-    doc.balance('서운·짜증 표현 비율', d.nmMe + ' ' + round1(me.tensionPct) + '%',
-      peer ? d.nmP + ' ' + round1(peer.tensionPct) + '%' : null,
-      (me.tensionPct + (peer ? peer.tensionPct : 0)) ? me.tensionPct / (me.tensionPct + (peer ? peer.tensionPct : 0)) : -1);
-    doc.balance('사과 표현 횟수', d.nmMe + ' ' + fmtNum(me.apologyMsgs) + '번',
-      peer ? d.nmP + ' ' + fmtNum(peer.apologyMsgs) + '번' : null,
-      (me.apologyMsgs + (peer ? peer.apologyMsgs : 0)) ? me.apologyMsgs / (me.apologyMsgs + (peer ? peer.apologyMsgs : 0)) : -1);
-
-    if (C.episodes && C.episodes.length){
-      doc.h3('무슨 일이 있었나', '먼저 꺼낸 말 → 화해', 220);
-      for (var i = 0; i < C.episodes.length; i++){
-        var e = C.episodes[i];
-        var t1 = clip(e.triggerText, 110);
-        var l1 = doc.lines(t1, 24, 600, PDF_CW - 120);
-        var t2 = e.reconcile ? clip(e.reconcile.text, 110) : '사과 없이 지나감';
-        var l2 = doc.lines(t2, 24, 600, PDF_CW - 150);
-        var hh = 62 + l1.length * 36 + 16 + l2.length * 36 + 26;
-        doc.need(hh);
-        var y0 = doc.y;
-        if (!doc.dry){
-          doc.tx(E.formatShortDate(e.date) + ' ' + weekday(e.date) + ' ' + clockKo(e.hh, e.mm),
-            PM, y0 + 26, 23, 800, PC.ink);
-          doc.tx('긴장 ' + e.weight, PDF_W - PM, y0 + 26, 20, 700, PC.me, 'right');
-          var j, yy = y0 + 64;
-          doc.tx(pdfName(d, e.triggerName), PM, yy, 22, 700, isMe(e.triggerName) ? PC.me : PC.peer);
-          for (j = 0; j < l1.length; j++){
-            doc.tx((j === 0 ? '“' : '') + l1[j] + (j === l1.length - 1 ? '”' : ''), PM + 110, yy + j * 36, 24, 600, PC.ink2);
-          }
-          yy += l1.length * 36 + 16;
-          if (e.reconcile){
-            doc.tx(pdfName(d, e.reconcile.name), PM, yy + 4, 22, 700, isMe(e.reconcile.name) ? PC.me : PC.peer);
-            for (j = 0; j < l2.length; j++){
-              doc.tx((j === 0 ? '“' : '') + l2[j] + (j === l2.length - 1 ? '”' : ''), PM + 110, yy + 4 + j * 36, 24, 600, PC.ink2);
-            }
-            doc.tx(fmtDur(e.reconcile.minutes) + ' 뒤', PDF_W - PM, yy + 4, 20, 700, PC.ink3, 'right');
-          } else {
-            doc.tx('—', PM, yy + 4, 22, 700, PC.ink4);
-            doc.tx('사과 없이 지나감', PM + 110, yy + 4, 24, 600, PC.ink4);
-          }
-        }
-        doc.y = y0 + hh - 26;
-        doc.hr(26);
+  function slimRel(r, N, T){
+    var people = r.people.map(function(p){
+      return {
+        name: N(p.name), msgs: p.msgs,
+        love: p.love, miss: p.miss, thanks: p.thanks,
+        laughPct: r2(p.laughPct), sessions: p.sessions,
+        replyMedian: r1(p.replyMedian), replyMean: r1(p.replyMean),
+        qPct: r2(p.qPct), avgChars: r1(p.avgChars),
+        tensionMsgs: p.tensionMsgs, tensionPct: r2(p.tensionPct),
+        apologyMsgs: p.apologyMsgs, lateNight: p.lateNight, latePct: r2(p.latePct)
+      };
+    });
+    var C = r.conflict, mapKeys = function(o){
+      var out = {};
+      Object.keys(o || {}).forEach(function(k){ out[N(k)] = o[k]; });
+      return out;
+    };
+    return {
+      total: r.total,
+      people: people,
+      sessions: { total: r.sessions.total },
+      lateNight: { total: r.lateNight.total, pct: r2(r.lateNight.pct) },
+      streak: { days: r.streak.days, start: r.streak.start, end: r.streak.end,
+        msg: { name: N(r.streak.msg.name), count: r.streak.msg.count } },
+      sweet: {
+        love: r.sweet.love, miss: r.sweet.miss, thanks: r.sweet.thanks,
+        days: r.sweet.days.map(function(d){
+          return {
+            date: d.date, score: d.score, love: d.love, miss: d.miss, thanks: d.thanks,
+            best: d.best ? { name: N(d.best.name), text: T(d.best.text, 120) } : null
+          };
+        })
+      },
+      conflict: {
+        episodes: C.episodes.map(function(e){
+          return {
+            date: e.date, hh: e.hh, mm: e.mm,
+            triggerName: N(e.triggerName), triggerText: T(e.triggerText, 120),
+            hits: e.hits, weight: e.weight, sides: e.sides,
+            reconcile: e.reconcile ? { name: N(e.reconcile.name), text: T(e.reconcile.text, 120), minutes: r1(e.reconcile.minutes) } : null,
+            silenceMin: r1(e.silenceMin), laughDrop: !!e.laughDrop
+          };
+        }),
+        episodeCount: C.episodeCount,
+        tensionMsgs: C.tensionMsgs, tensionPct: r2(C.tensionPct),
+        apologyFirst: mapKeys(C.apologyFirst),
+        apologyFirstTotal: C.apologyFirstTotal,
+        apologyMsgs: C.apologyMsgs,
+        mild: C.mild.map(function(x){
+          return { date: x.date, hh: x.hh, mm: x.mm, name: N(x.name), text: T(x.text, 120), weight: x.weight };
+        })
       }
+    };
+  }
+
+  function sharePayload(){
+    var s = state.stats, r = state.rel, me = getMe();
+    if (!s || !r || !me) return null;
+    var show = !!($('shareNames') && $('shareNames').checked);
+    var N = nameMapper(show), T = textFilter(show);
+    return { v: 1, show: show ? 1 : 0, me: N(me.name), s: slimStats(s, N, T, show), r: slimRel(r, N, T) };
+  }
+
+  /* ---------- 바이트 ↔ base64url ---------- */
+  function b64u(bytes){
+    var str = '', step = 0x8000;
+    for (var i = 0; i < bytes.length; i += step){
+      str += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64u(s){
+    var t = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var bin = atob(t), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /* ---------- 경량 압축 (CompressionStream 이 없을 때) ----------
+     같은 파일 안에서만 읽고 쓰는 바이트 LZ77 + varint. 웹 표준 형식이 아니다. */
+  function lzPack(src){
+    var n = src.length, out = [], i = 0, buckets = {};
+    function put(v){ while (v >= 128){ out.push((v & 127) | 128); v >>>= 7; } out.push(v); }
+    function key(i){ return ((src[i] << 16) | (src[i + 1] << 8) | src[i + 2]) & 0xffffff; }
+    function add(i){
+      if (i + 2 >= n) return;
+      var k = key(i), b = buckets[k] || (buckets[k] = []);
+      b.push(i);
+      if (b.length > 32) b.shift();
+    }
+    function find(i){
+      if (i + 3 >= n) return null;
+      var b = buckets[key(i)];
+      if (!b) return null;
+      var best = 0, dist = 0, max = Math.min(258, n - i);
+      for (var c = b.length - 1; c >= 0 && c >= b.length - 16; c--){
+        var j = b[c], d = i - j;
+        if (d <= 0 || d > 4096) continue;
+        var l = 0;
+        while (l < max && src[j + l] === src[i + l]) l++;
+        if (l > best){ best = l; dist = d; if (l === max) break; }
+      }
+      return best >= 4 ? { len: best, dist: dist } : null;
+    }
+    while (i < n){
+      add(i);
+      var m = find(i);
+      if (m){
+        put(((m.len - 4) << 1) | 1);
+        put(m.dist - 1);
+        for (var g = 1; g < m.len; g++) add(i + g);
+        i += m.len;
+      } else {
+        var start = i;
+        i++;
+        while (i < n && i - start < 128){
+          add(i);
+          if (find(i)) break;
+          i++;
+        }
+        put(((i - start) - 1) << 1);
+        for (var r = start; r < i; r++) out.push(src[r]);
+      }
+    }
+    return new Uint8Array(out);
+  }
+  function lzUnpack(bytes){
+    var out = [], p = 0, len = bytes.length;
+    function get(){
+      var v = 0, sh = 0, b;
+      do { b = bytes[p++]; v |= (b & 127) << sh; sh += 7; } while ((b & 128) && p < len);
+      return v;
+    }
+    while (p < len){
+      var c = get();
+      if (c & 1){
+        var run = (c >> 1) + 4, dist = get() + 1, from = out.length - dist;
+        for (var k = 0; k < run; k++) out.push(out[from + k]);
+      } else {
+        var lit = (c >> 1) + 1;
+        for (var q = 0; q < lit; q++) out.push(bytes[p++]);
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function canStream(){
+    return typeof CompressionStream === 'function' && typeof DecompressionStream === 'function' &&
+      typeof TextEncoder === 'function' && typeof TextDecoder === 'function' &&
+      typeof Response === 'function' && typeof Blob === 'function';
+  }
+  async function encodePayload(obj){
+    var json = JSON.stringify(obj);
+    if (typeof TextEncoder !== 'function') return '';
+    var bytes = new TextEncoder().encode(json);
+    if (canStream()){
+      try {
+        var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+        var buf = await new Response(stream).arrayBuffer();
+        return 'd' + b64u(new Uint8Array(buf));
+      } catch (e){ /* 아래 폴백으로 */ }
+    }
+    return 'l' + b64u(lzPack(bytes));
+  }
+  async function decodePayload(str){
+    var bytes = unb64u(str.slice(1)), kind = str.charAt(0);
+    if (kind === 'd'){
+      if (!canStream()) throw new Error('no-decompress');
+      var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    } else if (kind === 'l'){
+      bytes = lzUnpack(bytes);
     } else {
-      doc.block('서운함 뒤에 사과가 따라온 경우가 없었어요. 뚜렷한 말다툼은 없었던 셈이에요.',
-        { size: 26, weight: 600, color: PC.ink3, lh: 40, after: 14 });
+      throw new Error('bad-format');
     }
-
-    if (C.mild && C.mild.length){
-      doc.h3('서운함이 스친 순간', '확정되지 않은 약한 신호', 170);
-      for (var k = 0; k < C.mild.length; k++){
-        var m = C.mild[k];
-        var mm = clip(m.text, 100);
-        var lm = doc.lines(mm, 23, 600, PDF_CW - 200);
-        var hm = 52 + lm.length * 34 + 14;
-        doc.need(hm);
-        var y1 = doc.y;
-        if (!doc.dry){
-          doc.tx(E.formatShortDate(m.date) + ' ' + weekday(m.date), PM, y1 + 24, 21, 700, PC.ink3);
-          doc.tx(pdfName(d, m.name), PM + 130, y1 + 24, 21, 700, isMe(m.name) ? PC.me : PC.peer);
-          for (var q2 = 0; q2 < lm.length; q2++){
-            doc.tx((q2 === 0 ? '“' : '') + lm[q2] + (q2 === lm.length - 1 ? '”' : ''), PM + 130, y1 + 24 + 34 + q2 * 34, 23, 600, PC.ink2);
-          }
-        }
-        doc.y = y1 + hm;
-      }
-    }
-    doc.block('서운·짜증·미안 같은 말과 흐름으로 추정한 값이에요. 실제 마음과는 다를 수 있어요.',
-      { size: 21, weight: 600, color: PC.ink3, lh: 32, after: 6 });
+    return JSON.parse(new TextDecoder().decode(bytes));
   }
 
-  /* ---------- 5. 시간대 · 요일 ---------- */
-  function pdfRhythm(doc, d){
-    var s = d.s, r = d.r;
-    doc.h2('시간대별 대화', '0시 ~ 23시', 640);
-    var hl = [];
-    for (var i = 0; i < 24; i++) hl.push(i % 3 === 0 ? String(i) : null);
-    doc.chart(s.hour, { title: '몇 시에 말이 많았나', labels: hl, note: '가장 활발 ' + hourWord(s.peakHour), h: 236 });
+  /* ---------- 공유 시트 ---------- */
+  var linkState = { key: '', url: '', busy: '' };
 
-    doc.h2('요일별 대화', '월 ~ 일', 320);
-    var wl = [];
-    for (var w = 0; w < 7; w++) wl.push(E.WEEK_KO[w] + '요일');
-    doc.chart(s.week, { title: '무슨 요일에 많이 말했나', labels: wl, note: '가장 활발 ' + E.WEEK_KO[s.peakWeek] + '요일', h: 236, barW: 54 });
-
-    doc.tiles([
-      { k: '새벽 0~5시', v: Math.round(r.lateNight.pct) + '%', s: fmtNum(r.lateNight.total) + '개' },
-      { k: '최장 연속 대화', v: (r.streak.days || 0) + '일', s: (r.streak.start && r.streak.end) ? E.formatShortDate(r.streak.start) + ' – ' + E.formatShortDate(r.streak.end) : '이어진 날 없음' },
-      { k: '대화한 날', v: fmtNum(s.activeDays) + '일', s: '기간 ' + fmtNum(s.periodDays) + '일 중' },
-      { k: '가장 많은 달', v: s.bestMonth ? s.bestMonth.key.replace('-', '. ') : '—', s: s.bestMonth ? fmtNum(s.bestMonth.count) + '개' : '' }
-    ], { cols: 4, h: 144 });
-
-    if (s.topDays && s.topDays.length){
-      doc.h3('대화가 많았던 날 TOP 5', '', 260);
-      for (var t = 0; t < s.topDays.length; t++){
-        var td = s.topDays[t];
-        doc.need(48);
-        var y0 = doc.y;
-        if (!doc.dry){
-          doc.tx(String(t + 1), PM, y0 + 24, 21, 800, PC.me);
-          doc.tx(E.formatShortDate(td.date) + ' ' + weekday(td.date) + '요일', PM + 44, y0 + 24, 23, 600, PC.ink2);
-          doc.tx(fmtNum(td.count) + '개', PDF_W - PM, y0 + 24, 23, 700, PC.ink, 'right');
-        }
-        doc.y = y0 + 48;
-      }
-    }
-  }
-
-  /* ---------- 6. 자주 쓴 말 · 오간 것들 ---------- */
-  function pdfWords(doc, d){
-    var s = d.s, me = d.me, peer = d.peer;
-    doc.h2('자주 쓴 말', 'TOP 10', Math.max(d.myWords.length, d.peerWords.length) * 42 + 120);
-    var my = d.myWords, pw = d.peerWords;
-    var rows = Math.max(my.length, pw.length);
-    if (!rows){
-      doc.block('셀 수 있는 낱말이 없어요.', { size: 24, weight: 600, color: PC.ink3, lh: 36, after: 10 });
-    } else {
-      var colW = (PDF_CW - 40) / 2;
-      var hh = 70 + rows * 42 + 10;
-      doc.need(hh);
-      var y0 = doc.y;
-      if (!doc.dry){
-        doc.tx(d.nmMe, PM, y0 + 24, 23, 800, PC.me);
-        doc.tx(d.nmP, PM + colW + 40, y0 + 24, 23, 800, PC.peer);
-        doc.ctx.fillStyle = PC.line;
-        doc.ctx.fillRect(PM, y0 + 36, colW, 1.5);
-        doc.ctx.fillRect(PM + colW + 40, y0 + 36, colW, 1.5);
-        doc.ctx.fillRect(PM + colW + 20, y0 + 20, 1.5, 60 + rows * 42);
-        for (var i = 0; i < rows; i++){
-          var yy = y0 + 74 + i * 42;
-          if (my[i]){
-            doc.tx(String(i + 1), PM, yy, 20, 700, PC.ink4);
-            var wm = doc.fit(my[i].word, PM + 34, yy, 23, 700, PC.ink2, colW - 110);
-            doc.tx(fmtNum(my[i].count), PM + colW, yy, 21, 700, PC.ink3, 'right');
-          }
-          if (pw[i]){
-            var x2 = PM + colW + 40;
-            doc.tx(String(i + 1), x2, yy, 20, 700, PC.ink4);
-            doc.fit(pw[i].word, x2 + 34, yy, 23, 700, PC.ink2, colW - 110);
-            doc.tx(fmtNum(pw[i].count), x2 + colW, yy, 21, 700, PC.ink3, 'right');
-          }
-        }
-      }
-      doc.y = y0 + hh;
-    }
-    doc.block('첨부·링크 조각은 빼고 셌어요.', { size: 20, weight: 600, color: PC.ink3, lh: 30, after: 16 });
-
-    if (s.emotions && s.emotions.length){
-      doc.h3('마음이 담긴 말', '단어가 들어간 말풍선 수', 160);
-      var em = s.emotions.map(function(e){ return { k: e.label, v: fmtNum(e.count) + '개' }; });
-      doc.tiles(em.slice(0, 5), { cols: Math.min(5, em.length), h: 118 });
-    }
-    if (s.media && s.media.length){
-      doc.h3('오간 것들', '이모티콘 · 사진 · 동영상 · 파일', 160);
-      var md = s.media.map(function(x){ return { k: x.label, v: fmtNum(x.count) + x.unit }; });
-      doc.tiles(md, { cols: Math.min(4, md.length), h: 118 });
-    }
-
-    doc.hr(32);
-    doc.block('감정 분석은 단어와 흐름으로 추정한 값이에요. 재미로만 봐주세요.',
-      { size: 22, weight: 600, color: PC.ink3, lh: 34 });
-    doc.block(PDF_SITE + ' · 무료 · 설치 없음', { size: 22, weight: 700, color: PC.ink2, lh: 34 });
-  }
-
-  function layoutReport(d, dry, total){
-    var doc = new PdfDoc(dry, total);
-    doc.run = d.period;
-    doc.open(true);
-    pdfCover(doc, d);
-    pdfAffection(doc, d);
-    pdfSweet(doc, d);
-    pdfConflict(doc, d);
-    pdfRhythm(doc, d);
-    pdfWords(doc, d);
-    doc.finish();
-    return { pages: doc.n, images: doc.images };
-  }
-
-  /* ---------- JPEG 페이지들 → PDF 바이너리 ---------- */
-  function pdfFromJpegs(urls){
-    var parts = [], len = 0, offsets = [];
-    function bytesOf(s){
-      var u = new Uint8Array(s.length);
-      for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 0xFF;
-      return u;
-    }
-    function put(b){
-      var u = typeof b === 'string' ? bytesOf(b) : b;
-      parts.push(u);
-      len += u.length;
-    }
-    function obj(n, body, stream){
-      offsets[n] = len;
-      put(n + ' 0 obj\n' + body + '\n');
-      if (stream != null){
-        put('stream\n');
-        put(stream);
-        put('\nendstream\n');
-      }
-      put('endobj\n');
-    }
-    function decode(u){
-      var bin = atob(u.split(',')[1]);
-      var a = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
-      return a;
-    }
-
-    var N = urls.length;
-    put('%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n');
-    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
-    var kids = [];
-    for (var i = 0; i < N; i++) kids.push((3 + i * 3) + ' 0 R');
-    obj(2, '<< /Type /Pages /Count ' + N + ' /Kids [' + kids.join(' ') + '] >>');
-    for (i = 0; i < N; i++){
-      var pn = 3 + i * 3, cn = pn + 1, imn = pn + 2;
-      obj(pn, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PDF_MW + ' ' + PDF_MH +
-        '] /Resources << /XObject << /Im0 ' + imn + ' 0 R >> >> /Contents ' + cn + ' 0 R >>');
-      var cs = 'q\n' + PDF_MW + ' 0 0 ' + PDF_MH + ' 0 0 cm\n/Im0 Do\nQ';
-      obj(cn, '<< /Length ' + cs.length + ' >>', cs);
-      var jpg = decode(urls[i]);
-      obj(imn, '<< /Type /XObject /Subtype /Image /Width ' + PDF_W + ' /Height ' + PDF_H +
-        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>', jpg);
-    }
-    var max = 2 + N * 3;
-    var xref = len;
-    var x = 'xref\n0 ' + (max + 1) + '\n0000000000 65535 f \n';
-    for (var n = 1; n <= max; n++){
-      x += ('0000000000' + offsets[n]).slice(-10) + ' 00000 n \n';
-    }
-    put(x);
-    put('trailer\n<< /Size ' + (max + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
-
-    var total = 0;
-    for (i = 0; i < parts.length; i++) total += parts[i].length;
-    var out = new Uint8Array(total), o = 0;
-    for (i = 0; i < parts.length; i++){ out.set(parts[i], o); o += parts[i].length; }
-    return new Blob([out], { type: 'application/pdf' });
-  }
-
-  /* ---------- PDF 상태 · 시트 연결 ---------- */
-  var pdfState = { key: '', blob: null, file: null, url: null, pages: 0, bytes: 0, busy: '', thumb: '' };
-
-  function setPdfMeta(text){
-    var el = $('pdfMeta');
-    if (el) el.textContent = text;
-  }
-  function pdfKey(){
+  function shareKey(){
     var s = state.stats;
     return [s ? s.total : 0, s ? s.first.date : '', s ? s.last.date : '',
       state.meName || '', ($('shareNames') && $('shareNames').checked) ? 1 : 0].join('|');
   }
-  function applyPdf(){
-    var a = $('pdfSave');
-    if (!pdfState.blob || !a) return;
-    a.href = pdfState.url;
-    a.setAttribute('download', PDF_FILE);
-    a.removeAttribute('aria-disabled');
-    var img = $('pdfThumb'), ph = $('pdfThumbPh');
-    if (img && pdfState.thumb){
-      img.src = pdfState.thumb;
-      img.hidden = false;
-      if (ph) ph.hidden = true;
-    }
-    setPdfMeta('A4 ' + pdfState.pages + '장 · ' + fmtBytes(pdfState.bytes) + ' · 전체 내용');
+  function setLinkMeta(t){
+    var el = $('linkMeta');
+    if (el) el.textContent = t;
   }
-  function preparePdf(){
+  function applyLink(){
+    var ta = $('linkUrl'), btn = $('linkCopy'), note = $('linkNote');
+    if (!ta || !linkState.url) return;
+    if (ta.value !== linkState.url) ta.value = linkState.url;
+    if (btn) btn.removeAttribute('aria-disabled');
+    setLinkMeta(fmtNum(linkState.url.length) + '자');
+    if (!note) return;
+    var show = !!($('shareNames') && $('shareNames').checked);
+    var head = linkState.url.length > SHARE_SOFT_MAX
+      ? '<b>링크가 조금 길어요.</b> 앱에 따라 일부가 잘릴 수 있으니 복사해서 붙여넣는 편이 안전해요. '
+      : '<b>받는 사람은 링크만 열면 돼요.</b> ';
+    note.innerHTML = head + (show
+      ? '이름이 그대로 담겨 있어요. 보내기 전에 한 번 확인해 주세요.'
+      : '이름은 나·상대로 가려져 있고, 링크는 서버로 가지 않아요.') +
+      ' 전화번호 같은 숫자는 가려서 담아요.';
+  }
+  async function prepareLink(){
     if (!state.stats || !state.rel) return;
-    var key = pdfKey();
-    if (pdfState.key === key && pdfState.blob){ applyPdf(); return; }
-    if (pdfState.busy === key) return;
-    pdfState.busy = key;
-    setPdfMeta('A4 여러 장 · 만드는 중…');
-    var a = $('pdfSave');
-    if (a) a.setAttribute('aria-disabled', 'true');
-    setTimeout(function(){
-      try {
-        var d = reportData();
-        if (!d) throw new Error('no-data');
-        var n = layoutReport(d, true, 0).pages;
-        var imgs = layoutReport(d, false, n).images;
-        var blob = pdfFromJpegs(imgs);
-        if (pdfState.url){
-          try { URL.revokeObjectURL(pdfState.url); } catch (e){ /* 그냥 둔다 */ }
-        }
-        pdfState = {
-          key: key, blob: blob, file: null, url: URL.createObjectURL(blob),
-          pages: imgs.length, bytes: blob.size, busy: '', thumb: imgs[0] || ''
-        };
-        applyPdf();
-      } catch (err){
-        pdfState.busy = '';
-        setPdfMeta('PDF를 만들지 못했어요. 다시 열어 주세요');
-      }
-    }, 40);
-  }
-  function sharePdf(){
-    if (!pdfState.blob){ toast('PDF를 만드는 중이에요. 잠깐 뒤 다시 눌러 주세요'); return; }
-    if (!pdfState.file){
-      try { pdfState.file = new File([pdfState.blob], PDF_FILE, { type: 'application/pdf' }); }
-      catch (e){ pdfState.file = null; }
+    var key = shareKey();
+    if (linkState.key === key && linkState.url){ applyLink(); return; }
+    if (linkState.busy === key) return;
+    linkState.busy = key;
+    setLinkMeta('만드는 중…');
+    var ta = $('linkUrl');
+    if (ta) ta.value = '';
+    var btn = $('linkCopy');
+    if (btn) btn.setAttribute('aria-disabled', 'true');
+    var payload = null;
+    try { payload = sharePayload(); } catch (e){ payload = null; }
+    if (!payload){
+      linkState.busy = '';
+      setLinkMeta('링크를 만들지 못했어요');
+      return;
     }
-    if (pdfState.file && navigator.canShare && navigator.canShare({ files: [pdfState.file] })){
-      navigator.share({ files: [pdfState.file], title: '카톡 대화 리포트' }).then(function(){}, function(err){
+    try {
+      var body = await encodePayload(payload);
+      if (!body) throw new Error('encode-failed');
+      if (linkState.busy !== key) return;    // 그 사이 토글을 다시 바꿨다
+      linkState = { key: key, url: SHARE_BASE + '#r=' + body, busy: '' };
+      applyLink();
+    } catch (e){
+      linkState.busy = '';
+      setLinkMeta('링크를 만들지 못했어요. 다시 열어 주세요');
+    }
+  }
+  // 아이폰 웹뷰는 clipboard.writeText 를 거절하니, 실패하면 고를 수 있는 칸으로 내보인다.
+  function copyLink(){
+    var ta = $('linkUrl');
+    if (!linkState.url){
+      if (linkState.busy) toast('링크를 만드는 중이에요. 잠깐 뒤 다시 눌러 주세요');
+      else prepareLink();
+      return;
+    }
+    var soft = function(){
+      if (ta){
+        ta.focus();
+        try { ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e){ /* 선택만 못 해도 보인다 */ }
+      }
+      toast('링크 칸을 길게 눌러 복사해 주세요');
+    };
+    var url = linkState.url;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try {
+        var pr = navigator.clipboard.writeText(url);
+        if (pr && pr.then) pr.then(function(){ toast('공유 링크를 복사했어요'); }, soft);
+        else soft();
+        return;
+      } catch (e){ /* 아래 예비 방법으로 */ }
+    }
+    if (legacyCopy(url)) toast('공유 링크를 복사했어요');
+    else soft();
+  }
+  function shareLink(){
+    if (!linkState.url){
+      if (linkState.busy) toast('링크를 만드는 중이에요. 잠깐 뒤 다시 눌러 주세요');
+      else prepareLink();
+      return;
+    }
+    if (navigator.share){
+      var d = cardData();
+      navigator.share({
+        title: '카톡 관계 리포트',
+        text: '우리 카톡 ' + state.stats.periodDays + '일 · 말풍선 ' + fmtNum(state.stats.total) + '개' +
+          (d && d.initShare >= 0 ? ' · 선톡 ' + d.initA + ' : ' + d.initB : ''),
+        url: linkState.url
+      }).then(function(){ closeSheet(); }, function(err){
         if (err && err.name === 'AbortError') return;
-        toast('공유가 안 돼요. ‘PDF로 저장’을 눌러 주세요');
+        copyLink();
       });
       return;
     }
-    var a = $('pdfSave');
-    if (a) a.click();
+    copyLink();
+  }
+
+  /* ---------- 공유받은 리포트 열기 ---------- */
+  function hashPayload(){
+    var m = (location.hash || '').match(/^#r=([A-Za-z0-9\-_]+)$/);
+    return m ? m[1] : '';
+  }
+  function openShared(p){
+    var s = p.s, r = p.r;
+    state.shared = true;
+    state.messages = [];
+    state.stats = s;
+    state.rel = r;
+    state.meName = p.me || (r.people[0] ? r.people[0].name : '');
+    state.source = '공유받은 리포트';
+    state.filter = { q: '', tag: null, day: null };
+    state.limit = 40;
+    document.documentElement.setAttribute('data-shared', '1');
+    $('landing').hidden = true;
+    $('app').hidden = false;
+    $('resetBtn').hidden = true;
+    $('sharedBar').hidden = false;
+    $('fileName').textContent = '공유받은 대화';
+    $('fileMeta').textContent = fmtNum(s.total) + '개';
+    var meta = $('sharedMeta');
+    if (meta) meta.textContent = '보낸 사람이 본 그대로 · ' + E.formatShortDate(s.first.date) + ' – ' + E.formatShortDate(s.last.date);
+    renderPeople();
+    renderSummary();
+    renderRelations();
+    renderMemories();
+    selectTab('stats');
+    window.scrollTo(0, 0);
+  }
+  async function bootShared(){
+    var raw = hashPayload();
+    if (!raw) return;
+    setLoading(true, '공유받은 리포트를 여는 중이에요…');
+    var p = null;
+    try { p = await decodePayload(raw); } catch (e){ p = null; }
+    setLoading(false);
+    if (!p || !p.s || !p.r || !p.s.first || !p.r.people){
+      $('app').hidden = true;
+      $('landing').hidden = false;
+      showError('공유 링크를 열지 못했어요',
+        '링크가 중간에 잘렸거나 오래된 형식이에요. 보낸 사람에게 링크를 다시 받아 주세요.');
+      return;
+    }
+    openShared(p);
+  }
+  function backToMine(){
+    try { history.replaceState(null, '', location.pathname + location.search); }
+    catch (e){ try { location.hash = ''; } catch (e2){ /* 그대로 둔다 */ } }
+    state.shared = false;
+    state.messages = [];
+    state.stats = null;
+    state.rel = null;
+    state.meName = '';
+    state.filter = { q: '', tag: null, day: null };
+    document.documentElement.removeAttribute('data-shared');
+    $('sharedBar').hidden = true;
+    $('app').hidden = true;
+    $('landing').hidden = false;
+    $('resetBtn').hidden = true;
+    clearError();
+    window.scrollTo(0, 0);
   }
 
   var sheetEl = $('shareSheet');
@@ -3713,12 +3447,11 @@
       toast('먼저 대화 파일을 올려 주세요');
       return;
     }
+    // 링크 공유는 navigator.share 가 있을 때만 버튼으로 내놓는다.
+    $('linkShare').hidden = !navigator.share;
     // 이 화면(아이폰 웹뷰)에서는 navigator.share 가 없어서, 저장 링크가 곧 공유 시트다.
     var canFiles = !!(navigator.share && navigator.canShare && window.File);
     $('shareSend').hidden = !canFiles;
-    $('pdfShare').hidden = !canFiles;
-    // 아이폰 웹뷰에는 navigator.share 가 없어서, 이 링크가 곧 공유 시트다.
-    $('pdfSave').textContent = canFiles ? 'PDF로 저장' : 'PDF 저장 · 공유';
     var sa = $('shareSaveA');
     sa.className = 'btn' + (canFiles ? ' ghost' : '');
     sa.textContent = canFiles ? '이미지로 저장' : '공유하기';
@@ -3726,7 +3459,7 @@
     sheetEl.hidden = false;
     document.body.style.overflow = 'hidden';
     drawCard();
-    preparePdf();
+    prepareLink();
     var xb = sheetEl.querySelector('.x');
     if (xb && xb.focus) xb.focus();
   }
@@ -3852,16 +3585,12 @@
   $('shareOpen').addEventListener('click', openSheet);
   $('shareNames').addEventListener('change', function(){
     drawCard();
-    if (sheetEl && !sheetEl.hidden) preparePdf();
+    if (sheetEl && !sheetEl.hidden) prepareLink();
   });
   $('shareSend').addEventListener('click', shareCard);
-  $('pdfShare').addEventListener('click', sharePdf);
-  $('pdfSave').addEventListener('click', function(e){
-    if (!this.getAttribute('href') || this.getAttribute('href') === '#'){
-      e.preventDefault();
-      toast('PDF를 만드는 중이에요. 잠깐 뒤 다시 눌러 주세요');
-    }
-  });
+  $('linkCopy').addEventListener('click', copyLink);
+  $('linkShare').addEventListener('click', shareLink);
+  $('linkUrl').addEventListener('focus', function(){ try { this.setSelectionRange(0, this.value.length); } catch (e){ /* 선택만 못 해도 보인다 */ } });
   $('shareSaveA').addEventListener('click', function(e){
     if (!this.getAttribute('href') || this.getAttribute('href') === '#'){
       e.preventDefault();
@@ -3877,8 +3606,11 @@
   });
   $('resetBtn').addEventListener('click', closeSheet);
   $('swapMe').addEventListener('click', function(){
-    if (sheetEl && !sheetEl.hidden){ setTimeout(drawCard, 0); preparePdf(); }
+    if (sheetEl && !sheetEl.hidden){ setTimeout(drawCard, 0); prepareLink(); }
   });
+
+  /* ---------- 공유받은 리포트 ---------- */
+  $('sharedMine').addEventListener('click', backToMine);
 
   /* ---------- delegated taps ---------- */
   document.addEventListener('click', function(e){
@@ -3889,8 +3621,10 @@
     var go = t.closest('[data-go]');
     if (go){ goSection(go.getAttribute('data-go')); return; }
     var chip = t.closest('#emoChips .chip');
-    if (chip){ setTag(chip.getAttribute('data-tag')); }
+    if (chip && chip.getAttribute('data-tag') != null && !state.shared){ setTag(chip.getAttribute('data-tag')); }
   });
+
+  bootShared();
 })();
 </script>
 <div class="ms-inner"><aside class="ms-next" aria-labelledby="nextup-title"><h2 class="ms-next-title" id="nextup-title">다음에 많이 쓰는 도구</h2><ul class="ms-next-list"><li><a href="/saju/"><span><span class="ms-next-name">사주·궁합</span><span class="ms-next-desc">생년월일로 보는 우리 궁합</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/dday/"><span><span class="ms-next-name">D-day 계산</span><span class="ms-next-desc">만난 날부터 며칠째</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/realestate/"><span><span class="ms-next-name">부동산 지도</span><span class="ms-next-desc">같이 살 집 시세·전세 위험</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li></ul></aside></div>
