@@ -100,10 +100,11 @@
       return CAT[state.filter].color;
     }
     if (w === null || w === undefined || !isFinite(w)) return "#9aa7b8";
-    if (Math.abs(w) < 0.02) return "#9aa7b8";
-    var strength = Math.min(Math.abs(w) / 0.45, 1);
-    if (w > 0) return mix("#f2b8b5", "#b3261e", strength);
-    return mix("#b9c9e8", "#1a5fb4", strength);
+    /* 변동률이 작아도 경계가 보이도록 최소 채도를 준다 */
+    var strength = 0.38 + Math.min(Math.abs(w) / 0.3, 1) * 0.62;
+    if (w > 0) return mix("#f0a49c", "#a31812", strength);
+    if (w < 0) return mix("#a3bce6", "#14488f", strength);
+    return "#9aa7b8";
   }
   function mix(a, b, t) {
     function hex(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
@@ -475,20 +476,20 @@
       if (!region) return;
       var path = pathsOf(f);
       var polygon = new kakao.maps.Polygon({
-        map: MapView.map,
+        map: match(region) ? MapView.map : null,
         path: path,
-        strokeWeight: 1,
+        strokeWeight: 1.4,
         strokeColor: "#ffffff",
-        strokeOpacity: 0.85,
+        strokeOpacity: 0.9,
         fillColor: colorFor(region),
-        fillOpacity: 0.62
+        fillOpacity: 0.72
       });
       polygon.__regionId = region.id;
       kakao.maps.event.addListener(polygon, "mouseover", function () {
-        polygon.setOptions({ fillOpacity: 0.85, strokeWeight: 2 });
+        polygon.setOptions({ fillOpacity: 0.92, strokeWeight: 2.5 });
       });
       kakao.maps.event.addListener(polygon, "mouseout", function () {
-        polygon.setOptions({ fillOpacity: 0.62, strokeWeight: 1 });
+        polygon.setOptions({ fillOpacity: 0.72, strokeWeight: 1.4 });
       });
       kakao.maps.event.addListener(polygon, "click", function () {
         selectRegion(region.id, false);
@@ -502,8 +503,14 @@
     state.regions.forEach(function (r) {
       var poly = MapView.polygons[r.id];
       if (!poly) return;
-      poly.setOptions({ fillColor: colorFor(r), fillOpacity: match(r) ? 0.62 : 0.18 });
+      if (!match(r)) {
+        poly.setMap(null);
+        return;
+      }
+      poly.setMap(MapView.map);
+      poly.setOptions({ fillColor: colorFor(r), fillOpacity: 0.72 });
     });
+    highlightSelected();
     toggleBadges();
   }
 
@@ -514,16 +521,24 @@
       "<b>" + r.name.replace(/시$/, "") + "</b><span>" + v + "</span></button>";
   }
 
+  function badgePriority(a, b) {
+    return Math.abs(b.week || 0) - Math.abs(a.week || 0);
+  }
+
   function toggleBadges() {
     if (!MapView.ready) return;
     var level = MapView.map.getLevel();
-    var show = level <= 8;
+    /* 줌아웃 상태에서 배지가 겹치지 않도록 단계별로 개수를 줄인다 */
+    var limit = level >= 11 ? 0 : level === 10 ? 8 : level === 9 ? 18 : level === 8 ? 45 : 999;
     var focus = MsgFocus();
+    var pool = state.regions.filter(match).slice().sort(badgePriority);
+    var allowed = {};
+    pool.slice(0, limit).forEach(function (r) { allowed[r.id] = true; });
     state.regions.forEach(function (r) {
       var center = MapView.centers[String(r.rebCode)] || (r.lat && r.lng ? [r.lng, r.lat] : null);
       if (!center) return;
       var badge = MapView.badges[r.id];
-      var want = (show && match(r)) || r.id === focus;
+      var want = allowed[r.id] || r.id === focus;
       if (want && !badge) {
         var content = document.createElement("div");
         content.className = "map-badge-wrap";
@@ -573,9 +588,16 @@
   function highlightSelected() {
     Object.keys(MapView.polygons).forEach(function (id) {
       var poly = MapView.polygons[id];
+      var region = findRegion(id);
+      if (!region) return;
+      if (!match(region) && id !== state.selected) {
+        poly.setMap(null);
+        return;
+      }
+      poly.setMap(MapView.map);
       poly.setOptions(id === state.selected
-        ? { strokeColor: "#111827", strokeWeight: 3, strokeOpacity: 1, fillOpacity: 0.9 }
-        : { strokeColor: "#ffffff", strokeWeight: 1, strokeOpacity: 0.85, fillOpacity: match(findRegion(id)) ? 0.62 : 0.18 });
+        ? { strokeColor: "#111827", strokeWeight: 3.5, strokeOpacity: 1, fillOpacity: 0.95 }
+        : { strokeColor: "#ffffff", strokeWeight: 1.4, strokeOpacity: 0.9, fillOpacity: 0.72 });
     });
   }
 
