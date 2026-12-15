@@ -427,6 +427,7 @@
     badges: {},
     clusters: {},
     bounds: {},
+    paintLevel: null,
     tempMarker: null,
     centers: {},
     ready: false
@@ -558,9 +559,11 @@
       poly.setZIndex(1);
       return;
     }
+    /* 멀리서 볼수록 구역이 작아져 채색이 뭉개지므로, 줌아웃 단계에서는 더 옅게 채운다 */
+    var zoomedOut = MapView.map && MapView.map.getLevel() >= 11;
     poly.setOptions({
       strokeColor: strokeFor(r), strokeWeight: POLY.weight, strokeOpacity: 0.92,
-      fillColor: colorFor(r), fillOpacity: POLY.fill
+      fillColor: colorFor(r), fillOpacity: zoomedOut ? 0.2 : POLY.fill
     });
     poly.setZIndex(1);
   }
@@ -634,6 +637,12 @@
     { id: "ulsan", name: "울산", level: 9, test: function (r) { return r.area === "울산"; } },
     { id: "sejong", name: "세종", level: 7, test: function (r) { return r.area === "세종"; } }
   ];
+  /* 전국이 한 화면에 들어오는 단계에서는 배지가 서로 겹치므로 수도권/지방으로만 묶는다 */
+  var COARSE = [
+    { id: "cap", name: "수도권", level: 8, test: function (r) { return r.area === "서울" || r.area === "경기" || r.area === "인천"; } },
+    { id: "local", name: "지방", level: 8, test: function (r) { return ["부산", "대구", "광주", "대전", "울산", "세종"].indexOf(r.area) >= 0; } }
+  ];
+  function clusterSetFor(level) { return level >= 13 ? COARSE : CLUSTERS; }
 
   function clusterHtml(c) {
     return '<button type="button" class="map-cluster ' + cls(c.avg) + '" data-cluster="' + c.id + '">' +
@@ -649,14 +658,15 @@
     if (hint) hint.textContent = c.name + " " + c.count + "곳으로 확대했습니다 · 구역 배지를 누르면 상세가 열립니다";
   }
 
-  function renderClusters(pool) {
+  function renderClusters(pool, level) {
     if (!MapView.clusters) MapView.clusters = {};
     Object.keys(MapView.clusters).forEach(function (id) {
       MapView.clusters[id].setMap(null);
       delete MapView.clusters[id];
     });
     if (!pool || !pool.length) return;
-    CLUSTERS.forEach(function (c) {
+    var set = clusterSetFor(level);
+    set.forEach(function (c) {
       var members = pool.filter(c.test);
       if (!members.length) return;
       var lat = 0, lng = 0, n = 0, sumW = 0, nW = 0;
@@ -672,6 +682,7 @@
       c.avg = nW ? sumW / nW : null;
       var content = document.createElement("div");
       content.className = "map-cluster-wrap";
+      content.setAttribute("data-c", c.id);
       content.innerHTML = clusterHtml(c);
       content.addEventListener("click", function () { zoomCluster(c); });
       MapView.clusters[c.id] = new kakao.maps.CustomOverlay({
@@ -679,7 +690,7 @@
         content: content,
         yAnchor: 0.5,
         xAnchor: 0.5,
-        zIndex: 4
+        zIndex: 10 + members.length
       });
       MapView.clusters[c.id].setMap(MapView.map);
     });
@@ -688,6 +699,10 @@
   function toggleBadges() {
     if (!MapView.ready) return;
     var level = MapView.map.getLevel();
+    if (level !== MapView.paintLevel) {
+      MapView.paintLevel = level;
+      state.regions.forEach(paintPolygon);
+    }
     var pool = state.regions.filter(match);
     var clusterMode = level >= 10;
     /* 구역 배지: 확대할수록 더 많이, 줌아웃(clusterMode)에서는 권역 배지로 대신한다 */
@@ -722,7 +737,7 @@
         badge.setMap(want ? MapView.map : null);
       }
     });
-    renderClusters(clusterMode ? pool : null);
+    renderClusters(clusterMode ? pool : null, level);
   }
   function MsgFocus() { return state.selected; }
 

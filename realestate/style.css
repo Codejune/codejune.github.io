@@ -516,3 +516,15 @@ section[id] { scroll-margin-top: 72px; }
 /* 카카오 지도는 행정구역 경계를 인라인 width(예: 3030px)를 가진 SVG로 그린다.
    공통 css의 `svg { max-width: 100% }`가 이를 0px로 눌러 폴리곤이 통째로 사라지므로 되돌린다. */
 #map-canvas svg { max-width: none; }
+
+/* 클러스터 배지가 수도권에서 겹치지 않도록 권역별로 위치를 살짝 밀어 둔다 */
+.map-cluster-wrap[data-c="seoul"]   { transform: translate(34px, -30px); }
+.map-cluster-wrap[data-c="ggn"]     { transform: translate(-4px, -36px); }
+.map-cluster-wrap[data-c="ggs"]     { transform: translate(34px, 30px); }
+.map-cluster-wrap[data-c="icn"]     { transform: translate(-52px, 8px); }
+.map-cluster-wrap[data-c="daejeon"] { transform: translate(-26px, 26px); }
+.map-cluster-wrap[data-c="daegu"]   { transform: translate(14px, 30px); }
+.map-cluster-wrap[data-c="ulsan"]   { transform: translate(40px, 8px); }
+.map-cluster-wrap[data-c="gwangju"] { transform: translate(-40px, 10px); }
+.map-cluster-wrap[data-c="busan"]   { transform: translate(24px, 40px); }
+.map-cluster-wrap[data-c="sejong"]  { transform: translate(-6px, 34px); }
