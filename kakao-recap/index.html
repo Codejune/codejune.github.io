@@ -3696,6 +3696,8 @@
     var canFiles = !!(navigator.share && navigator.canShare && window.File);
     $('shareSend').hidden = !canFiles;
     $('pdfShare').hidden = !canFiles;
+    // 아이폰 웹뷰에는 navigator.share 가 없어서, 이 링크가 곧 공유 시트다.
+    $('pdfSave').textContent = canFiles ? 'PDF로 저장' : 'PDF 저장 · 공유';
     var sa = $('shareSaveA');
     sa.className = 'btn' + (canFiles ? ' ghost' : '');
     sa.textContent = canFiles ? '이미지로 저장' : '공유하기';
