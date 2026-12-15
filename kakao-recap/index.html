@@ -671,6 +671,17 @@
 .dp-ax-n { font-size: .58rem; color: var(--ink-4); text-align: right; white-space: nowrap; }
 .dp-hm-cap { display: flex; justify-content: space-between; margin: 4px 0 0 20px; }
 .dp-hm-cap span { font-size: .56rem; color: var(--ink-4); }
+
+/* ── 근거 대화 · 읽기 좋은 본문 ───────────────────────────── */
+.dp-card p, .dp-card li { line-height: 1.72; }
+.dp-ev li, .dp-line, .dp-rel-top p { font-size: 14px; }
+.dp-q { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.dp-q li { border-left: 2px solid var(--line-2); padding: 2px 0 2px 12px; }
+.dp-q-c { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--ink3); text-transform: uppercase; }
+.dp-q p { margin: 3px 0 2px; font-size: 15px; line-height: 1.7; color: var(--ink); max-width: 60ch; }
+.dp-q em { font-style: normal; font-size: 11px; color: var(--ink4); }
+.dp-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--ink4); }
+
 </style>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -1060,7 +1071,7 @@
   }
 
   // 본문 줄 앞에 붙은 영문 자리표시자(Emoticons·Photo·Video·File)를 단어 집계에서 걷어낸다.
-  var ATT_TOKEN = /(^|\n)[ \t]*(?:e?moticons?|photo|video|file|image|\(item\))\b[ \t]*/gi;
+  var ATT_TOKEN = /(^|\n)[ \t]*(?:e?moticons?|photo|video|file|image|\(item\)|사진|동영상|이모티콘|파일|삭제된 메시지입니다|함께 온 메시지)[ \t]*/gi;
   function stripAttPlaceholders(t){
     return String(t == null ? '' : t).replace(ATT_TOKEN, '$1');
   }
@@ -1207,7 +1218,7 @@
       m = t.match(RE_SYSTEM);
       if (m){
         var tail = m[4] || '';
-        if (/들어왔습니다|나갔습니다|초대했습니다|내보냈습니다|삭제했습니다|고정했습니다/.test(tail)){
+        if (/들어왔습니다|나갔습니다|초대했습니다|내보냈습니다|삭제했습니다|고정했습니다|came in|left the chat|was invited|removed/i.test(tail)){
           result.skipped++;
           continue;
         }
@@ -1243,7 +1254,9 @@
   }
 
   var STOP = {};
-  ['그리고','그래서','그러면','그런데','근데','그냥','이거','그거','저거','하는','해서','하면','합니','있어','없어','같아','정도','진짜로','완전히','너무나','하지만','그럼','이런','그런','저런','있습니다','합니다','했어','했어요','할게','할게요'].forEach(function(w){ STOP[w] = 1; });
+  ['그리고','그래서','그러면','그런데','근데','그냥','이거','그거','저거','하는','해서','하면','합니','있어','없어','같아','정도','진짜로','완전히','너무나','하지만','그럼','이런','그런','저런','있습니다','합니다','했어','했어요','할게','할게요',
+   '응','웅','어','아','음','넵','네','예','아니','아냐','아니야','맞아','맞지','좋아','싫어','정말','진짜','완전','너무','조금','약간','뭐야','뭐지','뭔데','언제','어디','우리','니가','내가','네가',
+   '오늘','내일','어제','지금','그때','이번','하루','사진','동영상','이모티콘','파일','삭제','메시지','메세지','카톡','카카오','톡','링크','주소','계속','다시','먼저','거기','여기','저기','어떻게','왜','무슨','아직','벌써','같이','혼자','많이','잠깐','잠시','이따','나중','다음','지난','그거','이거','저거','거의','아마','역시','진짜로','정말로','그니까','그니깐','이제','저기요','있어요','없어요','했지','한번','그램','정도로','웅웅','응응','어어','아아','네네','예예','넵넵','오오','그래','그래도','나도','너도','저도','제가','저는','너는','나는','이제','아까','조금은','그치','그치만','맞아요','좋아요','싫어요','웅','응','엉','어엉','하하','히히'].forEach(function(w){ STOP[w] = 1; });
   // 공유 링크 미리보기에서 딸려온 조각들은 "자주 쓴 말"이 아니라서 제외
   ['http','https','www','naver','com','net','kr','coupang','yeogi','baemin','tossbank','weplay','sumone'].forEach(function(w){ STOP[w] = 1; });
 
@@ -1259,10 +1272,7 @@
       // "Emoticons"·"Photo" 같은 첨부 자리표시자는 단어가 아니라서 걷어내고 센다.
       var t = stripAttPlaceholders(messages[i].text || '');
       if (!t.trim()) continue;
-      var kk = t.match(/ㅋ{2,}/g); if (kk) bump('ㅋㅋㅋ', kk.length);
-      var hh = t.match(/ㅎ{2,}/g); if (hh) bump('ㅎㅎㅎ', hh.length);
-      var uu = t.match(/ㅠ{2,}|ㅜ{2,}/g); if (uu) bump('ㅠㅠ', uu.length);
-      if (EmojiRE_test(t)) bump('이모지', (t.match(EMOJI_RE) || []).length);
+      // ㅋㅋㅋ·ㅎㅎㅎ·ㅠㅠ·이모지는 '자주 쓴 말'이 아니라 리액션 통계에서 따로 센다.
 
       var tNorm = t.replace(/보고\s*싶/g, '보고싶').replace(/사랑\s*해/g, '사랑해').replace(/고마\s*워/g, '고마워');
       var cleaned = tNorm.replace(/[^\p{L}\p{N}\s]/gu, ' ');
@@ -1274,9 +1284,19 @@
         if (/^[\u3131-\u318E]+$/.test(w)) continue;   // ㅋㅋㅋㅋ 같은 자모만 있는 토큰은 따로 세지 않음
         if (STOP[w]) continue;
         if (!HANGUL.test(w) && w.length < 3) continue;
-        bump(w, 1);
+        /* 조사를 떼어 본 뒤에도 불용어면 버린다: "오늘은"→"오늘", "나도"→"나" */
+        var wb = w.replace(/(으로|에서|에게|까지|부터|이나|라고|이라는|은|는|이|가|을|를|도|에|의|와|과|만|로)$/, "");
+        if (!wb) wb = w;
+        if (STOP[wb]) continue;
+        if (wb.length < 2) continue;
+        bump(wb, 1);
       }
     }
+    /* "시연"과 "시연이"처럼 조사가 붙은 변형은 하나로 합친다. */
+    Object.keys(counts).forEach(function (k) {
+      if (k.length >= 2 && counts[k + "이"]) { counts[k] += counts[k + "이"]; delete counts[k + "이"]; }
+      if (k.length >= 2 && counts[k + "가"] && k.slice(-1) !== "가") { counts[k] += counts[k + "가"]; delete counts[k + "가"]; }
+    });
     var arr = Object.keys(counts).map(function(k){ return { word: k, count: counts[k] }; });
     arr.sort(function(a, b){ return b.count - a.count || a.word.localeCompare(b.word); });
     return arr;
@@ -2222,7 +2242,8 @@
       if (!t || /^\[?사진|동영상|이모티콘/.test(t)) continue;
       hTotal++;
       if (HONORIFIC.test(t)) honor++;
-      if (/\?|？/.test(t)) { qTotal++; if (messages[i].name === me.name) qMe++; }
+      /* 물음표가 없어도 묻는 말은 질문으로 센다: "뭐해", "밥 먹었어", "언제 와" */
+      if (/\?|？/.test(t) || /(뭐해|뭐야|뭐지|왜|어디|언제|누구|어떻게|몇\s*시|몇\s*개|무슨|맞아|그래\?|냐|니|까|나요|가요|어요|아요|지\?)\s*$/.test(t)) { qTotal++; if (messages[i].name === me.name) qMe++; }
       for (var k in CALLS) {
         for (var c = 0; c < CALLS[k].length; c++) {
           if (t.indexOf(CALLS[k][c]) > -1) { calls[k]++; break; }
@@ -2683,6 +2704,35 @@
       '<span class="dp-ax-n">' + a.label + " " + strength + "%</span></div>";
   }
 
+  /* 실제 대화에서 뽑은 근거 문장 — 추측의 출처를 보여준다. */
+  var EVID = [
+    { label: "애정 표현", re: /사랑|보고\s*싶|보고싶|좋아해|고마워|❤|♥/ },
+    { label: "약속 · 계획", re: /약속|몇\s*시|주말|내일|만나|시간\s*돼|볼까/ },
+    { label: "일상 · 안부", re: /뭐해|밥\s*먹|자니|잘\s*자|조심히|도착/ },
+    { label: "서운함 · 갈등", re: /서운|화나|짜증|섭섭|실망|토라|왜\s*그래|싸웠/ },
+    { label: "화해 · 애교", re: /미안|고마워|사랑해|괜찮아|안아/ },
+    { label: "함께한 일", re: /같이|우리|데이트|여행|영화|맛집/ }
+  ];
+  function evidenceCard(messages, me) {
+    if (!messages || !messages.length) return "";
+    var picks = [];
+    EVID.forEach(function (cat) {
+      for (var i = messages.length - 1; i >= 0; i--) {
+        var m = messages[i], t = String(m.text || "").replace(/\s+/g, " ").trim();
+        if (t.length < 5 || t.length > 70) continue;
+        if (/^\[?사진|동영상|이모티콘|Emoticons/i.test(t)) continue;
+        if (cat.re.test(t)) { picks.push({ label: cat.label, who: m.name === me ? "나" : "상대", date: m.mo + "월 " + m.d + "일", text: t }); break; }
+      }
+    });
+    if (!picks.length) return "";
+    return '<div class="card dp-card"><div class="dp-head"><h3>이 판단의 근거가 된 실제 대화</h3><span class="dp-tag">원문</span></div>' +
+      '<ul class="dp-q">' + picks.map(function (p) {
+        return '<li><span class="dp-q-c">' + esc(p.label) + '</span><p>“' + esc(p.text) + '”</p>' +
+          '<em>' + esc(p.who) + ' · ' + esc(p.date) + '</em></li>';
+      }).join("") + '</ul>' +
+      '<p class="dp-note">위 문장은 실제 대화에서 그대로 가져왔습니다. 나머지 수치는 말풍선·시간·단어 빈도로 계산한 값입니다.</p></div>';
+  }
+
   function render(host, deep, opts) {
     if (!host) return;
     if (!deep) {
@@ -2698,6 +2748,7 @@
       (deep.relation.temp != null ? '<div class="dp-temp" aria-label="애정 온도 ' + deep.relation.temp + '도"><b>' + deep.relation.temp + '</b><span>° ' + esc(deep.relation.tempLabel) + "</span></div>" : "") +
       "</div>" +
       '<ul class="dp-ev">' + deep.relation.evidence.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" +
+      (opts && opts.messages ? evidenceCard(opts.messages, me) : "") +
       (deep.speed && deep.speed.hasData ? '<div class="dp-speed"><span class="dp-sub">답장 속도 분포</span>' +
         deep.speed.people.map(function (p) {
           return '<div class="dp-sp-row"><em>' + esc(who(p.name, me)) + '</em><span class="dp-sp-bars">' +
@@ -3375,7 +3426,7 @@
       }
     }
     if (!window.DeepReportUI){ return; }
-    DeepReportUI.render(host, state.deep, { me: me });
+    DeepReportUI.render(host, state.deep, { me: me, messages: state.shared ? null : state.messages });
   }
 
   /* ---------- chat ---------- */

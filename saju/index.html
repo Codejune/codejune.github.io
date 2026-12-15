@@ -964,10 +964,12 @@ window.SajuCinema = (function () {
     function (g, p, D) {
       sky(g, "#f6c27a", "#f19a63", "#c96a54");
       /* 해 */
-      px(g, 36, 46, 18, 18, "#ffe0a3");
-      px(g, 34, 48, 22, 14, "#ffe9b8");
-      g.fillStyle = "rgba(255,224,163,.18)";
-      g.beginPath(); g.arc(45 * PX, SCENE_Y + 55 * PX, 26 * PX, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(255,224,163,.16)";
+      g.beginPath(); g.arc(45 * PX, SCENE_Y + 55 * PX, 28 * PX, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(255,232,180,.55)";
+      g.beginPath(); g.arc(45 * PX, SCENE_Y + 55 * PX, 13 * PX, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#fff2cc";
+      g.beginPath(); g.arc(45 * PX, SCENE_Y + 55 * PX, 9 * PX, 0, Math.PI * 2); g.fill();
       /* 언덕 */
       g.fillStyle = "#8a5a44";
       g.beginPath();
@@ -1143,6 +1145,8 @@ window.SajuCinema = (function () {
     }
 
     function drawFrame() {
+      if (g.setTransform) g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalAlpha = 1;
       g.clearRect(0, 0, W, H);
       g.fillStyle = "#0a0908";
       g.fillRect(0, 0, W, H);
@@ -1173,7 +1177,7 @@ window.SajuCinema = (function () {
       g.restore();
 
       /* 인물 */
-      if (phase !== "outro") {
+      if (phase !== "outro" && phase !== "intro") {
         var walkX = 14 + ease(clamp(p / 0.55, 0, 1)) * 46;
         var charX = phase === "intro" ? 12 + ease(p) * 14 : walkX;
         var charY = 74;
@@ -1220,6 +1224,15 @@ window.SajuCinema = (function () {
         g.textAlign = "left";
         g.fillText("ACT " + (actIdx + 1) + "  ·  " + (act.actAge || act.age || ""), 34, BAR + 34);
         g.restore();
+      }
+
+      /* 인트로·아웃트로 어둡게 */
+      if (phase === "intro") {
+        g.fillStyle = "rgba(6,6,8," + (0.55 + 0.35 * clamp(p * 2, 0, 1)).toFixed(2) + ")";
+        g.fillRect(0, 0, W, H);
+      } else if (phase === "outro") {
+        g.fillStyle = "rgba(6,6,8,.55)";
+        g.fillRect(0, 0, W, H);
       }
 
       /* 자막 가독용 그라데이션 */
@@ -3222,7 +3235,7 @@ function longDeepHtml(p, a) {
   <article class="card ld-card ld-lead">
     <p class="k">論</p>
     <h2>${stem}${branch} 일주, ${a.str.type} · ${ms.top === "재성" ? "실리형" : G1.name}</h2>
-    <p class="ld-sum">${S.core} 겉으로는 ${S.first.split(".")[0]}. 그런데 혼자 있을 때는 ${S.alone.split(".")[0]}. 이 간극이 당신을 설명하는 첫 번째 열쇠입니다.</p>
+    <p class="ld-sum">${S.core} ${S.first.split(".")[0]}. 그런데 혼자 있을 때는 ${S.alone.split(".")[0]}. 이 간극이 당신을 설명하는 첫 번째 열쇠입니다.</p>
     <div class="ld-tags">
       <span>${STEMS[si].k}(${STEMS[si].h}) 일간</span>
       <span>${EL_HAN[strong]} ${Math.round(st.count[strong] / 8 * 100)}%</span>
