@@ -5001,6 +5001,8 @@ function cinemaData(p, a) {
     usedTime[t] = (usedTime[t] || 0) + 1;
     timeFor.push(t);
   });
+  const rainUsed = { n: 0 };
+  const isRain = x => x === "shower" || x === "storm";
   rows.forEach((r, i) => {
     let candW = (CN_EL_WEATHER[r.el] || ["clear"]).slice();
     if (r.score < -0.45) candW = ["storm", "shower", "fog"].concat(candW);
@@ -5012,9 +5014,11 @@ function cinemaData(p, a) {
     }
     if (stageFor[i] === "mountain") candW = candW.concat(["snow", "fog"]);
     const pairKey = timeFor[i] + ":" + candW[0];
-    let w = candW.find(x => !usedPair[timeFor[i] + ":" + x] && (usedWeather[x] || 0) < 2);
+    let w = candW.find(x => !usedPair[timeFor[i] + ":" + x] && (usedWeather[x] || 0) < 2 && !(isRain(x) && rainUsed.n >= 2));
+    if (!w) w = candW.find(x => !usedPair[timeFor[i] + ":" + x] && !(isRain(x) && rainUsed.n >= 2));
     if (!w) w = candW.find(x => !usedPair[timeFor[i] + ":" + x]);
     if (!w) w = candW[0];
+    if (isRain(w)) rainUsed.n++;
     usedPair[timeFor[i] + ":" + w] = 1;
     usedWeather[w] = (usedWeather[w] || 0) + 1;
     weatherFor.push(w);
