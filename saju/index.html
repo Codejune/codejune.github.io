@@ -392,6 +392,106 @@ body{
   .cinema-ctrl .cinema-btn { flex: 1 1 auto; }
 }
 
+/* ── 장문 심층 풀이 ───────────────────────────────────────── */
+.ld-card { padding-bottom: 6px; }
+.ld-lead .ld-sum { margin: 8px 0 12px; font-size: 14px; line-height: 1.85; color: var(--ink2, var(--ink3)); }
+.ld-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.ld-tags span {
+  font-size: 11px; font-weight: 600; color: var(--ink3);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--surface, transparent);
+}
+.ld-h { margin: 18px 0 6px; font-size: 13px; font-weight: 750; letter-spacing: -.01em; color: var(--ink); }
+.ld-h::before { content: ""; display: inline-block; width: 14px; height: 2px; background: var(--accent, #b3261e); vertical-align: middle; margin-right: 7px; border-radius: 2px; }
+.ld-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.9; color: var(--ink2, var(--ink)); }
+.ld-card p b { color: var(--ink); }
+.ld-callout {
+  margin: 14px 0; padding: 12px 14px; border-radius: 12px;
+  background: var(--accent-soft, rgba(179,38,30,.05)); border: 1px solid var(--accent-line, rgba(179,38,30,.18));
+}
+.ld-callout b { display: block; font-size: 11px; letter-spacing: .08em; color: var(--accent, #b3261e); margin-bottom: 4px; }
+.ld-callout p { margin: 0; font-size: 13.5px; line-height: 1.85; }
+.ld-list { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 8px; }
+.ld-list li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.8; color: var(--ink2, var(--ink)); }
+.ld-list li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, #b3261e); opacity: .55; }
+.ld-months { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 7px; }
+.ld-months li {
+  display: grid; grid-template-columns: 46px 84px 1fr; gap: 8px; align-items: start;
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--surface2, transparent);
+  font-size: 12.5px; line-height: 1.7;
+}
+.ld-months li b { font-size: 13px; color: var(--accent, #b3261e); font-variant-numeric: tabular-nums; }
+.ld-han { font-size: 11px; color: var(--ink3); font-weight: 600; }
+.ld-months.is-hold li b { color: var(--ink3); }
+.ld-dec { border-left: 2px solid var(--line); padding: 2px 0 2px 12px; margin-bottom: 10px; }
+.ld-dec b { font-size: 13px; }
+.ld-dec span { font-size: 11px; color: var(--ink3); margin-left: 6px; }
+.ld-dec em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--ink3); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; margin-left: 6px; }
+.ld-dec p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink3); }
+.ld-dec.is-now { border-left-color: var(--accent, #b3261e); }
+.ld-dec.is-now b { color: var(--accent, #b3261e); }
+@media (max-width: 420px) {
+  .ld-months li { grid-template-columns: 40px 1fr; }
+  .ld-months li span:last-child { grid-column: 1 / -1; }
+  .ld-card p { font-size: 13px; line-height: 1.85; }
+}
+
+
+/* ── 인생 시네마 v2 (픽셀 드라마) ─────────────────────────── */
+.cn-frame {
+  position: relative; margin: 0 auto; width: 100%; max-width: 380px;
+  aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden;
+  background: #080706; box-shadow: 0 24px 60px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06);
+}
+.cn-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.cn-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+.cn-bigplay {
+  position: absolute; inset: 0; margin: auto; width: 78px; height: 78px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3); background: rgba(10,9,8,.55); color: #fff;
+  font-size: 24px; cursor: pointer; backdrop-filter: blur(6px); transition: opacity .2s, transform .2s;
+}
+.cn-bigplay:hover { transform: scale(1.04); }
+.cn-bigplay.is-hidden { opacity: 0; pointer-events: none; }
+.cn-chapters { display: flex; gap: 5px; overflow-x: auto; margin: 12px 0 8px; padding-bottom: 2px; scrollbar-width: none; }
+.cn-chapters::-webkit-scrollbar { display: none; }
+.cn-chip {
+  flex: none; border: 1px solid var(--line); background: transparent; color: var(--ink3);
+  border-radius: 999px; padding: 5px 10px; font-family: inherit; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+}
+.cn-chip.is-on { border-color: var(--ink); color: var(--bg); background: var(--ink); }
+.cn-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cn-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink2);
+  border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.cn-btn:hover { border-color: var(--ink4); }
+.cn-time { margin-left: auto; font-size: 11px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.cn-bar { height: 2px; background: var(--line); border-radius: 2px; margin: 10px 0 0; overflow: hidden; }
+.cn-bar i { display: block; height: 100%; width: 0; background: var(--ink); }
+.cn-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--ink3); }
+
+/* ── 읽기 좋은 본문 ─────────────────────────────────────── */
+.card p, .ld-card p, .ld-list li, .ld-months li, .srow span {
+  font-size: 15.5px; line-height: 1.72; letter-spacing: -.003em;
+}
+.ld-card p, .ld-list li { max-width: 66ch; }
+.ld-card { padding: 26px 28px 20px; }
+.ld-card + .ld-card { margin-top: 16px; }
+.ld-h { margin: 26px 0 8px; font-size: 14px; }
+.ld-h:first-of-type { margin-top: 14px; }
+.ld-lead .ld-sum { font-size: 16px; line-height: 1.75; max-width: 60ch; }
+.ld-callout p { font-size: 15.5px; line-height: 1.72; }
+.chead .k, .card .k { letter-spacing: .12em; opacity: .55; }
+.ld-tags span { font-size: 11px; }
+@media (max-width: 640px) {
+  .ld-card { padding: 20px 18px 16px; }
+  .card p, .ld-card p, .ld-list li, .ld-months li { font-size: 15px; line-height: 1.72; }
+  .ld-card p, .ld-list li { max-width: none; }
+  .ld-h { margin: 20px 0 7px; }
+}
+
 </style>
 </head>
 <body>
@@ -452,8 +552,6 @@ body{
     <ul><li><a href="/saju/">사주·궁합<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/kakao-recap/">카톡 대화 분석<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li></ul>
     <h3>생활도구</h3>
     <ul><li><a href="/roulette/">오늘 뭐 먹지<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/dday/">D-day 계산<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/text-counter/">글자수 세기<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li></ul>
-    <h3>공식 사이트</h3>
-    <ul><li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">홈택스<small>hometax.go.kr</small></a></li><li><a href="https://www.work24.go.kr" target="_blank" rel="noopener noreferrer">고용24<small>work24.go.kr</small></a></li><li><a href="https://fine.fss.or.kr" target="_blank" rel="noopener noreferrer">금융감독원 파인<small>fine.fss.or.kr</small></a></li><li><a href="https://www.kinfa.or.kr" target="_blank" rel="noopener noreferrer">서민금융진흥원<small>kinfa.or.kr</small></a></li><li><a href="https://www.applyhome.co.kr" target="_blank" rel="noopener noreferrer">청약홈<small>applyhome.co.kr</small></a></li><li><a href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer">국토부 실거래가<small>rt.molit.go.kr</small></a></li><li><a href="https://www.khug.or.kr" target="_blank" rel="noopener noreferrer">HUG 전세보증<small>khug.or.kr</small></a></li><li><a href="https://map.kakao.com" target="_blank" rel="noopener noreferrer">카카오맵<small>map.kakao.com</small></a></li><li><a href="https://www.kakao.com/talk" target="_blank" rel="noopener noreferrer">카카오톡 PC<small>kakao.com/talk</small></a></li><li><a href="https://www.kasi.re.kr" target="_blank" rel="noopener noreferrer">한국천문연구원<small>kasi.re.kr</small></a></li><li><a href="https://www.minimumwage.go.kr" target="_blank" rel="noopener noreferrer">최저임금위원회<small>minimumwage.go.kr</small></a></li><li><a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">국세청<small>nts.go.kr</small></a></li><li><a href="https://map.naver.com" target="_blank" rel="noopener noreferrer">네이버 지도<small>map.naver.com</small></a></li><li><a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">구글 지도<small>maps.google.com</small></a></li></ul>
   </div>
   <div class="ms-drawer-foot">
     <a class="ms-chip" href="/">전체 도구 보기</a>
@@ -488,7 +586,7 @@ body{
       <p style="margin-top:10px">이 페이지는 오락용 콘텐츠이며 의학·법률·재무적 판단의 근거가 아닙니다.</p>
     </div>
   </details>
-<div class="ms-inner"><section class="ms-ext" aria-labelledby="ms-ext-title"><h2 class="ms-ext-title" id="ms-ext-title">공식 사이트 바로가기</h2><ul class="ms-ext-list"><li><a href="https://www.kakao.com/talk" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">카카오톡 PC</span><span class="ms-ext-host">kakao.com/talk</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li><li><a href="https://www.kasi.re.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">한국천문연구원</span><span class="ms-ext-host">kasi.re.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li></ul></section><aside class="ms-next" aria-labelledby="nextup-title"><h2 class="ms-next-title" id="nextup-title">다음에 많이 쓰는 도구</h2><ul class="ms-next-list"><li><a href="/kakao-recap/"><span><span class="ms-next-name">카톡 대화 분석</span><span class="ms-next-desc">대화로 보는 우리 사이</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/dday/"><span><span class="ms-next-name">D-day 계산</span><span class="ms-next-desc">만난 날·100일 세기</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/roulette/"><span><span class="ms-next-name">오늘 뭐 먹지</span><span class="ms-next-desc">데이트 메뉴 정하기</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li></ul></aside></div>
+<div class="ms-inner"><aside class="ms-next" aria-labelledby="nextup-title"><h2 class="ms-next-title" id="nextup-title">다음에 많이 쓰는 도구</h2><ul class="ms-next-list"><li><a href="/kakao-recap/"><span><span class="ms-next-name">카톡 대화 분석</span><span class="ms-next-desc">대화로 보는 우리 사이</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/dday/"><span><span class="ms-next-name">D-day 계산</span><span class="ms-next-desc">만난 날·100일 세기</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/roulette/"><span><span class="ms-next-name">오늘 뭐 먹지</span><span class="ms-next-desc">데이트 메뉴 정하기</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li></ul></aside></div>
 <footer class="ms-footer">
   <div class="ms-inner">
     <div class="ms-foot-top">
@@ -544,340 +642,752 @@ body{
 <canvas id="shot" class="shot" width="1080" height="1350"></canvas>
 
 <script id="cinema">
-/* ==========================================================================
-   사주 시네마 — 5막 인생 스토리 캔버스 플레이어 + webm 저장
-   사용: SajuCinema.mount(el, { name, subtitle, acts:[{no,title,lines[],el,color,han}], outro })
-   의존 없음. MediaRecorder 미지원 시 '시네마 카드 저장'(PNG)으로 대체한다.
-   ========================================================================== */
-(function (global) {
+/* =====================================================================
+   사주 — 인생 시네마 v2 (픽셀 아트 인생 드라마)
+   5막 · 걷는 도트 캐릭터 · 배경 전환 · 레터박스 · 나레이션 타자기
+   · Web Audio 8비트 BGM 토글 · captureStream webm 저장
+   ===================================================================== */
+window.SajuCinema = (function () {
   "use strict";
 
-  var W = 720, H = 1280;
-  var ACT_MS = 5200, INTRO_MS = 3200, OUTRO_MS = 4200;
+  var W = 720, H = 1280, PX = 8;
+  var BAR = 96;                      /* 상하 레터박스 두께 */
+  var SCENE_Y = BAR, SCENE_H = H - BAR * 2;
+  var TOTAL = 46.0;                  /* 전체 재생 길이(초) */
+  var INTRO = 3.4, ACT_LEN = 7.6, OUTRO = 5.0;
+  var ACT_START = INTRO;
+  var OUTRO_START = INTRO + ACT_LEN * 5;
 
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  /* ---------- 팔레트 ---------- */
+  var INK = "#0c0b0a";
+  var SKIN = "#f0c9a4", SKIN_D = "#d9a97f";
+  var HAIR = "#241a14", HAIR_L = "#3a2a1e";
+  var SHOE = "#161311";
 
+  function shade(hex, amt) {
+    var n = parseInt(hex.replace("#", ""), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    r = Math.max(0, Math.min(255, Math.round(r + amt)));
+    g = Math.max(0, Math.min(255, Math.round(g + amt)));
+    b = Math.max(0, Math.min(255, Math.round(b + amt)));
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+  function rgba(hex, a) {
+    var n = parseInt(hex.replace("#", ""), 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+
+  /* ---------- 픽셀 그리기 ---------- */
+  function px(g, x, y, w, h, color) {
+    g.fillStyle = color;
+    g.fillRect(Math.round(x * PX), Math.round(SCENE_Y + y * PX), Math.round(w * PX), Math.round(h * PX));
+  }
+  function pxAt(g, x, y, w, h, color) {
+    g.fillStyle = color;
+    g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+  function dither(g, x, y, w, h, c1, c2, step) {
+    step = step || 2;
+    for (var j = 0; j < h; j += step) {
+      for (var i = 0; i < w; i += step) {
+        px(g, x + i, y + j, 1, 1, ((i / step + j / step) % 2 === 0) ? c1 : c2);
+      }
+    }
+  }
+
+  /* ---------- 도트 캐릭터 ----------
+     좌표계: 12 x 20 픽셀. x,y 는 좌상단(픽셀 단위). */
+  function drawChar(g, x, y, frame, pal, gender, scale) {
+    scale = scale || 1;
+    function P(dx, dy, w, h, c) {
+      g.fillStyle = c;
+      g.fillRect(Math.round(x * PX + dx * PX * scale), Math.round(SCENE_Y + y * PX + dy * PX * scale),
+        Math.round(w * PX * scale), Math.round(h * PX * scale));
+    }
+    var t = frame.t, bob = frame.bob || 0, longHair = gender === "여";
+    y += bob;
+    var OL = "#141110";
+
+    /* 그림자 */
+    g.fillStyle = "rgba(0,0,0,.26)";
+    g.beginPath();
+    g.ellipse((x + 6) * PX, SCENE_Y + (y + 20) * PX, 6.4 * PX * scale, 1.7 * PX * scale, 0, 0, Math.PI * 2);
+    g.fill();
+
+    /* 다리 (외곽선 → 색) */
+    function leg(dx, dy, w, h) { P(dx - .3, dy - .3, w + .6, h + .6, OL); P(dx, dy, w, h, pal.pants); }
+    if (frame.pose === "walk") {
+      var sw = (t % 2 === 0) ? 1 : -1;
+      leg(4, 15, 2, 4); leg(6, 15, 2, 4);
+      P(3 + sw - .2, 18, 3.4, 1.6, OL); P(3 + sw, 18, 3, 1.2, SHOE);
+      P(6 - sw - .2, 18, 3.4, 1.6, OL); P(6 - sw, 18, 3, 1.2, SHOE);
+    } else if (frame.pose === "jump") {
+      leg(4, 14, 2, 3.4); leg(6, 14, 2, 3.4);
+      P(2.6, 16.8, 3.8, 1.6, OL); P(3, 17, 3, 1.2, SHOE);
+      P(6.4, 16.8, 3.8, 1.6, OL); P(6.8, 17, 3, 1.2, SHOE);
+    } else {
+      leg(4, 15, 2, 4.2); leg(6, 15, 2, 4.2);
+      P(3.3, 18.4, 3.4, 1.6, OL); P(3.6, 18.6, 2.8, 1.2, SHOE);
+      P(6.2, 18.4, 3.4, 1.6, OL); P(6.4, 18.6, 2.8, 1.2, SHOE);
+    }
+
+    /* 몸통 */
+    P(3.0, 7.4, 6.2, 8.0, OL);
+    P(3.4, 7.6, 5.4, 7.6, pal.shirt);
+    P(3.4, 7.6, 5.4, 1.1, shade(pal.shirt, 28));
+    P(3.4, 12.6, 5.4, 1.0, shade(pal.shirt, -24));
+    if (gender === "여") { P(2.8, 13.6, 6.8, 3.2, OL); P(3.1, 13.7, 6.2, 2.9, pal.skirt || pal.pants); }
+
+    /* 팔 */
+    function arm(dx, dy, h) { P(dx - .3, dy - .3, 1.8, h + .6, OL); P(dx, dy, 1.3, h, pal.shirt); }
+    if (frame.pose === "walk") {
+      var aw = (t % 2 === 0) ? 0.55 : -0.55;
+      arm(2.1, 8.3 + aw, 5.0); arm(8.6, 8.3 - aw, 5.0);
+      P(2.1, 12.9 + aw, 1.3, 1.4, SKIN); P(8.6, 12.9 - aw, 1.3, 1.4, SKIN);
+    } else if (frame.pose === "happy" || frame.pose === "shine") {
+      arm(1.5, 5.2, 4.6); arm(9.1, 5.2, 4.6);
+      P(1.6, 3.9, 1.3, 1.4, SKIN); P(9.1, 3.9, 1.3, 1.4, SKIN);
+    } else if (frame.pose === "think") {
+      arm(2.1, 8.5, 5.0);
+      P(6.3, 8.0, 1.6, 3.4, OL); P(6.4, 8.1, 1.3, 3.2, pal.shirt);
+      P(5.0, 6.5, 1.7, 1.5, SKIN);
+      P(2.1, 13.0, 1.3, 1.4, SKIN);
+    } else {
+      arm(2.1, 8.3, 5.0); arm(8.6, 8.3, 5.0);
+      P(2.1, 12.9, 1.3, 1.4, SKIN); P(8.6, 12.9, 1.3, 1.4, SKIN);
+    }
+
+    /* 머리 */
+    P(2.4, 0.2, 7.2, 6.2, OL);
+    P(2.7, 0.5, 6.6, 5.6, SKIN);
+    /* 머리카락 */
+    P(2.4, 0.2, 7.2, 1.9, HAIR);
+    P(2.1, 0.9, 1.2, 4.2, HAIR);
+    P(8.7, 0.9, 1.2, 4.2, HAIR);
+    P(4.4, 1.5, 3.2, 0.9, HAIR_L);
+    if (longHair) { P(1.7, 2.6, 1.1, 7.6, HAIR); P(9.2, 2.6, 1.1, 7.6, HAIR); }
+    /* 눈 · 눈썹 · 입 */
+    var blink = frame.blink ? 0.7 : 1.5;
+    P(4.0, 3.5, 1.15, blink, "#1d1611");
+    P(6.85, 3.5, 1.15, blink, "#1d1611");
+    if (!frame.blink) { P(4.0, 3.1, 1.15, 0.4, HAIR); P(6.85, 3.1, 1.15, 0.4, HAIR); }
+    if (frame.pose === "happy") { P(5.2, 4.95, 1.7, 0.75, "#8a4a42"); P(5.4, 5.05, 1.3, 0.5, "#c07a6d"); }
+    else { P(5.5, 5.0, 1.1, 0.55, "#a06a5e"); }
+
+    /* 소품 */
+    if (frame.item === "umbrella") {
+      /* 우산살 */
+      P(1.0, -0.6, 10.0, 0.5, OL);
+      P(1.2, -0.4, 3.4, 1.5, OL); P(4.4, -0.8, 3.4, 1.9, OL); P(7.6, -0.4, 3.2, 1.5, OL);
+      P(1.3, -0.4, 3.2, 1.2, "#33526e"); P(4.5, -0.7, 3.2, 1.5, "#3d6285"); P(7.7, -0.4, 3.0, 1.2, "#33526e");
+      P(4.6, -1.1, 1.6, 0.5, "#5c86ab");
+      /* 손잡이 */
+      P(9.2, 0.6, 0.7, 6.2, "#8b7860");
+      P(8.4, 6.6, 1.4, 0.7, "#8b7860");
+    }
+    if (frame.item === "book") { P(8.0, 9.4, 3.2, 2.4, OL); P(8.2, 9.6, 2.9, 2.0, "#efe8da"); P(8.2, 9.6, 2.9, 0.5, "#b9ab96"); }
+  }
+
+  /* ---------- 배경 5장 ---------- */
+  function sky(g, c1, c2, c3) {
+    var bands = 12;
+    for (var i = 0; i < bands; i++) {
+      var t = i / (bands - 1);
+      var col = t < 0.5 ? mix(c1, c2, t * 2) : mix(c2, c3, (t - 0.5) * 2);
+      px(g, 0, i * (SCENE_H / PX / bands), 90, SCENE_H / PX / bands + 1, col);
+    }
+  }
+  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function mix(a, b, t) {
+    var A = parseInt(a.replace("#", ""), 16), B = parseInt(b.replace("#", ""), 16);
+    var ar = (A >> 16) & 255, ag = (A >> 8) & 255, ab = A & 255;
+    var br = (B >> 16) & 255, bg = (B >> 8) & 255, bb = B & 255;
+    return "rgb(" + Math.round(ar + (br - ar) * t) + "," + Math.round(ag + (bg - ag) * t) + "," + Math.round(ab + (bb - ab) * t) + ")";
+  }
+
+  var SCENES = [
+    /* 1막 — 봄 · 학교 */
+    function (g, p, D) {
+      sky(g, "#f7d9e3", "#fbe9ef", "#e9f1e4");
+      /* 해 */
+      px(g, 68, 8, 9, 9, "#fff3d6"); px(g, 66, 10, 13, 5, "#fff3d6");
+      /* 구름 */
+      for (var c = 0; c < 3; c++) {
+        var cx = ((p * 12 + c * 34) % 100);
+        px(g, cx, 12 + c * 7, 10, 3, "rgba(255,255,255,.85)");
+        px(g, cx + 2, 10 + c * 7, 6, 2, "rgba(255,255,255,.9)");
+      }
+      /* 학교 */
+      px(g, 26, 44, 44, 20, "#e6dccb");
+      px(g, 26, 42, 44, 3, "#c9b79b");
+      for (var w1 = 0; w1 < 5; w1++) {
+        px(g, 30 + w1 * 8, 48, 5, 4, "#8fa4b0");
+        px(g, 30 + w1 * 8, 55, 5, 4, "#8fa4b0");
+      }
+      px(g, 44, 58, 8, 6, "#7a5a45");
+      /* 체리나무 */
+      [[12, 52], [70, 50], [80, 56]].forEach(function (t) {
+        px(g, t[0], t[1], 2, 8, "#6b4a33");
+        var blobs = [[-3, -4, 7, 4], [1, -6, 6, 5], [-1, -2, 8, 3]];
+        blobs.forEach(function (b) { px(g, t[0] + b[0], t[1] + b[1], b[2], b[3], "#f3b7c9"); });
+        px(g, t[0] - 1, t[1] - 3, 3, 2, "#f8d3de");
+      });
+      /* 운동장 */
+      px(g, 0, 66, 90, 40, "#cfe0bd");
+      px(g, 0, 66, 90, 2, "#bcd3a6");
+      dither(g, 0, 74, 90, 20, "#cfe0bd", "#c6d8b2", 3);
+      /* 앞쪽 풀 */
+      px(g, 0, 92, 90, 22, "#b9cfa0");
+      for (var gr2 = 0; gr2 < 46; gr2++) {
+        var gx4 = rnd(gr2 + 11) * 90, gh2 = 1 + rnd(gr2 + 21) * 2.2;
+        px(g, gx4, 92 - gh2, 0.6, gh2, "#a8c28c");
+      }
+      /* 벤치 */
+      px(g, 58, 74, 14, 2, "#8a6a4a"); px(g, 59, 76, 2, 3, "#6d5238"); px(g, 69, 76, 2, 3, "#6d5238");
+      /* 벚꽃잎 */
+      for (var f = 0; f < 26; f++) {
+        var fx = (rnd(f) * 92 + p * (6 + rnd(f + 9) * 14)) % 92;
+        var fy = ((rnd(f + 3) * 74 + p * (10 + rnd(f + 5) * 16)) % 76) + 4;
+        px(g, fx, fy, 1, 1, f % 3 ? "#f9cfdd" : "#fff");
+      }
+    },
+    /* 2막 — 도심 야경 · 책상 */
+    function (g, p, D) {
+      sky(g, "#101b2e", "#16263d", "#23364f");
+      for (var s = 0; s < 30; s++) px(g, rnd(s) * 88, 3 + rnd(s + 40) * 26, 1, 1, "rgba(255,255,255," + (0.25 + rnd(s + 7) * 0.5).toFixed(2) + ")");
+      /* 빌딩 */
+      var bs = [[2, 34, 12, 46], [16, 26, 10, 54], [28, 38, 14, 42], [46, 22, 12, 58], [60, 32, 12, 48], [74, 28, 14, 52]];
+      bs.forEach(function (b, i) {
+        px(g, b[0], b[1], b[2], b[3], i % 2 ? "#1b2b42" : "#182639");
+        for (var y2 = b[1] + 2; y2 < b[1] + b[3] - 2; y2 += 3) {
+          for (var x2 = b[0] + 2; x2 < b[0] + b[2] - 2; x2 += 3) {
+            var on = ((x2 * 7 + y2 * 13 + i) % 5) < 2;
+            if (on) px(g, x2, y2, 1.4, 1.4, ((x2 + y2) % 3) ? "#f5d98a" : "#9fd4e6");
+          }
+        }
+      });
+      /* 거리 */
+      px(g, 0, 80, 90, 26, "#1a1f2a");
+      px(g, 0, 80, 90, 1, "#2b3444");
+      /* 가로등 */
+      px(g, 14, 66, 1, 16, "#39465c"); px(g, 12, 64, 5, 2, "#ffd98a");
+      px(g, 72, 68, 1, 14, "#39465c"); px(g, 70, 66, 5, 2, "#ffd98a");
+      g.fillStyle = "rgba(255,214,138,.10)";
+      g.beginPath(); g.moveTo(12 * PX, (64) * PX + SCENE_Y); g.lineTo(0, SCENE_Y + 96 * PX); g.lineTo(26 * PX, SCENE_Y + 96 * PX); g.closePath(); g.fill();
+      /* 책상 · 모니터 */
+      px(g, 54, 84, 26, 2, "#6b5138");
+      px(g, 55, 86, 2, 8, "#4e3a28"); px(g, 77, 86, 2, 8, "#4e3a28");
+      px(g, 60, 76, 12, 8, "#2a3446");
+      px(g, 61, 77, 10, 6, "#5fa8c9");
+      px(g, 61, 79, 10, 1, "#8fd3e8");
+      px(g, 64, 84, 4, 1.4, "#2a3446");
+      /* 창가 빛 */
+      g.fillStyle = "rgba(120,180,230,.06)";
+      g.fillRect(0, SCENE_Y, W, SCENE_H * 0.6);
+    },
+    /* 3막 — 별빛 · 인연 */
+    function (g, p, D) {
+      sky(g, "#101c33", "#1b2b4a", "#2c3f5e");
+      for (var s = 0; s < 54; s++) {
+        var tw = 0.3 + 0.7 * Math.abs(Math.sin(p * 5 + rnd(s + 2) * 6));
+        g.fillStyle = "rgba(255,255,255," + tw.toFixed(2) + ")";
+        var sx2 = rnd(s) * 88, sy2 = 2 + rnd(s + 21) * 48;
+        g.fillRect(sx2 * PX, SCENE_Y + sy2 * PX, 2, 2);
+      }
+      /* 달 */
+      g.fillStyle = "rgba(246,240,216,.10)";
+      g.beginPath(); g.arc(75 * PX, SCENE_Y + 15 * PX, 12 * PX, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#f6f0d8";
+      g.beginPath(); g.arc(75 * PX, SCENE_Y + 15 * PX, 5.2 * PX, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#e9e2c6";
+      g.beginPath(); g.arc(77 * PX, SCENE_Y + 13 * PX, 2.2 * PX, 0, Math.PI * 2); g.fill();
+      /* 언덕 */
+      px(g, 0, 74, 90, 40, "#1b2738");
+      /* 먼 산 */
+      g.fillStyle = "#243448";
+      g.beginPath();
+      g.moveTo(0, SCENE_Y + 70 * PX); g.quadraticCurveTo(22 * PX, SCENE_Y + 58 * PX, 44 * PX, SCENE_Y + 70 * PX);
+      g.quadraticCurveTo(66 * PX, SCENE_Y + 60 * PX, 90 * PX, SCENE_Y + 72 * PX);
+      g.lineTo(90 * PX, SCENE_Y + 84 * PX); g.lineTo(0, SCENE_Y + 84 * PX); g.closePath(); g.fill();
+      /* 언덕 */
+      g.fillStyle = "#2b3c52";
+      g.beginPath();
+      g.moveTo(0, SCENE_Y + 78 * PX); g.quadraticCurveTo(45 * PX, SCENE_Y + 66 * PX, 90 * PX, SCENE_Y + 80 * PX);
+      g.lineTo(90 * PX, SCENE_Y + 94 * PX); g.lineTo(0, SCENE_Y + 94 * PX); g.closePath(); g.fill();
+      /* 풀 */
+      px(g, 0, 92, 90, 3, "#20303f");
+      for (var gr = 0; gr < 40; gr++) {
+        var gx3 = rnd(gr + 60) * 90, gh = 1 + rnd(gr + 70) * 2;
+        px(g, gx3, 92 - gh, 0.6, gh, "#26394b");
+      }
+      px(g, 0, 95, 90, 20, "#131c26");
+      /* 반딧불 */
+      for (var i = 0; i < 16; i++) {
+        var fx = (i * 23 + p * 10) % 90, fy = 60 + ((i * 9 + Math.sin(p * 4 + i) * 3) % 28);
+        g.fillStyle = "rgba(255,230,150," + (0.25 + 0.5 * Math.abs(Math.sin(p * 3 + i))).toFixed(2) + ")";
+        g.fillRect(fx * PX, SCENE_Y + fy * PX, 2, 2);
+      }
+    },
+    /* 4막 — 비바람 · 번개 */
+    function (g, p, D) {
+      sky(g, "#2a2f39", "#3a4150", "#4a5160");
+      /* 먹구름 */
+      for (var c = 0; c < 5; c++) {
+        px(g, (c * 22 + p * 10) % 100 - 10, 6 + (c % 2) * 6, 24, 8, "rgba(40,44,54,.85)");
+        px(g, (c * 22 + 6 + p * 10) % 100 - 10, 10 + (c % 2) * 5, 18, 6, "rgba(58,62,74,.8)");
+      }
+      /* 번개 */
+      var flash = Math.max(0, Math.sin(p * Math.PI * 6)) > 0.94;
+      if (flash) {
+        g.fillStyle = "rgba(255,255,255,.22)";
+        g.fillRect(0, SCENE_Y, W, SCENE_H * 0.7);
+        px(g, 62, 20, 2, 8, "#eef4ff"); px(g, 60, 27, 4, 2, "#eef4ff"); px(g, 58, 29, 2, 6, "#eef4ff");
+      }
+      /* 빌딩 실루엣 */
+      [[0, 56, 16, 40], [18, 48, 12, 48], [32, 58, 18, 38], [52, 46, 14, 50], [68, 54, 20, 42]].forEach(function (b) {
+        px(g, b[0], b[1], b[2], b[3], "#232a34");
+      });
+      /* 젖은 거리 */
+      px(g, 0, 84, 90, 24, "#2c3340");
+      px(g, 0, 84, 90, 1, "rgba(200,220,255,.18)");
+      /* 비 */
+      for (var r = 0; r < 80; r++) {
+        var rx = (rnd(r) * 92 + p * (10 + rnd(r + 4) * 8)) % 92;
+        var ry = ((rnd(r + 8) * 88 + p * (120 + rnd(r + 12) * 60)) % 88);
+        px(g, rx, ry, 0.7, 2.2, "rgba(200,220,255," + (0.25 + rnd(r + 30) * 0.4).toFixed(2) + ")");
+      }
+      /* 물웅덩이 반사 */
+      px(g, 20, 88, 14, 1, "rgba(180,200,255,.18)");
+      px(g, 56, 90, 18, 1, "rgba(180,200,255,.14)");
+    },
+    /* 5막 — 노을 · 정원 */
+    function (g, p, D) {
+      sky(g, "#f6c27a", "#f19a63", "#c96a54");
+      /* 해 */
+      px(g, 36, 46, 18, 18, "#ffe0a3");
+      px(g, 34, 48, 22, 14, "#ffe9b8");
+      g.fillStyle = "rgba(255,224,163,.18)";
+      g.beginPath(); g.arc(45 * PX, SCENE_Y + 55 * PX, 26 * PX, 0, Math.PI * 2); g.fill();
+      /* 언덕 */
+      g.fillStyle = "#8a5a44";
+      g.beginPath();
+      g.moveTo(0, SCENE_Y + 78 * PX); g.quadraticCurveTo(45 * PX, SCENE_Y + 68 * PX, 90 * PX, SCENE_Y + 80 * PX);
+      g.lineTo(90 * PX, SCENE_Y + 100 * PX); g.lineTo(0, SCENE_Y + 100 * PX); g.closePath(); g.fill();
+      /* 정원 나무 */
+      [[10, 66], [78, 64], [22, 72]].forEach(function (t) {
+        px(g, t[0], t[1], 2, 10, "#5c3b2a");
+        px(g, t[0] - 4, t[1] - 5, 10, 6, "#6f7a3f");
+        px(g, t[0] - 3, t[1] - 7, 8, 3, "#87924d");
+      });
+      /* 꽃 */
+      for (var i = 0; i < 26; i++) {
+        var fx = (i * 11 + 3) % 90, fy = 86 + (i * 5) % 12;
+        px(g, fx, fy, 1, 1, i % 3 ? "#f3d27a" : "#f7e9c8");
+      }
+      /* 황금 입자 */
+      for (var k = 0; k < 22; k++) {
+        var gx = (rnd(k) * 88 + p * 4) % 88, gy = 36 + ((rnd(k + 11) * 46 + Math.sin(p * 3 + k) * 3) % 46);
+        g.fillStyle = "rgba(255,236,180," + (0.2 + 0.55 * Math.abs(Math.sin(p * 2 + k))).toFixed(2) + ")";
+        g.fillRect(gx * PX, SCENE_Y + gy * PX, 2, 2);
+      }
+    }
+  ];
+
+  /* ---------- 나레이션 ---------- */
+  var NARR = [
+    ["아직 아무것도 정해지지 않은 때.", "좋아했던 것들이 평생의 취향이 됩니다.", "그 시절의 결핍이 지금의 선택을 만들었습니다."],
+    ["처음으로 내 이름을 걸고 문을 엽니다.", "누가 열어 준 문보다 내가 연 문에서 오래 머뭅니다.", "속도보다 방향입니다. 한 번 정한 길을 3년은 지켜 보세요."],
+    ["실력이 돈이 되는 구간에 들어섭니다.", "이기는 판을 고르는 눈이 생깁니다.", "회사를 옮기더라도 기술은 가져가세요."],
+    ["올라가는 것보다 지키는 것이 어려운 때.", "압박이 실력을 만들고, 그 실력이 사람을 남깁니다.", "건강과 관계를 먼저 점검하세요."],
+    ["모으는 때입니다.", "후배에게 넘기는 일이 곧 내 자산이 됩니다.", "다음 장면은 당신이 씁니다."]
+  ];
+
+  /* ---------- BGM (Web Audio) ---------- */
+  function Bgm() {
+    var ctx = null, master = null, dest = null, timer = null, step = 0, on = false;
+    var scales = [
+      [0, 4, 7, 12, 7, 4], [0, 3, 7, 10, 7, 3], [0, 5, 7, 12, 9, 5],
+      [0, 3, 5, 7, 10, 7], [0, 4, 7, 11, 7, 4]
+    ];
+    function freq(semi, base) { return (base || 261.63) * Math.pow(2, semi / 12); }
+    function note(semi, t0, dur, gainVal) {
+      var o = ctx.createOscillator(), gn = ctx.createGain();
+      o.type = "triangle";
+      o.frequency.value = freq(semi);
+      gn.gain.setValueAtTime(0.0001, t0);
+      gn.gain.exponentialRampToValueAtTime(gainVal || 0.06, t0 + 0.02);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(gn); gn.connect(master);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    }
+    function tick() {
+      if (!ctx || !on) return;
+      var act = Math.min(4, Math.max(0, Math.floor((now - INTRO) / ACT_LEN)));
+      var sc = scales[act];
+      var s = sc[step % sc.length];
+      note(s, ctx.currentTime, 0.5, 0.055);
+      if (step % 3 === 0) note(s - 12, ctx.currentTime, 0.9, 0.035);
+      step++;
+    }
+    return {
+      get on() { return on; },
+      toggle: function () {
+        if (!ctx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          ctx = new AC();
+          master = ctx.createGain(); master.gain.value = 0.5;
+          dest = ctx.createMediaStreamDestination();
+          master.connect(ctx.destination); master.connect(dest);
+        }
+        on = !on;
+        if (on) {
+          if (ctx.state === "suspended") ctx.resume();
+          step = 0;
+          tick();
+          timer = setInterval(tick, 480);
+        } else {
+          clearInterval(timer); timer = null;
+        }
+        return on;
+      },
+      streamDest: function () { return dest; }
+    };
+  }
+
+  /* ---------- 메인 ---------- */
   function mount(host, data) {
-    if (!host) return null;
-    var canvas = document.createElement("canvas");
-    canvas.width = W; canvas.height = H;
-    canvas.className = "cinema-canvas";
-    canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", data.name + "님의 5막 인생 스토리 애니메이션");
+    var acts = data.acts || [];
+    var gender = data.gender || "남";
+    var total = TOTAL;
 
-    var wrap = document.createElement("div");
-    wrap.className = "cinema";
-    var stage = document.createElement("div");
-    stage.className = "cinema-stage";
-    stage.appendChild(canvas);
+    host.innerHTML =
+      '<div class="cn-frame">' +
+      '  <canvas class="cn-canvas" width="' + W + '" height="' + H + '" aria-label="사주 인생 시네마"></canvas>' +
+      '  <div class="cn-grain" aria-hidden="true"></div>' +
+      '  <button type="button" class="cn-bigplay" aria-label="재생">▶</button>' +
+      '</div>' +
+      '<div class="cn-chapters" role="group" aria-label="장면 이동"></div>' +
+      '<div class="cn-ctrl">' +
+      '  <button type="button" class="cn-btn" data-act="toggle">❚❚ 일시정지</button>' +
+      '  <button type="button" class="cn-btn" data-act="sound" aria-pressed="false">♪ 소리 끔</button>' +
+      '  <button type="button" class="cn-btn" data-act="video">영상 저장</button>' +
+      '  <span class="cn-time">0:00 / 0:46</span>' +
+      '</div>' +
+      '<div class="cn-bar" aria-hidden="true"><i></i></div>' +
+      '<p class="cn-note">사주 명식과 10년 대운을 다섯 장면으로 옮긴 픽셀 드라마입니다. 영상 저장은 webm 파일로 내려받습니다.</p>';
 
-    var bar = document.createElement("div");
-    bar.className = "cinema-bar";
-    var fill = document.createElement("i");
-    bar.appendChild(fill);
-    stage.appendChild(bar);
+    var cv = host.querySelector(".cn-canvas");
+    var g = cv.getContext("2d");
+    var barI = host.querySelector(".cn-bar i");
+    var timeEl = host.querySelector(".cn-time");
+    var bigPlay = host.querySelector(".cn-bigplay");
+    var chBox = host.querySelector(".cn-chapters");
+    var bgm = Bgm();
 
-    var chips = document.createElement("div");
-    chips.className = "cinema-chips";
-    (data.acts || []).forEach(function (a, i) {
+    var now = 0, playing = false, raf = 0, lastTs = 0, rec = null, chunks = [];
+
+    acts.forEach(function (a, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "cinema-chip";
-      b.innerHTML = '<span>' + (a.no || i + 1) + "막</span>" + (a.short || a.title);
-      b.addEventListener("click", function () { seek(i + 1); });
-      chips.appendChild(b);
+      b.className = "cn-chip";
+      b.textContent = (i + 1) + "막 " + a.short;
+      b.addEventListener("click", function () { seek(INTRO + i * ACT_LEN + 0.01); play(); });
+      chBox.appendChild(b);
     });
-    stage.appendChild(chips);
 
-    var ctrl = document.createElement("div");
-    ctrl.className = "cinema-ctrl";
-    ctrl.innerHTML =
-      '<button type="button" class="cinema-btn" data-act="play" aria-label="재생">▶ 재생</button>' +
-      '<button type="button" class="cinema-btn ghost" data-act="restart" aria-label="처음부터">↺ 처음</button>' +
-      '<button type="button" class="cinema-btn ghost" data-act="video" aria-label="영상으로 저장">영상 저장</button>' +
-      '<button type="button" class="cinema-btn ghost" data-act="poster" aria-label="카드로 저장">카드 저장</button>' +
-      '<span class="cinema-time" data-time>0:00 / 0:24</span>';
-    wrap.appendChild(stage);
-    wrap.appendChild(ctrl);
-    var note = document.createElement("p");
-    note.className = "cinema-note";
-    note.textContent = "사주 명식과 대운 흐름을 5막 이야기로 옮긴 오락용 콘텐츠입니다. 사실이나 예언이 아닙니다.";
-    wrap.appendChild(note);
-    host.appendChild(wrap);
+    function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 
-    var ctx = canvas.getContext("2d");
-    var scenes = [{ kind: "intro" }].concat((data.acts || []).map(function (a, i) { return { kind: "act", act: a, i: i }; }))
-      .concat([{ kind: "outro" }]);
-    var timeline = [];
-    var t = 0;
-    scenes.forEach(function (s) {
-      s.start = t;
-      s.dur = s.kind === "intro" ? INTRO_MS : s.kind === "outro" ? OUTRO_MS : ACT_MS;
-      t += s.dur;
-      s.end = t;
-    });
-    var total = t;
-    var playing = false, clock = 0, last = 0, raf = null, recording = false;
-    var recorder = null, chunks = [];
-
-    function sceneAt(ms) {
-      for (var i = 0; i < scenes.length; i++) if (ms < scenes[i].end) return scenes[i];
-      return scenes[scenes.length - 1];
+    function textCenter(str, y, size, color, family, alpha) {
+      g.save();
+      g.globalAlpha = alpha == null ? 1 : alpha;
+      g.fillStyle = color;
+      g.font = (size || 30) + "px " + (family || '"Hahmlet", serif');
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(str, W / 2, y);
+      g.restore();
     }
 
-    /* ---------- 그리기 ---------- */
-    function bg(color, p) {
-      var g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, shade(color, -0.42));
-      g.addColorStop(0.55, shade(color, -0.2));
-      g.addColorStop(1, shade(color, -0.55));
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      // 오행 파티클
-      ctx.save();
-      for (var i = 0; i < 26; i++) {
-        var seed = i * 97.13;
-        var x = (Math.sin(seed) * 0.5 + 0.5) * W + Math.sin(p / 2600 + i) * 18;
-        var y = ((seed * 7 % H) + p * (0.012 + (i % 5) * 0.004)) % H;
-        var r = 2 + (i % 4) * 1.6;
-        ctx.globalAlpha = 0.10 + (i % 3) * 0.05;
-        ctx.fillStyle = "#fff";
-        ctx.beginPath(); ctx.arc(x, H - y, r, 0, Math.PI * 2); ctx.fill();
+    function typewriter(str, y, size, color, progress, maxW) {
+      var shown = Math.floor(str.length * clamp(progress, 0, 1));
+      var s = str.slice(0, shown);
+      g.save();
+      g.fillStyle = color;
+      g.font = (size || 30) + 'px "Hahmlet", serif';
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      /* 줄바꿈 */
+      var words = s.split(" "), line = "", lines = [];
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + " " + words[i] : words[i];
+        if (g.measureText(test).width > (maxW || W - 150)) { lines.push(line); line = words[i]; }
+        else line = test;
       }
-      ctx.restore();
+      if (line) lines.push(line);
+      lines.forEach(function (ln, idx) { g.fillText(ln, W / 2, y + idx * (size + 12)); });
+      g.restore();
     }
-    function shade(hex, amt) {
-      var h = String(hex || "#8a6a4a").replace("#", "");
-      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-      var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
-      function f(v) { return clamp(Math.round(v + 255 * amt), 0, 255); }
-      return "rgb(" + f(r) + "," + f(g) + "," + f(b) + ")";
-    }
-    function text(str, x, y, size, weight, color, align, font) {
-      ctx.fillStyle = color;
-      ctx.font = (weight || 400) + " " + size + "px " + (font || "'Pretendard',system-ui,sans-serif");
-      ctx.textAlign = align || "left";
-      ctx.fillText(str, x, y);
-    }
-    function wrapText(str, x, y, maxW, lh, size, color, align) {
-      var line = "", yy = y;
-      ctx.textAlign = align || "left";
-      for (var i2 = 0; i2 < str.length; i2++) {
-        var ch = str[i2];
-        if (ctx.measureText(line + ch).width > maxW) { ctx.fillStyle = color; ctx.fillText(line, x, yy); line = ch; yy += lh; }
-        else line += ch;
+
+    function drawLetterbox() {
+      g.fillStyle = "#080706";
+      g.fillRect(0, 0, W, BAR);
+      g.fillRect(0, H - BAR, W, BAR);
+      /* 필름 그레인 점 */
+      for (var i = 0; i < 40; i++) {
+        var x = (i * 97 + (now * 13) % 100) % W, y = (i * 53) % BAR;
+        g.fillStyle = "rgba(255,255,255,.04)";
+        g.fillRect(x, y, 1.4, 1.4);
       }
-      ctx.fillStyle = color; ctx.fillText(line, x, yy);
-      return yy;
     }
-    function draw(ms) {
-      var sc = sceneAt(ms);
-      var lt = ms - sc.start;
-      var p = lt / sc.dur;
-      var elCol = sc.kind === "act" ? (sc.act.color || "#b08968") : "#7c6a58";
-      bg(elCol, ms);
 
-      // 시간 흐름에 따른 비네트
-      var vg = ctx.createRadialGradient(W / 2, H * 0.42, H * 0.12, W / 2, H * 0.42, H * 0.8);
-      vg.addColorStop(0, "rgba(255,255,255,0.06)");
-      vg.addColorStop(1, "rgba(0,0,0,0.42)");
-      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    function drawFrame() {
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = "#0a0908";
+      g.fillRect(0, 0, W, H);
 
-      var fade = clamp(Math.min(lt / 500, (sc.dur - lt) / 500), 0, 1);
-      ctx.globalAlpha = fade;
-
-      if (sc.kind === "intro") {
-        text("四柱 CINEMA", W / 2, H * 0.36, 26, 600, "rgba(255,255,255,.72)", "center", "'JetBrains Mono',monospace");
-        text(data.name, W / 2, H * 0.47, 76, 700, "#fff", "center", "'Hahmlet',serif");
-        text(data.subtitle || "다섯 막으로 보는 내 인생", W / 2, H * 0.53, 26, 400, "rgba(255,255,255,.8)", "center");
-        var dots = Math.floor(easeOut(Math.min(1, p * 2)) * 5);
-        for (var d = 0; d < 5; d++) {
-          ctx.beginPath();
-          ctx.arc(W / 2 - 72 + d * 36, H * 0.62, 6, 0, Math.PI * 2);
-          ctx.fillStyle = d < dots ? "#fff" : "rgba(255,255,255,.25)";
-          ctx.fill();
-        }
-        text("재생을 누르면 시작됩니다", W / 2, H * 0.78, 20, 400, "rgba(255,255,255,.55)", "center");
-      } else if (sc.kind === "act") {
-        var a = sc.act, i = sc.i;
-        var tIn = easeOut(clamp(p * 3.2, 0, 1));
-        text("ACT " + (a.no || i + 1), 72, 170, 22, 600, "rgba(255,255,255,.6)", "left", "'JetBrains Mono',monospace");
-        if (a.han) text(a.han, W - 72, 175, 30, 600, "rgba(255,255,255,.45)", "right", "'Hahmlet',serif");
-        text(a.title, 72, 300, 64, 700, "#fff", "left", "'Hahmlet',serif");
-        if (a.age) text(a.age, 72, 348, 24, 500, "rgba(255,255,255,.6)");
-
-        // 큰 오행 글자 워터마크
-        if (a.elHan) {
-          ctx.save();
-          ctx.globalAlpha = 0.09 * tIn;
-          text(a.elHan, W - 60, H * 0.72, 320, 700, "#fff", "right", "'Hahmlet',serif");
-          ctx.restore();
-        }
-
-        var y = 470;
-        (a.lines || []).forEach(function (line, k) {
-          var appear = easeOut(clamp((p - 0.12 - k * 0.14) * 4, 0, 1));
-          if (appear <= 0) return;
-          ctx.globalAlpha = fade * appear;
-          y = wrapText(line, 72, y, W - 144, 46, 29, "rgba(255,255,255,.94)") + 34;
-          ctx.globalAlpha = fade;
-        });
-
-        // 하단 요약 칩
-        if (a.chips && a.chips.length) {
-          var cx = 72;
-          a.chips.forEach(function (c) {
-            ctx.font = "600 20px 'Pretendard',sans-serif";
-            var w = ctx.measureText(c).width + 34;
-            ctx.fillStyle = "rgba(255,255,255,.14)";
-            roundRect(cx, H - 250, w, 44, 22); ctx.fill();
-            text(c, cx + 17, H - 221, 20, 600, "#fff");
-            cx += w + 10;
-          });
-        }
+      var phase, actIdx, p, beat;
+      if (now < INTRO) {
+        phase = "intro"; actIdx = 0; p = now / INTRO;
+      } else if (now < OUTRO_START) {
+        phase = "act";
+        actIdx = Math.min(4, Math.floor((now - INTRO) / ACT_LEN));
+        p = ((now - INTRO) % ACT_LEN) / ACT_LEN;
       } else {
-        text("五幕", W / 2, 210, 24, 600, "rgba(255,255,255,.6)", "center", "'JetBrains Mono',monospace");
-        text(data.outroTitle || "다음 장면은 당신이 씁니다", W / 2, 320, 48, 700, "#fff", "center", "'Hahmlet',serif");
-        wrapText(data.outro || "사주는 정해진 대본이 아니라 지금의 성향을 읽는 지도입니다.", W / 2, 430, W - 160, 44, 28, "rgba(255,255,255,.9)", "center");
-        text("codejune.github.io/saju", W / 2, H - 170, 20, 500, "rgba(255,255,255,.5)", "center", "'JetBrains Mono',monospace");
+        phase = "outro"; actIdx = 4; p = clamp((now - OUTRO_START) / OUTRO, 0, 1);
       }
-      ctx.globalAlpha = 1;
+      var act = acts[actIdx] || { el: "#b08968", elHan: "", chips: [] };
+      var beatP = clamp((p - 0.42) / 0.58, 0, 1);
+      var zoom = phase === "outro" ? 1 : (1 + 0.55 * ease(beatP));
 
-      // 진행 표시
-      var totalP = clamp(ms / total, 0, 1);
-      ctx.fillStyle = "rgba(255,255,255,.18)";
-      ctx.fillRect(0, 0, W, 5);
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, W * totalP, 5);
-      fill.style.width = (totalP * 100) + "%";
-      var sec = Math.floor(ms / 1000), all = Math.round(total / 1000);
-      ctrl.querySelector("[data-time]").textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0") +
-        " / " + Math.floor(all / 60) + ":" + String(all % 60).padStart(2, "0");
-    }
-    function roundRect(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
+      /* 장면 */
+      g.save();
+      if (phase !== "intro") {
+        /* 줌: 캐릭터 중심 */
+        g.translate(W / 2, SCENE_Y + SCENE_H / 2);
+        g.scale(zoom, zoom);
+        g.translate(-W / 2, -(SCENE_Y + SCENE_H / 2));
+      }
+      SCENES[actIdx](g, p, now);
+      g.restore();
+
+      /* 인물 */
+      if (phase !== "outro") {
+        var walkX = 14 + ease(clamp(p / 0.55, 0, 1)) * 46;
+        var charX = phase === "intro" ? 12 + ease(p) * 14 : walkX;
+        var charY = 74;
+        var pose = p < 0.42 ? "walk" : (actIdx === 0 ? "happy" : actIdx === 1 ? "think" : actIdx === 2 ? "happy" : actIdx === 3 ? "think" : "shine");
+        var frameT = Math.floor(now * (pose === "walk" ? 6 : 3));
+        var bob = pose === "walk" ? ((frameT % 2) ? -0.4 : 0) : (actIdx === 4 && p > 0.42 ? -0.6 : 0);
+        var fr = { t: frameT, pose: pose, bob: bob, blink: (frameT % 7 === 0), item: actIdx === 3 ? "umbrella" : (actIdx === 1 && p > 0.42 ? "book" : null) };
+        var sc = 1.28 + (zoom - 1) * 0.34;
+        drawChar(g, charX - 6, charY, fr, { shirt: act.el, pants: "#2b3242", skirt: act.el }, gender, sc);
+
+        /* 3막: 손잡은 인연 */
+        if (actIdx === 2 && p > 0.42) {
+          drawChar(g, charX + 8, 74, { t: frameT, pose: "idle", bob: bob }, { shirt: "#c9a2b8", pants: "#2b3242", skirt: "#c9a2b8" }, gender === "여" ? "남" : "여", sc);
+          for (var h = 0; h < 4; h++) {
+            g.fillStyle = "rgba(255,170,190," + (0.5 - h * 0.1) + ")";
+            g.fillRect((charX + 1 + h * 1.6) * PX, SCENE_Y + (64 - h * 3 - Math.sin(now * 2 + h) * 2) * PX, 3, 3);
+          }
+        }
+        /* 5막: 빛 */
+        if (actIdx === 4 && p > 0.42) {
+          for (var s2 = 0; s2 < 14; s2++) {
+            var ang = (s2 / 14) * Math.PI * 2 + now * 0.6;
+            var rad = (3 + (s2 % 4) * 1.6) * PX;
+            g.fillStyle = "rgba(255,240,190," + (0.35 + 0.35 * Math.abs(Math.sin(now * 3 + s2))) + ")";
+            g.fillRect((charX + 6) * PX + Math.cos(ang) * rad, SCENE_Y + (74 + 8) * PX + Math.sin(ang) * rad * 0.7, 3, 3);
+          }
+        }
+      }
+
+      /* 비네트 */
+      var vg = g.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.72);
+      vg.addColorStop(0, "rgba(0,0,0,0)");
+      vg.addColorStop(1, "rgba(0,0,0,.38)");
+      g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+      drawLetterbox();
+
+      /* 장면 라벨 */
+      if (phase === "act") {
+        g.save();
+        g.globalAlpha = clamp((p - 0.02) * 6, 0, 1);
+        g.fillStyle = "rgba(255,255,255,.62)";
+        g.font = '600 15px "Pretendard", system-ui, sans-serif';
+        g.textAlign = "left";
+        g.fillText("ACT " + (actIdx + 1) + "  ·  " + (act.actAge || act.age || ""), 34, BAR + 34);
+        g.restore();
+      }
+
+      /* 자막 가독용 그라데이션 */
+      var sg = g.createLinearGradient(0, H - BAR - 300, 0, H - BAR);
+      sg.addColorStop(0, "rgba(6,6,8,0)");
+      sg.addColorStop(0.55, "rgba(6,6,8,.55)");
+      sg.addColorStop(1, "rgba(6,6,8,.88)");
+      g.fillStyle = sg;
+      g.fillRect(0, H - BAR - 300, W, 300);
+
+      /* 막 제목 카드 (막 시작 1.4초) */
+      if (phase === "act" && p < 0.20) {
+        var ta = 1 - clamp((p - 0.12) / 0.08, 0, 1);
+        g.save();
+        g.globalAlpha = ta;
+        g.textAlign = "left";
+        g.fillStyle = "rgba(255,255,255,.55)";
+        g.font = '600 13px "Pretendard", system-ui, sans-serif';
+        g.fillText("ACT " + (actIdx + 1), 40, H / 2 - 26);
+        g.fillStyle = "#fff";
+        g.font = '700 44px "Hahmlet", serif';
+        g.fillText((acts[actIdx] && acts[actIdx].title) || "", 38, H / 2 + 22);
+        g.fillStyle = "rgba(255,255,255,.6)";
+        g.font = '500 16px "Pretendard", system-ui, sans-serif';
+        g.fillText((acts[actIdx] && acts[actIdx].age) || "", 40, H / 2 + 58);
+        g.restore();
+      }
+
+      /* 자막 */
+      var lines = NARR[actIdx] || [];
+      if (phase === "intro") {
+        textCenter("四柱 CINEMA", H / 2 - 120, 16, "rgba(255,255,255,.5)", '"Pretendard", sans-serif', clamp(p * 2, 0, 1));
+        textCenter(data.name || "나", H / 2 - 40, 62, "#fff", '"Hahmlet", serif', clamp((p - 0.2) * 2, 0, 1));
+        textCenter(data.subtitle || "", H / 2 + 22, 18, "rgba(255,255,255,.6)", '"Pretendard", sans-serif', clamp((p - 0.35) * 2, 0, 1));
+        textCenter(new Array(5).join("· ") + " ·", H / 2 + 86, 22, "rgba(255,255,255,.35)", '"Pretendard", sans-serif', clamp((p - 0.5) * 2, 0, 1));
+      } else if (phase === "act") {
+        var line1 = lines[0] || "", line2 = lines[1] || "", line3 = lines[2] || "";
+        /* 1줄: 걸어가는 동안 */
+        typewriter(line1, H - BAR - 132, 27, "rgba(255,255,255,.92)", clamp(p / 0.24, 0, 1));
+        /* 2줄: 비트 시작 */
+        if (p > 0.36) typewriter(line2, H - BAR - 92, 30, "#fff", clamp((p - 0.36) / 0.26, 0, 1));
+        /* 3줄: 조언 */
+        if (p > 0.66) typewriter(line3, H - BAR - 52, 21, "rgba(255,255,255,.66)", clamp((p - 0.66) / 0.22, 0, 1));
+      } else {
+        var oa = clamp(p / 0.25, 0, 1);
+        textCenter("五幕의 끝", H / 2 - 150, 15, "rgba(255,255,255,.4)", '"Pretendard", sans-serif', oa);
+        textCenter(data.outroTitle || "다음 장면은 당신이 씁니다", H / 2 - 60, 40, "#fff", '"Hahmlet", serif', clamp((p - 0.15) * 1.6, 0, 1));
+        typewriter(data.outro || "", H / 2 + 30, 22, "rgba(255,255,255,.7)", clamp((p - 0.35) / 0.4, 0, 1));
+        textCenter("사주는 정해진 대본이 아니라 지금의 성향을 읽는 지도입니다", H - BAR - 120, 16, "rgba(255,255,255,.4)", '"Pretendard", sans-serif', clamp((p - 0.55) * 1.6, 0, 1));
+      }
     }
 
-    /* ---------- 재생 ---------- */
-    function tick(ts) {
+    function render() {
+      drawFrame();
+      var pct = clamp(now / total, 0, 1);
+      barI.style.width = (pct * 100).toFixed(1) + "%";
+      var s = Math.floor(now), m = Math.floor(s / 60);
+      timeEl.textContent = m + ":" + String(s % 60).padStart(2, "0") + " / 0:46";
+      /* 현재 막 강조 */
+      var cur = now >= OUTRO_START ? 4 : (now < INTRO ? -1 : Math.floor((now - INTRO) / ACT_LEN));
+      Array.prototype.forEach.call(chBox.children, function (c, i) {
+        c.classList.toggle("is-on", i === cur);
+      });
+    }
+
+    function loop(ts) {
       if (!playing) return;
-      if (!last) last = ts;
-      clock += ts - last;
-      last = ts;
-      if (clock >= total) {
-        clock = total - 1;
-        draw(clock);
-        stop();
-        return;
-      }
-      draw(clock);
-      raf = requestAnimationFrame(tick);
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.06, (ts - lastTs) / 1000);
+      lastTs = ts;
+      now += dt;
+      if (now >= total) { now = total; drawFrame(); render(); pause(); return; }
+      drawFrame(); render();
+      raf = requestAnimationFrame(loop);
     }
     function play() {
       if (playing) return;
-      if (clock >= total - 20) clock = 0;
-      playing = true; last = 0;
-      ctrl.querySelector('[data-act="play"]').textContent = "⏸ 일시정지";
-      raf = requestAnimationFrame(tick);
+      if (now >= total) now = 0;
+      playing = true; lastTs = 0;
+      bigPlay.classList.add("is-hidden");
+      var tb = host.querySelector('[data-act="toggle"]');
+      if (tb) tb.textContent = "❚❚ 일시정지";
+      raf = requestAnimationFrame(loop);
     }
-    function stop() {
+    function pause() {
       playing = false;
-      if (raf) cancelAnimationFrame(raf);
-      raf = null;
-      ctrl.querySelector('[data-act="play"]').textContent = "▶ 재생";
+      cancelAnimationFrame(raf);
+      bigPlay.classList.remove("is-hidden");
+      bigPlay.textContent = "▶";
+      var tb = host.querySelector('[data-act="toggle"]');
+      if (tb) tb.textContent = "▶ 재생";
     }
-    function seek(sceneIndex) {
-      var s = scenes[clamp(sceneIndex, 0, scenes.length - 1)];
-      clock = s.start + 1;
-      draw(clock);
-      if (playing) { stop(); play(); }
+    function seek(t) {
+      now = clamp(t, 0, total);
+      drawFrame(); render();
     }
 
-    ctrl.addEventListener("click", function (e) {
+    /* 컨트롤 */
+    host.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
       if (!b) return;
       var act = b.getAttribute("data-act");
-      if (act === "play") playing ? stop() : play();
-      if (act === "restart") { clock = 0; draw(0); play(); }
-      if (act === "video") record();
-      if (act === "poster") poster();
-    });
-
-    /* ---------- 저장 ---------- */
-    function poster() {
-      var link = document.createElement("a");
-      link.href = canvas.toDataURL("image/png");
-      link.download = data.name + "-cinema.png";
-      document.body.appendChild(link); link.click(); link.remove();
-      if (global.MS && global.MS.toast) global.MS.toast("시네마 카드를 저장했습니다");
-    }
-    function record() {
-      if (recording) return;
-      var stream;
-      try { stream = canvas.captureStream(30); } catch (e) { stream = null; }
-      var mime = "";
-      ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].forEach(function (m) {
-        if (!mime && global.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime = m;
-      });
-      if (!stream || !global.MediaRecorder || !mime) {
-        poster();
-        if (global.MS && global.MS.toast) global.MS.toast("이 브라우저는 영상 저장을 지원하지 않아 카드로 저장했습니다");
-        return;
+      if (act === "toggle") { playing ? pause() : play(); }
+      if (act === "sound") {
+        var on = bgm.toggle();
+        b.textContent = on ? "♪ 소리 켬" : "♪ 소리 끔";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
       }
-      recording = true;
-      var btn = ctrl.querySelector('[data-act="video"]');
-      var label = btn.textContent;
-      btn.textContent = "● 녹화 중…";
+      if (act === "video") { record(); }
+    });
+    bigPlay.addEventListener("click", function () { play(); });
+
+    function record() {
+      if (rec) return;
+      if (!cv.captureStream) { alertSafe("이 브라우저는 영상 저장을 지원하지 않습니다."); return; }
+      var stream = cv.captureStream(30);
+      if (bgm.on) {
+        var dest = bgm.streamDest();
+        if (dest && dest.stream) dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
+      }
+      var types = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+      var mime = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
+      if (!mime) { alertSafe("이 브라우저는 webm 녹화를 지원하지 않습니다."); return; }
       chunks = [];
-      recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
-      recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
-      recorder.onstop = function () {
-        recording = false;
-        btn.textContent = label;
-        var blob = new Blob(chunks, { type: mime });
-        var url = URL.createObjectURL(blob);
+      try {
+        rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2400000 });
+      } catch (err) { alertSafe("녹화를 시작하지 못했습니다."); return; }
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+      rec.onstop = function () {
+        var blob = new Blob(chunks, { type: "video/webm" });
         var a = document.createElement("a");
-        a.href = url; a.download = data.name + "-cinema.webm";
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        if (global.MS && global.MS.toast) global.MS.toast("영상(webm)을 저장했습니다");
+        a.href = URL.createObjectURL(blob);
+        a.download = String(data.name || "saju").replace(/[\\/:*?"<>|]/g, "") + "-cinema.webm";
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        rec = null;
+        var vb = host.querySelector('[data-act="video"]');
+        if (vb) vb.textContent = "영상 저장";
       };
-      clock = 0; draw(0);
-      recorder.start(250);
-      playing = false; last = 0; playing = true;
-      raf = requestAnimationFrame(tick);
-      var check = setInterval(function () {
-        if (clock >= total - 30) {
-          clearInterval(check);
-          stop();
-          try { recorder.stop(); } catch (e) { recording = false; }
-        }
-      }, 120);
+      rec.start();
+      var vb = host.querySelector('[data-act="video"]');
+      if (vb) vb.textContent = "● 녹화 중…";
+      if (!playing) { seek(0); play(); }
+      var stopAt = total * 1000 + 400;
+      setTimeout(function () { if (rec && rec.state !== "inactive") rec.stop(); }, stopAt);
     }
 
-    draw(0);
-    // 화면에 들어오면 인트로를 한 번 자동 재생 (모션 최소화 설정이면 생략)
-    var reduce = global.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && "IntersectionObserver" in global) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting && clock === 0) { play(); io.disconnect(); }
+    function alertSafe(msg) {
+      var note = host.querySelector(".cn-note");
+      if (note) note.textContent = msg;
+    }
+
+    /* 자동재생(화면에 보일 때, 모션 최소화 존중) */
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting && !playing && now === 0) { play(); }
         });
-      }, { threshold: 0.35 });
-      io.observe(stage);
+      }, { threshold: 0.45 });
+      io.observe(cv);
     }
-
-    return { play: play, stop: stop, canvas: canvas, total: total };
+    seek(0);
+    return { play: play, pause: pause, seek: seek };
   }
 
-  global.SajuCinema = { mount: mount };
-})(window);
+  return { mount: mount };
+})();
 
 </script>
 
@@ -2387,7 +2897,7 @@ function cinemaData(p, a){
     const gs = d ? d.gs : "비견";
     const el = d ? STEMS[d.si].el : STEMS[p.pillars.day.si].el;
     return {
-      no: st.no, title: st.title, short: st.title.split(" · ")[0], age: st.scope,
+      no: st.no, title: st.title, short: st.title.split(" · ")[0], age: st.scope, actAge: st.scope,
       el: EL_LUCK[el] ? EL_LUCK[el].hex : "#b08968",
       elHan: el,
       han: d ? d.ko : "",
@@ -2401,6 +2911,7 @@ function cinemaData(p, a){
   });
   return {
     name: p.name,
+    gender: p.gender === "여" ? "여" : "남",
     subtitle: `${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${STEMS[p.pillars.day.si].k}${BRANCHES[p.pillars.day.bi].k} 일주`,
     acts,
     outroTitle: "다음 장면은 당신이 씁니다",
@@ -2432,39 +2943,14 @@ function buildCinema(p, a){
 function buildDeep(p, a){
   const host = $("#b-deep");
   if (!host) return;
-  const w = deepWeapon(p, a), m = deepMoney(p, a), pp = deepPeople(p), fl = deepFlow(p, a);
+  const fl = deepFlow(p, a);
   let partner = null, c = null;
   try {
     const saved = JSON.parse(lsGet(K_PARTNER) || "null");
     if (saved && saved.date) { partner = buildProfile(saved); c = compat(p, partner); }
   } catch (e) { /* 저장된 상대 없음 */ }
   const dm = deepMatch(partner, c);
-
-  host.innerHTML = `
-  <article class="card">
-    <div class="chead"><div><p class="k">武器</p><h2>숨은 무기와 치명적 약점</h2></div>
-      <span class="side">${w.topGod.g} ${w.topGod.n}</span></div>
-    <div class="srow"><span class="sn">무기</span><span>${w.weapon[0]}</span></div>
-    ${w.weapon.slice(1).map(t => `<div class="srow"><span class="sn"></span><span>${t}</span></div>`).join("")}
-    <div class="callout" style="margin-top:12px"><b>${w.yong.dir}</b> ${w.yong.color}이 판을 돕습니다. 막힐 때 이 방향으로 한 걸음.</div>
-    <div class="srow" style="margin-top:12px"><span class="sn">약점</span><span>${w.weak[0]}</span></div>
-    ${w.weak.slice(1).map(t => `<div class="srow"><span class="sn"></span><span>${t}</span></div>`).join("")}
-  </article>
-
-  <article class="card">
-    <div class="chead"><div><p class="k">財</p><h2>돈이 모이는 방식 vs 새는 구멍</h2></div>
-      <span class="side">${m.bestMonths}</span></div>
-    ${m.line.map(t => `<div class="srow"><span class="sn">모임</span><span>${t}</span></div>`).join("")}
-    ${m.leak.map(t => `<div class="srow"><span class="sn">샘</span><span>${t}</span></div>`).join("")}
-    <p class="note">돈이 트이는 달 ${m.bestMonths} · 새기 쉬운 달 ${m.worstMonths}</p>
-  </article>
-
-  <article class="card">
-    <div class="chead"><div><p class="k">緣</p><h2>잘 맞는 사람 vs 피할 인연</h2></div></div>
-    ${pp.good.map(t => `<div class="srow"><span class="sn">맞음</span><span>${t}</span></div>`).join("")}
-    ${pp.bad.map(t => `<div class="srow"><span class="sn">주의</span><span>${t}</span></div>`).join("")}
-  </article>
-
+  host.innerHTML = longDeepHtml(p, a) + `
   <article class="card">
     <div class="chead"><div><p class="k">流</p><h2>${YEAR}~${YEAR + 1} 흐름 곡선</h2></div>
       <span class="side">월별 재물 지수</span></div>
@@ -2483,6 +2969,368 @@ function buildDeep(p, a){
   $$("[data-goto]", host).forEach(b => b.addEventListener("click", () => go(b.getAttribute("data-goto"))));
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   사주 — 장문 심층 풀이 (본캐 · 돈 · 관계 · 일/이직 · 대운 · 2026 월별)
+   일간(10) × 오행 과다/부족 × 십신 그룹 × 대운 × 월운 조합
+   ══════════════════════════════════════════════════════════════════ */
+
+const STEM_LONG = {
+  갑: {
+    first: "처음 보는 사람은 당신을 '말수 적고 자세가 바른 사람'으로 기억합니다. 크게 웃지 않아도 분위기를 흐트러뜨리지 않고, 약속한 것은 지킬 것처럼 보입니다. 실제로도 그렇습니다. 다만 그 인상이 너무 선명해서, 사람들은 당신이 무관심하다고 오해합니다.",
+    alone: "혼자 있을 때 당신은 '다음 일'을 생각합니다. 쉬는 순간에도 머릿속에서 순서를 정리하고, 아직 하지 않은 일이 남아 있으면 앉아 있지 못합니다. 그래서 사람들은 당신이 늘 바쁘다고 느끼지만, 정작 당신은 '아직 시작도 못 했다'고 생각합니다.",
+    pressure: "압박을 받으면 더 곧아집니다. 휘어서 넘어가기보다 버티다 부러지는 쪽을 택합니다. 이때 말수가 확 줄고 표정이 굳는데, 주변은 그것을 화난 것으로 읽습니다. 실제로는 '어떻게든 해내야 한다'는 압박이 온몸에 걸린 상태입니다.",
+    core: "원칙과 성장. 한번 정한 방향은 쉽게 바꾸지 않고, 바꿀 때는 조용히 혼자 결정합니다.",
+    shadow: "'이 정도면 됐다'를 모릅니다. 혼자 다 짊어지고, 도움을 청하는 타이밍을 놓칩니다.",
+    work: "설계·기획·총괄처럼 처음부터 끝까지 책임지는 일에서 강합니다. 반대로 즉흥적으로 판이 바뀌는 일에서는 피로가 큽니다.",
+    love: "표현이 서툴지만 책임은 집니다. 상대는 그 무뚝뚝함을 애정 없음으로 오해하고, 당신은 '이 정도면 충분히 표현했다'고 생각합니다.",
+    money: "길게 보고 크게 심습니다. 단기 수익보다 10년짜리 자산, 즉 집·자격·사업체처럼 시간이 값을 만드는 쪽에 강합니다."
+  },
+  을: {
+    first: "부드럽고 눈치가 빠릅니다. 누구와도 마찰 없이 지나가는 사람으로 보이고, 실제로도 대화에서 상대의 속도를 먼저 읽습니다. 그래서 '편한 사람'이라는 인상을 남깁니다.",
+    alone: "혼자 있으면 상대의 말을 곱씹습니다. 별일 아닌 한마디를 오래 붙들고, '그때 그렇게 말했어야 했나'를 다시 재생합니다. 겉으로는 아무렇지 않은 얼굴로 돌아다니지만 머릿속은 대화가 끝나지 않았습니다.",
+    pressure: "압박 앞에서는 몸을 낮춥니다. 정면으로 부딪히지 않고 자리를 옮기거나 사람을 바꿉니다. 겉보기엔 순응하는데, 속으로는 이미 다음 자리를 계산하고 있습니다.",
+    core: "유연한 생존. 환경에 맞춰 모양을 바꾸지만 목적은 바꾸지 않습니다.",
+    shadow: "속마음을 늦게 말해 오해를 삽니다. 참다가 어느 순간 한 번에 터지고, 상대는 그때 처음 당신의 불만을 압니다.",
+    work: "조율·관리·영업처럼 사람 사이를 잇는 일이 재능입니다. 혼자 하는 분석 업무만 주어지면 능률이 떨어집니다.",
+    love: "상대에게 맞춰 주다가 정작 자기 욕구를 잃습니다. '괜찮아'를 반복하다 관계의 균형이 무너집니다.",
+    money: "새는 돈을 막는 데 강합니다. 큰 한 방보다 작은 수입을 여러 개 만드는 쪽이 맞습니다."
+  },
+  병: {
+    first: "밝고 시원합니다. 말이 크고 표정이 분명해서 방에 들어오면 존재감이 먼저 느껴집니다. 사람들은 당신이 자신감이 넘친다고 생각합니다.",
+    alone: "혼자 있으면 생각보다 조용합니다. 사람에게서 에너지를 받는 편이라, 사흘 혼자 지내면 이유 없이 가라앉습니다. 그래서 밝음이 '원래 성격'이라기보다 '사람 앞에서의 모드'에 가깝습니다.",
+    pressure: "압박을 받으면 더 크게 말합니다. 속이 비어 있을수록 목소리가 커지고, 농담으로 상황을 덮습니다. 주변은 괜찮은 줄 알지만 실제로는 불안이 말을 만들고 있습니다.",
+    core: "드러냄과 확산. 숨기는 것보다 보여주는 쪽이 편하고, 보여줄 때 실력이 올라갑니다.",
+    shadow: "감정 기복과 과시. 시작은 화려한데 마무리가 약하고, 지루해지는 순간 손을 놓습니다.",
+    work: "발표·영업·콘텐츠·브랜딩처럼 사람 앞에 서는 일이 무기입니다. 뒤에서 숫자만 보는 일은 오래 못 갑니다.",
+    love: "표현이 넘치지만 상대의 속도를 기다리지 못합니다. 좋으면 바로 다 주고, 반응이 없으면 바로 식습니다.",
+    money: "버는 힘은 강한데 남기는 힘이 약합니다. 자동이체·분리 통장 같은 장치를 먼저 만들고 쓰세요."
+  },
+  정: {
+    first: "차분하고 다정합니다. 눈을 마주치면 상대를 오래 보고, 말보다 표정으로 반응합니다. 그래서 '따뜻한 사람'으로 기억됩니다.",
+    alone: "혼자일 때 감정을 정리합니다. 특히 밤에 생각이 깊어지고, 낮에 넘긴 말들이 밤에 다시 올라옵니다.",
+    pressure: "압박을 받으면 안으로 탑니다. 겉은 조용한데 속은 새까맣게 익어 갑니다. 이 상태가 오래가면 어느 날 갑자기 관계를 정리합니다.",
+    core: "집중과 온기. 한 사람·한 가지에 깊이 몰입하고, 그 대상에게 자기 에너지의 대부분을 겁니다.",
+    shadow: "집착과 예민. 사소한 신호를 크게 읽고, 확인하지 않은 채 결론을 냅니다.",
+    work: "전문직·상담·교육·디자인처럼 한 분야를 깊이 파는 일. 여러 일을 동시에 맡으면 번아웃이 빨리 옵니다.",
+    love: "한 사람에게 오래 갑니다. 대신 그 사람에게 모든 것을 걸어, 관계가 흔들릴 때 삶 전체가 흔들립니다.",
+    money: "한 우물. 확신이 서야 돈을 넣고, 확신이 서면 크게 넣습니다."
+  },
+  무: {
+    first: "든든하고 느긋합니다. 급한 말보다 결론부터 말하고, 표정 변화가 적어 '믿을 만하다'는 인상을 줍니다.",
+    alone: "혼자 있는 걸 견딥니다. 오히려 혼자가 편하고, 사람이 많은 자리에서는 에너지가 빨리 빠집니다.",
+    pressure: "압박에도 표정이 잘 안 바뀝니다. 버티는 게 강점이자 문제입니다. 안에서 무너지고 있어도 밖으로 신호를 보내지 않습니다.",
+    core: "중심과 안정. 흔들리지 않고 자리를 지키며, 맡은 것을 오래 유지합니다.",
+    shadow: "고집과 정체. 바꿔야 할 때도 그대로 두고, '원래 그렇다'로 넘깁니다.",
+    work: "관리·부동산·운영·공공처럼 조직을 지탱하는 일. 새로 만드는 일보다 굴리는 일에 강합니다.",
+    love: "표현이 적어 상대가 계속 확인을 요구합니다. 당신은 '말 안 해도 알 것'이라 생각합니다.",
+    money: "땅과 시간. 부동산·장기 적립·연금처럼 서두르지 않는 자산에서 이깁니다."
+  },
+  기: {
+    first: "부드럽고 실속 있습니다. 챙길 것은 조용히 챙기고, 싫은 소리는 웃으면서 돌려 말합니다.",
+    alone: "혼자일 때 계산을 합니다. 손익을 머릿속에서 정리하고, 사람마다 점수를 매기듯 관계의 온도를 재봅니다.",
+    pressure: "겉으론 웃고 속으론 다르게 판단합니다. 자기 자리를 먼저 지키고, 손해가 확실해지면 조용히 빠집니다.",
+    core: "수용과 실리. 사람과 돈을 담아 기르는 힘.",
+    shadow: "속내를 감춰 신뢰를 늦게 얻습니다. 진심을 말할 타이밍을 계속 놓칩니다.",
+    work: "재무·총무·유통·요식처럼 살림과 운영을 맡는 일. 숫자와 사람을 동시에 다루는 자리.",
+    love: "다 받아 주지만 결정적일 때 마음을 닫습니다. 상대는 그 순간을 이해하지 못합니다.",
+    money: "모으는 힘. 정재·적립·소규모 반복이 맞고, 한 번에 크게 거는 판은 피하는 게 좋습니다."
+  },
+  경: {
+    first: "시원하고 단호합니다. 말이 짧고 결론이 분명해, 회의에서 사람들이 당신의 판단을 기다립니다.",
+    alone: "혼자일 때 결단을 내립니다. 미련을 빨리 자르고, 이미 지난 일은 다시 보지 않습니다.",
+    pressure: "압박을 받으면 정면으로 갑니다. 피하지 않고 부딪혀서 정리합니다. 다만 그 과정에서 사람이 상합니다.",
+    core: "결단과 정리. 불필요한 것을 베어내고 남길 것만 남깁니다.",
+    shadow: "날카로움이 사람을 벱니다. 맞는 말을 틀린 방식으로 해서 관계가 끊깁니다.",
+    work: "영업·법무·기술·구조조정처럼 승부가 분명한 일. 애매한 합의를 오래 끄는 자리는 답답합니다.",
+    love: "좋으면 직진, 아니면 정리. 상대는 그 속도를 무섭다고 말합니다.",
+    money: "한 번에 크게. 집중 투자형이며, 분산보다 확신에 거는 쪽입니다."
+  },
+  신: {
+    first: "세련되고 깔끔합니다. 취향이 분명해 보이고, 물건 하나를 봐도 기준이 있는 사람으로 읽힙니다.",
+    alone: "혼자일 때 기준을 세웁니다. 어긋난 것을 오래 기억하고, 그 기억이 다음 선택을 좁힙니다.",
+    pressure: "압박을 받으면 더 예민해집니다. 완벽하지 않으면 아예 손을 떼버리는 쪽을 택합니다.",
+    core: "정밀함과 품위. 디테일에서 가치를 만들고, 그 디테일로 평가받습니다.",
+    shadow: "자기검열. 시작하기 전에 스스로를 깎아서, 능력보다 결과가 작게 나옵니다.",
+    work: "디자인·편집·의료·금융·품질처럼 정확도가 생명인 일. 대충 넘어가는 조직에서는 오래 못 버팁니다.",
+    love: "마음을 쉽게 열지 않고, 열면 오래 갑니다. 대신 실망하면 조용히 거리를 둡니다.",
+    money: "가치 있는 것만 삽니다. 브랜드·희소성·상태 좋은 자산에 돈이 갑니다."
+  },
+  임: {
+    first: "시원하고 유연합니다. 말이 잘 통하는 사람으로 보이고, 어떤 주제든 한마디씩은 합니다.",
+    alone: "혼자일 때 생각이 넓게 퍼집니다. 한 가지에 오래 머물지 못하고, 다음 아이디어로 넘어갑니다.",
+    pressure: "압박을 받으면 흘려보냅니다. 문제를 물처럼 돌아가고, 정면 충돌을 피합니다. 이게 회피로 보일 때가 있습니다.",
+    core: "흐름과 확장. 가두지 않고 지나가게 하며, 막히면 다른 길을 찾습니다.",
+    shadow: "산만함과 회피. 중요한 순간에 빠져나가고, 마무리를 남에게 미룹니다.",
+    work: "기획·유통·무역·미디어·데이터처럼 흐름을 읽는 일. 반복 업무만 있으면 금방 지칩니다.",
+    love: "다정하지만 붙잡히기 싫어합니다. 가까워질수록 거리를 두는 신호를 보냅니다.",
+    money: "돈이 크게 들고 크게 나갑니다. 통장 분리와 자동이체가 선택이 아니라 필수입니다."
+  },
+  계: {
+    first: "조용하고 섬세합니다. 말수는 적은데 눈치가 빨라, 상대가 말하기 전에 필요한 것을 압니다.",
+    alone: "혼자일 때 감정이 스며듭니다. 남의 기분을 자기 것으로 받아서, 관계가 끝난 뒤에도 한참 젖어 있습니다.",
+    pressure: "압박을 받으면 숨습니다. 겉으론 괜찮다는데 속은 젖어 있고, 결정을 미루며 물밑으로 내려갑니다.",
+    core: "스며듦과 직관. 말하지 않아도 아는 힘.",
+    shadow: "생각 과다와 회피. 결정을 미루다 기회를 흘리고, 그 뒤에 자책합니다.",
+    work: "연구·기획·콘텐츠·의료·심리처럼 관찰과 해석이 필요한 일. 시끄러운 영업 자리에서는 소모가 큽니다.",
+    love: "상대를 깊이 읽지만 자기 마음은 늦게 말합니다. 그 사이 상대는 확신을 잃습니다.",
+    money: "새는 돈을 잘 압니다. 대신 크게 벌이는 힘은 약해, 수입 구조를 여러 개 두는 게 안전합니다."
+  }
+};
+
+const EL_OVER = {
+  목: "나무 기운이 넘칩니다. 밀어붙이는 힘이 세서 시작은 많은데 마무리가 밀립니다. '일단 벌여 놓기'를 줄이고, 하나를 끝내는 습관이 성과를 바꿉니다.",
+  화: "불 기운이 넘칩니다. 감정이 빨리 달아올라 판단이 말보다 늦습니다. 화가 오르면 24시간 뒤에 답하는 규칙 하나만 넣어도 관계 손실이 크게 줄어듭니다.",
+  토: "흙 기운이 넘칩니다. 안정에 머물러 변화가 늦습니다. 익숙한 것을 하나씩 놓는 연습이 필요하고, 그게 곧 새 수입으로 이어집니다.",
+  금: "쇠 기운이 넘칩니다. 결론을 서둘러 관계를 끊습니다. 맞는 말을 하더라도 한 번 더 듣고 말하면 같은 결론에 사람이 남습니다.",
+  수: "물 기운이 넘칩니다. 생각이 많아 실행이 늦습니다. 떠올린 일은 48시간 안에 첫 단계라도 시작해야 사라지지 않습니다."
+};
+const EL_LACK = {
+  목: "나무 기운이 비어 있습니다. 시작하는 힘이 약해 준비만 길어집니다. 완성되지 않아도 작게 내놓는 연습이 필요하고, 그 첫 공개가 다음 기회를 부릅니다.",
+  화: "불 기운이 비어 있습니다. 표현이 늦어 애정과 성과가 전달되지 않습니다. 해 두었으면 말로, 만들었으면 보여 주는 절차를 넣으세요.",
+  토: "흙 기운이 비어 있습니다. 중심이 흔들려 남의 일정에 끌려갑니다. 하루의 고정 시간 하나, 통장 하나 같은 '변하지 않는 것'을 정해 지키세요.",
+  금: "쇠 기운이 비어 있습니다. 끊어내지 못해 손해를 오래 안고 갑니다. 정리하는 날을 달력에 박아 두고 그날 결정하세요.",
+  수: "물 기운이 비어 있습니다. 쉬는 법을 모른 채 달립니다. 비우는 시간이 곧 성과이고, 잠이 가장 싼 투자입니다."
+};
+
+const GROUP_LONG = {
+  비겁: {
+    name: "자립형",
+    money: "돈은 '내 이름으로 벌 때' 만족이 큽니다. 월급만으로는 성에 차지 않고, 부업·1인 사업·전문직 개업 쪽으로 마음이 갑니다. 문제는 사람입니다. 동업·보증·공동결제에서 새는 돈이 수입의 상당 부분을 먹습니다.",
+    work: "조직에서도 결국 '내 몫'을 만들려 합니다. 상사 밑에서 오래 버티기보다 자기 판을 만드는 쪽이 맞고, 그 시도는 20대 후반~30대 초에 가장 잘 맞습니다.",
+    love: "가까워질수록 자기 영역을 지키려 합니다. 상대는 그 독립심을 '거리 두기'로 느낍니다."
+  },
+  식상: {
+    name: "생산형",
+    money: "기술·콘텐츠·강의처럼 내 손에서 나온 것을 파는 구조가 맞습니다. 만드는 힘이 곧 매출이고, 그 힘은 나이가 들어도 남습니다. 대신 만들기만 하고 파는 걸 미루면 재고만 쌓입니다.",
+    work: "기획·개발·디자인·글쓰기처럼 결과물이 남는 일. 회의만 많은 자리에서는 능력이 드러나지 않습니다.",
+    love: "표현이 많고 재미로 관계를 이끕니다. 다만 상대의 진지한 이야기를 가볍게 넘길 때 신뢰가 상합니다."
+  },
+  재성: {
+    name: "실리형",
+    money: "숫자를 보고 판을 키우는 쪽입니다. 들어오는 돈의 크기를 키우는 데 능하고, 나가는 돈을 줄이는 데는 상대적으로 약합니다. 사람 때문에 쓰는 돈이 가장 큰 구멍입니다.",
+    work: "영업·사업·투자·구매처럼 돈이 직접 도는 자리. 지원 업무만 맡으면 답답해합니다.",
+    love: "관계도 현실적으로 봅니다. 조건과 감정을 함께 재는데, 상대는 그 계산을 차갑게 느낄 수 있습니다."
+  },
+  관성: {
+    name: "조직형",
+    money: "책임과 직급이 곧 돈이 됩니다. 조직 안에서 인정받으며 오르는 구조가 안정적이고, 그 대신 규칙 밖에서 혼자 벌이는 약합니다. 규제·평가·감사 앞에서 특히 조심해야 합니다.",
+    work: "공공·대기업·관리직처럼 체계가 있는 곳. 다만 규칙이 잦은 변화를 견디는 힘이 필요합니다.",
+    love: "책임을 지려는 마음이 강해, 상대가 무겁게 느낄 때가 있습니다."
+  },
+  인성: {
+    name: "전문형",
+    money: "배움과 자격이 자산이 됩니다. 자격증·학위·전문 지식이 곧 단가이고, 그 단가는 시간이 갈수록 올라갑니다. 문제는 실행입니다. 준비가 길어져 시장에 나가는 타이밍을 놓칩니다.",
+    work: "연구·교육·의료·법률·컨설팅처럼 지식이 무기인 일. 즉흥적인 영업 자리에서는 소모가 큽니다.",
+    love: "마음을 천천히 열고, 열면 깊습니다. 대신 먼저 다가가는 데 시간이 걸립니다."
+  }
+};
+
+const GS_DECADE = {
+  비견: "내 힘으로 문을 여는 10년입니다. 남이 열어 준 문보다 내가 연 문에서 오래 머뭅니다.",
+  겁재: "경쟁이 나를 단단하게 만드는 10년입니다. 이길 판을 고르지 않으면 체력만 잃습니다.",
+  식신: "만들어서 쌓는 10년입니다. 눈에 띄지 않아도 손에 남는 기술 하나가 자산이 됩니다.",
+  상관: "말과 표현이 사람을 끄는 10년입니다. 무대에 서면 빛나지만, 말이 앞서면 관계가 상합니다.",
+  편재: "판이 커지는 10년입니다. 한 번의 기회가 크게 들어오지만, 쥐는 힘은 따로 연습해야 합니다.",
+  정재: "쌓이는 10년입니다. 화려하지 않아도 12개월이 지나면 차이가 벌어집니다.",
+  편관: "압박이 실력을 만드는 10년입니다. 몸을 혹사하지 않으면 이 시기의 성과가 오래 갑니다.",
+  정관: "틀이 잡히는 10년입니다. 책임을 지면 신뢰가 따라오고, 그 신뢰가 다음 문을 엽니다.",
+  편인: "혼자 깊이 파는 10년입니다. 남이 안 보는 곳에서 답을 찾지만, 고립은 경계해야 합니다.",
+  정인: "돕는 손이 들어오는 10년입니다. 배움과 귀인이 함께 오니, 혼자 해결하려 하지 마세요."
+};
+
+const GS_PUSH = {
+  비견: "내 이름을 걸고 나설 때입니다. 독립·제안·경쟁 입찰처럼 '내가 한다'고 말해야 열리는 자리가 있습니다.",
+  겁재: "경쟁이 붙는 달입니다. 남과 맞붙을 판이면 이 달에 하되, 동업·보증은 절대 넣지 마세요.",
+  식신: "만들어 둔 것을 내놓을 때입니다. 제품·글·포트폴리오·메뉴처럼 손에 남는 결과물을 공개하세요.",
+  상관: "말과 콘텐츠가 돈이 되는 달입니다. 발표·인터뷰·SNS가 실제 문의로 이어집니다.",
+  편재: "큰돈이 움직이는 달입니다. 영업·중개·계약처럼 판을 키우는 자리에서 승부하세요.",
+  정재: "조건을 문서로 남길 때입니다. 급여·단가·계약서를 이 달에 정리하면 오래 갑니다.",
+  편관: "압박을 실적으로 바꿀 때입니다. 어려운 과제를 먼저 잡으면 평가가 뒤집힙니다.",
+  정관: "이직·승진·평가가 움직이는 달입니다. 윗사람과의 면담, 지원서 제출을 이 달에 넣으세요.",
+  편인: "혼자 파고들어 답을 낼 때입니다. 자격·연구·기획안처럼 깊이가 필요한 일에 집중하세요.",
+  정인: "배움이 곧 돈이 되는 달입니다. 자격증·강의·멘토를 이 달에 붙이면 다음 해에 회수됩니다."
+};
+const GS_HOLD = {
+  비견: "사람 문제로 새는 달입니다. 보증·대출·공동결제를 피하고, 내 돈과 남의 돈을 분리하세요.",
+  겁재: "분쟁·경쟁 소모가 큰 달입니다. 큰 결정을 미루고, 감정적인 답장을 하지 마세요.",
+  식신: "편해지려다 흐지부지되는 달입니다. 새 프로젝트를 벌이지 말고 하던 것만 마무리하세요.",
+  상관: "말실수가 관계를 상하게 하는 달입니다. 회의·SNS에서 한 번 더 확인하고 올리세요.",
+  편재: "들어온 돈이 머물지 않는 달입니다. 큰 결제·투자·보증은 다음 달로 미루세요.",
+  정재: "돈이 묶이는 달입니다. 현금을 지키고, 새 지출을 만들지 마세요.",
+  편관: "몸과 마음이 혹사되는 달입니다. 잔병·과로에 주의하고, 무리한 일정을 줄이세요.",
+  정관: "규칙·평가 압박이 큰 달입니다. 마감만 지키고, 새 규칙을 만들지 마세요.",
+  편인: "생각만 늘어나는 달입니다. 결정을 미루지 말고, 가장 작은 실행 하나를 정해 끝내세요.",
+  정인: "의존이 커지는 달입니다. 조언을 구하되 결정은 직접 하세요."
+};
+
+function pickTop(obj) {
+  let best = null, bestV = -1;
+  Object.keys(obj).forEach(function (k) { if (obj[k] > bestV) { bestV = obj[k]; best = k; } });
+  return { key: best, value: bestV };
+}
+
+function moneyStructure(p) {
+  const g = godInventory(p);
+  const bi = (g["비견"] || 0) + (g["겁재"] || 0);
+  const sik = (g["식신"] || 0) + (g["상관"] || 0);
+  const jae = (g["정재"] || 0) + (g["편재"] || 0);
+  const gwan = (g["정관"] || 0) + (g["편관"] || 0);
+  const inr = (g["정인"] || 0) + (g["편인"] || 0);
+  const scores = {
+    비겁: bi * 1.6,
+    식상: sik * 1.7 + jae * 0.4,
+    재성: jae * 1.7 + gwan * 0.5,
+    관성: gwan * 1.6 + inr * 0.6,
+    인성: inr * 1.6 + gwan * 0.3
+  };
+  const top = pickTop(scores);
+  const second = Object.keys(scores).filter(function (k) { return k !== top.key; }).sort(function (a, b) { return scores[b] - scores[a]; })[0];
+  return { scores: scores, top: top.key, second: second, counts: { bi: bi, sik: sik, jae: jae, gwan: gwan, inr: inr } };
+}
+
+function monthPlan(p, a, year) {
+  const rows = monthScores(p, year, "money").slice().sort(function (x, y) { return y.score - x.score; });
+  const push = rows.slice(0, 3);
+  const hold = rows.slice(-2).reverse();
+  return { push: push, hold: hold, all: rows };
+}
+
+function longDeepHtml(p, a) {
+  const si = p.pillars.day.si, bi = p.pillars.day.bi;
+  const stem = STEMS[si].k, branch = BRANCHES[bi].k;
+  const S = STEM_LONG[stem] || STEM_LONG["갑"];
+  const st = p.stats;
+  const strong = ELS.slice().sort(function (x, y) { return st.count[y] - st.count[x]; })[0];
+  const missing = st.missing;
+  const ms = moneyStructure(p);
+  const G1 = GROUP_LONG[ms.top];
+  const G2 = GROUP_LONG[ms.second] || GROUP_LONG["식상"];
+  const dn = daeunOf(p);
+  const cur = dn.list.filter(function (x) { return x.now; })[0] || dn.list[0];
+  const nxt = dn.list[dn.list.indexOf(cur) + 1];
+  const plan26 = monthPlan(p, a, YEAR);
+  const plan27 = monthPlan(p, a, YEAR + 1);
+  const love = monthScores(p, YEAR, "love").slice().sort(function (x, y) { return y.score - x.score; });
+  const loveTop = love.slice(0, 2);
+
+  function monthLine(m, kind) {
+    const g = kind === "push" ? GS_PUSH[m.gs] : GS_HOLD[m.gs];
+    return "<li><b>" + m.m + "월</b> <span class=\"ld-han\">" + m.han + "·" + m.gs + "</span><span>" + g + "</span></li>";
+  }
+
+  return `
+  <article class="card ld-card ld-lead">
+    <p class="k">論</p>
+    <h2>${stem}${branch} 일주, ${a.str.type} · ${ms.top === "재성" ? "실리형" : G1.name}</h2>
+    <p class="ld-sum">${S.core} 겉으로는 ${S.first.split(".")[0]}. 그런데 혼자 있을 때는 ${S.alone.split(".")[0]}. 이 간극이 당신을 설명하는 첫 번째 열쇠입니다.</p>
+    <div class="ld-tags">
+      <span>${STEMS[si].k}(${STEMS[si].h}) 일간</span>
+      <span>${EL_HAN[strong]} ${Math.round(st.count[strong] / 8 * 100)}%</span>
+      <span>${ms.top} ${G1.name}</span>
+      <span>${cur ? cur.ko + " 대운" : ""}</span>
+    </div>
+  </article>
+
+  <article class="card ld-card">
+    <div class="chead"><div><p class="k">01</p><h2>겉과 속이 다른 내 본캐</h2></div><span class="side">첫인상 → 혼자 → 압박</span></div>
+
+    <h3 class="ld-h">남들이 보는 당신</h3>
+    <p>${S.first}</p>
+
+    <h3 class="ld-h">혼자 있을 때의 당신</h3>
+    <p>${S.alone}</p>
+
+    <h3 class="ld-h">압박받을 때 튀어나오는 본성</h3>
+    <p>${S.pressure}</p>
+
+    <div class="ld-callout">
+      <b>본캐 한 줄</b>
+      <p>${S.core} 강점은 분명하지만, ${S.shadow}</p>
+    </div>
+
+    <h3 class="ld-h">왜 이런 사람인가 — 명리 근거</h3>
+    <p>일간이 <b>${STEMS[si].k}(${STEMS[si].h})</b>입니다. ${EL_STRONG[STEMS[si].el]}이 성격의 바탕이고, 여기에 일지 <b>${BRANCHES[bi].k}(${BRANCHES[bi].h})</b>가 ${BRANCH_INNER[bi]} 쪽을 더합니다. 바깥으로 보이는 모습과 혼자일 때의 모습이 다른 이유가 여기 있습니다.</p>
+    <p>${EL_OVER[strong]} ${missing.length ? EL_LACK[missing[0]] : ""}</p>
+    <p>${a.str.type === "신강" ? "기운이 강한 명식(" + Math.round(a.str.ratio * 100) + "%)입니다. 밀고 나가는 힘이 좋지만, 그 힘이 사람에게 부담이 됩니다. 세게 말한 뒤 한 번 더 설명하는 습관 하나로 대인 손실이 크게 줄어듭니다." : a.str.type === "신약" ? "기운이 얇은 명식(" + Math.round(a.str.ratio * 100) + "%)입니다. 혼자 감당하려는 순간이 가장 위험합니다. 도움을 청하는 것을 능력으로 여기세요." : "기운이 균형에 가깝습니다(" + Math.round(a.str.ratio * 100) + "%). 대신 스스로 판을 정하지 않으면 남의 일정에 끌려갑니다."}</p>
+  </article>
+
+  <article class="card ld-card">
+    <div class="chead"><div><p class="k">02</p><h2>돈 버는 구조와 새는 구멍</h2></div><span class="side">${G1.name} · ${ms.counts.jae ? "재성 " + ms.counts.jae : "재성 약"}</span></div>
+
+    <h3 class="ld-h">당신은 ${G1.name}입니다</h3>
+    <p>${G1.money}</p>
+    <p>${G2.money}</p>
+    <p>${S.money}</p>
+
+    <h3 class="ld-h">피해야 할 손재 패턴</h3>
+    <ul class="ld-list">
+      ${ms.counts.bi >= 2 ? "<li><b>사람에게 거는 돈</b> — 동업·보증·공동결제. 금액이 아니라 관계로 나가는 돈이 가장 위험합니다. 서류 없이 시작하지 마세요.</li>" : ""}
+      ${ms.counts.jae >= 2 ? "<li><b>들어온 돈이 머무는 시간</b> — 통장 하나에 다 두면 반드시 새어 나갑니다. 수입의 20%를 다른 계좌로 자동이체하세요.</li>" : "<li><b>기회를 기다리는 비용</b> — 큰 판을 기다리다 작은 시작을 미루는 습관. 소액으로 먼저 시장에 나가야 눈이 뜹니다.</li>"}
+      ${ms.counts.sik >= 2 ? "<li><b>만들고 안 파는 재고</b> — 결과물을 쌓기만 하면 자산이 아니라 취미가 됩니다. 공개하는 날을 정하세요.</li>" : "<li><b>체면 유지비</b> — 쓰지 않아도 되는 자리값·모임값이 조용히 빠져나갑니다.</li>"}
+      ${a.str.type === "신약" ? "<li><b>무리한 확장</b> — 한 번에 두 개 이상 벌이면 둘 다 어정쩡해집니다. 하나만 남기세요.</li>" : "<li><b>과신 대출</b> — 잘 될 것 같을 때 레버리지가 커집니다. 상환액이 수입의 30%를 넘으면 멈추세요.</li>"}
+    </ul>
+
+    <h3 class="ld-h">돈이 붙는 시기</h3>
+    <p>${YEAR}년 재물 지수가 높은 달은 <b>${plan26.push.map(function (m) { return m.m + "월"; }).join(" · ")}</b>입니다. 반대로 <b>${plan26.hold.map(function (m) { return m.m + "월"; }).join(" · ")}</b>은 현금을 지키는 달입니다. ${YEAR + 1}년은 ${plan27.push.map(function (m) { return m.m + "월"; }).join(" · ")}에 다시 문이 열립니다.</p>
+    <p>${cur ? GS_DECADE[cur.gs] : ""} 지금 ${p.age || (new Date().getFullYear() - p.y)}세, ${cur ? cur.from + "~" + cur.to + "세" : ""} 구간입니다. 이 10년의 재물 성격은 <b>${cur ? cur.gs : ""}</b>입니다.</p>
+  </article>
+
+  <article class="card ld-card">
+    <div class="chead"><div><p class="k">03</p><h2>연애 · 인간관계 팩폭</h2></div><span class="side">패턴 · 마찰 · 인연</span></div>
+
+    <h3 class="ld-h">자꾸 빠지는 연애 패턴</h3>
+    <p>${S.love}</p>
+    <p>${ms.top === "재성" ? "관계를 현실적으로 계산하는 편이라, 상대는 당신이 '조건을 본다'고 느낍니다. 다만 그 계산이 틀린 적은 적습니다. 문제는 계산을 말하지 않는다는 점입니다." : ms.top === "관성" ? "책임을 먼저 지려 합니다. 상대가 원하기 전에 미래를 정하고, 그 속도가 부담이 됩니다." : ms.top === "인성" ? "마음을 늦게 열어, 상대는 확신을 못 얻습니다. 다만 한번 열면 오래 갑니다." : ms.top === "식상" ? "재미와 표현으로 관계를 이끕니다. 상대의 진지한 이야기를 가볍게 넘길 때 신뢰가 상합니다." : "자기 영역을 지키려는 마음이 강해, 가까워질수록 거리를 두는 신호를 보냅니다."}</p>
+
+    <h3 class="ld-h">상대가 답답해하는 지점</h3>
+    <ul class="ld-list">
+      <li>${S.pressure.split(".")[0]}. 이때 상대는 '나 때문인가'를 먼저 생각합니다. 짧게라도 이유를 말해 주세요.</li>
+      <li>${a.str.type === "신강" ? "결론을 먼저 말하고 설명을 나중에 합니다. 상대는 대화가 아니라 통보로 느낍니다." : "속마음을 늦게 말합니다. 상대는 확인할 방법이 없어 추측을 쌓습니다."}</li>
+      <li>${missing.length ? EL_HAN[missing[0]] + " 기운이 비어 있어, 그 자리를 상대에게 요구합니다. 요구가 아니라 부탁으로 말해야 관계가 오래 갑니다." : "기운이 고른 대신, 결정을 상대에게 미루는 순간이 있습니다."}</li>
+    </ul>
+
+    <h3 class="ld-h">잘 맞는 인연 vs 피해야 할 인연</h3>
+    <p>${deepPeople(p).good[0]}</p>
+    <p>${deepPeople(p).bad[0]}</p>
+
+    <h3 class="ld-h">${YEAR}년 인연이 움직이는 달</h3>
+    <p>${loveTop.map(function (m) { return "<b>" + m.m + "월</b>"; }).join(" · ")}입니다. 이 달에 새로운 사람을 만나거나, 이미 있는 관계에서 한 단계 더 나아가는 대화를 하세요. ${love.slice(-1)[0].m}월은 감정 소모가 큰 달이라 큰 결정을 미루는 게 좋습니다.</p>
+  </article>
+
+  <article class="card ld-card">
+    <div class="chead"><div><p class="k">04</p><h2>일 · 이직 · 사업 적성</h2></div><span class="side">${G1.name} · ${cur ? cur.gs + " 대운" : ""}</span></div>
+
+    <h3 class="ld-h">맞는 일의 형태</h3>
+    <p>${G1.work}</p>
+    <p>${S.work}</p>
+    <p>${ms.counts.gwan >= 2 ? "관성이 강해 조직·규제·평가가 있는 자리에서 오래 갑니다. 반대로 규칙이 없는 스타트업에서는 기준을 스스로 세우는 데 에너지를 다 씁니다." : "관성이 약해 스스로 규칙을 만들어야 하는 자리에서 오히려 강합니다. 누가 시키는 일만 하면 실력이 드러나지 않습니다."}</p>
+
+    <h3 class="ld-h">이직·사업 타이밍</h3>
+    <p>${cur ? "지금은 <b>" + cur.ko + "(" + cur.gs + ")</b> 대운 " + cur.from + "~" + cur.to + "세 구간입니다. " + GS_DECADE[cur.gs] : ""}</p>
+    <p>${nxt ? "다음 대운은 <b>" + nxt.ko + "(" + nxt.gs + ")</b>, " + nxt.from + "세부터입니다. " + GS_DECADE[nxt.gs] + " 그 전환점 1~2년은 준비 기간으로 쓰는 게 좋습니다." : ""}</p>
+    <p>${YEAR}년에 움직일 달은 <b>${plan26.push.map(function (m) { return m.m + "월"; }).join(" · ")}</b>입니다. 이직·지원·면담은 이 달에 넣으세요. ${plan26.hold.map(function (m) { return m.m + "월"; }).join(" · ")}은 계약을 새로 만들기보다 지키는 달입니다.</p>
+
+    <h3 class="ld-h">${YEAR}년 월별 승부처</h3>
+    <ul class="ld-months">
+      ${plan26.push.map(function (m) { return monthLine(m, "push"); }).join("")}
+    </ul>
+    <h3 class="ld-h">${YEAR}년 버텨야 할 달</h3>
+    <ul class="ld-months is-hold">
+      ${plan26.hold.map(function (m) { return monthLine(m, "hold"); }).join("")}
+    </ul>
+
+    <h3 class="ld-h">${YEAR + 1}년 상반기 미리보기</h3>
+    <p>${plan27.push.map(function (m) { return "<b>" + m.m + "월</b>(" + m.gs + ")"; }).join(" · ")}에 흐름이 다시 열립니다. 올해 잡은 구조를 내년 상반기에 한 번 점검하면 좋습니다. ${plan27.hold.map(function (m) { return m.m + "월"; }).join(" · ")}은 지출을 줄이는 달입니다.</p>
+  </article>
+
+  <article class="card ld-card">
+    <div class="chead"><div><p class="k">05</p><h2>대운으로 보는 다음 10년</h2></div><span class="side">${cur ? cur.ko : ""}</span></div>
+    ${dn.list.slice(0, 6).map(function (d) {
+      return '<div class="ld-dec' + (d.now ? " is-now" : "") + '"><b>' + d.ko + "</b><span>" + d.from + "–" + d.to + "세</span><em>" + d.gs + "</em><p>" + (GS_DECADE[d.gs] || "") + "</p></div>";
+    }).join("")}
+  </article>
+  `;
+}
 
 renderNav(); renderAll(); fillProfileForm();
 
