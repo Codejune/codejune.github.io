@@ -4589,9 +4589,10 @@
     }
     if (!note) return;
     var show = !!($('shareNames') && $('shareNames').checked);
-    var head;
+    var head, svc;
     if (onShort){
-      head = '<b>짧은 링크는 외부 단축 서비스(is.gd)에 보관돼요.</b> 링크 안의 리포트(가린 이름·인용 문구)도 함께 저장되고, 링크를 열 때만 복원돼요. ';
+      svc = (linkState.short || '').replace(/^https?:\/\//, '').split('/')[0] || 'is.gd';
+      head = '<b>짧은 링크는 외부 단축 서비스(' + svc + ')에 보관돼요.</b> 링크 안의 리포트(가린 이름·인용 문구)도 함께 저장되고, 링크를 열 때만 복원돼요. ';
     } else if (linkState.shortFailed){
       head = '<b>짧은 링크를 못 만들어서 압축 링크로 준비했어요.</b> 그대로 열리니 복사해서 보내 주세요. ';
     } else if (linkState.url.length > 2500){
