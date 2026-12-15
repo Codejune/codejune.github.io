@@ -682,6 +682,73 @@
 .dp-q em { font-style: normal; font-size: 11px; color: var(--ink4); }
 .dp-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--ink4); }
 
+  /* ---------- 공유 루프: 비교 · 하단 CTA · 크로스 훅 ---------- */
+  html[data-shared] .sharedbar{position:sticky;top:calc(58px + env(safe-area-inset-top, 0px));z-index:25;box-shadow:0 8px 20px -18px rgba(17,24,39,.6)}
+  .sharedbar .sbtx span{white-space:normal}
+
+  .sharedcta{
+    margin-top:16px;padding:16px;border-radius:var(--radius);
+    background:var(--me-soft);border:1px solid var(--line);display:grid;gap:6px;
+  }
+  .sharedcta[hidden]{display:none}
+  .sharedcta b{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .sharedcta span{font-size:12px;line-height:1.6;color:var(--ink-2)}
+  .sharedcta .btn{margin-top:8px}
+
+  .crosshook{margin-top:16px;display:grid;gap:8px}
+  .ch-saju{
+    display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;
+    gap:2px 12px;align-items:center;padding:15px 16px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;
+  }
+  .ch-saju:active{transform:translateY(1px)}
+  .ch-k{grid-column:1;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--me)}
+  .ch-saju b{grid-column:1;font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .ch-d{grid-column:1;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
+  .ch-go{grid-row:1 / span 3;grid-column:2;font-size:17px;color:var(--ink-4)}
+  .ch-share{
+    display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;
+    border:1px dashed var(--line-2);border-radius:12px;background:none;color:var(--ink-2);
+    font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
+  }
+  .ch-share span{font-size:11px;font-weight:600;color:var(--ink-4)}
+
+  .cmpbox{
+    margin:0 0 12px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);overflow:hidden;
+  }
+  .cmpbox[hidden]{display:none}
+  .cmphead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .cmphead b{font-size:12.5px;font-weight:800;letter-spacing:-.03em}
+  .cmpx{
+    margin-left:auto;appearance:none;border:0;background:var(--surface-2);color:var(--ink-3);
+    width:26px;height:26px;border-radius:50%;font-size:11px;line-height:1;cursor:pointer;flex:none;
+  }
+  .cmptab{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+  .cmptab th,.cmptab td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  .cmptab thead th{font-size:10.5px;font-weight:700;color:var(--ink-3);background:var(--surface-2)}
+  .cmptab tbody th{text-align:left;font-weight:600;color:var(--ink-3);font-size:11.5px}
+  .cmptab tbody td:last-child{font-weight:800;color:var(--ink)}
+  .cmptab tbody tr:last-child th,.cmptab tbody tr:last-child td{border-bottom:0}
+  .cmpv{margin:0;padding:10px 12px;font-size:11.5px;line-height:1.6;color:var(--ink-2);background:var(--surface-2)}
+  .cmpfoot{display:flex;gap:8px;padding:10px 12px 12px}
+  .cmpback{
+    appearance:none;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+    min-height:38px;padding:0 12px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  }
+
+  .segwrap{display:flex;gap:6px;margin:6px 0 2px}
+  .segbtn{
+    flex:1;appearance:none;min-height:36px;border-radius:9px;border:1px solid var(--line-2);
+    background:var(--surface);color:var(--ink-3);font-family:inherit;font-size:12px;font-weight:700;
+    letter-spacing:-.02em;cursor:pointer;
+  }
+  .segbtn.is-on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .shprev{grid-template-rows:auto}
+  .shprev[data-mode="story"] canvas{height:min(58vh,540px)}
+  @media (max-width:430px){
+    .shprev[data-mode="story"] canvas{height:min(52vh,460px)}
+  }
 </style>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -782,7 +849,7 @@
       <div class="sharedbar" id="sharedBar" hidden>
         <span class="sbi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4m0 0L8 8m4-4 4 4"/><path d="M5 13.5v4.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg></span>
         <span class="sbtx"><b>공유받은 카톡 관계 리포트</b><span id="sharedMeta">보낸 사람이 본 그대로예요</span></span>
-        <button class="sbbtn" type="button" id="sharedMine">내 카톡도 분석해 보기</button>
+        <button class="sbbtn" type="button" id="sharedMine">나도 10초 만에 내 카톡 분석해 보기</button>
       </div>
       <div class="filebar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
@@ -806,6 +873,7 @@
       </div>
 
       <div id="panel-stats" role="tabpanel" aria-labelledby="tab-stats">
+        <div class="cmpbox" id="cmpBox" hidden></div>
         <div class="bento" id="bento"></div>
         <div class="trio" id="trio"></div>
 
@@ -913,6 +981,24 @@
           </div>
         </details>
       </div>
+
+      <!-- 공유받은 방문자용 하단 전환 CTA -->
+      <div class="sharedcta" id="sharedCta" hidden>
+        <b>내 카톡은 어땠을까요?</b>
+        <span>같은 지표로 나란히 놓고 비교해 드려요. 대화 파일은 기기 안에서만 분석되고 저장되지 않습니다.</span>
+        <button class="btn" type="button" id="sharedMine2">나도 10초 만에 내 카톡 분석해 보기</button>
+      </div>
+
+      <!-- 고체류 서비스(사주)로 이어지는 크로스 훅 -->
+      <div class="crosshook">
+        <a class="ch-saju" href="/saju/?utm_source=kakao-recap&amp;utm_medium=report&amp;utm_campaign=cross-saju">
+          <span class="ch-k">이 사람과 더 보기</span>
+          <b>사주 궁합도 바로 보기</b>
+          <span class="ch-d">생년월일만 넣으면 두 사람 궁합과 연애 타이밍까지</span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <button class="ch-share" type="button" id="hookShare">내 리포트 공유하기<span>스토리 카드 · 링크</span></button>
+      </div>
     </section>
   </main>
 
@@ -951,11 +1037,15 @@
       <p class="linknote" id="linkNote"><b>받는 사람은 링크만 열면 돼요.</b> 보낸 화면 그대로 열리고, 링크는 서버로 가지 않아요.</p>
     </div>
     <details class="shmore" id="shMore">
-      <summary><b>SNS 카드 이미지</b><em>1080×1350 · 숫자만</em></summary>
-      <div class="shprev"><canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="공유 카드 미리보기"></canvas></div>
+      <summary><b>SNS 카드 이미지</b><em>스토리 1080×1920 · 피드 1080×1350</em></summary>
+      <div class="segwrap" role="group" aria-label="카드 비율">
+        <button type="button" class="segbtn is-on" id="fmtStory" aria-pressed="true">스토리 9:16</button>
+        <button type="button" class="segbtn" id="fmtFeed" aria-pressed="false">피드 4:5</button>
+      </div>
+      <div class="shprev" id="shPrev" data-mode="story"><canvas id="shareCanvas" width="1080" height="1920" role="img" aria-label="공유 카드 미리보기"></canvas></div>
       <div class="shacts">
         <button class="btn" type="button" id="shareSend" hidden>공유하기</button>
-        <a class="btn" id="shareSaveA" href="#" download="kakao-recap.png" role="button">공유하기</a>
+        <a class="btn" id="shareSaveA" href="#" download="kakao-recap-story.png" role="button">공유하기</a>
       </div>
     </details>
     <button class="shcopy" type="button" id="shareCopy">한 줄 요약 복사</button>
@@ -2822,6 +2912,7 @@
   var E = window.KakaoEngine;
   var $ = function(id){ return document.getElementById(id); };
   var state = { messages: [], stats: null, rel: null, source: '', filter: { q: '', tag: null, day: null }, limit: 40, meName: '', shared: false };
+  var cmpStore = { payload: null };   // 공유받은 리포트(내 결과와 비교할 때까지 들고 있는다)
 
   var ICON = {
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 15.3 4 10.2A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 8 2.6C20 15.3 12 20 12 20Z"/></svg>',
@@ -3000,6 +3091,7 @@
     renderRelations();
     renderMemories();
     renderDeep(true);
+    renderCompare();
     selectTab('stats');
     window.scrollTo(0, 0);
     return true;
@@ -3095,6 +3187,8 @@
     state.messages = []; state.stats = null; state.rel = null; state.deep = null; state.shared = false;
     document.documentElement.removeAttribute('data-shared');
     $('sharedBar').hidden = true;
+    $('sharedCta').hidden = true;
+    if ($('cmpBox')){ $('cmpBox').hidden = true; $('cmpBox').innerHTML = ''; }
     $('app').hidden = true;
     $('landing').hidden = false;
     $('resetBtn').hidden = true;
@@ -3681,8 +3775,10 @@
     $('searchInput').focus();
   });
 
-  /* ---------- share card (1080 x 1350 PNG) ---------- */
+  /* ---------- share card (스토리 1080×1920 · 피드 1080×1350 PNG) ---------- */
   var CW = 1080, CH = 1350, CP = 80;
+  var CARD_SIZE = { story: { w: 1080, h: 1920 }, feed: { w: 1080, h: 1350 } };
+  var cardMode = 'story';   // story = 인스타 스토리·카톡용 세로 카드, feed = 4:5 카드
   var CFONT = "'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif";
   var CC = {
     ink: '#191F28', ink2: '#4E5968', ink3: '#8B95A1', ink4: '#B0B8C1', line: '#ECEFF2',
@@ -3829,11 +3925,18 @@
   function drawCard(){
     var cv = $('shareCanvas'), d = cardData();
     if (!cv || !d) return;
+    var size = CARD_SIZE[cardMode] || CARD_SIZE.story;
+    CW = size.w; CH = size.h;
+    if (cv.width !== CW) cv.width = CW;
+    if (cv.height !== CH) cv.height = CH;
+    var prev = $('shPrev');
+    if (prev) prev.setAttribute('data-mode', cardMode);
     var ctx = cv.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, CW, CH);
     ctx.fillStyle = CC.white;
     ctx.fillRect(0, 0, CW, CH);
+    if (cardMode === 'story'){ drawStoryCard(ctx, d); refreshSaveLink(); return; }
 
     var wash = ctx.createLinearGradient(0, 0, 0, 560);
     wash.addColorStop(0, 'rgba(220,59,74,.13)');
@@ -3875,6 +3978,56 @@
     cText(ctx, '무료 · 설치 없음', CW - CP, 1324, 26, 600, CC.ink4, 'right');
 
     refreshSaveLink();
+  }
+
+  /* 세로 스토리 카드(1080×1920): 인스타 스토리·카톡 공유용.
+     위아래 300px 안쪽은 스토리 UI에 가리므로 핵심 숫자는 그 사이에 둔다. */
+  function drawStoryCard(ctx, d){
+    var wash = ctx.createLinearGradient(0, 0, 0, 900);
+    wash.addColorStop(0, 'rgba(220,59,74,.14)');
+    wash.addColorStop(.55, 'rgba(220,59,74,.035)');
+    wash.addColorStop(1, 'rgba(220,59,74,0)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, CW, 900);
+
+    cText(ctx, '머니셈 · 생활 도구', CP, 130, 26, 700, CC.ink4);
+    cText(ctx, '10초 리포트', CW - CP, 130, 24, 600, CC.ink4, 'right');
+
+    ctx.beginPath(); ctx.arc(CP + 9, 246, 9, 0, Math.PI * 2); ctx.fillStyle = CC.me; ctx.fill();
+    cText(ctx, '카톡 관계 리포트', CP + 32, 257, 31, 700, CC.ink3);
+    cText(ctx, '두 사람의 기록', CW - CP, 257, 29, 600, CC.ink4, 'right');
+
+    cFit(ctx, d.period, CP, 392, 52, 800, CC.ink, CW - CP * 2);
+    cFit(ctx, d.periodSub, CP, 442, 30, 600, CC.ink3, CW - CP * 2);
+
+    cText(ctx, '총 말풍선', CP, 556, 29, 700, CC.ink3);
+    var nw = cW(ctx, d.total, 140, 800);
+    cText(ctx, d.total, CP, 692, 140, 800, CC.ink);
+    cText(ctx, '개', CP + nw + 16, 692, 44, 700, CC.ink3);
+    cFit(ctx, d.heroSub, CP, 756, 31, 600, CC.ink2, CW - CP * 2);
+
+    ctx.fillStyle = CC.line;
+    ctx.fillRect(CP, 800, CW - CP * 2, 2);
+
+    cardBarRow(ctx, 846, '선톡 비율', d.initA, d.initB, d.initShare);
+    cardBarRow(ctx, 936, '사랑 표현', d.loveA, d.loveB, d.loveShare);
+    cardBarRow(ctx, 1026, '보고 싶음', d.missA, d.missB, d.missShare);
+
+    var tw = (CW - CP * 2 - 20) / 2, th = 172;
+    cardReplyTile(ctx, CP, 1124, tw, th, d);
+    cardStatTile(ctx, CP + tw + 20, 1124, tw, th, '갈등 · 화해', d.epi + '번', d.epiSub);
+    cardStatTile(ctx, CP, 1306, tw, th, '새벽 0~5시', d.late, d.lateN);
+    cardStatTile(ctx, CP + tw + 20, 1306, tw, th, '최장 연속 대화', d.streak, d.streakRange);
+
+    ctx.fillStyle = CC.line;
+    ctx.fillRect(CP, 1524, CW - CP * 2, 2);
+
+    cText(ctx, '나도 10초 만에', CP, 1586, 50, 800, CC.ink);
+    cFit(ctx, '카톡 파일만 올리면 선톡·답장·사랑 표현이 숫자로', CP, 1640, 30, 600, CC.ink2, CW - CP * 2);
+    cFill(ctx, CP, 1668, CW - CP * 2, 88, 20, CC.tile);
+    cText(ctx, 'codejune.github.io/kakao-recap', CP + 28, 1724, 33, 700, CC.ink);
+    cText(ctx, '무료 · 저장 없음', CW - CP - 28, 1724, 26, 600, CC.ink4, 'right');
+    cText(ctx, '대화 내용은 내 폰 안에서만 분석했어요', CP, 1820, 25, 600, CC.ink4);
   }
 
   /* ---------- 공유 링크 ----------
@@ -4291,6 +4444,7 @@
   function openShared(p){
     var s = p.s, r = p.r;
     state.shared = true;
+    cmpStore.payload = p;
     state.messages = [];
     state.stats = s;
     state.rel = r;
@@ -4304,6 +4458,7 @@
     $('app').hidden = false;
     $('resetBtn').hidden = true;
     $('sharedBar').hidden = false;
+    $('sharedCta').hidden = false;
     $('fileName').textContent = '공유받은 대화';
     $('fileMeta').textContent = fmtNum(s.total) + '개';
     var meta = $('sharedMeta');
@@ -4332,6 +4487,77 @@
     }
     openShared(p);
   }
+  /* ---------- 공유받은 리포트 ↔ 내 리포트 비교 ---------- */
+  // 공유 링크로 들어온 사람이 자기 대화를 올리면, 같은 지표를 나란히 놓고 보여준다.
+  function cmpMetrics(s, r, meName){
+    if (!s || !r || !r.people || !r.people.length) return null;
+    var ps = r.people, me = null, peer = null, i;
+    for (i = 0; i < ps.length; i++) if (ps[i].name === meName){ me = ps[i]; break; }
+    if (!me) me = ps[0];
+    for (i = 0; i < ps.length; i++) if (ps[i] !== me){ peer = ps[i]; break; }
+    var sess = (r.sessions && r.sessions.total) || 0;
+    var love = me.love || 0, loveP = peer ? (peer.love || 0) : 0;
+    var C = r.conflict || {};
+    return {
+      days: s.periodDays || 0,
+      total: s.total || 0,
+      avg: Math.round(s.avgPerDay || 0),
+      init: (peer && sess) ? Math.round((me.sessions || 0) / sess * 100) : null,
+      love: love,
+      loveShare: (love + loveP) ? Math.round(love / (love + loveP) * 100) : null,
+      reply: (me.replyMedian == null) ? null : me.replyMedian,
+      epi: C.episodeCount || 0
+    };
+  }
+
+  function renderCompare(){
+    var box = $('cmpBox');
+    if (!box) return;
+    var other = cmpStore.payload;
+    if (!other || !other.s || !other.r || !state.stats || !state.rel || state.shared){
+      box.hidden = true; box.innerHTML = ''; return;
+    }
+    var me = getMe();
+    var mine = cmpMetrics(state.stats, state.rel, me ? me.name : '');
+    var theirs = cmpMetrics(other.s, other.r, other.me);
+    if (!mine || !theirs){ box.hidden = true; box.innerHTML = ''; return; }
+
+    var rows = [
+      ['대화 기간', theirs.days + '일', mine.days + '일'],
+      ['총 말풍선', fmtNum(theirs.total) + '개', fmtNum(mine.total) + '개'],
+      ['하루 평균', fmtNum(theirs.avg) + '개', fmtNum(mine.avg) + '개'],
+      ['내 선톡 비율', theirs.init == null ? '—' : theirs.init + '%', mine.init == null ? '—' : mine.init + '%'],
+      ['내 사랑 표현', fmtNum(theirs.love) + '회', fmtNum(mine.love) + '회'],
+      ['내 답장 중간값', fmtDur(theirs.reply), fmtDur(mine.reply)],
+      ['갈등 · 화해', theirs.epi + '번', mine.epi + '번']
+    ];
+    var html = '<div class="cmphead"><b>공유받은 리포트와 나란히</b>' +
+      '<button type="button" class="cmpx" id="cmpClose" aria-label="비교 닫기">✕</button></div>' +
+      '<table class="cmptab"><caption class="sr-only">공유받은 리포트와 내 리포트 비교</caption>' +
+      '<thead><tr><th scope="col">지표</th><th scope="col">공유받은</th><th scope="col">내 리포트</th></tr></thead><tbody>';
+    for (var i = 0; i < rows.length; i++){
+      html += '<tr><th scope="row">' + rows[i][0] + '</th><td>' + rows[i][1] + '</td><td>' + rows[i][2] + '</td></tr>';
+    }
+    html += '</tbody></table>';
+
+    var verdict = [];
+    if (mine.init != null && theirs.init != null){
+      var di = mine.init - theirs.init;
+      verdict.push(di === 0 ? '선톡 비율은 두 리포트가 똑같아요'
+        : '선톡 비율은 내 쪽이 ' + Math.abs(di) + '%p ' + (di > 0 ? '높아요' : '낮아요'));
+    }
+    if (mine.reply != null && theirs.reply != null){
+      var dr = Math.round((mine.reply - theirs.reply) * 10) / 10;
+      verdict.push(dr === 0 ? '답장 속도도 비슷해요'
+        : '답장은 내 쪽이 ' + fmtDur(Math.abs(dr)) + ' ' + (dr > 0 ? '느려요' : '빨라요'));
+    }
+    if (verdict.length) html += '<p class="cmpv">' + verdict.join(' · ') + '</p>';
+    html += '<div class="cmpfoot"><button type="button" class="cmpback" id="cmpBackBtn">공유받은 리포트 다시 보기</button></div>';
+
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
   function backToMine(){
     try { history.replaceState(null, '', location.pathname + location.search); }
     catch (e){ try { location.hash = ''; } catch (e2){ /* 그대로 둔다 */ } }
@@ -4344,6 +4570,8 @@
     state.filter = { q: '', tag: null, day: null };
     document.documentElement.removeAttribute('data-shared');
     $('sharedBar').hidden = true;
+    $('sharedCta').hidden = true;
+    if ($('cmpBox')){ $('cmpBox').hidden = true; $('cmpBox').innerHTML = ''; }
     $('app').hidden = true;
     $('landing').hidden = false;
     $('resetBtn').hidden = true;
@@ -4381,7 +4609,8 @@
   function cardFileName(){
     var d = new Date();
     var p = function(n){ return (n < 10 ? '0' : '') + n; };
-    return 'kakao-recap-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.png';
+    return 'kakao-recap-' + (cardMode === 'story' ? 'story-' : 'feed-') +
+      d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.png';
   }
   function cardBlob(cb){
     var cv = $('shareCanvas');
@@ -4453,6 +4682,9 @@
   // 아이폰 웹뷰는 clipboard.writeText 를 거절하니, 실패하면 고를 수 있는 글로 내보인다.
   function copyLine(){
     var t = shareLine();
+    // 링크를 이미 만들었으면 문구와 함께 복사한다(카톡에 붙여넣기 한 번으로 끝).
+    if (linkState.url) t += '\n' + linkState.url;
+    else if (linkState.busy) prepareLink();
     var box = $('shareLineBox'), tx = $('shareLineText');
     if (tx) tx.textContent = t;
     if (box){
@@ -4521,11 +4753,29 @@
 
   /* ---------- 공유받은 리포트 ---------- */
   $('sharedMine').addEventListener('click', backToMine);
+  $('sharedMine2').addEventListener('click', backToMine);
+  $('hookShare').addEventListener('click', openSheet);
+
+  /* ---------- 카드 비율 (스토리 / 피드) ---------- */
+  function setCardMode(m){
+    if (cardMode === m) return;
+    cardMode = m;
+    var a = $('fmtStory'), b = $('fmtFeed');
+    if (a){ a.classList.toggle('is-on', m === 'story'); a.setAttribute('aria-pressed', m === 'story' ? 'true' : 'false'); }
+    if (b){ b.classList.toggle('is-on', m === 'feed'); b.setAttribute('aria-pressed', m === 'feed' ? 'true' : 'false'); }
+    drawCard();
+  }
+  $('fmtStory').addEventListener('click', function(){ setCardMode('story'); });
+  $('fmtFeed').addEventListener('click', function(){ setCardMode('feed'); });
 
   /* ---------- delegated taps ---------- */
   document.addEventListener('click', function(e){
     var t = e.target;
     if (!t || !t.closest) return;
+    var cmpx = t.closest('#cmpClose');
+    if (cmpx){ $('cmpBox').hidden = true; $('cmpBox').innerHTML = ''; return; }
+    var cmpBack = t.closest('#cmpBackBtn');
+    if (cmpBack && cmpStore.payload){ openShared(cmpStore.payload); return; }
     var jump = t.closest('[data-jump]');
     if (jump){ jumpTo(+jump.getAttribute('data-jump')); return; }
     var go = t.closest('[data-go]');
