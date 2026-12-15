@@ -2313,7 +2313,9 @@
     { key: "media", label: "사진 · 링크 공유", re: /사진|동영상|이모티콘|https?:\/\/|유튜브|링크|뉴스|릴스/ },
     { key: "health", label: "건강 · 운동", re: /운동|헬스|병원|다이어트|아파|약|수면|잠|요가|러닝|산책/ },
     { key: "shop", label: "쇼핑 · 물건", re: /주문|배송|택배|쿠팡|사야|샀|가격|할인|세일|구매|결제/ },
-    { key: "plan", label: "약속 · 계획", re: /약속|언제|몇시|주말|내일|모레|만나|시간|예약|일정|다음주/ }
+    { key: "plan", label: "약속 · 계획", re: /약속|언제|몇시|주말|내일|모레|만나|시간|예약|일정|다음주/ },
+    { key: "daily", label: "일상 · 안부", re: /뭐해|자니|잘\s*자|일어났|밥\s*먹|집|씻|출근|퇴근|도착|가는\s*중|어디야|지금\s*뭐/ },
+    { key: "affection", label: "애정 · 표현", re: /사랑|보고\s*싶|보고싶|애정|결혼|자기야|여보|오빠|하트|❤|♥/ }
   ];
 
   function topics(messages) {
@@ -2653,12 +2655,20 @@
     var hourTotal = tl.hour.reduce(function (s, v) { return s + v; }, 0) || 1;
     var cells = "";
     var names = ["월", "화", "수", "목", "금", "토", "일"];
+    var grid = [], maxV = 0;
     for (var d2 = 0; d2 < 7; d2++) {
-      cells += '<div class="dp-hm-row"><span class="dp-hm-d">' + names[d2] + "</span>";
+      grid[d2] = [];
       for (var h2 = 0; h2 < 24; h2++) {
         var v = (tl.week[d2] / dayTotal) * (tl.hour[h2] / hourTotal);
-        var a = Math.min(1, v * 24 * 3.2);
-        cells += '<i title="' + names[d2] + " " + h2 + "시" + '" style="opacity:' + (0.08 + a * 0.92).toFixed(2) + '"></i>';
+        grid[d2][h2] = v;
+        if (v > maxV) maxV = v;
+      }
+    }
+    for (var d3 = 0; d3 < 7; d3++) {
+      cells += '<div class="dp-hm-row"><span class="dp-hm-d">' + names[d3] + "</span>";
+      for (var h3 = 0; h3 < 24; h3++) {
+        var a = maxV ? grid[d3][h3] / maxV : 0;
+        cells += '<i title="' + names[d3] + " " + h3 + "시" + '" style="opacity:' + (0.06 + a * 0.94).toFixed(2) + '"></i>';
       }
       cells += "</div>";
     }
