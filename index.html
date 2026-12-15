@@ -130,6 +130,7 @@ h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.01em; }
 .card p { margin: 0; font-size: .94rem; color: var(--text-soft); }
 .card .more { margin-top: auto; padding-top: 10px; font-size: .9rem; font-weight: 600; color: var(--brand); }
 .all-link { margin: 18px 0 0; font-size: .95rem; }
+.cards.single { grid-template-columns: minmax(0, 380px); }
 .prose { max-width: 70ch; }
 .prose p { margin: 0 0 14px; color: var(--text-soft); }
 .prose strong { color: var(--text); }
@@ -175,6 +176,7 @@ details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#money">돈 계산기</a>
       <a href="#life">생활 도구</a>
+      <a href="/saju/">사주·운세</a>
       <a href="/finance-calc/">금융 계산기 전체</a>
       <a href="/finance-calc/privacy.html">개인정보처리방침</a>
     </nav>
@@ -272,6 +274,21 @@ details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
       <p class="all-link">2026년 최저임금은 시급 <strong>10,320원</strong>, 월 환산 <strong>2,156,880원</strong>(주 40시간·209시간 기준)입니다. <a href="/allowance/">알바 계산기에서 내 시급으로 계산해 보기</a></p>
     </section>
 
+    <section id="fortune" aria-labelledby="fortune-tools">
+      <div class="section-head">
+        <h2 id="fortune-tools">운세 · 재미</h2>
+        <p>만세력으로 세운 사주로 오늘의 기운을 재미로 읽어 보는 도구입니다.</p>
+      </div>
+      <div class="cards single">
+        <a class="card" href="/saju/">
+          <span class="tag">사주</span>
+          <h3>사주팔자 · 오늘의 운세 · 궁합</h3>
+          <p>생년월일과 태어난 시간으로 사주 원국과 오행 분포를 세우고, 오늘의 운세·올해의 흐름·두 사람의 궁합을 봅니다. 이름과 생일은 이 브라우저에만 저장됩니다.</p>
+          <span class="more">사주 보기 →</span>
+        </a>
+      </div>
+    </section>
+
     <section aria-labelledby="about">
       <div class="section-head">
         <h2 id="about">머니셈은 어떤 사이트인가요</h2>
@@ -358,6 +375,7 @@ details p { margin: 10px 0 0; color: var(--text-soft); font-size: .95rem; }
         <li><a href="/text-counter/">글자수 세기</a></li>
         <li><a href="/allowance/">알바 계산기</a></li>
         <li><a href="/kakao-recap/">카톡 대화 분석기</a></li>
+        <li><a href="/saju/">사주팔자</a></li>
         <li><a href="/finance-calc/about.html">사이트 소개</a></li>
         <li><a href="/finance-calc/privacy.html">개인정보처리방침</a></li>
       </ul>

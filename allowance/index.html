@@ -490,7 +490,8 @@
 
   /* ---------- 3. 연차수당 ---------- */
   function accruedLeave(years) {
-    if (years < 1) return Math.min(11, Math.floor(years * 12) + 1);
+    if (years <= 0) return 0;
+    if (years < 1) return Math.min(11, Math.max(1, Math.floor(years * 12)));
     if (years < 3) return 15;
     var extra = Math.floor((years - 1) / 2);
     return Math.min(25, 15 + extra);
