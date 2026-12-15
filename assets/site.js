@@ -155,6 +155,112 @@
     requestAnimationFrame(place);
   }
 
+  /* ---------------------------------------------------------------- menus */
+  function initMenus() {
+    var menus = Array.prototype.slice.call(document.querySelectorAll("[data-menu]"));
+    if (!menus.length) return;
+    var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var timer = null;
+
+    function close(menu) {
+      var btn = menu.querySelector(".ms-menu-btn");
+      var pop = menu.querySelector(".ms-pop");
+      if (!pop) return;
+      pop.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+    function closeAll(except) {
+      menus.forEach(function (m) { if (m !== except) close(m); });
+    }
+    function open(menu) {
+      closeAll(menu);
+      var btn = menu.querySelector(".ms-menu-btn");
+      var pop = menu.querySelector(".ms-pop");
+      pop.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+    }
+    menus.forEach(function (menu) {
+      var btn = menu.querySelector(".ms-menu-btn");
+      var pop = menu.querySelector(".ms-pop");
+      if (!btn || !pop) return;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (pop.classList.contains("is-open")) close(menu);
+        else open(menu);
+      });
+      if (hoverable) {
+        menu.addEventListener("mouseenter", function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () { open(menu); }, 70);
+        });
+        menu.addEventListener("mouseleave", function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () { close(menu); }, 140);
+        });
+      }
+      pop.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(menu); btn.focus(); }
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-menu]")) closeAll();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var opened = menus.filter(function (m) {
+        var p = m.querySelector(".ms-pop");
+        return p && p.classList.contains("is-open");
+      })[0];
+      closeAll();
+      if (opened) {
+        var b = opened.querySelector(".ms-menu-btn");
+        if (b) b.focus();
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------- drawer */
+  function initDrawer() {
+    var burger = document.querySelector("[data-ms-burger]");
+    var drawer = document.querySelector(".ms-drawer");
+    var scrim = document.querySelector(".ms-scrim");
+    if (!burger || !drawer || !scrim) return;
+    var closeBtn = drawer.querySelector(".ms-drawer-close");
+    var lastFocus = null;
+
+    function open() {
+      lastFocus = document.activeElement;
+      drawer.classList.add("is-open");
+      scrim.classList.add("is-open");
+      burger.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    }
+    function close() {
+      drawer.classList.remove("is-open");
+      scrim.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    burger.addEventListener("click", function () {
+      if (drawer.classList.contains("is-open")) close();
+      else open();
+    });
+    scrim.addEventListener("click", close);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    drawer.addEventListener("click", function (e) {
+      if (e.target.closest("a")) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) close();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900 && drawer.classList.contains("is-open")) close();
+    });
+  }
+
   /* ---------------------------------------------------------- count-up */
   var NUM_SEL = ".result-value, .result-card .result-value, .result .big, .kpi .k-value, .stat .v, [data-ms-num]";
   var lastValues = new WeakMap();
@@ -269,6 +375,8 @@
   /* --------------------------------------------------------------- boot */
   function boot() {
     initHeader();
+    initMenus();
+    initDrawer();
     doc.querySelectorAll(".segmented").forEach(function (el) { makeSlider(el, "radio"); });
     doc.querySelectorAll("[data-ms-slider], .ms-subnav").forEach(function (el) {
       if (!el.dataset.msSliderReady) makeSlider(el, "aria");

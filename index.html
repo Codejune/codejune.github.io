@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('ms-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}</script>
-<title>머니셈 — 생활 계산·결정 도구 9가지</title>
-<meta name="description" content="연말정산·연봉 실수령액·대출 이자·퇴직금 계산기와 룰렛·D-day·글자수 세기·알바 실수령액, 사주·카톡 대화 분석·부동산 지도까지. 회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 모음입니다.">
+<title>머니셈 — 돈 계산부터 오늘 뭐 먹을지까지</title>
+<meta name="description" content="연봉 실수령액·연말정산·대출 이자·퇴직금·알바 급여 계산기, 부동산 시세 지도와 전세사기 위험 진단, 사주·카톡 대화 분석, 룰렛·D-day·글자수까지. 회원가입 없이 브라우저에서 바로 쓰는 무료 도구 모음입니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="머니셈">
 <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
@@ -17,25 +17,95 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="머니셈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="머니셈 — 생활 계산·결정 도구 9가지">
-<meta property="og:description" content="돈 계산부터 오늘 뭐 먹을지까지. 회원가입 없이 바로 쓰는 무료 생활 도구 모음.">
+<meta property="og:title" content="머니셈 — 돈 계산부터 오늘 뭐 먹을지까지">
+<meta property="og:description" content="금융·부동산·관계·생활, 네 영역의 계산과 결정을 한곳에서. 회원가입 없이 바로 쓰는 무료 도구.">
 <meta property="og:url" content="https://codejune.github.io/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="머니셈 — 생활 계산·결정 도구 9가지">
-<meta name="twitter:description" content="돈 계산부터 오늘 뭐 먹을지까지. 회원가입 없이 바로 쓰는 무료 도구 모음.">
+<meta property="og:image" content="https://codejune.github.io/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니셈 — 영수증과 책, 동전, 달을 그린 일러스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="머니셈 — 돈 계산부터 오늘 뭐 먹을지까지">
+<meta name="twitter:description" content="금융·부동산·관계·생활, 네 영역의 계산과 결정을 한곳에서.">
+<meta name="twitter:image" content="https://codejune.github.io/assets/img/og-home.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tools.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  .page-head { padding: 30px 0 8px; }
-  .page-head h1 { max-width: 24ch; }
-  section { padding-top: 0; }
-  .grp-head { margin-top: 34px; }
-  @media (max-width: 620px) {
-    .page-head { padding-top: 22px; }
-    .page-head h1 { font-size: 1.625rem; }
+  /* 홈 전용 */
+  .home-hero {
+    display: grid; gap: 28px;
+    padding: 44px 0 40px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 48px; padding: 56px 0 52px; }
+  }
+  .home-hero h1 {
+    margin: 10px 0 0; max-width: 18ch;
+    font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.14; letter-spacing: -0.045em;
+  }
+  .home-hero .lead { margin: 16px 0 0; max-width: 40ch; font-size: 1.0625rem; line-height: 1.6; color: var(--text-2); }
+  .home-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .home-cta .ms-btn { min-height: 46px; padding: 0 18px; font-size: 0.9375rem; }
+  .home-hero-art { margin: 0; }
+  .home-hero-art img {
+    display: block; width: 100%; height: auto;
+    border-radius: 18px; border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  @media (max-width: 899px) {
+    .home-hero { padding: 26px 0 8px; gap: 22px; }
+    .home-hero-art { order: -1; }
+    .home-hero-art img { border-radius: 14px; }
+    .home-hero h1 { font-size: 1.9rem; }
+    .home-hero .lead { font-size: 1rem; }
+  }
+
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 6px 16px; margin: 8px 0 16px; padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .sec-head h2 { margin: 0; font-size: 1.125rem; letter-spacing: -0.03em; }
+  .sec-head p { margin: 0; font-size: 0.8125rem; color: var(--text-3); }
+
+  .cat-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    color: inherit; text-decoration: none;
+    transition: border-color 160ms var(--ms-ease-out), transform 160ms var(--ms-ease-out);
+  }
+  .cat-card:hover { border-color: var(--border-strong); text-decoration: none; }
+  .cat-card:hover .cat-art img { transform: scale(1.08); }
+  /* 다크 모드에서는 일러스트를 인쇄물처럼 톤 다운 */
+  :root[data-theme="dark"] .home-hero-art img,
+  :root[data-theme="dark"] .cat-art img { filter: brightness(0.82) sepia(0.12) saturate(1.05); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .home-hero-art img,
+    :root:not([data-theme="light"]) .cat-art img { filter: brightness(0.82) sepia(0.12) saturate(1.05); }
+  }
+  .cat-art { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); }
+  .cat-art img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transform: scale(1.05);
+    transition: transform 420ms var(--ms-ease-out);
+  }
+  .cat-body { display: block; padding: 16px 18px 18px; }
+  .cat-title { display: block; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.025em; }
+  .cat-desc { display: block; margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--text-3); }
+  .cat-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 12px; font-size: 0.8125rem; font-weight: 600; color: var(--accent);
+  }
+  .cat-foot svg { width: 14px; height: 14px; transition: transform 180ms var(--ms-ease-out); }
+  .cat-card:hover .cat-foot svg { transform: translateX(3px); }
+  @media (max-width: 760px) {
+    .cat-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .cat-body { padding: 14px 16px 16px; }
   }
 </style>
 </head>
@@ -47,127 +117,134 @@
       <span class="ms-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h10.5M4 17.5h6.5"/></svg></span>
       <span>머니셈</span>
     </a>
-    <nav class="ms-rail" aria-label="도구 바로가기">
-      <ul class="ms-rail-list">
-        <li><a href="/finance-calc/">금융계산기</a></li>
-        <li><a href="/saju/">사주</a></li>
-        <li><a href="/kakao-recap/">카톡분석</a></li>
-        <li><a href="/realestate/">부동산</a></li>
-        <li><a href="/roulette/">룰렛</a></li>
-        <li><a href="/dday/">D-day</a></li>
-        <li><a href="/text-counter/">글자수</a></li>
-        <li><a href="/allowance/">알바</a></li>
-        <li class="ms-ind" aria-hidden="true"></li>
-      </ul>
+    <nav class="ms-nav" aria-label="주요 메뉴">
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-finance">금융·세금<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-finance" role="group" aria-label="금융·세금">
+          <ul><li><a href="/finance-calc/salary.html"><b>연봉 실수령액</b><span>세금·4대보험 뺀 월 급여</span></a></li><li><a href="/finance-calc/yearend.html"><b>연말정산 환급액</b><span>카드·월세·연금으로 환급액</span></a></li><li><a href="/finance-calc/loan.html"><b>대출 이자</b><span>상환 방식별 월 상환액 비교</span></a></li><li><a href="/finance-calc/severance.html"><b>퇴직금</b><span>평균임금과 퇴직소득세</span></a></li><li><a href="/allowance/"><b>알바 실수령액</b><span>주휴수당·공제 후 시급</span></a></li></ul>
+          <a class="ms-pop-all" href="/finance-calc/">금융 계산기 전체<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-property">부동산·청약<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-property" role="group" aria-label="부동산·청약">
+          <ul><li><a href="/realestate/"><b>시세 지도</b><span>수도권 매매·전세·월세 한눈에</span></a></li><li><a href="/realestate/#jeonse-check"><b>전세사기 위험 진단</b><span>보증금·근저당으로 위험도</span></a></li><li><a href="/realestate/#afford"><b>매수 가능 지역</b><span>보유 현금과 목적별 필터</span></a></li></ul>
+          <a class="ms-pop-all" href="/realestate/">부동산 지도 열기<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-relation">관계·사주<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-relation" role="group" aria-label="관계·사주">
+          <ul><li><a href="/saju/"><b>사주·궁합</b><span>원국·오행·오늘의 운</span></a></li><li><a href="/kakao-recap/"><b>카톡 대화 분석</b><span>선톡·답장·애정 표현 비교</span></a></li></ul>
+          <a class="ms-pop-all" href="/saju/">사주 리포트 열기<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-tools">생활도구<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-tools" role="group" aria-label="생활도구">
+          <ul><li><a href="/roulette/"><b>오늘 뭐 먹지</b><span>룰렛·밸런스 게임·뽑기</span></a></li><li><a href="/dday/"><b>D-day 계산</b><span>기념일·시험일까지</span></a></li><li><a href="/text-counter/"><b>글자수 세기</b><span>공백·바이트·원고지</span></a></li></ul>
+          <a class="ms-pop-all" href="/roulette/">생활 도구 모아보기<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
     </nav>
     <button class="ms-theme" type="button" data-ms-theme aria-label="다크 모드로 바꾸기" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg></button>
+    <button class="ms-burger" type="button" data-ms-burger aria-expanded="false" aria-controls="ms-drawer" aria-label="전체 메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
+<div class="ms-scrim" aria-hidden="true"></div>
+<aside class="ms-drawer" id="ms-drawer" aria-label="전체 메뉴">
+  <div class="ms-drawer-head">
+    <b>전체 메뉴</b>
+    <button class="ms-drawer-close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ms-drawer-body">
+    <h3>금융·세금</h3>
+    <ul><li><a href="/finance-calc/salary.html">연봉 실수령액</a></li><li><a href="/finance-calc/yearend.html">연말정산 환급액</a></li><li><a href="/finance-calc/loan.html">대출 이자</a></li><li><a href="/finance-calc/severance.html">퇴직금</a></li><li><a href="/allowance/">알바 실수령액</a></li></ul>
+    <h3>부동산·청약</h3>
+    <ul><li><a href="/realestate/">시세 지도</a></li><li><a href="/realestate/#jeonse-check">전세사기 위험 진단</a></li><li><a href="/realestate/#afford">매수 가능 지역</a></li></ul>
+    <h3>관계·사주</h3>
+    <ul><li><a href="/saju/">사주·궁합</a></li><li><a href="/kakao-recap/">카톡 대화 분석</a></li></ul>
+    <h3>생활도구</h3>
+    <ul><li><a href="/roulette/">오늘 뭐 먹지</a></li><li><a href="/dday/">D-day 계산</a></li><li><a href="/text-counter/">글자수 세기</a></li></ul>
+  </div>
+  <div class="ms-drawer-foot"><a class="ms-chip" href="/">전체 도구 보기</a></div>
+</aside>
 
 <main id="main">
-  <div class="container">
-    <section class="page-head ms-enter-group" aria-labelledby="hero-title">
-      <p class="eyebrow">2026년 기준, 전부 무료</p>
-      <h1 id="hero-title">돈 계산부터<br>오늘 뭐 먹을지까지</h1>
-      <p class="lead">회원가입 없이 브라우저에서 바로 쓰는 도구 아홉 가지입니다. 값을 넣으면 결과가 나오고, 입력한 값은 기기 밖으로 나가지 않습니다.</p>
-      <ul class="hero-meta">
-        <li>회원가입 없음</li>
-        <li>서버 저장 없음</li>
-        <li>휴대폰에서도 같은 화면</li>
-      </ul>
+  <div class="ms-inner">
+    <section class="home-hero ms-enter-group" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">2026년 기준, 전부 무료</p>
+        <h1 id="hero-title">돈 계산부터<br>오늘 뭐 먹을지까지</h1>
+        <p class="lead">금융·부동산·관계·생활, 네 영역의 계산과 결정을 한곳에 모았습니다. 값을 넣으면 답이 나오고, 입력한 값은 기기 밖으로 나가지 않습니다.</p>
+        <div class="home-cta">
+          <a class="ms-btn ms-btn-primary" href="/finance-calc/">금융 계산기 열기</a>
+          <a class="ms-btn ms-btn-ghost" href="/realestate/">부동산 지도 보기</a>
+        </div>
+        <ul class="hero-meta">
+          <li>회원가입 없음</li>
+          <li>서버 저장 없음</li>
+          <li>휴대폰에서도 같은 화면</li>
+        </ul>
+      </div>
+      <figure class="home-hero-art">
+        <img src="/assets/img/hero.webp" width="1400" height="788" fetchpriority="high"
+             alt="영수증과 책, 동전, 초승달을 그린 일러스트">
+      </figure>
     </section>
 
-    <section aria-labelledby="grp-money">
-      <div class="grp-head">
-        <h2 id="grp-money">돈</h2>
-        <span class="grp-count">5개</span>
+    <section aria-labelledby="cat-title" style="padding-bottom:8px">
+      <div class="sec-head">
+        <h2 id="cat-title">무엇을 계산할까요</h2>
+        <p>네 영역, 아홉 개 도구</p>
       </div>
-      <ul class="idx">
-        <li><a href="/finance-calc/salary.html">
-          <span class="idx-name">연봉 실수령액</span>
-          <span class="idx-desc">세금과 4대보험을 뺀 매달 통장 입금액</span>
-          <span class="idx-meta">2026 요율</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/finance-calc/yearend.html">
-          <span class="idx-name">연말정산 환급액</span>
-          <span class="idx-desc">카드·월세·연금 납입액으로 예상 환급액과 추가 납부액</span>
-          <span class="idx-meta">환급</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/finance-calc/loan.html">
-          <span class="idx-name">대출 이자</span>
-          <span class="idx-desc">상환 방식 세 가지의 월 상환액과 총 이자 비교</span>
-          <span class="idx-meta">상환</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/finance-calc/severance.html">
-          <span class="idx-name">퇴직금</span>
-          <span class="idx-desc">평균임금과 재직 기간으로 계산하고 퇴직소득세까지</span>
-          <span class="idx-meta">퇴사</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/allowance/">
-          <span class="idx-name">알바 실수령액</span>
-          <span class="idx-desc">2026 최저임금 기준 주휴수당·4대보험 공제 후 시급</span>
-          <span class="idx-meta">시급</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-      </ul>
-      <a class="grp-more" href="/finance-calc/">금융 계산기 전체 보기 — 적용 요율과 계산식 공개</a>
+      <div class="cat-grid">
+        <a class="cat-card" href="/finance-calc/">
+          <span class="cat-art"><img src="/assets/img/finance.webp" width="1200" height="675" loading="lazy" alt=""></span>
+          <span class="cat-body">
+            <span class="cat-title">금융·세금</span>
+            <span class="cat-desc">연봉 실수령액부터 연말정산 환급액, 대출 이자, 퇴직금, 알바 급여까지.</span>
+            <span class="cat-foot">5개 도구<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </span>
+        </a>
+        <a class="cat-card" href="/realestate/">
+          <span class="cat-art"><img src="/assets/img/realestate.webp" width="1200" height="675" loading="lazy" alt=""></span>
+          <span class="cat-body">
+            <span class="cat-title">부동산·청약</span>
+            <span class="cat-desc">수도권 시세와 전세가율을 지도에서 보고, 전세사기 위험도와 매수 가능 지역을 계산합니다.</span>
+            <span class="cat-foot">시세 지도 · 위험 진단<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </span>
+        </a>
+        <a class="cat-card" href="/saju/">
+          <span class="cat-art"><img src="/assets/img/saju.webp" width="1200" height="675" loading="lazy" alt=""></span>
+          <span class="cat-body">
+            <span class="cat-title">관계·사주</span>
+            <span class="cat-desc">생년월일시로 사주 원국과 궁합을, 카톡 대화 파일로 두 사람의 대화 습관을 비교합니다.</span>
+            <span class="cat-foot">사주 · 카톡 분석<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </span>
+        </a>
+        <a class="cat-card" href="/roulette/">
+          <span class="cat-art"><img src="/assets/img/tools.webp" width="1200" height="675" loading="lazy" alt=""></span>
+          <span class="cat-body">
+            <span class="cat-title">생활도구</span>
+            <span class="cat-desc">메뉴 고르기, 기념일 세기, 자기소개서 글자수까지. 결정이 막힐 때 바로 꺼내 쓰는 도구.</span>
+            <span class="cat-foot">룰렛 · D-day · 글자수<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </span>
+        </a>
+      </div>
     </section>
 
-    <section aria-labelledby="grp-life">
-      <div class="grp-head">
-        <h2 id="grp-life">생활</h2>
-        <span class="grp-count">3개</span>
-      </div>
-      <ul class="idx">
-        <li><a href="/roulette/">
-          <span class="idx-name">오늘 뭐 먹지</span>
-          <span class="idx-desc">원판 한 번에 메뉴 결정. 밸런스 게임과 사다리 뽑기도 함께</span>
-          <span class="idx-meta">결정</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/dday/">
-          <span class="idx-name">D-day 계산</span>
-          <span class="idx-desc">100일·1주년·시험일까지 남은 날과 지난 날</span>
-          <span class="idx-meta">기념일</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/text-counter/">
-          <span class="idx-name">글자수 세기</span>
-          <span class="idx-desc">공백·바이트·원고지 매수를 입력하는 동안 바로</span>
-          <span class="idx-meta">자소서</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="grp-life2">
-      <div class="grp-head">
-        <h2 id="grp-life2">분석과 재미</h2>
-        <span class="grp-count">3개</span>
-      </div>
-      <ul class="idx">
-        <li><a href="/kakao-recap/">
-          <span class="idx-name">카톡 대화 분석</span>
-          <span class="idx-desc">대화 파일로 선톡·답장 속도·애정 표현을 두 사람 비교</span>
-          <span class="idx-meta">관계</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/saju/">
-          <span class="idx-name">사주·오늘의 운세</span>
-          <span class="idx-desc">생년월일시로 사주 원국·오행 진단·궁합까지</span>
-          <span class="idx-meta">재미</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
-        <li><a href="/realestate/">
-          <span class="idx-name">부동산 지도</span>
-          <span class="idx-desc">수도권 시세·전세가율을 지도에서, 전세사기 위험도 계산</span>
-          <span class="idx-meta">집</span>
-          <span class="idx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </a></li>
+    <section class="ms-ext" aria-labelledby="ms-ext-title">
+      <h2 class="ms-ext-title" id="ms-ext-title">공식 사이트 바로가기</h2>
+      <ul class="ms-ext-list">
+        <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">홈택스</span><span class="ms-ext-host">hometax.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
+        <li><a href="https://www.work24.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">고용24</span><span class="ms-ext-host">work24.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
+        <li><a href="https://fine.fss.or.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">금융감독원 파인</span><span class="ms-ext-host">fine.fss.or.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
+        <li><a href="https://www.applyhome.co.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">청약홈</span><span class="ms-ext-host">applyhome.co.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
+        <li><a href="https://rt.molit.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">국토부 실거래가</span><span class="ms-ext-host">rt.molit.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
+        <li><a href="https://www.khug.or.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">HUG 전세보증</span><span class="ms-ext-host">khug.or.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
+        <li><a href="https://www.minimumwage.go.kr" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">최저임금위원회</span><span class="ms-ext-host">minimumwage.go.kr</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
+        <li><a href="https://map.kakao.com" target="_blank" rel="noopener noreferrer"><span><span class="ms-ext-name">카카오맵</span><span class="ms-ext-host">map.kakao.com</span></span><span class="ms-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a></li>
       </ul>
     </section>
 
@@ -177,7 +254,7 @@
         <div class="details-body">
           <h2>어떤 사이트인가요</h2>
           <p>
-            머니셈은 한국에서 자주 쓰는 계산과 결정을 모아 둔 무료 도구 모음입니다. 금융 계산기 4종은 2026년 귀속
+            머니셈은 한국에서 자주 쓰는 계산과 결정을 네 영역으로 나눠 모아 둔 무료 도구 모음입니다. 금융 계산기는 2026년 귀속
             소득세법·조세특례제한법과 2026년 4대보험 요율을 반영했고, 알바 계산기는 2026년 최저임금 고시(시급 10,320원)를
             기준으로 삼았습니다. 적용한 요율과 계산식은 각 페이지에 함께 공개합니다.
           </p>
@@ -189,13 +266,11 @@
           <h2>자주 묻는 질문</h2>
           <dl class="qa">
             <dt>어떤 도구가 있나요?</dt>
-            <dd>금융 계산기 4종(연말정산 환급액, 연봉 실수령액, 대출 이자, 퇴직금), 생활 도구 4종(오늘 뭐 먹지, D-day 계산, 글자수 세기, 알바 실수령액), 카톡 대화 분석기, 사주·운세, 부동산 지도가 있습니다. 모두 무료이고 회원가입이 필요 없습니다.</dd>
+            <dd>금융 계산기 5종(연봉 실수령액, 연말정산 환급액, 대출 이자, 퇴직금, 알바 급여), 부동산 지도와 전세사기 위험 진단, 사주·궁합, 카톡 대화 분석, 생활 도구 3종(오늘 뭐 먹지, D-day 계산, 글자수 세기)이 있습니다. 모두 무료이고 회원가입이 필요 없습니다.</dd>
             <dt>계산 결과를 그대로 신고에 써도 되나요?</dt>
             <dd>계산 결과는 참고용 예상값입니다. 실제 세액과 보험료는 공제 항목, 부양가족, 회사 규정, 금융기관 약정에 따라 달라질 수 있습니다. 신고나 계약 전에는 홈택스, 회사 인사팀, 금융기관의 공식 안내를 확인해 주세요.</dd>
             <dt>입력한 값이 저장되거나 전송되나요?</dt>
             <dd>아니요. 계산은 브라우저에서 자바스크립트로 처리되며 입력값을 서버로 보내지 않습니다. 페이지를 닫으면 사라집니다. D-day처럼 저장 기능이 있는 도구는 이용자가 저장을 누른 항목만 브라우저에 남고, 브라우저 데이터를 지우면 함께 사라집니다.</dd>
-            <dt>어떤 요율과 기준으로 계산하나요?</dt>
-            <dd>금융 계산기는 2026년 귀속 소득세법·조세특례제한법과 2026년 4대보험 요율을, 알바 계산기는 2026년 최저임금 고시(시급 10,320원)를 기준으로 합니다. 페이지마다 적용한 요율과 계산식을 정리해 두었습니다.</dd>
             <dt>모바일에서도 쓸 수 있나요?</dt>
             <dd>네. 휴대폰 브라우저에서 화면 폭에 맞춰 표시되며 라이트·다크 모드를 직접 고를 수 있습니다. 홈 화면에 추가하면 앱처럼 열립니다.</dd>
           </dl>
@@ -219,21 +294,17 @@
     <div class="ms-foot-top">
       <div class="ms-foot-brand">머니셈<span>돈과 결정을 대신 계산하는 생활 도구</span></div>
       <ul class="ms-foot-links">
-        <li><a href="/finance-calc/">금융 계산기</a></li>
-        <li><a href="/saju/">사주</a></li>
-        <li><a href="/kakao-recap/">카톡 분석</a></li>
-        <li><a href="/realestate/">부동산</a></li>
-        <li><a href="/roulette/">룰렛</a></li>
-        <li><a href="/dday/">D-day</a></li>
-        <li><a href="/text-counter/">글자수</a></li>
-        <li><a href="/allowance/">알바</a></li>
+        <li><a href="/finance-calc/">금융·세금</a></li>
+        <li><a href="/realestate/">부동산·청약</a></li>
+        <li><a href="/saju/">관계·사주</a></li>
+        <li><a href="/roulette/">생활도구</a></li>
         <li><a href="/finance-calc/about.html">사이트 소개</a></li>
         <li><a href="/finance-calc/privacy.html">개인정보처리방침</a></li>
       </ul>
     </div>
     <div class="ms-foot-legal">
       <p>© 2026 머니셈. 계산·분석 결과는 참고용이며 법적 효력이 없습니다.</p>
-      <p>기준: 2026년 귀속 소득세법·조세특례제한법·사회보험법령·최저임금 고시 · 문의 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a></p>
+      <p>문의 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a></p>
     </div>
   </div>
 </footer>
