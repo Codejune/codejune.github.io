@@ -1,0 +1,49 @@
+name: Update realestate data
+
+# 매일 07:00 KST(= 22:00 UTC 전날)에 부동산 데이터를 갱신합니다.
+# 이 파일은 .github/workflows/update-realestate.yml 로 복사되어 실행됩니다.
+# (Pickle GitHub App 토큰이 workflow 파일 푸시를 거부하면 GitHub 웹에서 그대로 붙여 넣으면 됩니다.)
+
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-realestate
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update realestate/data.json
+        # DATA_GO_KR_API_KEY 를 저장소 시크릿에 넣으면 국토부 실거래가까지 반영합니다.
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python3 scripts/update_realestate.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- realestate/data.json; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git add realestate/data.json
+          git commit -m "chore(realestate): $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') 자동 갱신"
+          git pull --rebase --autostash origin main
+          git push
