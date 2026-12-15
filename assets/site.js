@@ -372,9 +372,269 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 1900);
   }
 
+
+  /* 한국식 금액 표기("4억 2,000만")를 ₩420M 처럼 바꾼다. 사전 패턴에서 쓴다. */
+  function money(text) {
+    var v = 0, m;
+    m = /([\d,]+(?:\.\d+)?)\s*억/.exec(text);
+    if (m) v += Number(m[1].replace(/,/g, "")) * 100000000;
+    m = /([\d,]+(?:\.\d+)?)\s*만/.exec(text);
+    if (m) v += Number(m[1].replace(/,/g, "")) * 10000;
+    if (!v) return null;
+    if (v >= 1000000) {
+      var mil = v / 1000000;
+      var shown = mil >= 10 ? Math.round(mil) : Math.round(mil * 10) / 10;
+      return "\u20a9" + String(shown).replace(/\.0$/, "") + "M";
+    }
+    return "\u20a9" + v.toLocaleString("en-US");
+  }
+
+  /* ------------------------------------------------------------ language */
+  /* KO / EN 전환. 사전은 페이지마다 assets/i18n/<slug>.js 가 window.MS_I18N 으로
+     미리 넣어 두고, 이 엔진이 텍스트 노드와 속성을 바꾼다. 원문은 WeakMap 에
+     보관해 두었다가 한국어로 되돌릴 때 그대로 복원한다. */
+  var LANG_KEY = "ms-lang";
+  var DICT = window.MS_I18N || {};
+  var PATTERNS = window.MS_I18N_PATTERNS || [];
+  var ATTRS = ["alt", "placeholder", "aria-label", "title", "content", "value"];
+  var KR = /[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]/;
+
+  var langState = "ko";
+  var textOrig = new WeakMap();
+  var attrOrig = new WeakMap();
+  var touched = [];
+  var applying = false;
+
+  function urlLang() {
+    try {
+      var m = new RegExp("[?&]lang=(ko|en)").exec(window.location.search);
+      return m ? m[1] : null;
+    } catch (e) { return null; }
+  }
+  function storedLang() {
+    try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; }
+  }
+  function detectLang() {
+    var v = urlLang() || storedLang();
+    if (v === "ko" || v === "en") return v;
+    var nav = (navigator.language || navigator.userLanguage || "ko").toLowerCase();
+    return nav.indexOf("ko") === 0 ? "ko" : "en";
+  }
+  function translate(raw) {
+    if (DICT[raw] !== undefined) return DICT[raw];
+    var i;
+    for (i = 0; i < PATTERNS.length; i++) {
+      var p = PATTERNS[i];
+      var m = p[0].exec(raw);
+      if (m) {
+        if (typeof p[1] === "function") {
+          /* 함수형 치환은 (matchArray, group1, group2…) 로 부른다. */
+          return p[1].apply(null, [m].concat(Array.prototype.slice.call(m, 1)));
+        }
+        return raw.replace(p[0], p[1]);
+      }
+    }
+    /* "Q. 질문", "① 조건" 처럼 앞머리가 라틴 문자·기호인 경우 꼬리만 번역한다. */
+    var hit = KR.exec(raw);
+    if (hit && hit.index > 0) {
+      var prefix = raw.slice(0, hit.index);
+      var rest = raw.slice(hit.index);
+      if (DICT[rest] !== undefined) return prefix + DICT[rest];
+    }
+    return null;
+  }
+
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+
+  function doText(node) {
+    var raw = node.nodeValue;
+    if (!raw) return;
+    var lead = raw.match(/^\s*/)[0];
+    var tail = raw.match(/\s*$/)[0];
+    var core = raw.slice(lead.length, raw.length - tail.length);
+    if (!core) return;
+    var to = translate(norm(core));
+    if (to === null || to === core) return;
+    if (!textOrig.has(node)) { textOrig.set(node, raw); touched.push({ n: node, kind: "t" }); }
+    node.nodeValue = lead + to + tail;
+  }
+  function doAttrs(el) {
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i];
+      if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+      if (a === "value" && (el.tagName === "INPUT" || el.tagName === "TEXTAREA") && el.closest("[data-user-text]")) continue;
+      var raw = el.getAttribute(a);
+      if (!raw || !KR.test(raw)) continue;
+      var to = translate(norm(raw));
+      if (to === null || to === raw) continue;
+      var bag = attrOrig.get(el);
+      if (!bag) { bag = {}; attrOrig.set(el, bag); touched.push({ n: el, kind: "a" }); }
+      if (bag[a] === undefined) bag[a] = raw;
+      el.setAttribute(a, to);
+    }
+  }
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+  var BLOCKS = window.MS_I18N_BLOCKS || {};
+  var BLOCK_PATTERNS = window.MS_I18N_BLOCK_PATTERNS || [];
+  var blocksOrig = [];
+
+  /* 문장 중간에 <a>·<b> 같은 인라인 태그가 끼어 텍스트 노드가 조각난 경우,
+     조각별로 번역하면 어순이 깨진다. 요소 전체 텍스트로 사전을 찾아
+     innerHTML 을 통째로 바꾼다. */
+  function doBlock(el) {
+    if (el.childElementCount === 0) return false;
+    if (el.hasAttribute("data-i18n-block")) return true;
+    if (el.closest("[data-no-i18n]")) return false;
+    var t = norm(el.textContent || "");
+    if (!t || t.length > 600) return false;
+    var html = BLOCKS[t];
+    if (html === undefined) html = BLOCKS[t.replace(/\s+/g, "")];
+    if (html === undefined) {
+      for (var i = 0; i < BLOCK_PATTERNS.length; i++) {
+        var mt = BLOCK_PATTERNS[i][0].exec(t);
+        if (mt) {
+          html = typeof BLOCK_PATTERNS[i][1] === "function"
+            ? BLOCK_PATTERNS[i][1].apply(null, [mt].concat(Array.prototype.slice.call(mt, 1)))
+            : t.replace(BLOCK_PATTERNS[i][0], BLOCK_PATTERNS[i][1]);
+          break;
+        }
+      }
+    }
+    if (html === undefined) return false;
+    blocksOrig.push({ el: el, html: el.innerHTML });
+    el.setAttribute("data-i18n-block", "1");
+    el.innerHTML = html;
+    return true;
+  }
+
+  function scan(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (SKIP[root.tagName] || root.hasAttribute("data-no-i18n")) return;
+    doAttrs(root);
+    if (doBlock(root)) return;
+    var walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function (n) {
+        if (n.nodeType === 1) {
+          return (SKIP[n.tagName] || n.hasAttribute("data-no-i18n")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+        var p = n.parentNode;
+        if (!p || !p.closest) return NodeFilter.FILTER_ACCEPT;
+        if (p.closest("[data-no-i18n]") || p.closest("textarea")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (n.nodeType === 3) doText(n);
+      else if (n.nodeType === 1) { doAttrs(n); doBlock(n); }
+    }
+  }
+
+  function restore() {
+    for (var b = 0; b < blocksOrig.length; b++) {
+      var bo = blocksOrig[b];
+      bo.el.innerHTML = bo.html;
+      bo.el.removeAttribute("data-i18n-block");
+    }
+    blocksOrig.length = 0;
+    for (var i = 0; i < touched.length; i++) {
+      var it = touched[i];
+      if (it.kind === "t") {
+        if (it.n.isConnected !== false) it.n.nodeValue = textOrig.get(it.n);
+      } else {
+        var bag = attrOrig.get(it.n);
+        for (var a in bag) if (bag.hasOwnProperty(a)) it.n.setAttribute(a, bag[a]);
+      }
+    }
+    touched.length = 0;
+  }
+
+  var observer = null;
+  function startObserver() {
+    if (observer || !window.MutationObserver) return;
+    var queue = [];
+    observer = new MutationObserver(function (records) {
+      if (applying || langState !== "en") return;
+      for (var i = 0; i < records.length; i++) {
+        var r = records[i];
+        if (r.type === "characterData") queue.push(r.target);
+        else {
+          for (var j = 0; j < r.addedNodes.length; j++) queue.push(r.addedNodes[j]);
+        }
+      }
+      if (!queue.length) return;
+      applying = true;
+      try {
+        for (var k = 0; k < queue.length; k++) scan(queue[k]);
+      } finally {
+        queue.length = 0;
+        applying = false;
+      }
+    });
+    observer.observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["aria-label", "title", "placeholder", "alt"] });
+  }
+
+  function paintToggle() {
+    var btns = doc.querySelectorAll("[data-ms-lang]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var on = b.getAttribute("data-ms-lang") === langState;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var group = doc.querySelector(".ms-lang");
+    if (group) group.setAttribute("data-lang", langState);
+  }
+
+  function applyLang(next, opts) {
+    opts = opts || {};
+    langState = next === "en" ? "en" : "ko";
+    root.setAttribute("lang", langState);
+    root.setAttribute("data-lang", langState);
+    applying = true;
+    try {
+      if (langState === "en") {
+        scan(doc.body);
+        if (DICT[doc.title]) doc.title = DICT[doc.title];
+      } else {
+        restore();
+        if (doc.__msTitleKo) doc.title = doc.__msTitleKo;
+      }
+    } finally { applying = false; }
+    paintToggle();
+    if (opts.persist) {
+      try { localStorage.setItem(LANG_KEY, langState); } catch (e) {}
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set("lang", langState);
+        window.history.replaceState({}, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+    doc.dispatchEvent(new CustomEvent("ms-langchange", { detail: { lang: langState } }));
+  }
+
+  function initLang() {
+    if (!doc.__msTitleKo) doc.__msTitleKo = doc.title;
+    var next = root.getAttribute("data-lang") || detectLang();
+    if (next === "en") applyLang("en");
+    else { langState = "ko"; root.setAttribute("lang", "ko"); paintToggle(); }
+    startObserver();
+    doc.querySelectorAll("[data-ms-lang]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        applyLang(b.getAttribute("data-ms-lang"), { persist: true });
+      });
+    });
+    root.classList.add("ms-lang-ready");
+    if (root.hasAttribute("data-lang-hold")) root.removeAttribute("data-lang-hold");
+  }
+
   /* --------------------------------------------------------------- boot */
   function boot() {
     initHeader();
+    initLang();
     initMenus();
     initDrawer();
     doc.querySelectorAll(".segmented").forEach(function (el) { makeSlider(el, "radio"); });
@@ -384,10 +644,15 @@
     initCountUp();
   }
 
-  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
-  else boot();
-
   window.MS = window.MS || {};
   window.MS.toast = toast;
   window.MS.setTheme = applyTheme;
+  window.MS.setLang = function (l) { applyLang(l, { persist: true }); };
+  window.MS.translate = translate;
+  window.MS.money = money;
+  window.MS.lang = function () { return langState; };
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var t=localStorage.getItem('ms-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('ms-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){};try{var l=(location.search.match(/[?&]lang=(ko|en)/)||[])[1]||localStorage.getItem('ms-lang')||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en');document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);if(l==='en')document.documentElement.setAttribute('data-lang-hold','');}catch(e){}</script>
 <title>글자수 세기 · 공백 포함/제외·바이트·원고지 계산 | 머니셈</title>
 <meta name="description" content="한국어 글자수를 실시간으로 세어 줍니다. 공백 포함·제외 글자수, 단어 수, 줄 수, UTF-8·EUC-KR 바이트, 200자 원고지 매수까지 한 화면에서 확인하고 자기소개서·블로그 분량을 맞춰 보세요.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -118,6 +118,7 @@
         </div>
       </div>
     </nav>
+    <div class="ms-lang" role="group" aria-label="언어 선택 / Language"><button class="ms-lang-btn is-on" type="button" data-ms-lang="ko" aria-pressed="true">KO</button><button class="ms-lang-btn" type="button" data-ms-lang="en" aria-pressed="false">EN</button></div>
     <button class="ms-theme" type="button" data-ms-theme aria-label="다크 모드로 바꾸기" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg></button>
     <button class="ms-burger" type="button" data-ms-burger aria-expanded="false" aria-controls="ms-drawer" aria-label="전체 메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -279,7 +280,7 @@
           <p class="note">분량이 모자랄 때는 형용사를 늘리는 대신 <strong>구체적인 숫자·기간·역할</strong>을 넣으세요. 넘칠 때는 “~라는 점에서”, “~을 통해” 같은 군더더기 연결어를 지우면 같은 내용을 100~200자 줄일 수 있습니다.</p>
 
           <h2>자주 틀리는 맞춤법</h2>
-          <div class="pair">
+          <div class="pair" data-no-i18n>
             <div><span class="wrong">되요 / 안되요</span> → <span class="right">돼요 / 안 돼요</span></div>
             <div><span class="wrong">않 해요</span> → <span class="right">안 해요</span> — ‘안’은 부사, ‘않-’은 ‘아니하-’의 줄임</div>
             <div><span class="wrong">웬지</span> → <span class="right">왠지</span> — ‘왠지’는 ‘왜인지’의 줄임, ‘웬’은 ‘어찌 된’</div>
@@ -293,7 +294,6 @@
             <div><span class="right">로서</span>는 자격, <span class="right">로써</span>는 수단 — 둘 다 맞지만 쓰임이 다릅니다</div>
             <div><span class="wrong">데로</span> → <span class="right">대로</span></div>
           </div>
-          <p class="note">받침 유무로 갈리는 경우가 많습니다. ‘되’와 ‘돼’는 각각 ‘하’와 ‘해’를 넣어 보면 구분됩니다. ‘안’과 ‘않’도 ‘아니’로 바꿔 말이 되면 ‘않’입니다.</p>
 
           <h2>자주 묻는 질문</h2>
           <dl class="qa">
@@ -642,6 +642,9 @@
     </div>
   </div>
 </footer>
+<script src="/assets/i18n/core.js" defer></script>
+<script src="/assets/i18n/extra.js" defer></script>
+<script src="/assets/i18n/textcounter.js" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

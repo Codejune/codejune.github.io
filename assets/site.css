@@ -659,3 +659,42 @@ details[open]::details-content { block-size: auto; }
   .ms-aff { padding: 14px 14px 12px; }
   .ms-aff-a { flex-direction: column; align-items: flex-start; gap: 5px; }
 }
+
+/* ---------- 12. 언어 전환 (KO / EN) ---------- */
+.ms-lang {
+  flex: none; display: inline-flex; align-items: center; gap: 0;
+  margin-left: auto; padding: 2px;
+  border: 1px solid var(--ms-line); border-radius: 999px;
+  background: var(--ms-surface);
+}
+.ms-lang-btn {
+  min-width: 30px; height: 24px; padding: 0 7px;
+  border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+  color: var(--ms-ink-3); cursor: pointer; line-height: 1;
+  transition: color 140ms var(--ms-ease-out), background-color 140ms var(--ms-ease-out);
+}
+.ms-lang-btn:hover { color: var(--ms-ink); }
+.ms-lang-btn.is-on { background: var(--ms-ink); color: var(--ms-canvas); }
+.ms-lang + .ms-theme { margin-left: 0; }
+html[data-lang-hold] body { opacity: 0; animation: ms-lang-fallback 0.01s 1.8s forwards; }
+@keyframes ms-lang-fallback { to { opacity: 1; } }
+@media (max-width: 900px) {
+  .ms-lang { margin-left: auto; }
+  .ms-lang + .ms-theme { margin-left: 0; }
+}
+@media (max-width: 400px) {
+  .ms-lang-btn { min-width: 26px; padding: 0 5px; font-size: 0.6875rem; }
+}
+
+/* 영어 라벨이 길어져도 서브내비 인디케이터가 문서 폭을 밀지 않게 */
+.ms-subnav { overflow: hidden; }
+.ms-subnav ul { overflow-x: auto; }
+
+/* 영어 모드에서 한국어 원문이 남는 페이지의 안내 */
+.ms-langnote { display: none; }
+:root[data-lang="en"] .ms-langnote {
+  display: block; margin: 16px auto 0; max-width: 62ch;
+  padding: 10px 14px; border: 1px solid var(--ms-line); border-radius: 10px;
+  background: var(--ms-surface); color: var(--ms-ink-3); font-size: 0.8125rem;
+}
