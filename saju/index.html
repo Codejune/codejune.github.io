@@ -2086,7 +2086,9 @@ window.SajuCinema = (function () {
     };
     if (female) {
       o.skin = nightish ? "#d3ad92" : "#f4d2b4"; o.hair = "#2a1c17"; o.hairL = "#3d2a22";
-      o.coat = mixHex(o.coat, "#e8dcc8", 0.34); o.coat2 = shade(o.coat, -18); o.pants = mixHex(o.pants, "#2a2430", 0.3);
+      if (!(spec.props && spec.props.indexOf("silhouette") >= 0)) {
+        o.coat = mixHex(o.coat, "#e8dcc8", 0.34); o.coat2 = shade(o.coat, -18); o.pants = mixHex(o.pants, "#2a2430", 0.3);
+      }
     }
     if (spec.props && spec.props.indexOf("umbrella") >= 0) o.umbrella = mixHex(coat, spec.accent, 0.45);
     if (spec.props && spec.props.indexOf("backpack") >= 0) o.pack = mixHex(spec.accent, "#b4544a", 0.55);
