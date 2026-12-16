@@ -720,4 +720,206 @@ window.SAJU_EN.cn = {
   outroFoot: "A saju is not a fixed script. It is a map for reading now.",
   chip: "Act "
 };
+/* ── 인생 시네마 v5 (영문) — 한국어 표와 1:1로 대응하는 영문 표 ───────── */
+window.SAJU_EN.cinema = {
+  godLabel: { "비견": "Companion", "겁재": "Rival", "식신": "Appetite", "상관": "Expression",
+    "편재": "Venture wealth", "정재": "Steady wealth", "편관": "Authority", "정관": "Office",
+    "편인": "Insight", "정인": "Learning" },
+  strengthType: { "신강": "Strong", "중화": "Balanced", "신약": "Light" },
+  place: {
+    school: "the school yard", studio: "the workshop", tower: "the office towers",
+    lake: "the lake shore", mountain: "the mountain path", garden: "the old garden", sea: "the breakwater"
+  },
+  time: { dawn: "dawn", morning: "morning", afternoon: "afternoon", dusk: "dusk", sunset: "sunset", night: "night" },
+  weather: { clear: "clear", blossom: "blossom", fog: "fog", shower: "a shower", storm: "a storm", snow: "snow" },
+  particle: { petal: "petals", ember: "embers", firefly: "fireflies", rain: "rain", gold: "light motes", snow: "snow", dust: "dust" },
+  role: [
+    { en: "Roots" }, { en: "First name" }, { en: "Weight" }, { en: "Holding" }, { en: "The turn" }
+  ],
+  el: {
+    목: {
+      need: "Wood is what you need. This decade opens when things are allowed to grow slowly.",
+      too: "Wood is already heavy in your chart; more growth only shades the ground.",
+      plain: "Wood is unfamiliar. The first three years feel wrong, then it fits."
+    },
+    화: {
+      need: "Fire is what you need. This decade opens when you show the work and light it up.",
+      too: "Fire is already hot in your chart; more fuel only burns.",
+      plain: "Fire is unfamiliar. Awkward for three years, then it fits."
+    },
+    토: {
+      need: "Earth is what you need — the ground laid again under what you built.",
+      too: "Earth is already thick; more weight and nothing moves.",
+      plain: "Earth is unfamiliar. Awkward at first, then it settles."
+    },
+    금: {
+      need: "Metal is what you need — subtracting, and cutting exactly.",
+      too: "Metal is already sharp; more edge starts cutting people.",
+      plain: "Metal is unfamiliar. It takes three years to hold it well."
+    },
+    수: {
+      need: "Water is what you need — going around what is blocked instead of through it.",
+      too: "Water already overflows; more of it grabs your ankles.",
+      plain: "Water is unfamiliar. Strange at first, then it carries you."
+    }
+  },
+  love: {
+    남: {
+      자기: "Friends turning into something more", 표현: "Charm that shows", 실속: "Many meetings, many sparks",
+      책임: "Work first, love after", 통찰: "Through introductions and old ties"
+    },
+    여: {
+      자기: "A rival, or an old friend", 표현: "Talent that draws people", 실속: "Someone capable catches your eye",
+      책임: "The spouse seat — someone arrives", 통찰: "You meet where you study"
+    }
+  },
+  god: {
+    "비견": {
+      fav: "Companion — more people on your side, and work started under your own name finally earns a price.",
+      hard: "Companion — the more people arrive, the more the seats overlap. Even close friends need the shares settled first.",
+      rule: "put your own name on the work",
+      titles: ["The decade your name earns a price", "More seats where you decide alone", "The decade you set your own table"],
+      strip: { work: "Solo · partners · your own shop", money: "Income under your name" }
+    },
+    "겁재": {
+      fav: "Rival — the table grows and someone worthy sits across it, and your skill finally shows as a number.",
+      hard: "Rival — money leaks and the accounts tangle with the people closest to you.",
+      rule: "separate money lent from money given",
+      titles: ["The decade competition arrives", "You have to win for the seat", "Where skill becomes a number"],
+      strip: { work: "Competition · moving · partners", money: "Leaks and guarantees" }
+    },
+    "식신": {
+      fav: "Appetite — what you make becomes your bread, and steady output starts feeding people.",
+      hard: "Appetite — plenty you want to make and too narrow a channel; the work does not sell yet.",
+      rule: "leave one finished thing every week",
+      titles: ["What you make becomes your bread", "The decade your hands prove it", "What you leave weekly becomes an asset"],
+      strip: { work: "Planning · making · content", money: "Steady side income" }
+    },
+    "상관": {
+      fav: "Expression — the talent comes out into the open and is priced as much as it is shown.",
+      hard: "Expression — the talent is real, but the mouth runs ahead and costs you people.",
+      rule: "build the place to show it first",
+      titles: ["Talent sets its own price", "Words and craft prove themselves", "Shown, it has value"],
+      strip: { work: "Presenting · sales · expertise", money: "The price of talent" }
+    },
+    "편재": {
+      fav: "Venture wealth — money outside the salary: side work, investments, sales results, landing in your account.",
+      hard: "Venture wealth — for everything coming in a hole opens, and little stays.",
+      rule: "say the price and the share out loud",
+      titles: ["Money comes in under your name", "The decade beyond the salary opens", "The size of the money changes"],
+      strip: { work: "Sales · business · investing", money: "Income beyond salary" }
+    },
+    "정재": {
+      fav: "Steady wealth — contracted money stacks up and the size of your household is set.",
+      hard: "Steady wealth — money is tied up; you must choose what to keep and what to drop.",
+      rule: "tidy the accounts and the contracts first",
+      titles: ["You start keeping what you earn", "The size of the household is set", "The decade the account thickens"],
+      strip: { work: "Operations · finance · a salary", money: "Salary and savings" }
+    },
+    "편관": {
+      fav: "Authority — the responsibility arrives first, and the name sticks in proportion to the weight you carry.",
+      hard: "Authority — responsibility without power, and the body signals it before the mind does.",
+      rule: "never take responsibility without authority",
+      titles: ["Your name sticks at work", "The post you carry grows", "Carry the weight and the door opens"],
+      strip: { work: "Promotion · review · the org", money: "Money attached to the post" }
+    },
+    "정관": {
+      fav: "Office — titles and credentials attach, and recognition comes from inside the rules.",
+      hard: "Office — the standard is high while the reward is fixed, and it grates.",
+      rule: "secure one more credential",
+      titles: ["A title appears", "The seat is fixed", "Recognised inside the rules"],
+      strip: { work: "Title · licence · public post", money: "Fixed income" }
+    },
+    "편인": {
+      fav: "Insight — the thing you dig into alone becomes the weapon, and you find the answer others missed.",
+      hard: "Insight — the thinking deepens and the starting stalls; the hours alone turn against you.",
+      rule: "take the answer outside",
+      titles: ["One well grows deep", "What you dig alone becomes a weapon", "You find the answer first"],
+      strip: { work: "Research · engineering · expertise", money: "Money that comes late" }
+    },
+    "정인": {
+      fav: "Learning — study and credentials come in, and people who help push from behind.",
+      hard: "Learning — help is plentiful while the decision slips, and chances leave first.",
+      rule: "spend on learning first",
+      titles: ["What you learn earns its price", "Help and credentials attach", "Someone starts pushing from behind"],
+      strip: { work: "Study · licence · a sheltering org", money: "Stability and support" }
+    }
+  }
+};
+
 //END
+
+/* EN: ten day stems, five faces each (identity / work / money / people / breaking point) */
+window.SAJU_EN.cinema.stem = [
+  [
+    "You are a great tree: you grow straight, and once the direction is set you rarely bend.",
+    "At work you hold on to the end. You make your name finishing what others drop.",
+    "Money suits you when it grows slowly. Give a rushed offer one more day.",
+    "You show care in actions, not words, and it reads to them as indifference.",
+    "Under pressure you stand straighter until you break. Put the rest in the calendar first."
+  ],
+  [
+    "You are a vine: you bend in the wind and never snap. You read a person's pace before you speak.",
+    "You are strongest connecting people rather than pushing alone. Coordination is the skill.",
+    "You are good at stopping leaks rather than landing jackpots. Start with fixed costs.",
+    "Adjusting to them, your own share disappears. Say what you want in one sentence.",
+    "You say no too late, and the silence breaks all at once."
+  ],
+  [
+    "You are the midday sun: you cannot hide, and you are brightest in front of people.",
+    "You win where you stand in front of a room. Watching numbers from the back wears you down.",
+    "You earn strongly and keep weakly. Set the automatic transfer before you spend.",
+    "You give everything when it is good and cool fast when there is no answer. Halve the speed.",
+    "Your mood is your output. Watch the habit of letting go the moment it gets boring."
+  ],
+  [
+    "You are a candle in the dark: clearer at night than at noon.",
+    "You dig one well deep. Several shallow ones do not last like one deep one.",
+    "You save quietly. Keep one account nobody hears about.",
+    "You stay long only for the people you like, and that focus can weigh on them.",
+    "You hold out alone until the body stops first. Practise putting the light out."
+  ],
+  [
+    "You are a great mountain: hard to shake, so people lean on you.",
+    "You carry what you take on to the end, and too often you carry it alone.",
+    "Careful with the big spends, careless with the small ones. Count one month of them.",
+    "You say little, so the feeling rarely arrives. Put it into words once in a while.",
+    "Once your mind sets, it does not turn back. Invite the opposite view on purpose."
+  ],
+  [
+    "You are a field that grows grain: you rarely say it loudly, and still you raise people.",
+    "You are strong at building people up. Working the table from behind suits you.",
+    "You keep a household well. Small things gathered long is your talent.",
+    "Looking after everyone wears you out. Learn to be the one who receives.",
+    "Swallowed irritation becomes illness. Say the uncomfortable thing where it happens."
+  ],
+  [
+    "You are a tempered blade: your hesitation is short, and once you cut it is hard to put back.",
+    "You decide fast. In the meeting, you are the one who closes it.",
+    "You earn big and spend big. Fix the day you cut the spending.",
+    "You cut ties just as fast, and the speed feels cold on the other side.",
+    "You grieve a cut you cannot undo. Give a decision one day before you make it."
+  ],
+  [
+    "You are a cut jewel: the standard is high, nothing slips through.",
+    "You win on detail. Your name comes from the quality of the finish.",
+    "You know what a thing is worth. Sell cheap once and the trust goes cheap too.",
+    "The standard is high for people as well. Add one more compliment.",
+    "You cannot release it before it is perfect. Practise shipping at eighty percent."
+  ],
+  [
+    "You are the sea: your thinking is wide and small things do not hold you.",
+    "You draw the big picture. Detail belongs in someone else's hands.",
+    "Money comes in big and leaves big. Keep the flow written down.",
+    "You meet many people and go deep slowly. Choose one and stay.",
+    "The direction changes often. What you need is holding one course."
+  ],
+  [
+    "You are drizzle: you notice before it is explained, and you soak in quietly.",
+    "You are strong at planning and watching. You read the current before it is spoken.",
+    "You find where money leaks first. Reviewing fixed costs is your real asset.",
+    "You rarely show it even when you like someone. Once, you have to speak first.",
+    "Too much thinking costs you sleep. Give the worry a time limit and close it."
+  ]
+];
+
