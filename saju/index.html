@@ -672,7 +672,8 @@ window.SajuCinema = (function () {
        Ken Burns 팬/줌, 크로스페이드, 필름 그레인, 아나모픽 플레어,
        비·눈·꽃잎·빛가루 파티클로 움직임을 만든다.
      · 자막은 cinemaData가 만든 사주 타임라인 서사(나이·연도·대운·십신).
-     · Web Audio 피아노·패드 스코어, iOS 첫 제스처 잠금 해제 포함.
+     · 배경음악은 assets/cinema/ost-*.mp3 실제 OST 트랙(파일 우선 · 실패 시 신스 폴백),
+       iOS 첫 제스처 잠금 해제 포함.
      ===================================================================== */
 
   var W = 960, H = 540;
@@ -778,10 +779,11 @@ window.SajuCinema = (function () {
     return { size: s, lines: lines };
   }
 
-  /* ── 스코어 (Web Audio) ───────────────────────────────── */
-  function Score() {
+  /* ── 폴백 신스 (Web Audio) — OST 파일을 못 받을 때만 쓰는 보조 음악.
+        물소리(노이즈) 레이어는 넣지 않는다. ───────────────── */
+  function Synth() {
     var ctx = null, master = null, lp = null, comp = null, revSend = null, delay = null, dest = null;
-    var ambGain = null, ambSrc = null, timer = null, next = 0, step = 0, bar = 0, on = false;
+    var timer = null, next = 0, step = 0, bar = 0, on = false;
     var act = { i: 0, root: 0, theme: "spring" };
     var ROOT = { 목: 5, 화: 2, 토: 0, 금: 7, 수: 9 };
     var CFG = {
@@ -809,14 +811,6 @@ window.SajuCinema = (function () {
       delay.connect(dlp); dlp.connect(fb); fb.connect(delay);
       var revG = ctx.createGain(); revG.gain.value = 0.32; dlp.connect(revG); revG.connect(master);
       var dSend = ctx.createGain(); dSend.gain.value = 0.3; dSend.connect(delay); revSend = dSend;
-      var len = Math.floor(ctx.sampleRate * 3.2), buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      var d = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.6;
-      ambSrc = ctx.createBufferSource(); ambSrc.buffer = buf; ambSrc.loop = true;
-      var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = 0.7;
-      ambGain = ctx.createGain(); ambGain.gain.value = 0;
-      ambSrc.connect(bp); bp.connect(ambGain); ambGain.connect(master);
-      try { ambSrc.start(); } catch (e) { }
       return true;
     }
     /* iOS: 반드시 사용자 제스처 안에서 호출 — 컨텍스트 생성·resume·무음 1프레임 재생 */
@@ -908,13 +902,6 @@ window.SajuCinema = (function () {
       state: function () { return ctx ? ctx.state : "none"; },
       setAct: function (i, theme, yongEl) {
         act.i = i; act.theme = theme; act.root = ROOT[yongEl] != null ? ROOT[yongEl] : 0;
-        if (ambGain && ctx) {
-          var target = theme === "rain" ? 0.05 : (theme === "stars" ? 0.012 : 0.007);
-          try {
-            ambGain.gain.cancelScheduledValues(ctx.currentTime);
-            ambGain.gain.linearRampToValueAtTime(target, ctx.currentTime + 1.4);
-          } catch (e) { }
-        }
       },
       start: function () {
         if (on) return true;
@@ -924,7 +911,6 @@ window.SajuCinema = (function () {
           master.gain.cancelScheduledValues(ctx.currentTime);
           master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), ctx.currentTime);
           master.gain.linearRampToValueAtTime(0.7, ctx.currentTime + 1.4);
-          if (ambGain) ambGain.gain.linearRampToValueAtTime(act.theme === "rain" ? 0.05 : 0.008, ctx.currentTime + 1.2);
           on = true; step = 0; bar = 0; next = ctx.currentTime + 0.14;
           if (timer) clearInterval(timer);
           timer = setInterval(schedule, 140);
@@ -944,7 +930,6 @@ window.SajuCinema = (function () {
       dispose: function () {
         on = false;
         if (timer) { clearInterval(timer); timer = null; }
-        try { if (ambSrc && ambSrc.stop) ambSrc.stop(); } catch (e) { }
         try { if (master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.value = 0; } } catch (e) { }
         try { if (ctx && ctx.close) ctx.close(); } catch (e) { }
         ctx = null; master = null; dest = null;
@@ -954,10 +939,213 @@ window.SajuCinema = (function () {
         return {
           state: ctx ? ctx.state : "none", on: on, step: step, bar: bar,
           time: ctx ? Math.round(ctx.currentTime * 100) / 100 : 0,
-          gain: master ? Math.round(master.gain.value * 1000) / 1000 : 0,
-          amb: ambGain ? Math.round(ambGain.gain.value * 1000) / 1000 : 0
+          gain: master ? Math.round(master.gain.value * 1000) / 1000 : 0
         };
       }
+    };
+  }
+
+  /* ── 사운드 — assets/cinema/ost-*.mp3 실제 OST 트랙을 먼저 쓰고,
+        파일을 못 받을 때만 위 신스로 내려간다. ───────────────────── */
+  function Sound() {
+    var OST = {
+      warm: { src: ART + "ost-warm.mp3", vol: 0.7 },     /* 달콤한 피아노·기타 · 따뜻한 대운 */
+      calm: { src: ART + "ost-calm.mp3", vol: 0.62 },     /* 잔잔한 피아노·첼로 · 버티는 대운 */
+      grand: { src: ART + "ost-grand.mp3", vol: 0.78 }    /* 웅장한 오케스트라 · 전성기와 엔딩 */
+    };
+    var synth = Synth();
+    var els = {}, jobs = [], timer = 0, primed = {};
+    var map = { intro: "warm", outro: "grand" }, keys = ["warm"];
+    var stageKey = "warm", cur = null, want = false, muted = false;
+    var usingSynth = false, lastErr = "";
+
+    function make(k) {
+      if (els[k]) return els[k];
+      var cfg = OST[k] || OST.warm, a = null;
+      try { a = document.createElement("audio"); } catch (e) { return null; }
+      if (!a || !a.play) return null;
+      a.preload = "auto"; a.loop = true; a.volume = 0; a.muted = false;
+      a.setAttribute("playsinline", "");
+      a.setAttribute("webkit-playsinline", "");
+      a.addEventListener("error", function () { lastErr = "load:" + k; });
+      a.src = cfg.src;
+      a.style.display = "none";
+      try { document.body.appendChild(a); } catch (e) { }
+      els[k] = a;
+      return a;
+    }
+
+    /* 페이드: 볼륨만 부드럽게 옮긴다 (audio.pause/play 는 여전히 우리가 직접 부른다) */
+    function tick() {
+      var t = Date.now(), keep = [];
+      for (var i = 0; i < jobs.length; i++) {
+        var j = jobs[i], p = (t - j.t0) / j.ms;
+        if (p >= 1) {
+          try { j.el.volume = j.to; } catch (e) { }
+          if (j.cb) { try { j.cb(); } catch (e) { } }
+        } else {
+          try { j.el.volume = j.from + (j.to - j.from) * p; } catch (e) { }
+          keep.push(j);
+        }
+      }
+      jobs = keep;
+      if (!jobs.length && timer) { clearInterval(timer); timer = 0; }
+    }
+    function fadeTo(el, to, secs, cb) {
+      if (!el) return;
+      for (var i = jobs.length - 1; i >= 0; i--) if (jobs[i].el === el) jobs.splice(i, 1);
+      jobs.push({ el: el, from: el.volume, to: Math.max(0, Math.min(1, to)), t0: Date.now(), ms: Math.max(90, (secs || 0) * 1000), cb: cb });
+      if (!timer) timer = setInterval(tick, 70);
+      tick();
+    }
+    function talk(el, key) {
+      try {
+        var p = el.play();
+        if (p && p.catch) p.catch(function () { lastErr = "blocked:" + key; });
+      } catch (e) { lastErr = "play:" + key; }
+    }
+
+    function playKey(k, secs) {
+      if (!OST[k]) k = "warm";
+      stageKey = k;
+      if (usingSynth) {
+        synth.setAct(0, k === "calm" ? "rain" : k === "grand" ? "sunset" : "spring", null);
+        return;
+      }
+      var a = make(k);
+      if (!a) { fallback(); return; }
+      var prev = (cur && cur !== k) ? els[cur] : null;
+      if (prev) fadeTo(prev, 0, 0.9, function () { try { prev.pause(); prev.currentTime = 0; } catch (e) { } });
+      cur = k;
+      a.muted = muted;
+      if (want && !muted) {
+        talk(a, k);
+        fadeTo(a, OST[k].vol, secs == null ? 2.0 : secs);
+      }
+    }
+
+    function fallback() {
+      if (usingSynth) return;
+      usingSynth = true;
+      for (var k in els) if (els[k]) { try { els[k].pause(); } catch (e) { } }
+      try { synth.setAct(0, stageKey === "calm" ? "rain" : stageKey === "grand" ? "sunset" : "spring", null); } catch (e) { }
+      if (want) { try { synth.unlock(); synth.start(); } catch (e) { } }
+    }
+
+    /* 사용자 제스처 안에서만: 트랙 엘리먼트를 만들어 무음으로 한 번 재생해 잠금을 풀어 둔다 */
+    function unlock() {
+      if (usingSynth) { try { synth.unlock(); } catch (e) { } return "synth"; }
+      var ok = false;
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i], a = make(k);
+        if (!a) { fallback(); return "synth"; }
+        ok = true;
+        if (primed[k] || (cur === k && want)) continue;
+        primed[k] = 1;
+        a.muted = muted; a.volume = 0;
+        try {
+          var p = a.play();
+          if (p && p.then) p.then(function (el, kk) {
+            return function () {
+              if (kk !== cur || !want || muted) { try { el.pause(); el.currentTime = 0; el.volume = 0; } catch (e) { } }
+            };
+          }(a, k));
+        } catch (e) { lastErr = "prime:" + k; }
+      }
+      return ok ? "ost" : "synth";
+    }
+
+    function start() {
+      want = true;
+      if (usingSynth) {
+        try { synth.unlock(); synth.setAct(0, stageKey === "calm" ? "rain" : stageKey === "grand" ? "sunset" : "spring", null); synth.start(); } catch (e) { }
+        return true;
+      }
+      playKey(stageKey, 2.0);
+      window.setTimeout(function () {
+        if (usingSynth || !want) return;
+        var a = cur && els[cur];
+        if (a && a.error) fallback();
+      }, 2600);
+      return true;
+    }
+
+    /* 일시정지·소리 끔: 볼륨을 내린 뒤 pause (다시 시작하면 그 자리에서 이어짐) */
+    function stop() {
+      want = false;
+      for (var k in els) {
+        if (!els[k]) continue;
+        (function (el) {
+          fadeTo(el, 0, 0.6, function () { try { el.pause(); } catch (e) { } });
+        })(els[k]);
+      }
+      if (usingSynth) { try { synth.stop(); } catch (e) { } }
+    }
+
+    function setMuted(m) {
+      muted = !!m;
+      for (var k in els) if (els[k]) els[k].muted = muted;
+      if (usingSynth) { try { if (muted) synth.stop(); else if (want) synth.start(); } catch (e) { } }
+    }
+
+    function setStage(stage) {
+      var k = map[stage] || stageKey || "warm";
+      if (k === stageKey && cur === k) return;
+      playKey(k, 1.8);
+    }
+
+    function plan(m) {
+      if (!m) return;
+      map = m;
+      var seen = {}, list = [];
+      for (var k in m) {
+        var v = m[k];
+        if (OST[v] && !seen[v]) { seen[v] = 1; list.push(v); }
+      }
+      keys = list.length ? list : ["warm"];
+    }
+
+    function stream() {
+      if (usingSynth) return synth.stream();
+      var a = (cur && els[cur]) ? els[cur] : null;
+      if (a) {
+        try {
+          if (a.captureStream) return { stream: a.captureStream() };
+          if (a.mozCaptureStream) return { stream: a.mozCaptureStream() };
+        } catch (e) { }
+      }
+      return synth.stream();
+    }
+
+    function debug() {
+      var a = (cur && els[cur]) ? els[cur] : null, play = [];
+      for (var k in els) if (els[k] && !els[k].paused) play.push(k);
+      return {
+        mode: usingSynth ? "synth" : "ost", want: want, muted: muted,
+        stageKey: stageKey, key: cur, paused: a ? a.paused : true,
+        t: a ? Math.round(a.currentTime * 100) / 100 : 0,
+        vol: a ? Math.round(a.volume * 1000) / 1000 : 0,
+        ready: a ? a.readyState : 0, playing: play, keys: keys, err: lastErr,
+        syn: usingSynth ? synth.debug() : null
+      };
+    }
+
+    function dispose() {
+      want = false;
+      if (timer) { clearInterval(timer); timer = 0; }
+      jobs = [];
+      for (var k in els) {
+        if (!els[k]) continue;
+        try { els[k].pause(); els[k].removeAttribute("src"); els[k].load(); if (els[k].remove) els[k].remove(); } catch (e) { }
+      }
+      els = {}; primed = {}; cur = null;
+      try { synth.dispose(); } catch (e) { }
+    }
+
+    return {
+      plan: plan, unlock: unlock, start: start, stop: stop, setMuted: setMuted,
+      setStage: setStage, stream: stream, debug: debug, dispose: dispose,
+      state: function () { return usingSynth ? synth.state() : "audio"; }
     };
   }
 
@@ -1007,11 +1195,26 @@ window.SajuCinema = (function () {
     var timeEl = host.querySelector(".cn-time");
     var bigPlay = host.querySelector(".cn-bigplay");
     var chBox = host.querySelector(".cn-chapters");
-    var score = Score();
+    var score = Sound();
+
+    /* 이 사주에서 쓸 OST — 대운의 결(점수)과 장면 분위기로 세 곡을 고른다 */
+    (function () {
+      var sc = function (a) { return (a.scene && typeof a.scene.score === "number") ? a.scene.score : 0; };
+      var ak = acts.map(function (a) {
+        var th = a.theme || "spring";
+        return (sc(a) < 0.06 || th === "rain" || th === "stars") ? "calm" : "warm";
+      });
+      var best = -9, bi = -1;
+      acts.forEach(function (a, i) { if (sc(a) > best) { best = sc(a); bi = i; } });
+      if (bi >= 0 && best >= 0.45) ak[bi] = "grand";
+      var map = { intro: ak[0] === "calm" ? "calm" : "warm", outro: "grand" };
+      ak.forEach(function (k, i) { map[i] = k; });
+      score.plan(map);
+    })();
 
     var S = 1, TS = 1, now = 0, playing = false, raf = 0, lastTs = 0, rec = null, chunks = [];
     var destroyed = false, recTimer = 0, ro = null, io = null;
-    var prevIdx = -1, prevP = 0, xfStart = -99, lastAct = -1, lastDraw = 0;
+    var prevIdx = -1, prevP = 0, xfStart = -99, lastStage = -2, lastDraw = 0;
     var wantsSound = true;
     var transCv = mk(W, PICT), tctx = transCv.getContext("2d");
 
@@ -1514,7 +1717,8 @@ window.SajuCinema = (function () {
       var st = stateAt(now);
       var cur = st.phase === "outro" ? ACTS - 1 : (st.phase === "intro" ? -1 : st.i);
       Array.prototype.forEach.call(chBox.children, function (c, i) { c.classList.toggle("is-on", i === cur); });
-      if (st.phase === "act" && lastAct !== st.i) { lastAct = st.i; score.setAct(st.i, acts[st.i].theme, data.yongEl); }
+      var stage = st.phase === "outro" ? "outro" : (st.phase === "intro" ? "intro" : st.i);
+      if (stage !== lastStage) { lastStage = stage; score.setStage(stage); }
     }
     function loop(ts) {
       if (!playing || destroyed) return;
@@ -1531,6 +1735,7 @@ window.SajuCinema = (function () {
       drawFrame(); render();
       raf = requestAnimationFrame(loop);
     }
+    function stageAt(tm) { var s = stateAt(tm); return s.phase === "outro" ? "outro" : (s.phase === "intro" ? "intro" : s.i); }
     function play() {
       if (playing) return;
       if (now >= TOTAL) { now = 0; prevIdx = -1; }
@@ -1541,7 +1746,7 @@ window.SajuCinema = (function () {
       if (tb) tb.textContent = EN ? "❚❚ Pause" : "❚❚ 일시정지";
       if (wantsSound) {
         score.unlock();
-        score.setAct(stateAt(now).i || 0, acts[stateAt(now).i || 0].theme, data.yongEl);
+        score.setStage(stageAt(now));
         score.start();
         soundLabel(true);
       }
@@ -1550,6 +1755,7 @@ window.SajuCinema = (function () {
     function pause() {
       playing = false;
       cancelAnimationFrame(raf);
+      try { score.stop(); } catch (e) { }
       bigPlay.classList.remove("is-hidden");
       bigPlay.querySelector(".cn-bp-ico").textContent = now >= TOTAL - 0.2 ? "↺" : "▶";
       bigPlay.classList.toggle("is-end", now >= TOTAL - 0.2);
@@ -1558,9 +1764,8 @@ window.SajuCinema = (function () {
     }
     function seek(t) {
       now = clamp(t, 0, TOTAL);
-      var st = stateAt(now);
       prevIdx = -1;
-      if (st.phase === "act" && lastAct !== st.i) { lastAct = st.i; score.setAct(st.i, acts[st.i].theme, data.yongEl); }
+      lastStage = -2;
       drawFrame(); render();
     }
 
@@ -1571,7 +1776,6 @@ window.SajuCinema = (function () {
       b.setAttribute("title", (EN ? a.cardSubEn : a.cardSub) || "");
       b.addEventListener("click", function () {
         score.unlock();
-        if (wantsSound) { score.start(); soundLabel(true); }
         seek(INTRO + i * ACT_LEN + 0.02); play();
       });
       chBox.appendChild(b);
@@ -1593,6 +1797,7 @@ window.SajuCinema = (function () {
       if (a === "toggle") { playing ? pause() : play(); }
       if (a === "sound") {
         wantsSound = !wantsSound;
+        score.setMuted(!wantsSound);
         if (wantsSound) { score.unlock(); if (playing) score.start(); soundLabel(true); }
         else { score.stop(); soundLabel(false); }
       }
