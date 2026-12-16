@@ -779,6 +779,7 @@ window.SAJU_EN.cinema = {
       hard: "Companion — the more people arrive, the more the seats overlap. Even close friends need the shares settled first.",
       rule: "put your own name on the work",
       titles: ["The decade your name earns a price", "More seats where you decide alone", "The decade you set your own table"],
+      hardTitle: "The decade the seats overlap",
       strip: { work: "Solo · partners · your own shop", money: "Income under your name" }
     },
     "겁재": {
@@ -786,6 +787,7 @@ window.SAJU_EN.cinema = {
       hard: "Rival — money leaks and the accounts tangle with the people closest to you.",
       rule: "separate money lent from money given",
       titles: ["The decade competition arrives", "You have to win for the seat", "Where skill becomes a number"],
+      hardTitle: "The decade money leaks",
       strip: { work: "Competition · moving · partners", money: "Leaks and guarantees" }
     },
     "식신": {
@@ -793,6 +795,7 @@ window.SAJU_EN.cinema = {
       hard: "Appetite — plenty you want to make and too narrow a channel; the work does not sell yet.",
       rule: "leave one finished thing every week",
       titles: ["What you make becomes your bread", "The decade your hands prove it", "What you leave weekly becomes an asset"],
+      hardTitle: "The decade the work does not sell",
       strip: { work: "Planning · making · content", money: "Steady side income" }
     },
     "상관": {
@@ -800,6 +803,7 @@ window.SAJU_EN.cinema = {
       hard: "Expression — the talent is real, but the mouth runs ahead and costs you people.",
       rule: "build the place to show it first",
       titles: ["Talent sets its own price", "Words and craft prove themselves", "Shown, it has value"],
+      hardTitle: "The decade the mouth runs ahead",
       strip: { work: "Presenting · sales · expertise", money: "The price of talent" }
     },
     "편재": {
@@ -807,6 +811,7 @@ window.SAJU_EN.cinema = {
       hard: "Venture wealth — for everything coming in a hole opens, and little stays.",
       rule: "say the price and the share out loud",
       titles: ["Money comes in under your name", "The decade beyond the salary opens", "The size of the money changes"],
+      hardTitle: "In as much as out",
       strip: { work: "Sales · business · investing", money: "Income beyond salary" }
     },
     "정재": {
@@ -814,6 +819,7 @@ window.SAJU_EN.cinema = {
       hard: "Steady wealth — money is tied up; you must choose what to keep and what to drop.",
       rule: "tidy the accounts and the contracts first",
       titles: ["You start keeping what you earn", "The size of the household is set", "The decade the account thickens"],
+      hardTitle: "The decade money is tied up",
       strip: { work: "Operations · finance · a salary", money: "Salary and savings" }
     },
     "편관": {
@@ -821,6 +827,7 @@ window.SAJU_EN.cinema = {
       hard: "Authority — responsibility without power, and the body signals it before the mind does.",
       rule: "never take responsibility without authority",
       titles: ["Your name sticks at work", "The post you carry grows", "Carry the weight and the door opens"],
+      hardTitle: "The decade you only carry the weight",
       strip: { work: "Promotion · review · the org", money: "Money attached to the post" }
     },
     "정관": {
@@ -828,6 +835,7 @@ window.SAJU_EN.cinema = {
       hard: "Office — the standard is high while the reward is fixed, and it grates.",
       rule: "secure one more credential",
       titles: ["A title appears", "The seat is fixed", "Recognised inside the rules"],
+      hardTitle: "The decade only the standard is high",
       strip: { work: "Title · licence · public post", money: "Fixed income" }
     },
     "편인": {
@@ -835,6 +843,7 @@ window.SAJU_EN.cinema = {
       hard: "Insight — the thinking deepens and the starting stalls; the hours alone turn against you.",
       rule: "take the answer outside",
       titles: ["One well grows deep", "What you dig alone becomes a weapon", "You find the answer first"],
+      hardTitle: "The decade you dig alone",
       strip: { work: "Research · engineering · expertise", money: "Money that comes late" }
     },
     "정인": {
@@ -842,6 +851,7 @@ window.SAJU_EN.cinema = {
       hard: "Learning — help is plentiful while the decision slips, and chances leave first.",
       rule: "spend on learning first",
       titles: ["What you learn earns its price", "Help and credentials attach", "Someone starts pushing from behind"],
+      hardTitle: "The decade decisions slip",
       strip: { work: "Study · licence · a sheltering org", money: "Stability and support" }
     }
   }
