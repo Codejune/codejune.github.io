@@ -1251,6 +1251,7 @@ window.SajuCinema = (function () {
         vol: gainOn && GAIN[cur] ? Math.round((GV[cur] || 0) * 1000) / 1000 : (a ? Math.round(a.volume * 1000) / 1000 : 0),
         gain: gainOn, ctx: AC ? AC.state : "none",
         ramp: (function () { var o = {}; for (var kk in GAIN) o[kk] = Math.round((GV[kk] || 0) * 1000) / 1000; return o; })(),
+        live: (function () { var o = {}; for (var kk in GAIN) { try { o[kk] = Math.round(GAIN[kk].gain.value * 1000) / 1000; } catch (e) { o[kk] = -1; } } return o; })(),
         ready: a ? a.readyState : 0, playing: play, keys: keys, map: map, err: lastErr,
         syn: usingSynth ? synth.debug() : null
       };
@@ -2216,9 +2217,10 @@ window.SajuCinema = (function () {
       if (a === "toggle") { playing ? pause() : play(); }
       if (a === "sound") {
         wantsSound = !wantsSound;
+        /* 끌 때도 트랙은 계속 돌린다(게인만 0) — 다시 켜면 영화와 같은 자리에서 이어진다 */
         score.setMuted(!wantsSound);
         if (wantsSound) { score.unlock(); if (playing) score.start(); soundLabel(true); }
-        else { score.stop(); soundLabel(false); }
+        else { soundLabel(false); }
       }
       if (a === "video") record();
     });
