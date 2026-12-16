@@ -462,7 +462,11 @@
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i];
       if (!el.hasAttribute || !el.hasAttribute(a)) continue;
-      if (a === "value" && (el.tagName === "INPUT" || el.tagName === "TEXTAREA") && el.closest("[data-user-text]")) continue;
+      if (a === "value" && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+        /* 라디오·체크박스·숨은 입력의 value 는 화면 글자가 아니라 값이다. */
+        var ty = (el.getAttribute("type") || "").toLowerCase();
+        if (el.tagName === "TEXTAREA" || ty === "radio" || ty === "checkbox" || ty === "hidden" || el.closest("[data-user-text]")) continue;
+      }
       var raw = el.getAttribute(a);
       if (!raw || !KR.test(raw)) continue;
       var to = translate(norm(raw));

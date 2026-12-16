@@ -166,7 +166,8 @@ body{
 .rstats span{display:block;font-size:10px;color:var(--ink3);margin-top:1px}
 .elbars{display:flex;flex-direction:column;gap:6px;margin-top:14px}
 .elrow{display:flex;align-items:center;gap:9px}
-.elrow .en{flex:0 0 34px;font-size:11px;color:var(--ink3)}
+.elrow .en{flex:0 0 34px;font-size:11px;color:var(--ink3);white-space:nowrap}
+html[data-lang="en"] .elrow .en{flex:0 0 74px}
 .elrow .ebar{flex:1;height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
 .elrow .ebar i{display:block;height:100%;border-radius:99px;width:0;background:var(--ink3);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .elrow.win .ebar i{background:var(--accent)}
@@ -266,6 +267,7 @@ body{
 .srow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line2);font-size:11.5px;line-height:1.55;color:var(--ink3)}
 .srow:first-of-type{border-top:0}
 .srow .sn{flex:0 0 56px;color:var(--ink);font-weight:600}
+html[data-lang="en"] .srow .sn{flex:0 0 92px}
 .srow.off{opacity:.45}
 .tl{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:2px -16px 0;padding:0 16px}
 .tl::-webkit-scrollbar{display:none}
@@ -2965,7 +2967,9 @@ window.SajuCinema = (function () {
     }
 
     function drawSubs(p, act) {
-      var lines = act.lines || [];
+      var en = false;
+      try { en = document.documentElement.getAttribute("data-lang") === "en"; } catch (e) {}
+      var lines = (en && act.linesEn && act.linesEn.length) ? act.linesEn : (act.lines || []);
       var scrim = g.createLinearGradient(0, PB - 72, 0, PB);
       scrim.addColorStop(0, "rgba(4,5,9,0)");
       scrim.addColorStop(0.55, "rgba(4,5,9,.20)");
@@ -3083,7 +3087,9 @@ window.SajuCinema = (function () {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "cn-chip";
-      b.textContent = (a.no || i + 1) + "막 " + (a.chip || a.title || "");
+      var en = false;
+      try { en = document.documentElement.getAttribute("data-lang") === "en"; } catch (e) {}
+      b.textContent = en ? ("Act " + (a.no || i + 1) + " \u00b7 " + (a.chip || a.title || "")) : ((a.no || i + 1) + "막 " + (a.chip || a.title || ""));
       b.addEventListener("click", function () { seek(INTRO + i * ACT_LEN + 0.02); play(); });
       chBox.appendChild(b);
     });
@@ -3193,9 +3199,22 @@ window.SajuCinema = (function () {
 
 </script>
 
+<script src="/assets/saju-en.js"></script>
 <script>
 (function(){
 "use strict";
+/* EN 모드: 영문 콘텐츠(assets/saju-en.js)를 쓰고, 한국어 문장과 나란히 T(ko, en)로 고른다. */
+var EN = false;
+try { EN = document.documentElement.getAttribute("data-lang") === "en"; } catch (e) {}
+var EX = window.SAJU_EN || {};
+function T(ko, en) { return (EN && en !== undefined && en !== null) ? en : ko; }
+function elName(e) { return (EX.elName && EX.elName[e]) || e; }
+function moShort(m) { return (EX.monthShort && EX.monthShort[m - 1]) || (m + "\uc6d4"); }
+function gsName(g) { return T(g, (EX.godName && EX.godName[g]) || g); }
+function cap1(s) { s = String(s == null ? "" : s); return s.charAt(0).toUpperCase() + s.slice(1); }
+function mo(m) { return T(m + "\uc6d4", moShort(m)); }
+function grpName(g) { return T(g, (EX.groupText && EX.groupText[g] && EX.groupText[g].kw) || g); }
+function stType(t) { return T(t, t === "신강" ? "Strong" : t === "신약" ? "Light" : "Balanced"); }
 const STEMS = [
   {h:"甲",k:"갑",el:"목",y:1},{h:"乙",k:"을",el:"목",y:-1},
   {h:"丙",k:"병",el:"화",y:1},{h:"丁",k:"정",el:"화",y:-1},
@@ -3589,13 +3608,15 @@ function dayFortune(profile, date){
   else luckEl = cands[0] || dEl;
 
   return {
-    date:{y,m,d, wd:["일","월","화","수","목","금","토"][date.getDay()]},
-    gz:{han:STEMS[tsi].h+BRANCHES[tbi].h, ko:STEMS[tsi].k+BRANCHES[tbi].k, idx:di},
+    date:{y,m,d, wd:["일","월","화","수","목","금","토"][date.getDay()], wi:date.getDay()},
+    gz:{han:STEMS[tsi].h+BRANCHES[tbi].h, ko:STEMS[tsi].k+BRANCHES[tbi].k,
+        rom:(EX.stemRom||[])[tsi]+"-"+(EX.branchRom||[])[tbi], idx:di},
     year:{si:ys,bi:yb}, month:{si:ms,bi:mb},
     godStem:gs, godBranch:gb, el:dEl,
     total, money, love, work,
     elLine, luckEl,
-    texts:{sum:FORT[gs].sum, money:FORT[gs].money, love:FORT[gs].love, work:FORT[gs].work}
+    texts:{sum:T(FORT[gs].sum, ((EX.fort||{})[gs]||{}).sum), money:T(FORT[gs].money, ((EX.fort||{})[gs]||{}).money),
+      love:T(FORT[gs].love, ((EX.fort||{})[gs]||{}).love), work:T(FORT[gs].work, ((EX.fort||{})[gs]||{}).work)}
   };
 }
 
@@ -3694,6 +3715,7 @@ function readProfile(){
   try{ raw = JSON.parse(lsGet(K_PROFILE)||"null"); }catch(e){ raw = null; }
   const p = Object.assign({}, DEFAULT_PROFILE, raw||{});
   if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) p.date = DEFAULT_PROFILE.date;
+  if(!raw && EN) p.name = "Hong Gil-dong";   /* 예시 사주의 기본 이름은 영문으로 */
   return p;
 }
 function buildProfile(cfg){
@@ -3866,19 +3888,25 @@ const PRAISE = [
 ];
 function pad2m(n){ return String(n).padStart(2,"0"); }
 function pick(arr, seed){ return arr[hash32(seed) % arr.length]; }
+function pick2(koArr, enArr, seed){
+  const i = hash32(seed) % koArr.length;
+  return T(koArr[i], (enArr || [])[i] || koArr[i]);
+}
 function timeSlot(seed){
   const s = ["05–07시","07–09시","09–11시","11–13시","13–15시","15–17시","17–19시",
     "19–21시","21–23시","23–01시","01–03시","03–05시"];
-  return s[hash32("t"+seed) % s.length];
+  const i = hash32("t"+seed) % s.length;
+  return T(s[i], (EX.timeSlot || [])[i] || s[i]);
 }
 function todayPack(p, date){
   const f = dayFortune(p, date);
   const seed = date.getFullYear()+"-"+pad2m(date.getMonth()+1)+"-"+pad2m(date.getDate())
              + "|" + p.pillars.day.si + p.pillars.day.bi + "|" + p.date;
   const L = EL_LUCK[f.luckEl];
-  return {f, seed, praise:pick(PRAISE, seed+"p"), warn:pick(WARN_LINE, seed+"w"),
-    item:pick(LUCK_ITEM, seed+"i"), time:timeSlot(seed),
-    color:L.color, hex:L.hex, num:L.num, dir:L.dir};
+  return {f, seed, praise:pick2(PRAISE, EX.praise, seed+"p"), warn:pick2(WARN_LINE, EX.warnLine, seed+"w"),
+    item:pick2(LUCK_ITEM, EX.luckItem, seed+"i"), time:timeSlot(seed),
+    color:T(L.color, (EX.colorName || {})[L.color] || L.color), hex:L.hex, num:L.num,
+    dir:T(L.dir, (EX.dirName || {})[L.dir] || L.dir)};
 }
 
 /* ═══ 9. 그리기 ═══ */
@@ -3911,7 +3939,7 @@ function radarSvg(items){
     const anchor = Math.abs(lp[0]-cx) < 6 ? "middle" : (lp[0] > cx ? "start" : "end");
     labs += `<text x="${lp[0].toFixed(1)}" y="${(lp[1]+3).toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="var(--ink3)" font-family="Pretendard,sans-serif">${it.k}</text>`;
   });
-  return `<svg class="radar" viewBox="0 0 240 196" role="img" aria-label="오행 진단 레이더">
+  return `<svg class="radar" viewBox="0 0 240 196" role="img" aria-label="${T("오행 진단 레이더", "Five elements radar")}">
     ${rings}${axes}
     <polygon points="${shape}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>
     ${dots}${labs}</svg>`;
@@ -3929,11 +3957,11 @@ function analyze(p){
   const inCount = st.count[ELS[(EL_CYCLE[STEMS[ds].el]+4)%5]];
   const balanced = st.max - st.min <= 1;
   const radar = [
-    {k:"재물", v:Math.round(avg(money12))},
-    {k:"애정", v:Math.round(avg(love12))},
-    {k:"직장", v:Math.round(yf.score)},
-    {k:"건강", v:Math.round(clampv(70+(balanced?14:-6)+(str.type==="신강"?6:str.type==="신약"?-5:2)+(st.missing.length?-6:4),38,97))},
-    {k:"귀인", v:Math.round(clampv(52+(cheon?18:0)+(mun?8:0)+inCount*5+(st.missing.length?0:6),35,97))}
+    {k:T("재물","Wealth"), v:Math.round(avg(money12))},
+    {k:T("애정","Love"), v:Math.round(avg(love12))},
+    {k:T("직장","Work"), v:Math.round(yf.score)},
+    {k:T("건강","Health"), v:Math.round(clampv(70+(balanced?14:-6)+(str.type==="신강"?6:str.type==="신약"?-5:2)+(st.missing.length?-6:4),38,97))},
+    {k:T("귀인","Helpers"), v:Math.round(clampv(52+(cheon?18:0)+(mun?8:0)+inCount*5+(st.missing.length?0:6),35,97))}
   ];
   return {st, grp, str, money12, love12, yf, radar, ss, ds};
 }
@@ -3943,23 +3971,29 @@ function buildHero(p, a){
   const f = dayFortune(p, new Date());
   const isExample = !lsGet(K_PROFILE);
   const g = GROUP_TEXT[a.grp];
+  const face = T(STEM_FACE[ds], (EX.face || [])[ds]);
+  const inner = T(BRANCH_INNER[db], (EX.inner || [])[db]);
+  const sName = T(STEM_NAME[ds], (EX.stemNameCap || [])[ds]);
+  const scoreWord = f.total >= 75 ? T("좋음", "good") : f.total >= 60 ? T("무난", "steady") : f.total >= 45 ? T("주의", "careful") : T("조심", "caution");
+  const dayPillar = T(STEMS[ds].h + BRANCHES[db].h + " 일주", STEMS[ds].h + BRANCHES[db].h + " day pillar");
+  const timeTxt = p.hasTime ? T("시간 " + pad2(p.hh) + ":" + pad2(p.mi), pad2(p.hh) + ":" + pad2(p.mi)) : T("시간 미상", "time unknown");
   $("#hero").innerHTML = `
   <div class="hero">
     <div class="hero-top">
       <div style="min-width:0">
-        <div class="eyebrow"><span class="dot"></span>${isExample?"예시 사주":"내 사주"} · ${p.y}.${pad2(p.m)}.${pad2(p.d)}</div>
-        <h1 class="htitle">겉은 ${STEM_FACE[ds]},<br>속은 <em>${BRANCH_INNER[db]}</em></h1>
-        <p class="hmeta">${STEMS[ds].h}${BRANCHES[db].h} 일주 · ${p.hasTime?"시간 "+pad2(p.hh)+":"+pad2(p.mi):"시간 미상"}</p>
+        <div class="eyebrow"><span class="dot"></span>${T(isExample?"예시 사주":"내 사주", isExample?"Sample chart":"My chart")} · ${p.y}.${pad2(p.m)}.${pad2(p.d)}</div>
+        <h1 class="htitle">${T("겉은 " + face + ",<br>속은 <em>" + inner + "</em>", (EX.faceCap || [])[ds] + " outside,<br><em>" + inner + "</em> inside")}</h1>
+        <p class="hmeta">${dayPillar} · ${timeTxt}</p>
       </div>
-      <div class="hscore"><b>${f.total}</b><small>오늘 · ${f.total>=75?"좋음":f.total>=60?"무난":f.total>=45?"주의":"조심"}</small></div>
+      <div class="hscore"><b>${f.total}</b><small>${T("오늘 · " + scoreWord, "Today · " + scoreWord)}</small></div>
     </div>
     <div class="hkeys">
-      <span class="key accent">#${g.kw}</span>
-      <span class="key">${STEM_NAME[ds]}</span>
-      <span class="key">${a.str.type}</span>
-      <span class="key">용신 ${a.str.yong}</span>
+      <span class="key accent">#${T(g.kw, (EX.groupText[a.grp] || {}).kw || g.kw)}</span>
+      <span class="key">${sName}</span>
+      <span class="key">${stType(a.str.type)}</span>
+      <span class="key">${T("용신 " + a.str.yong, "Favourable element " + elName(a.str.yong))}</span>
     </div>
-    <div class="cta"><button class="pri" id="ctaInput">${isExample?"내 사주로 보기":"내 사주 정보 바꾸기"}</button></div>
+    <div class="cta"><button class="pri" id="ctaInput">${T(isExample?"내 사주로 보기":"내 사주 정보 바꾸기", isExample?"Read my chart":"Edit my details")}</button></div>
   </div>`;
 }
 
@@ -4026,35 +4060,39 @@ function buildChar(p, a){
     const s = STEMS[c.s], b = BRANCHES[c.b];
     return `<div class="pillar${c.dm?" dm":""}">
       <span class="pl-lab">${c.lab}</span>
-      <span class="hz">${s.h}</span><span class="ko">${s.k}</span>
-      <span class="god">${c.dm?"일간":tenGod(ds,c.s)}</span>
-      <span class="hz" style="margin-top:4px">${b.h}</span><span class="ko">${b.k}</span>
-      <span class="god">${tenGodB(ds,c.b)}</span></div>`;
+      <span class="hz">${s.h}</span><span class="ko">${T(s.k, (EX.stemRom || [])[c.s])}</span>
+      <span class="god">${c.dm?T("일간", "Day stem"):gsName(tenGod(ds,c.s))}</span>
+      <span class="hz" style="margin-top:4px">${b.h}</span><span class="ko">${T(b.k, (EX.branchRom || [])[c.b])}</span>
+      <span class="god">${gsName(tenGodB(ds,c.b))}</span></div>`;
   }).join("");
 
   const dom = ELS.slice().sort((x,y)=>st.count[y]-st.count[x])[0];
   const elBars = ELS.map(e=>`<div class="elrow${e===dom?" win":""}">
-      <span class="en">${EL_HAN[e]} ${e}</span>
+      <span class="en">${EL_HAN[e]} ${T(e, elName(e))}</span>
       <span class="ebar"><i data-w="${Math.round(st.pct[e])}"></i></span>
       <span class="ep">${Math.round(st.pct[e])}%</span></div>`).join("");
 
+  const yongName = T(a.str.yong, elName(a.str.yong));
   const caution = st.missing.length
-    ? `<b>${st.missing.map(e=>EL_HAN[e]).join("·")} 기운이 비었습니다.</b> 큰 결정은 혼자 내리지 마세요. ${a.str.yong}을 곁에 두면 달라집니다.`
+    ? T(`<b>${st.missing.map(e=>EL_HAN[e]).join("·")} 기운이 비었습니다.</b> 큰 결정은 혼자 내리지 마세요. ${a.str.yong}을 곁에 두면 달라집니다.`,
+        `<b>${st.missing.map(e=>EL_HAN[e] + " " + elName(e)).join(" · ")} ${st.missing.length > 1 ? "are" : "is"} empty.</b> Don't make a big decision alone. Keep ${yongName} close and it changes.`)
     : a.str.type==="신강"
-    ? `<b>${EL_HAN[dom]}이 넘칩니다.</b> 벌인 일을 못 끝냅니다. 이번 달은 하나만 끝내세요.`
-    : `<b>결정을 미룹니다.</b> 선택지가 셋이면 오늘 하나를 지우세요.`;
+    ? T(`<b>${EL_HAN[dom]}이 넘칩니다.</b> 벌인 일을 못 끝냅니다. 이번 달은 하나만 끝내세요.`,
+        `<b>${EL_HAN[dom]} ${elName(dom)} overflows.</b> You can't close what you opened. Finish one thing this month.`)
+    : T(`<b>결정을 미룹니다.</b> 선택지가 셋이면 오늘 하나를 지우세요.`,
+        `<b>You postpone the decision.</b> Three options — delete one today.`);
 
   $("#b-char").innerHTML = `
   <article class="card">
     <div class="chead"><div><p class="k">四柱</p><h2>사주 원국</h2></div>
       <span class="side">${p.hasTime?"여덟 글자":"여섯 글자"}</span></div>
     <div class="pillars">${pillars}</div>
-    <p class="note">${esc(STEM_LINE[ds])}</p>
+    <p class="note">${esc(T(STEM_LINE[ds], (EX.stemLine || [])[ds]))}</p>
   </article>
 
   <article class="card">
     <div class="chead"><div><p class="k">診斷</p><h2>오행 진단</h2></div>
-      <span class="side">${a.str.type} · 용신 ${a.str.yong}</span></div>
+      <span class="side">${T(a.str.type + " · 용신 " + a.str.yong, stType(a.str.type) + " · favourable " + elName(a.str.yong))}</span></div>
     ${radarSvg(a.radar)}
     <div class="rstats">${a.radar.map(r=>`<div><b>${r.v}</b><span>${r.k}</span></div>`).join("")}</div>
     <div class="elbars">${elBars}</div>
@@ -4076,7 +4114,10 @@ function keywordsOf(p, a){
   const st = p.stats;
   const dom = ELS.slice().sort((x,y)=>st.count[y]-st.count[x])[0];
   const K = {목:["성장","기획"],화:["표현","열정"],토:["안정","신뢰"],금:["결단","정리"],수:["지혜","유연"]};
-  const out = [GROUP_TEXT[a.grp].kw].concat(K[dom], [a.str.type==="신강"?"밀어붙임":a.str.type==="신약"?"눈치":"균형"]);
+  const KE = {목:["Growth","Planning"],화:["Expression","Passion"],토:["Stability","Trust"],금:["Decision","Order"],수:["Wisdom","Flexibility"]};
+  const typeWord = a.str.type==="신강" ? T("밀어붙임","Push") : a.str.type==="신약" ? T("눈치","Reading the room") : T("균형","Balance");
+  const out = [(EX.groupText && EX.groupText[a.grp] ? T(GROUP_TEXT[a.grp].kw, EX.groupText[a.grp].kw) : GROUP_TEXT[a.grp].kw)]
+    .concat(EN ? KE[dom] : K[dom], [typeWord]);
   return out.filter((v,i)=>out.indexOf(v)===i).slice(0,3);
 }
 function moneyParts(p, a){
@@ -4086,28 +4127,36 @@ function moneyParts(p, a){
   if(p.pillars.hour) gods.push(tenGod(ds,p.pillars.hour.si), tenGodB(ds,p.pillars.hour.bi));
   const j = gods.filter(g=>g==="정재").length, pj = gods.filter(g=>g==="편재").length;
   const sik = gods.some(g=>g==="식신"||g==="상관"), bi = gods.some(g=>g==="비견"||g==="겁재");
+  const MP = (EX.moneyParts || {});
   return {
-    struct: j&&pj ? "월급 + 판 확장, 둘 다" : j ? "월급·계약형" : pj ? "영업·중개형" : "적립·자동화형",
-    structLine: j&&pj ? "안정 위에 작은 판 하나" : j ? "정해진 수입을 키우는 쪽" : pj ? "사람과 흐름을 타는 쪽" : "쫓지 말고 쌓는 구조",
-    side: sik ? "기술·콘텐츠 판매" : bi ? "동업 위험 · 혼자 소규모" : "돈이 도는 구조에 얹히기",
-    inv: a.str.type==="신강" ? "공격형 · 자산 20%까지" : a.str.type==="신약" ? "방어형 · 적립·원금" : "균형형 · 반씩 나누기"
+    struct: T(j&&pj ? "월급 + 판 확장, 둘 다" : j ? "월급·계약형" : pj ? "영업·중개형" : "적립·자동화형",
+      (MP.struct || {})[j&&pj ? "both" : j ? "j" : pj ? "pj" : "none"]),
+    structLine: T(j&&pj ? "안정 위에 작은 판 하나" : j ? "정해진 수입을 키우는 쪽" : pj ? "사람과 흐름을 타는 쪽" : "쫓지 말고 쌓는 구조",
+      (MP.structLine || {})[j&&pj ? "both" : j ? "j" : pj ? "pj" : "none"]),
+    side: T(sik ? "기술·콘텐츠 판매" : bi ? "동업 위험 · 혼자 소규모" : "돈이 도는 구조에 얹히기",
+      (MP.side || {})[sik ? "sik" : bi ? "bi" : "none"]),
+    inv: T(a.str.type==="신강" ? "공격형 · 자산 20%까지" : a.str.type==="신약" ? "방어형 · 적립·원금" : "균형형 · 반씩 나누기",
+      (MP.inv || {})[a.str.type==="신강" ? "신강" : a.str.type==="신약" ? "신약" : "중화"])
   };
 }
 function loveParts(p){
   const ds = p.pillars.day.si, db = p.pillars.day.bi;
   const rels = [branchRel(p.pillars.day.bi, p.pillars.year.bi), branchRel(p.pillars.day.bi, p.pillars.month.bi)];
   if(p.pillars.hour) rels.push(branchRel(p.pillars.day.bi, p.pillars.hour.bi));
-  const style = {
+  const styleKo = {
     0:"밀당에 강함 · 관찰이 빠름", 1:"한 번 정하면 오래", 2:"먼저 다가가는 쪽", 3:"센스와 표현으로 승부",
     4:"큰 그림 · 천천히 확신", 5:"뜨거웠다가 식는 온도차", 6:"직진 · 고백도 빠름", 7:"정이 많아 오래 남음",
     8:"연락 잦고 재빠름", 9:"깔끔 · 기준 높음", 10:"의리 · 쉽게 못 잊음", 11:"속을 잘 안 보여줌"
   }[db];
+  const style = T(styleKo, (EX.loveStyle || [])[db]);
   const female = p.gender === "여";
-  const ideal = female ? "나를 세워 주는 사람, 말보다 행동" : "표현이 분명한 사람, 추측 안 하게";
-  const risk = rels.includes("충") ? "감정이 올라오면 결론부터 냅니다. 하루만 기다리세요."
+  const ideal = T(female ? "나를 세워 주는 사람, 말보다 행동" : "표현이 분명한 사람, 추측 안 하게",
+    ((EX.loveIdeal || {})[female ? "female" : "male"]));
+  const risk = T(rels.includes("충") ? "감정이 올라오면 결론부터 냅니다. 하루만 기다리세요."
     : rels.includes("형") ? "서로를 고치려 들면 다툽니다."
     : rels.includes("해") ? "말하지 않은 것이 쌓여 서운해집니다."
-    : "권태가 최대 변수. 같은 코스 반복은 금물.";
+    : "권태가 최대 변수. 같은 코스 반복은 금물.",
+    ((EX.loveRisk || {})[rels.includes("충") ? "충" : rels.includes("형") ? "형" : rels.includes("해") ? "해" : "none"]));
   return {style, ideal, risk};
 }
 function idCardHtml(p, a){
@@ -4118,7 +4167,8 @@ function idCardHtml(p, a){
       <div class="idc-name">${esc(p.name)}<small>${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${STEMS[p.pillars.day.si].h}${BRANCHES[p.pillars.day.bi].h}</small></div>
       <div class="idc-el">${EL_HAN[dom]}</div>
     </div>
-    <p class="idc-title">겉은 ${STEM_FACE[p.pillars.day.si]}, 속은 ${BRANCH_INNER[p.pillars.day.bi]}</p>
+    <p class="idc-title">${T("겉은 " + STEM_FACE[p.pillars.day.si] + ", 속은 " + BRANCH_INNER[p.pillars.day.bi],
+      (EX.faceCap || [])[p.pillars.day.si] + " outside, " + (EX.inner || [])[p.pillars.day.bi] + " inside")}</p>
     <div class="idc-keys">${keywordsOf(p,a).map(k=>`<span class="key">#${k}</span>`).join("")}</div>
     <div class="idc-foot"><span class="idc-mark">${SITE_NOTE}</span><span class="idc-gz">${STEMS[p.pillars.day.si].h}${BRANCHES[p.pillars.day.bi].h}</span></div>
   </div>`;
@@ -4138,22 +4188,23 @@ function buildMoney(p, a){
   const mp = moneyParts(p, a);
   $("#b-money").innerHTML = `
   <article class="card">
-    <div class="chead"><div><p class="k">財運</p><h2>${YEAR} 돈 터지는 달</h2></div><span class="side">월별 지수</span></div>
+    <div class="chead"><div><p class="k">財運</p><h2>${T(YEAR + " 돈 터지는 달", YEAR + " money months")}</h2></div><span class="side">${T("월별 지수", "Monthly index")}</span></div>
     ${monthsChart(m, best, worst)}
     <div class="duo">
-      <div class="stat acc"><span class="sk">돈이 몰리는 달</span><span class="sv">${best.map(b=>b.m+"월").join(" · ")}</span>
-        <span class="sd">${best[0].gs}의 달 · ${best[0].score}점</span></div>
-      <div class="stat"><span class="sk">새는 달</span><span class="sv">${worst.map(b=>b.m+"월").join(" · ")}</span>
-        <span class="sd">큰 결제·보증 금지</span></div>
+      <div class="stat acc"><span class="sk">${T("돈이 몰리는 달", "Money months")}</span><span class="sv">${best.map(b=>mo(b.m)).join(" · ")}</span>
+        <span class="sd">${T(best[0].gs + "의 달 · " + best[0].score + "점", gsName(best[0].gs) + " month · " + best[0].score)}</span></div>
+      <div class="stat"><span class="sk">${T("새는 달", "Leaking months")}</span><span class="sv">${worst.map(b=>mo(b.m)).join(" · ")}</span>
+        <span class="sd">${T("큰 결제·보증 금지", "No big payments or guarantees")}</span></div>
     </div>
   </article>
 
   <article class="card">
-    <div class="chead"><div><p class="k">適性</p><h2>돈 버는 방식</h2></div></div>
-    <div class="srow"><span class="sn">구조</span><span><b style="color:var(--ink)">${mp.struct}</b> · ${mp.structLine}</span></div>
-    <div class="srow"><span class="sn">부업</span><span>${mp.side}</span></div>
-    <div class="srow"><span class="sn">투자</span><span>${mp.inv}</span></div>
-    <div class="callout"><b>${a.str.trap}</b> ${EL_LUCK[a.str.yong].color} · ${EL_LUCK[a.str.yong].dir}이 판을 돕습니다.</div>
+    <div class="chead"><div><p class="k">適性</p><h2>${T("돈 버는 방식", "How money comes in")}</h2></div></div>
+    <div class="srow"><span class="sn">${T("구조", "Structure")}</span><span><b style="color:var(--ink)">${mp.struct}</b> · ${mp.structLine}</span></div>
+    <div class="srow"><span class="sn">${T("부업", "Side")}</span><span>${mp.side}</span></div>
+    <div class="srow"><span class="sn">${T("투자", "Investing")}</span><span>${mp.inv}</span></div>
+    <div class="callout"><b>${T(a.str.trap, (EX.trap || {})[a.str.type])}</b> ${T(EL_LUCK[a.str.yong].color + " · " + EL_LUCK[a.str.yong].dir + "이 판을 돕습니다.",
+      cap1(((EX.colorName || {})[EL_LUCK[a.str.yong].color] || EL_LUCK[a.str.yong].color) + " · the " + ((EX.dirName || {})[EL_LUCK[a.str.yong].dir] || EL_LUCK[a.str.yong].dir) + " helps the table."))}</div>
   </article>
   ${funnelHtml("money")}`;
 }
@@ -4164,22 +4215,22 @@ function buildLove(p, a){
   const lp = loveParts(p);
   $("#b-love").innerHTML = `
   <article class="card">
-    <div class="chead"><div><p class="k">緣分</p><h2>${YEAR} 인연이 열리는 달</h2></div><span class="side">연애 지수</span></div>
+    <div class="chead"><div><p class="k">緣分</p><h2>${T(YEAR + " 인연이 열리는 달", YEAR + " months when love opens")}</h2></div><span class="side">${T("연애 지수", "Love index")}</span></div>
     ${monthsChart(l, best, sorted.slice(-2))}
     <div class="duo">
-      <div class="stat acc"><span class="sk">가장 좋은 달</span><span class="sv">${best[0].m}월</span>
-        <span class="sd">${best[0].gs}의 달 · ${best[0].score}점</span></div>
-      <div class="stat"><span class="sk">다음 기회</span><span class="sv">${best[1].m}월 · ${best[2].m}월</span>
-        <span class="sd">이 시기 인연은 오래</span></div>
+      <div class="stat acc"><span class="sk">${T("가장 좋은 달", "Best month")}</span><span class="sv">${mo(best[0].m)}</span>
+        <span class="sd">${T(best[0].gs + "의 달 · " + best[0].score + "점", gsName(best[0].gs) + " month · " + best[0].score)}</span></div>
+      <div class="stat"><span class="sk">${T("다음 기회", "Next window")}</span><span class="sv">${mo(best[1].m)} · ${mo(best[2].m)}</span>
+        <span class="sd">${T("이 시기 인연은 오래", "Love found now lasts")}</span></div>
     </div>
   </article>
 
   <article class="card">
-    <div class="chead"><div><p class="k">緣</p><h2>내 연애 스타일</h2></div>
+    <div class="chead"><div><p class="k">緣</p><h2>${T("내 연애 스타일", "How I love")}</h2></div>
       <span class="side">${STEMS[p.pillars.day.si].h}${BRANCHES[p.pillars.day.bi].h}</span></div>
-    <div class="srow"><span class="sn">방식</span><span>${lp.style}</span></div>
-    <div class="srow"><span class="sn">끌리는</span><span>${lp.ideal}</span></div>
-    <div class="srow"><span class="sn">리스크</span><span>${lp.risk}</span></div>
+    <div class="srow"><span class="sn">${T("방식", "Style")}</span><span>${lp.style}</span></div>
+    <div class="srow"><span class="sn">${T("끌리는", "Drawn to")}</span><span>${lp.ideal}</span></div>
+    <div class="srow"><span class="sn">${T("리스크", "Risk")}</span><span>${lp.risk}</span></div>
   </article>
   ${funnelHtml("love")}`;
 }
@@ -4188,24 +4239,24 @@ function buildLove(p, a){
 function buildMatch(p, a){
   $("#b-match").innerHTML = `
   <article class="card">
-    <div class="chead"><div><p class="k">合</p><h2>찰떡궁합 vs 환장궁합</h2></div></div>
+    <div class="chead"><div><p class="k">合</p><h2>${T("찰떡궁합 vs 환장궁합", "Perfect fit or maddening match")}</h2></div></div>
     <form id="matchForm" autocomplete="off">
       <div class="two">
-        <label class="field"><span>이름</span><input type="text" id="cName" placeholder="상대 이름" maxlength="20"></label>
-        <label class="field"><span>생년월일</span><input type="date" id="cDate" min="1900-01-01" max="2100-12-31"></label>
+        <label class="field"><span>${T("이름", "Name")}</span><input type="text" id="cName" placeholder="${T("상대 이름", "Their name")}" maxlength="20"></label>
+        <label class="field"><span>${T("생년월일", "Date of birth")}</span><input type="date" id="cDate" min="1900-01-01" max="2100-12-31"></label>
       </div>
       <div class="two">
-        <div class="field"><span>성별</span>
+        <div class="field"><span>${T("성별", "Sex")}</span>
           <div class="seg" id="cGender">
-            <label><input type="radio" name="cg" value="여"><span>여</span></label>
-            <label><input type="radio" name="cg" value="남" checked><span>남</span></label>
+            <label><input type="radio" name="cg" value="여"><span>${T("여", "Female")}</span></label>
+            <label><input type="radio" name="cg" value="남" checked><span>${T("남", "Male")}</span></label>
           </div></div>
-        <label class="field"><span>태어난 시간</span><input type="time" id="cTime"></label>
+        <label class="field"><span>${T("태어난 시간", "Time of birth")}</span><input type="time" id="cTime"></label>
       </div>
-      <label class="chk"><input type="checkbox" id="cNoTime" checked> 시간을 모릅니다</label>
-      <button class="pri" type="submit" style="width:100%">궁합 보기</button>
+      <label class="chk"><input type="checkbox" id="cNoTime" checked> ${T("시간을 모릅니다", "I don't know the time")}</label>
+      <button class="pri" type="submit" style="width:100%">${T("궁합 보기", "See the match")}</button>
     </form>
-    <div id="loveResult"><div class="void"><div class="gua">卜</div>상대 생년월일을 넣으면<br>두 사람의 케미가 열립니다</div></div>
+    <div id="loveResult"><div class="void"><div class="gua">卜</div>${T("상대 생년월일을 넣으면<br>두 사람의 케미가 열립니다", "Add their birth date<br>and the chemistry opens")}</div></div>
   </article>
   ${funnelHtml("match")}`;
   const saved = (()=>{ try{ return JSON.parse(lsGet(K_PARTNER)||"null"); }catch(e){ return null; } })();
@@ -4225,7 +4276,7 @@ function buildMatch(p, a){
 function doMatch(){
   const date = $("#cDate").value;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
-    $("#loveResult").innerHTML = `<p class="callout">생년월일을 먼저 넣어 주세요.</p>`;
+    $("#loveResult").innerHTML = `<p class="callout">${T("생년월일을 먼저 넣어 주세요.", "Please add the birth date first.")}</p>`;
     return;
   }
   const g = document.querySelector('#cGender input:checked');
@@ -4236,25 +4287,31 @@ function doMatch(){
   const you = buildProfile(cfg);
   const c = compat(PROFILE, you);
   const R = 78, C = Math.PI*R, len = C*c.total/100;
-  const grade = c.total>=88?"천생연분":c.total>=78?"찰떡궁합":c.total>=68?"좋은 인연":c.total>=58?"함께 크는 사이":c.total>=46?"다른 결":"느린 인연";
+  const gradeKo = c.total>=88?"천생연분":c.total>=78?"찰떡궁합":c.total>=68?"좋은 인연":c.total>=58?"함께 크는 사이":c.total>=46?"다른 결":"느린 인연";
+  const grade = T(gradeKo, (EX.compat && EX.compat.grade || {})[gradeKo]);
   const rel = c.branchRel;
-  const tension = {"충":"부딪히면 크게 터집니다","형":"서로를 고치려 듭니다","해":"삭히다 한 번에 터집니다",
-    "육합":"잘 맞아 긴장이 적습니다","삼합":"방향이 같아 함께 강합니다","같은 자리":"닮아서 편하지만 고집도 닮음"}[rel] || "무난합니다. 권태가 변수";
-  const fight = {"충":"답장 속도","형":"조언하는 습관","해":"말 안 한 서운함","같은 자리":"결정권 다툼"}[rel] || "표현 부족";
-  const biz = c.total>=78 ? "같이 벌면 시너지 큼" : c.total>=60 ? "역할만 나누면 무난" : "금전 얽힘은 피하세요";
+  const CMP = (EX.compat || {});
+  const relKey = {"같은 자리":"같은자리"}[rel] || rel;
+  const tension = T({"충":"부딪히면 크게 터집니다","형":"서로를 고치려 듭니다","해":"삭히다 한 번에 터집니다",
+    "육합":"잘 맞아 긴장이 적습니다","삼합":"방향이 같아 함께 강합니다","같은 자리":"닮아서 편하지만 고집도 닮음"}[rel] || "무난합니다. 권태가 변수",
+    (CMP.tension || {})[relKey] || (CMP.tension || {}).none);
+  const fight = T({"충":"답장 속도","형":"조언하는 습관","해":"말 안 한 서운함","같은 자리":"결정권 다툼"}[rel] || "표현 부족",
+    (CMP.fight || {})[relKey] || (CMP.fight || {}).none);
+  const biz = T(c.total>=78 ? "같이 벌면 시너지 큼" : c.total>=60 ? "역할만 나누면 무난" : "금전 얽힘은 피하세요",
+    (CMP.biz || {})[c.total>=78 ? "high" : c.total>=60 ? "mid" : "low"]);
   $("#loveResult").innerHTML = `
     <svg class="gauge" viewBox="0 0 190 100" aria-hidden="true" style="margin-top:16px">
       <path d="M16 88 A78 78 0 0 1 174 88" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/>
       <path d="M16 88 A78 78 0 0 1 174 88" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"
         stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}"/>
     </svg>
-    <div class="gnum"><b>${c.total}</b><small>궁합 점수</small></div>
+    <div class="gnum"><b>${c.total}</b><small>${T("궁합 점수", "Match score")}</small></div>
     <p class="gline">${grade}</p>
-    <p class="gsub">${esc(c.gradeLine)}</p>
-    <div class="srow" style="margin-top:14px"><span class="sn">보완</span><span>오행 ${c.supplement}% · ${c.stemRel}</span></div>
-    <div class="srow"><span class="sn">긴장</span><span>${rel} — ${tension}</span></div>
-    <div class="srow"><span class="sn">싸움 1위</span><span>${fight}</span></div>
-    <div class="srow"><span class="sn">돈 케미</span><span>${biz}</span></div>`;
+    <p class="gsub">${esc(T(c.gradeLine, (CMP.gradeLine || {})[gradeKo]))}</p>
+    <div class="srow" style="margin-top:14px"><span class="sn">${T("보완", "Cover")}</span><span>${T("오행 " + c.supplement + "% · " + c.stemRel, "Elements " + c.supplement + "% · " + ((CMP.rel || {})[c.stemRel] || c.stemRel))}</span></div>
+    <div class="srow"><span class="sn">${T("긴장", "Tension")}</span><span>${(CMP.tension || {})[relKey] ? T(rel + " — " + tension, ((CMP.rel || {})[rel] || rel) + " — " + tension) : tension}</span></div>
+    <div class="srow"><span class="sn">${T("싸움 1위", "Top fight")}</span><span>${fight}</span></div>
+    <div class="srow"><span class="sn">${T("돈 케미", "Money fit")}</span><span>${biz}</span></div>`;
 }
 
 /* ── 뷰 5 ── */
@@ -4262,35 +4319,35 @@ function buildToday(p, a){
   const t = todayPack(p, new Date()), f = t.f;
   $("#b-today").innerHTML = `
   <article class="card">
-    <div class="chead"><div><p class="k">今日</p><h2>오늘의 운명패</h2></div>
-      <span class="side">${pad2(f.date.m)}.${pad2(f.date.d)} ${f.date.wd}</span></div>
+    <div class="chead"><div><p class="k">今日</p><h2>${T("오늘의 운명패", "Today's fortune card")}</h2></div>
+      <span class="side">${pad2(f.date.m)}.${pad2(f.date.d)} ${T(f.date.wd, ((EX.weekday || [])[f.date.wi] || f.date.wd))}</span></div>
     <div class="deck" id="deck">
-      <button class="fcard" data-card="0" aria-label="패 1">
+      <button class="fcard" data-card="0" aria-label="${T("패 1", "Card 1")}">
         <span class="inner"><span class="face back"><span class="bpat"></span><span class="bsym">卜</span><span class="bno">Ⅰ</span></span>
-        <span class="face front"><span class="fk">한 마디</span><span class="fv">${esc(t.praise)}</span></span></span>
+        <span class="face front"><span class="fk">${T("한 마디", "One line")}</span><span class="fv">${esc(t.praise)}</span></span></span>
       </button>
-      <button class="fcard" data-card="1" aria-label="패 2">
+      <button class="fcard" data-card="1" aria-label="${T("패 2", "Card 2")}">
         <span class="inner"><span class="face back"><span class="bpat"></span><span class="bsym">運</span><span class="bno">Ⅱ</span></span>
-        <span class="face front"><span class="fk">행운</span><span class="fhan">${EL_HAN[f.el]}</span>
+        <span class="face front"><span class="fk">${T("행운", "Luck")}</span><span class="fhan">${EL_HAN[f.el]}</span>
           <span class="fv">${esc(t.item)}</span><span class="fv" style="font-weight:400;color:var(--ink3)">${esc(t.time)}</span></span></span>
       </button>
-      <button class="fcard" data-card="2" aria-label="패 3">
+      <button class="fcard" data-card="2" aria-label="${T("패 3", "Card 3")}">
         <span class="inner"><span class="face back"><span class="bpat"></span><span class="bsym">戒</span><span class="bno">Ⅲ</span></span>
-        <span class="face front"><span class="fk">경고</span><span class="fv" style="font-size:10px">${esc(t.warn)}</span></span></span>
+        <span class="face front"><span class="fk">${T("경고", "Watch")}</span><span class="fv" style="font-size:10px">${esc(t.warn)}</span></span></span>
       </button>
     </div>
-    <p class="deckhint" id="deckHint">카드를 눌러 뒤집으세요</p>
+    <p class="deckhint" id="deckHint">${T("카드를 눌러 뒤집으세요", "Tap a card to turn it")}</p>
     <div id="todayDeep" hidden>
       <div class="bigscore">
         <span class="n">${f.total}</span>
-        <span class="t"><b>${f.gz.han}</b> ${f.gz.ko}일 · ${f.godStem}<br>${esc(f.texts.sum)}</span>
+        <span class="t"><b>${f.gz.han}</b> ${T(f.gz.ko + "일 · " + f.godStem, f.gz.han + " day · " + gsName(f.godStem))}<br>${esc(f.texts.sum)}</span>
       </div>
       <div class="luck3">
-        <div><span class="lk-k">행운의 색</span><span class="lk-v"><i class="sw" style="background:${t.hex}"></i>${t.color}</span></div>
-        <div><span class="lk-k">숫자</span><span class="lk-v">${t.num}</span></div>
-        <div><span class="lk-k">방향</span><span class="lk-v">${t.dir}</span></div>
+        <div><span class="lk-k">${T("행운의 색", "Lucky colour")}</span><span class="lk-v"><i class="sw" style="background:${t.hex}"></i>${t.color}</span></div>
+        <div><span class="lk-k">${T("숫자", "Number")}</span><span class="lk-v">${t.num}</span></div>
+        <div><span class="lk-k">${T("방향", "Direction")}</span><span class="lk-v">${t.dir}</span></div>
       </div>
-      <div class="callout"><b>오늘 이것만은</b> ${esc(t.warn)}</div>
+      <div class="callout"><b>${T("오늘 이것만은", "Today, just this")}</b> ${esc(t.warn)}</div>
     </div>
   </article>
   ${funnelHtml("today")}`;
@@ -4300,7 +4357,7 @@ function buildToday(p, a){
       if(btn.classList.contains("flip")) return;
       btn.classList.add("flip"); opened++;
       if(opened >= 3){
-        $("#deckHint").textContent = "오늘의 총운이 열렸습니다";
+        $("#deckHint").textContent = T("오늘의 총운이 열렸습니다", "Your full reading for today is open");
         const deep = $("#todayDeep");
         deep.hidden = false;
         animateBars("#todayDeep");
@@ -4315,32 +4372,34 @@ function buildLuck(p, a){
   const hit = ss.filter(x=>x.hit);
   $("#b-luck").innerHTML = `
   <article class="card">
-    <div class="chead"><div><p class="k">神煞</p><h2>숨은 살 · 귀인</h2></div>
-      <span class="side">${hit.length} / ${ss.length} 발동</span></div>
+    <div class="chead"><div><p class="k">神煞</p><h2>${T("숨은 살 · 귀인", "Hidden stars and helpers")}</h2></div>
+      <span class="side">${T(hit.length + " / " + ss.length + " 발동", hit.length + " of " + ss.length + " active")}</span></div>
     <div class="chips">${ss.map(x=>`<span class="chip ${x.hit?"on":""}">${x.name}</span>`).join("")}</div>
     <div style="margin-top:12px">
       ${ss.map(x=>`<div class="srow ${x.hit?"":"off"}"><span class="sn">${x.name}</span>
-        <span>${x.hit?esc(x.on):esc(x.off)}</span></div>`).join("")}
+        <span>${esc(T(x.hit?x.on:x.off, ((EX.sinsal||{})[x.name]||{})[x.hit?"on":"off"]))}</span></div>`).join("")}
     </div>
   </article>
 
   <article class="card">
-    <div class="chead"><div><p class="k">强弱</p><h2>${str.type} · 용신 ${str.yong}</h2></div>
+    <div class="chead"><div><p class="k">强弱</p><h2>${T(str.type + " · 용신 " + str.yong, stType(str.type) + " · favourable " + elName(str.yong))}</h2></div>
       <span class="side">${Math.round(str.ratio*100)}%</span></div>
-    <div class="elbars"><div class="elrow win"><span class="en">기운</span>
+    <div class="elbars"><div class="elrow win"><span class="en">${T("기운", "Energy")}</span>
       <span class="ebar"><i data-w="${Math.round(str.ratio*100)}"></i></span>
       <span class="ep">${Math.round(str.ratio*100)}%</span></div></div>
-    <div class="callout"><b>${esc(str.trap)}</b> ${EL_LUCK[str.yong].color} · ${EL_LUCK[str.yong].dir}</div>
+    <div class="callout"><b>${esc(T(str.trap, (EX.trap||{})[str.type]))}</b> ${T(EL_LUCK[str.yong].color + " · " + EL_LUCK[str.yong].dir,
+      "Lucky colour " + ((EX.colorName||{})[EL_LUCK[str.yong].color] || EL_LUCK[str.yong].color) + " · direction " + ((EX.dirName||{})[EL_LUCK[str.yong].dir] || EL_LUCK[str.yong].dir))}</div>
   </article>
 
   <article class="card">
-    <div class="chead"><div><p class="k">大運</p><h2>10년 대운</h2></div>
-      <span class="side">${dn.forward?"순행":"역행"} · ${dn.startAge}세 시작</span></div>
+    <div class="chead"><div><p class="k">大運</p><h2>${T("10년 대운", "Ten-year luck")}</h2></div>
+      <span class="side">${T((dn.forward?"순행":"역행") + " · " + dn.startAge + "세 시작", (dn.forward?"Forward":"Backward") + " · starts at " + dn.startAge)}</span></div>
     <div class="tl">${dn.list.map(d=>`<div class="tlc ${d.now?"now":""}">
       <span class="age">${d.from}–${d.to}</span>
       <span class="gz">${d.han}</span>
-      <span class="gd">${d.gs}</span></div>`).join("")}</div>
-    <p class="note">지금 <b>${dn.age}세</b> · ${dn.list.filter(d=>d.now).map(d=>d.han+"("+d.gs+")").join("")||"구간 없음"}</p>
+      <span class="gd">${gsName(d.gs)}</span></div>`).join("")}</div>
+    <p class="note">${T("지금 <b>" + dn.age + "세</b> · " + (dn.list.filter(d=>d.now).map(d=>d.han+"("+d.gs+")").join("")||"구간 없음"),
+      "Now <b>age " + dn.age + "</b> · " + (dn.list.filter(d=>d.now).map(d=>d.han+" ("+gsName(d.gs)+")").join("")||"no decade"))}</p>
   </article>
   ${funnelHtml("luck")}`;
   animateBars("#b-luck");
@@ -4361,9 +4420,28 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
   ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
 }
+function countLines(ctx, text, maxW){
+  let line = "", n = 1;
+  String(text).split(/\s+/).forEach(function (w) {
+    const t = line ? line + " " + w : w;
+    if (ctx.measureText(t).width > maxW && line) { n++; line = w; } else line = t;
+  });
+  return n;
+}
 function wrapText(ctx, text, x, y, maxW, lineH){
   let line = "", yy = y;
-  for(const ch of text){
+  const str = String(text);
+  const words = str.split(/\s+/);
+  if(words.length > 1){                      /* 영문은 단어 단위로 끊는다 */
+    for(const w of words){
+      const t = line ? line + " " + w : w;
+      if(ctx.measureText(t).width > maxW && line){ ctx.fillText(line, x, yy); line = w; yy += lineH; }
+      else line = t;
+    }
+    ctx.fillText(line, x, yy);
+    return yy;
+  }
+  for(const ch of str){
     if(ctx.measureText(line+ch).width > maxW){ ctx.fillText(line, x, yy); line = ch; yy += lineH; }
     else line += ch;
   }
@@ -4388,38 +4466,50 @@ function drawCard(p, a){
   x.fillStyle = "#17130F"; x.font = "600 78px Hahmlet,serif";
   x.fillText(p.name, M, 262);
   x.fillStyle = "#8C8377"; x.font = "400 28px Pretendard,sans-serif";
-  x.fillText(`${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${STEMS[ds].h}${BRANCHES[db].h} 일주`, M, 312);
+  x.fillText(T(`${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${STEMS[ds].h}${BRANCHES[db].h} 일주`,
+    `${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${STEMS[ds].h}${BRANCHES[db].h} day pillar`), M, 312);
 
-  x.fillStyle = "#C0362C"; x.font = "600 60px Hahmlet,serif";
-  wrapText(x, `겉은 ${STEM_FACE[ds]}, 속은 ${BRANCH_INNER[db]}`, M, 430, W-M*2-120, 76);
+  x.fillStyle = "#C0362C";
+  const faceLine = T(`겉은 ${STEM_FACE[ds]}, 속은 ${BRANCH_INNER[db]}`,
+    `${(EX.faceCap || [])[ds]} outside, ${(EX.inner || [])[db]} inside`);
+  const titleW = W - M * 2 - 120;
+  let titleSize = 60;
+  for (const size of [60, 54, 48, 43, 38]) {
+    titleSize = size;
+    x.font = "600 " + size + "px Hahmlet,serif";
+    if (countLines(x, faceLine, titleW) <= 2) break;
+  }
+  const titleLineH = Math.round(titleSize * 1.16);
+  const lastY = wrapText(x, faceLine, M, 430, titleW, titleLineH);
+  const chipY = Math.max(500, lastY + Math.round(titleLineH * 0.62));
 
   const ks = keywordsOf(p, a);
   let cx = M;
   x.font = "600 28px Pretendard,sans-serif";
   ks.forEach(k=>{
     const label = "#"+k, w = x.measureText(label).width + 36;
-    x.fillStyle = "rgba(192,54,44,.09)"; roundRect(x,cx,500,w,52,26); x.fill();
-    x.fillStyle = "#C0362C"; x.fillText(label, cx+18, 536);
+    x.fillStyle = "rgba(192,54,44,.09)"; roundRect(x,cx,chipY,w,52,26); x.fill();
+    x.fillStyle = "#C0362C"; x.fillText(label, cx+18, chipY+36);
     cx += w + 10;
   });
 
   x.textAlign = "right"; x.fillStyle = "#C0362C"; x.font = "600 84px Hahmlet,serif";
   x.fillText(EL_HAN[dom], W-M, 300);
   x.fillStyle = "#8C8377"; x.font = "400 22px Pretendard,sans-serif";
-  x.fillText("주 기운", W-M, 336);
+  x.fillText(T("주 기운", "Main element"), W-M, 336);
   x.textAlign = "left";
 
   // 돈 터지는 달 훅
-  const moneys = a.money12.slice().sort((u,v)=>v.score-u.score).slice(0,2).map(m=>m.m+"월");
+  const moneys = a.money12.slice().sort((u,v)=>v.score-u.score).slice(0,2).map(m=>mo(m.m));
   x.fillStyle = "#8C8377"; x.font = "400 24px Pretendard,sans-serif";
-  x.fillText("2026 돈 터지는 달", M, 640);
+  x.fillText(T(YEAR + " 돈 터지는 달", YEAR + " money months"), M, 640);
   x.fillStyle = "#17130F"; x.font = "600 40px Hahmlet,serif";
   x.fillText(moneys.join(" · "), M, 690);
 
   ELS.forEach((e,i)=>{
     const y = 750 + i*54;
     x.fillStyle = "#8C8377"; x.font = "400 24px Pretendard,sans-serif";
-    x.fillText(EL_HAN[e]+" "+e, M, y+18);
+    x.fillText(EL_HAN[e]+" "+T(e, elName(e)), M, y+18);
     x.fillStyle = "rgba(23,19,15,.08)"; roundRect(x,240,y,W-240-M,12,6); x.fill();
     x.fillStyle = e===dom ? "#C0362C" : "rgba(23,19,15,.26)";
     roundRect(x,240,y,Math.max(8,(W-240-M)*st.pct[e]/100),12,6); x.fill();
@@ -4428,7 +4518,8 @@ function drawCard(p, a){
 
   const sc = dayFortune(p, new Date()).total;
   x.fillStyle = "#8C8377"; x.font = "400 24px Pretendard,sans-serif";
-  x.fillText("오늘의 운 / 100 · " + (sc>=75?"좋음":sc>=60?"무난":sc>=45?"주의":"조심"), M, 1090);
+  x.fillText(T("오늘의 운 / 100 · " + (sc>=75?"좋음":sc>=60?"무난":sc>=45?"주의":"조심"),
+    EN ? ("Today / 100 · " + (sc>=75?"good":sc>=60?"steady":sc>=45?"careful":"caution")) : ""), M, 1090);
   x.fillStyle = "#17130F"; x.font = "600 96px Hahmlet,serif";
   x.fillText(String(sc), M, 1188);
 
@@ -4441,6 +4532,16 @@ function drawCard(p, a){
 }
 function shareTextOf(p, a){
   const t = todayPack(p, new Date());
+  if (EN) {
+    const ds = p.pillars.day.si, db = p.pillars.day.bi;
+    return `🔮 Saju of ${p.name}
+${(EX.faceCap || [])[ds]} outside, ${(EX.inner || [])[db]} inside
+${keywordsOf(p,a).map(k=>"#"+k).join(" ")}
+
+Today ${t.f.total}/100 · luck ${t.color} · ${t.item}
+
+Read mine → codejune.github.io/saju`;
+  }
   return `🔮 ${p.name}님의 사주
 겉은 ${STEM_FACE[p.pillars.day.si]}, 속은 ${BRANCH_INNER[p.pillars.day.bi]}
 ${keywordsOf(p,a).map(k=>"#"+k).join(" ")}
@@ -4541,18 +4642,31 @@ function deepWeapon(p, a){
   const strongEl = ELS.slice().sort((x, y) => st.count[y] - st.count[x])[0];
   const missing = st.missing;
 
+  const EGM = (EX.godMean || {});
+  const godEn = (g, k) => ((EGM[g] || {})[k]) || "";
   const weapon = [];
-  weapon.push(`<b>${STEMS[ds].h}${BRANCHES[db].h}</b> 일주. 겉은 ${STEM_FACE[ds]}, 속은 ${BRANCH_INNER[db]}. 이 조합은 ${EL_HAN[strongEl]}(${strongEl})의 기운, 곧 ${EL_STRONG[strongEl]}이 가장 강한 명식입니다.`);
-  weapon.push(`십신에서는 <b>${topGod.g}(${topGod.n}개)</b>이 가장 많습니다. 무기는 "${topGod.mean.win}". 같은 기운이 과해지면 "${topGod.mean.lose}"로 바뀝니다.`);
-  if (hits.length) weapon.push(`신살은 <b>${hits.map(x => x.name).join(" · ")}</b>이 살아 있습니다. ${hits.map(x => x.name + " — " + x.on).join(" ")}`);
-  else weapon.push("신살은 크게 발동하지 않았습니다. 화려한 한 방보다 매일의 누적이 무기인 명식입니다.");
+  weapon.push(T(`<b>${STEMS[ds].h}${BRANCHES[db].h}</b> 일주. 겉은 ${STEM_FACE[ds]}, 속은 ${BRANCH_INNER[db]}. 이 조합은 ${EL_HAN[strongEl]}(${strongEl})의 기운, 곧 ${EL_STRONG[strongEl]}이 가장 강한 명식입니다.`,
+    `<b>${(EX.stemRom || [])[ds]}-${(EX.branchRom || [])[db]}</b> day pillar — ${(EX.faceCap || [])[ds]} outside, ${(EX.inner || [])[db]} inside. This pairing puts the most weight on ${EL_HAN[strongEl]} ${elName(strongEl)}, which is ${(EX.elStrong || {})[strongEl] || ""}.`));
+  weapon.push(T(`십신에서는 <b>${topGod.g}(${topGod.n}개)</b>이 가장 많습니다. 무기는 "${topGod.mean.win}". 같은 기운이 과해지면 "${topGod.mean.lose}"로 바뀝니다.`,
+    `Among the ten gods, <b>${gsName(topGod.g)} (${topGod.n})</b> appears most often. The weapon is "${godEn(topGod.g, "win")}". Pushed too far, the same energy turns into "${godEn(topGod.g, "lose")}".`));
+  if (hits.length) weapon.push(T(`신살은 <b>${hits.map(x => x.name).join(" · ")}</b>이 살아 있습니다. ${hits.map(x => x.name + " — " + x.on).join(" ")}`,
+    `The stars alive in the chart are <b>${hits.map(x => x.name).join(" · ")}</b>. ${hits.map(x => x.name + " — " + (((EX.sinsal || {})[x.name] || {}).on || x.on)).join(" ")}`));
+  else weapon.push(T("신살은 크게 발동하지 않았습니다. 화려한 한 방보다 매일의 누적이 무기인 명식입니다.",
+    "No star is firing hard. This is a chart whose weapon is daily accumulation rather than one bright strike."));
 
   const weak = [];
-  if (missing.length) weak.push(`<b>${missing.map(e => EL_HAN[e]).join("·")}(${missing.join(", ")})</b>가 비어 있습니다. ${missing.map(e => (EL_TIP[e] && EL_TIP[e].talk) || "").filter(Boolean).join(" ")} 이 기운을 채우는 일(${missing.map(e => EL_FILL[e]).join(" · ")})이 보약입니다.`);
-  weak.push(`강약은 <b>${str.type}</b>(${Math.round(str.ratio * 100)}%). ${str.trap}`);
-  if (str.type === "신강") weak.push("기운이 넘칠 때는 말과 결정이 앞섭니다. 큰 결정은 하루를 두고, 사람에게 먼저 물어보는 절차를 넣으세요.");
-  else if (str.type === "신약") weak.push("기운이 얇을 때는 부탁을 못 해 혼자 떠안습니다. 도움을 청하는 것 자체를 루틴으로 만드세요.");
-  else weak.push("균형형은 장점이자 함정입니다. 어느 쪽도 강하지 않아 판을 스스로 정하지 않으면 남의 일정에 끌려갑니다.");
+  if (missing.length) {
+    weak.push(T(`<b>${missing.map(e => EL_HAN[e]).join("·")}(${missing.join(", ")})</b>가 비어 있습니다. ${missing.map(e => (EL_TIP[e] && EL_TIP[e].talk) || "").filter(Boolean).join(" ")} 이 기운을 채우는 일(${missing.map(e => EL_FILL[e]).join(" · ")})이 보약입니다.`,
+      `<b>${missing.map(e => EL_HAN[e] + " " + elName(e)).join(" · ")}</b> ${missing.length > 1 ? "are" : "is"} empty. ${missing.map(e => ((EX.elTip || {})[e] || {}).talk || "").filter(Boolean).join(" ")} Filling it — ${missing.map(e => (EX.elFill || {})[e] || "").join(" · ")} — is the medicine.`));
+  }
+  weak.push(T(`강약은 <b>${str.type}</b>(${Math.round(str.ratio * 100)}%). ${str.trap}`,
+    `Strength runs <b>${stType(str.type)}</b> (${Math.round(str.ratio * 100)}%). ${(EX.trap || {})[str.type] || ""}`));
+  if (str.type === "신강") weak.push(T("기운이 넘칠 때는 말과 결정이 앞섭니다. 큰 결정은 하루를 두고, 사람에게 먼저 물어보는 절차를 넣으세요.",
+    "When the current overflows, words and decisions run ahead. Let a big decision sit a day, and ask someone before you commit."));
+  else if (str.type === "신약") weak.push(T("기운이 얇을 때는 부탁을 못 해 혼자 떠안습니다. 도움을 청하는 것 자체를 루틴으로 만드세요.",
+    "When the current is thin you cannot ask, so you carry it alone. Make asking for help a routine in itself."));
+  else weak.push(T("균형형은 장점이자 함정입니다. 어느 쪽도 강하지 않아 판을 스스로 정하지 않으면 남의 일정에 끌려갑니다.",
+    "Balance is both the strength and the trap. Strong in neither direction, you get pulled into other people's schedules unless you set the table yourself."));
 
   return { weapon, weak, yong: EL_LUCK[str.yong], topGod };
 }
@@ -4567,21 +4681,29 @@ function deepMoney(p, a){
   const line = [];
 
   if (j + pj === 0) {
-    line.push("재성(정재·편재)이 드러나지 않았습니다. 돈은 '버는 힘'보다 <b>구조에 얹히는 방식</b>으로 들어옵니다. 월급·계약·자동이체처럼 내가 매번 결심하지 않아도 굴러가는 틀을 먼저 만드는 쪽이 맞습니다.");
+    line.push(T("재성(정재·편재)이 드러나지 않았습니다. 돈은 '버는 힘'보다 <b>구조에 얹히는 방식</b>으로 들어옵니다. 월급·계약·자동이체처럼 내가 매번 결심하지 않아도 굴러가는 틀을 먼저 만드는 쪽이 맞습니다.",
+      "Neither wealth star is showing. Money arrives less by <b>earning hard</b> than by sitting inside a structure. Build the frame that runs without a fresh decision from you — salary, contract, automatic transfer — before anything else."));
   } else if (pj > j) {
-    line.push(`편재 ${pj} · 정재 ${j}. 한 번에 크게 들어오는 <b>유동형</b>입니다. 영업·중개·플랫폼처럼 사람과 흐름을 타는 일에서 돈이 붙습니다. 들어온 돈이 머물지 않으니, 들어오는 즉시 떼어 두는 자동이체가 핵심입니다.`);
+    line.push(T(`편재 ${pj} · 정재 ${j}. 한 번에 크게 들어오는 <b>유동형</b>입니다. 영업·중개·플랫폼처럼 사람과 흐름을 타는 일에서 돈이 붙습니다. 들어온 돈이 머물지 않으니, 들어오는 즉시 떼어 두는 자동이체가 핵심입니다.`,
+      `Venture wealth ${pj}, steady wealth ${j}. You are the <b>flowing kind</b>: it comes in large at once. Money sticks where you ride people and movement — sales, brokering, platforms. It does not stay on its own, so the automatic transfer that skims it off the moment it lands is the whole game.`));
   } else {
-    line.push(`정재 ${j} · 편재 ${pj}. 정해진 수입을 키우는 <b>축적형</b>입니다. 월급·계약·적립처럼 반복되는 구조에서 강하고, 한 번의 큰 판보다 12개월의 꾸준함이 이깁니다.`);
+    line.push(T(`정재 ${j} · 편재 ${pj}. 정해진 수입을 키우는 <b>축적형</b>입니다. 월급·계약·적립처럼 반복되는 구조에서 강하고, 한 번의 큰 판보다 12개월의 꾸준함이 이깁니다.`,
+      `Steady wealth ${j}, venture wealth ${pj}. You are the <b>stacking kind</b>: you grow a fixed income. Structures that repeat are where you are strong — salary, contract, saving — and twelve quiet months beat one big round.`));
   }
-  if (sik >= 2) line.push(`식상 ${sik}개. 만들고 표현하는 힘이 돈이 됩니다. 기술·콘텐츠·강의처럼 <b>내 손에서 나온 것을 파는</b> 부업이 본업보다 오래 갈 수 있습니다.`);
-  if (gb + bi >= 2) line.push(`비견·겁재 ${gb + bi}개. 사람이 많을수록 돈이 새기 쉬운 구조입니다. 동업·보증·공동결제는 문서 없이 시작하지 마세요.`);
-  if (str.type === "신약" && pj >= 1) line.push("신약에 편재가 겹치면 아이디어는 많은데 실행을 혼자 감당하기 어렵습니다. 돈이 되는 일은 <b>한 번에 하나</b>만 남기세요.");
+  if (sik >= 2) line.push(T(`식상 ${sik}개. 만들고 표현하는 힘이 돈이 됩니다. 기술·콘텐츠·강의처럼 <b>내 손에서 나온 것을 파는</b> 부업이 본업보다 오래 갈 수 있습니다.`,
+    `Output ${sik}. Making and expressing is what turns into money. A side line selling <b>what comes out of your hands</b> — skill, content, teaching — can outlast the main job.`));
+  if (gb + bi >= 2) line.push(T(`비견·겁재 ${gb + bi}개. 사람이 많을수록 돈이 새기 쉬운 구조입니다. 동업·보증·공동결제는 문서 없이 시작하지 마세요.`,
+    `Companion and rival ${gb + bi}. The more people around you, the easier money leaks. Start no partnership, guarantee or shared payment without paper.`));
+  if (str.type === "신약" && pj >= 1) line.push(T("신약에 편재가 겹치면 아이디어는 많은데 실행을 혼자 감당하기 어렵습니다. 돈이 되는 일은 <b>한 번에 하나</b>만 남기세요.",
+    "A light chart with venture wealth has plenty of ideas and no capacity to run them alone. Keep <b>one</b> money-making thing at a time."));
 
   const leak = [];
-  if (gb) leak.push(`겁재 ${gb} — 경쟁·충동 결제. 결제 전 24시간 규칙.`);
-  if (bi) leak.push(`비견 ${bi} — 동업·보증. 금액이 아니라 '관계'로 나가는 돈이 위험합니다.`);
-  if ((gods["편관"] || 0) + (gods["정관"] || 0) >= 2) leak.push("관성 — 책임·체면 유지비. 쓰지 않아도 되는 자리값이 새는 지점입니다.");
-  if (!leak.length) leak.push("큰 누수는 보이지 않습니다. 대신 '기회를 기다리다 놓치는 비용'이 더 큽니다. 작은 금액으로 먼저 시작하세요.");
+  if (gb) leak.push(T(`겁재 ${gb} — 경쟁·충동 결제. 결제 전 24시간 규칙.`, `Rival ${gb} — competition and impulse buying. Set a 24-hour rule before paying.`));
+  if (bi) leak.push(T(`비견 ${bi} — 동업·보증. 금액이 아니라 '관계'로 나가는 돈이 위험합니다.`, `Companion ${bi} — partnership and guarantees. The money that leaves through a relationship, not an amount, is the danger.`));
+  if ((gods["편관"] || 0) + (gods["정관"] || 0) >= 2) leak.push(T("관성 — 책임·체면 유지비. 쓰지 않아도 되는 자리값이 새는 지점입니다.",
+    "Authority — the upkeep of duty and face. The seat you pay for without needing to sit in it is where it goes."));
+  if (!leak.length) leak.push(T("큰 누수는 보이지 않습니다. 대신 '기회를 기다리다 놓치는 비용'이 더 큽니다. 작은 금액으로 먼저 시작하세요.",
+    "No large leak shows. What costs more is the wait for a big chance. Start with a small amount now."));
 
   return {
     line, leak,
@@ -4600,15 +4722,22 @@ function deepPeople(p){
   const chung = (db + 6) % 12;
   const hyung = [[2, 5], [5, 8], [2, 8], [1, 10], [10, 7], [0, 3]].filter(x => x.includes(db)).map(x => x.find(v => v !== db));
 
+  const anEn = i => (BRANCHES[i].h + " " + ((EX.animal || [])[i] || BRANCHES[i].animal));
   const good = [];
-  good.push(`나를 채워 주는 기운은 <b>${EL_HAN[mother]}(${mother})</b>입니다. 이 기운이 강한 사람은 ${EL_FILL[mother]}에 능하고, 곁에 있으면 내 결정이 빨라집니다.`);
-  good.push(`지지로는 <b>${BRANCHES[yukhap].h}(${BRANCHES[yukhap].animal})</b> 띠가 육합입니다. 말이 통하고, 싸워도 금방 돌아옵니다.`);
-  good.push(`내가 채워 줄 수 있는 쪽은 <b>${EL_HAN[child]}(${child})</b>. 이 사람에게는 내가 '정리해 주는 사람'이 됩니다.`);
+  good.push(T(`나를 채워 주는 기운은 <b>${EL_HAN[mother]}(${mother})</b>입니다. 이 기운이 강한 사람은 ${EL_FILL[mother]}에 능하고, 곁에 있으면 내 결정이 빨라집니다.`,
+    `The element that fills you is <b>${EL_HAN[mother]} ${elName(mother)}</b>. Someone strong in it is good at ${(EX.elFill || {})[mother] || ""}; beside them your decisions come faster.`));
+  good.push(T(`지지로는 <b>${BRANCHES[yukhap].h}(${BRANCHES[yukhap].animal})</b> 띠가 육합입니다. 말이 통하고, 싸워도 금방 돌아옵니다.`,
+    `By branch, <b>${BRANCHES[yukhap].h} (${((EX.animal || [])[yukhap] || BRANCHES[yukhap].animal)})</b> is your pair harmony. You understand each other, and a fight comes back quickly.`));
+  good.push(T(`내가 채워 줄 수 있는 쪽은 <b>${EL_HAN[child]}(${child})</b>. 이 사람에게는 내가 '정리해 주는 사람'이 됩니다.`,
+    `The one you can fill is <b>${EL_HAN[child]} ${elName(child)}</b>. To them you become the person who puts things in order.`));
 
   const bad = [];
-  bad.push(`<b>${BRANCHES[chung].h}(${BRANCHES[chung].animal})</b> 띠는 정면 충입니다. 끌리지만 결론이 자주 엇갈립니다.`);
-  if (hyung.length) bad.push(`<b>${hyung.map(i => BRANCHES[i].h + "(" + BRANCHES[i].animal + ")").join(", ")}</b>는 형입니다. 서로를 고치려 들면 오래 못 갑니다.`);
-  bad.push(`기운으로는 <b>${EL_HAN[ELS[(EL_CYCLE[myEl] + 2) % 5]]}</b>이 과한 사람. 내 결을 누르는 쪽이라 함께 있으면 말수가 줄어듭니다.`);
+  bad.push(T(`<b>${BRANCHES[chung].h}(${BRANCHES[chung].animal})</b> 띠는 정면 충입니다. 끌리지만 결론이 자주 엇갈립니다.`,
+    `The <b>${((EX.animal || [])[chung] || BRANCHES[chung].animal)} (${BRANCHES[chung].h})</b> is a head-on clash. The pull is real and the conclusions rarely meet.`));
+  if (hyung.length) bad.push(T(`<b>${hyung.map(i => BRANCHES[i].h + "(" + BRANCHES[i].animal + ")").join(", ")}</b>는 형입니다. 서로를 고치려 들면 오래 못 갑니다.`,
+    `<b>${hyung.map(i => ((EX.animal || [])[i] || BRANCHES[i].animal) + " (" + BRANCHES[i].h + ")").join(", ")}</b> is friction. Try to fix each other and it will not last.`));
+  bad.push(T(`기운으로는 <b>${EL_HAN[ELS[(EL_CYCLE[myEl] + 2) % 5]]}</b>이 과한 사람. 내 결을 누르는 쪽이라 함께 있으면 말수가 줄어듭니다.`,
+    `By element, someone with too much <b>${EL_HAN[ELS[(EL_CYCLE[myEl] + 2) % 5]]} ${elName(ELS[(EL_CYCLE[myEl] + 2) % 5])}</b>. They press on your grain and the words thin out.`));
 
   return { good, bad };
 }
@@ -4627,7 +4756,7 @@ function flowChart(series, labels){
   const dots = series[0].map((v, i) => (v === max || v === min)
     ? `<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="4" fill="${v === max ? "#C0362C" : "rgba(140,131,119,.7)"}"/>` : "").join("");
   const xl = labels.map((l, i) => i % 3 === 0 ? `<text x="${sx(i).toFixed(1)}" y="${H - 6}" font-size="10" fill="rgba(140,131,119,.9)" text-anchor="middle">${l}</text>` : "").join("");
-  return `<svg class="flowchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026~2027 월별 재물 흐름 곡선">
+  return `<svg class="flowchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T(YEAR + "~" + (YEAR + 1) + " 월별 재물 흐름 곡선", "Monthly money curve, " + YEAR + "–" + (YEAR + 1))}">
     <line x1="${PAD}" y1="${H - PAD}" x2="${W - PAD}" y2="${H - PAD}" stroke="var(--line)" stroke-width="1"/>${paths}${dots}${xl}</svg>`;
 }
 
@@ -4635,15 +4764,19 @@ function deepFlow(p, a){
   const m26 = a.money12.map(x => x.score);
   const rows27 = monthScores(p, YEAR + 1, "money");
   const m27 = rows27.map(x => x.score);
-  const labels = Array.from({ length: 12 }, (_, i) => (i + 1) + "월");
-  const best26 = a.money12.slice().sort((x, y) => y.score - x.score).slice(0, 3).map(x => x.m + "월");
-  const worst26 = a.money12.slice().sort((x, y) => x.score - y.score).slice(0, 2).map(x => x.m + "월");
-  const best27 = rows27.slice().sort((x, y) => y.score - x.score).slice(0, 3).map(x => x.m + "월");
+  const labels = Array.from({ length: 12 }, (_, i) => T((i + 1) + "월", moShort(i + 1)));
+  const mlist = arr => arr.map(x => mo(x.m));
+  const best26 = mlist(a.money12.slice().sort((x, y) => y.score - x.score).slice(0, 3));
+  const worst26 = mlist(a.money12.slice().sort((x, y) => x.score - y.score).slice(0, 2));
+  const best27 = mlist(rows27.slice().sort((x, y) => y.score - x.score).slice(0, 3));
   const yf = a.yf;
   const lines = [];
-  lines.push(`<b>${YEAR}년</b>은 ${STEM_COLOR_KO[yf.colorHan] || yf.colorHan} ${yf.animal}의 해입니다. 돈이 트이는 달은 <b>${best26.join(" · ")}</b>, 새기 쉬운 달은 ${worst26.join(" · ")}입니다. 큰 결제와 보증은 새는 달로 미루세요.`);
-  lines.push(`<b>${YEAR + 1}년</b>은 <b>${best27.join(" · ")}</b>에 흐름이 다시 열립니다. 올해 잡은 구조를 내년 상반기에 한 번 점검하면 좋습니다.`);
-  lines.push("실선이 올해, 점선이 내년입니다. 점은 최고·최저 달을 표시합니다.");
+  lines.push(T(`<b>${YEAR}년</b>은 ${STEM_COLOR_KO[yf.colorHan] || yf.colorHan} ${yf.animal}의 해입니다. 돈이 트이는 달은 <b>${best26.join(" · ")}</b>, 새기 쉬운 달은 ${worst26.join(" · ")}입니다. 큰 결제와 보증은 새는 달로 미루세요.`,
+    `<b>${YEAR}</b> is the year of the ${((EX.colorAdj || {})[STEM_COLOR_KO[yf.colorHan]] || "red")} ${((EX.animal || [])[yf.yb] || "horse")}. Money opens in <b>${best26.join(" · ")}</b>, and leaks in ${worst26.join(" · ")}. Push big payments and guarantees into the leaking months.`));
+  lines.push(T(`<b>${YEAR + 1}년</b>은 <b>${best27.join(" · ")}</b>에 흐름이 다시 열립니다. 올해 잡은 구조를 내년 상반기에 한 번 점검하면 좋습니다.`,
+    `<b>${YEAR + 1}</b> opens again in <b>${best27.join(" · ")}</b>. Check the structure you set this year once in the first half.`));
+  lines.push(T("실선이 올해, 점선이 내년입니다. 점은 최고·최저 달을 표시합니다.",
+    "The solid line is this year, the dashed line the next. The dots mark the highest and lowest months."));
   return { chart: flowChart([m26, m27], labels), lines };
 }
 
@@ -4653,13 +4786,19 @@ function deepMatch(partner, c){
   const you = partner.pillars, ys = you.day.si, yb = you.day.bi;
   const youDom = ELS.slice().sort((x, y) => partner.stats.count[y] - partner.stats.count[x])[0];
   const youLack = partner.stats.missing;
+  const CMPx = (EX.compat || {});
   const lines = [];
-  lines.push(`상대는 <b>${EL_HAN[youDom]}(${youDom})</b>이 강하고 겉은 ${STEM_FACE[ys]}, 속은 ${BRANCH_INNER[yb]}입니다. 겉으로는 ${STEM_FACE[ys]}처럼 보이지만 결정적인 순간에는 ${BRANCH_INNER[yb]} 쪽이 나옵니다.`);
+  lines.push(T(`상대는 <b>${EL_HAN[youDom]}(${youDom})</b>이 강하고 겉은 ${STEM_FACE[ys]}, 속은 ${BRANCH_INNER[yb]}입니다. 겉으로는 ${STEM_FACE[ys]}처럼 보이지만 결정적인 순간에는 ${BRANCH_INNER[yb]} 쪽이 나옵니다.`,
+    `They run strong in <b>${EL_HAN[youDom]} ${elName(youDom)}</b> — ${(EX.face || [])[ys]} outside, ${(EX.inner || [])[yb]} inside. They read as ${(EX.face || [])[ys]} until the decisive moment, and then the ${(EX.innerPlain || [])[yb]} comes out.`));
   lines.push(youLack.length
-    ? `상대에게 비어 있는 기운은 <b>${youLack.map(e => EL_HAN[e]).join("·")}</b>입니다. 당신이 이 기운을 타고나면 상대는 당신 곁에서 '설명하지 않아도 되는 편안함'을 느낍니다.`
-    : "상대는 오행이 고르게 채워져 있습니다. 대신 스스로 결정을 미루는 순간이 많아, 당신이 방향을 정해 주면 관계가 빨라집니다.");
-  lines.push(`부딪히는 지점은 <b>${c.stemRel} · ${c.branchRel}</b>입니다. ${c.branchRel === "충" ? "끌림이 강한 대신 결론이 자주 엇갈립니다. 결정을 미루지 말고 그날 안에 말로 끝내세요." : c.branchRel === "형" ? "서로를 고치려는 순간이 위험합니다. 조언은 요청받았을 때만." : "큰 마찰은 적지만, 편해서 표현을 줄이는 순간이 멀어지는 지점입니다."}`);
-  lines.push(`지금 상대에게 필요한 말은 <b>"네가 어떻게 생각하는지 궁금해"</b>입니다. ${c.grade} ${c.total}점은 답이 아니라 대화의 시작점입니다.`);
+    ? T(`상대에게 비어 있는 기운은 <b>${youLack.map(e => EL_HAN[e]).join("·")}</b>입니다. 당신이 이 기운을 타고나면 상대는 당신 곁에서 '설명하지 않아도 되는 편안함'을 느낍니다.`,
+      `What is empty in them is <b>${youLack.map(e => EL_HAN[e] + " " + elName(e)).join(" · ")}</b>. Born with that element, you give them the ease of not having to explain themselves.`)
+    : T("상대는 오행이 고르게 채워져 있습니다. 대신 스스로 결정을 미루는 순간이 많아, 당신이 방향을 정해 주면 관계가 빨라집니다.",
+      "Their elements are evenly filled. They do postpone their own decisions, so set the direction and the relationship moves faster."));
+  lines.push(T(`부딪히는 지점은 <b>${c.stemRel} · ${c.branchRel}</b>입니다. ${c.branchRel === "충" ? "끌림이 강한 대신 결론이 자주 엇갈립니다. 결정을 미루지 말고 그날 안에 말로 끝내세요." : c.branchRel === "형" ? "서로를 고치려는 순간이 위험합니다. 조언은 요청받았을 때만." : "큰 마찰은 적지만, 편해서 표현을 줄이는 순간이 멀어지는 지점입니다."}`,
+    `The join between you: <b>${(CMPx.rel || {})[c.stemRel] || c.stemRel} · ${(CMPx.rel || {})[c.branchRel] || c.branchRel}</b>. ${c.branchRel === "충" ? "The pull is strong and the conclusions rarely meet. Don't postpone the decision — finish it in words the same day." : c.branchRel === "형" ? "The moment you try to fix each other is the danger. Advise only when asked." : "Large friction is rare. Comfort is what makes you both say less, and that is the point where you drift."}`));
+  lines.push(T(`지금 상대에게 필요한 말은 <b>"네가 어떻게 생각하는지 궁금해"</b>입니다. ${c.grade} ${c.total}점은 답이 아니라 대화의 시작점입니다.`,
+    `What they need to hear now is <b>"I want to know how you see it."</b> ${(CMPx.grade || {})[c.grade] || c.grade} at ${c.total} is not the answer — it is where the conversation starts.`));
   return lines;
 }
 
@@ -5077,6 +5216,10 @@ function cinemaData(p, a) {
   });
 
   /* ── 4. 막 만들기 ── */
+  const CEN = (EX.cn || {});
+  const EN_PH = CEN.phrase || {}, EN_PLACE = CEN.place || {}, EN_TIME = CEN.time || {};
+  const EN_BODY = CEN.body || {}, EN_GS = CEN.gs || {}, EN_TAIL = CEN.elTail || {}, EN_TITLE = CEN.title || {};
+  const EN_LINES = CEN.lines || {};
   const acts = rows.map((r, i) => {
     const st = stageFor[i], tm = timeFor[i], w = weatherFor[i];
     const d = r.d, gs = d.gs, gb = r.gb;
@@ -5086,10 +5229,12 @@ function cinemaData(p, a) {
     const props = propFor[i].slice();
     const cam = camFor[i];
     const sil = cam === "silhouette" ? "silhouette" : null;
+    const phraseIdx = Math.max(0, CN_WEATHER[w].phrase.indexOf(phraseFor[i]));
 
     /* 1줄 — 화면에 실제로 그려지는 장면 */
     const body = CN_BODY[st][grpIdx];
-    const l1 = `${phraseFor[i]} ${place.ko}의 ${time.gen}. ${body}`;
+    const l1 = T(`${phraseFor[i]} ${place.ko}의 ${time.gen}. ${body}`,
+      `${(EN_PH[w] || [""])[phraseIdx] || ""} ${EN_TIME[tm] || tm} at ${EN_PLACE[st] || st}. ${(EN_BODY[st] || [])[grpIdx] || ""}`);
     narr.claim(l1);
 
     /* 2줄 — 그 10년이 요구하는 것 (십신군 × 길흉 + 대운 오행의 태도) */
@@ -5098,10 +5243,18 @@ function cinemaData(p, a) {
     const elTail = narr.pick(CN_EL_TAIL[r.el] || CN_EL_TAIL["토"], "el" + i);
     const l2 = i === 0 ? `${gsLine}` : `${gsLine} ${elTail}`;
     narr.claim(l2);
+    const gsPoolEn = (EN_GS[r.grp] || EN_GS["자기"] || {})[good ? "good" : "hard"] || [];
+    const gsLineEn = narr.pick(gsPoolEn, "gsEN" + i + r.grp + (good ? "g" : "h"));
+    const elTailEn = narr.pick(EN_TAIL[r.el] || EN_TAIL["토"] || [], "elEN" + i);
+    const l2en = i === 0 ? gsLineEn : gsLineEn + " " + elTailEn;
+    narr.claim(l2en);
 
     /* 3줄 — 지금 / 앞으로 / 지나온 */
-    let l3;
+    let l3, l3en;
     const elKo = EL_LUCK[r.el] || EL_LUCK["토"];
+    const trapEn = (EX.trap || {})[a.str.type] || "";
+    const dirEn = (EX.dirName || {})[elKo.dir] || elKo.dir;
+    const colorEn = (EX.colorName || {})[elKo.color] || elKo.color;
     if (i === 0) {
       l3 = narr.pick([
         "이 시기의 결핍은 평생의 취향이 됩니다. 좋아했던 것을 기억해 두세요.",
@@ -5109,6 +5262,7 @@ function cinemaData(p, a) {
         "아직 이름이 없던 시절. 그때의 취향이 지금의 직업이 됩니다.",
         "이때의 기억은 장면보다 오래 남습니다."
       ], "child" + i);
+      l3en = narr.pick(EN_LINES.child || [], "childEN" + i);
     } else if (r.now) {
       l3 = narr.pick([
         `지금 당신은 이 장면 안에 있습니다. ${a.str.trap}`,
@@ -5117,6 +5271,7 @@ function cinemaData(p, a) {
         "지금 이 자리에서 고른 하나가 다음 장면의 색을 바꿉니다.",
         "아직 끝나지 않은 장면입니다. 지금의 태도가 결말을 정합니다."
       ], "now" + i);
+      l3en = (narr.pick(EN_LINES.now || [], "nowEN" + i) || "").replace("{trap}", trapEn);
     } else if (r.future) {
       l3 = narr.pick([
         `아직 오지 않은 장면입니다. ${josaKo(yongEl, "을", "를")} 곁에 두고 준비하세요.`,
@@ -5125,6 +5280,8 @@ function cinemaData(p, a) {
         "닥쳐올 10년입니다. 지금의 습관이 그때의 속도가 됩니다.",
         "곧 열릴 장면입니다. 무대에 오를 준비는 지금 시작됩니다."
       ], "fut" + i);
+      l3en = (narr.pick(EN_LINES.future || [], "futEN" + i) || "")
+        .replace("{yong}", elName(yongEl)).replace("{dir}", dirEn).replace("{color}", colorEn);
     } else {
       l3 = narr.pick([
         `지나온 장면입니다. 그때의 선택이 지금의 ${GROUP_TEXT[r.grp] ? GROUP_TEXT[r.grp].kw : "성격"}을 만들었습니다.`,
@@ -5133,18 +5290,27 @@ function cinemaData(p, a) {
         `그 시절의 ${GROUP_TEXT[r.grp] ? GROUP_TEXT[r.grp].kw : "고집"}이 지금의 무기입니다.`,
         "그 장면은 이미 지나갔습니다. 남은 것은 습관과 사람뿐입니다."
       ], "past" + i);
+      const kwEn = T(GROUP_TEXT[r.grp] ? GROUP_TEXT[r.grp].kw : "기질", (EX.groupText && EX.groupText[r.grp] ? EX.groupText[r.grp].kw : "temper"));
+      l3en = (narr.pick(EN_LINES.past || [], "pastEN" + i) || "")
+        .replace("{kw}", kwEn).replace("{gs}", gsName(gs));
     }
     narr.claim(l3);
+    narr.claim(l3en);
 
     const title = (CN_TITLE[st] && CN_TITLE[st][r.grp]) || CN_TITLE[st]["자기"];
+    const titleEn = (EN_TITLE[st] && EN_TITLE[st][r.grp]) || (EN_TITLE[st] && EN_TITLE[st]["자기"]) || (EN_TITLE.school || {}).자기 || "";
     const sceneMeta = `${place.ko} · ${time.ko} · ${weather.ko} · ${CN_PARTICLE_KO[particleFor[i]]}`;
+    const sceneMetaEn = `${(CEN.placeCap || {})[st] || st} · ${(CEN.timeCap || {})[tm] || tm} · ${(CEN.weather || {})[w] || w} · ${(CEN.particle || {})[particleFor[i]] || ""}`;
+    const scopeEn = (CEN.scope || [])[i] || r.st.scope;
+    const tagEn = (CEN.tag || [])[i] || r.st.tag;
 
     return {
-      no: i + 1, theme: cnMood(st, tm, w), chip: `${place.ko} ${time.ko}`,
-      title, scope: r.st.scope, tag: r.st.tag,
-      han: d.han, ko: d.ko, gs, gb, ageLine: d.from + "–" + d.to + "세",
-      cardSub: `${d.han}大運 · ${d.from}–${d.to}세 · ${gs}${gb !== gs ? "/" + gb : ""}`,
-      sceneMeta,
+      no: i + 1, theme: cnMood(st, tm, w), chip: T(`${place.ko} ${time.ko}`, `${(CEN.placeCap || {})[st] || st} ${((CEN.timeCap || {})[tm] || tm).toLowerCase()}`),
+      title: T(title, titleEn), scope: T(r.st.scope, scopeEn), tag: T(r.st.tag, tagEn),
+      han: d.han, ko: d.ko, gs, gb, ageLine: T(d.from + "–" + d.to + "세", d.from + "–" + d.to),
+      cardSub: T(`${d.han}大運 · ${d.from}–${d.to}세 · ${gs}${gb !== gs ? "/" + gb : ""}`,
+        `${d.han} decade luck · ${d.from}–${d.to} · ${gsName(gs)}${gb !== gs ? " / " + gsName(gb) : ""}`),
+      sceneMeta: T(sceneMeta, sceneMetaEn),
       el: r.el, elHan: EL_HAN[r.el], accent: elKo.hex,
       now: r.now, future: r.future,
       scene: {
@@ -5153,6 +5319,7 @@ function cinemaData(p, a) {
         accent: elKo.hex, child: i === 0, sceneKey: st + "|" + tm + "|" + w + "|" + ds + "|" + d.han
       },
       lines: [l1, l2, l3],
+      linesEn: [l1, l2en, l3en],
       score: Math.round(r.score * 100) / 100
     };
   });
@@ -5164,29 +5331,42 @@ function cinemaData(p, a) {
   const curIdx = curRow ? rows.indexOf(curRow) : 0;
   const curAct = acts[curIdx];
   const firstAct = acts[0];
+  const dayPillarKo = `${STEMS[p.pillars.day.si].h}${BRANCHES[p.pillars.day.bi].h}`;
+  const dayPillarEn = `${STEMS[p.pillars.day.si].h}${BRANCHES[p.pillars.day.bi].h}`;
+  const imgEn = (CEN.img || [])[ds] || "figure";
+  const introTitle = `${dayStem.h}${EL_HAN[dayStem.el]}의 ${img}`;
+  const introTitleEn = `A ${imgEn} under ${dayStem.h}${EL_HAN[dayStem.el]}`;
+  const introMeta = `${p.y}.${pad2(p.m)}.${pad2(p.d)}  ·  ${dayStem.k}${BRANCHES[p.pillars.day.bi].k} 일주  ·  ${a.str.type}  ·  용신 ${EL_HAN[yongEl]}`;
+  const introMetaEn = `${p.y}.${pad2(p.m)}.${pad2(p.d)}  ·  ${dayPillarEn} day pillar  ·  ${stType(a.str.type)}  ·  favourable ${EL_HAN[yongEl]}`;
+  const introFoot = `五 幕  ·  ${dn.list[0].from}세부터의 다섯 번의 대운  ·  ${CN_PLACE[firstAct.scene.stage].ko}에서 시작`;
+  const introFootEn = `FIVE ACTS  ·  five decades of luck from age ${dn.list[0].from}  ·  starting at ${(CEN.place || {})[firstAct.scene.stage] || ""}`;
 
   return {
     name: p.name,
     gender: p.gender === "여" ? "여" : "남",
-    subtitle: `${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${STEMS[p.pillars.day.si].h}${BRANCHES[p.pillars.day.bi].h} 일주 · ${a.str.type}`,
+    subtitle: T(`${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${dayPillarKo} 일주 · ${a.str.type}`,
+      `${p.y}.${pad2(p.m)}.${pad2(p.d)} · ${dayPillarEn} day pillar · ${stType(a.str.type)}`),
     yongEl,
     intro: {
-      title: `${dayStem.h}${EL_HAN[dayStem.el]}의 ${img}`,
+      title: T(introTitle, introTitleEn),
       name: p.name,
-      meta: `${p.y}.${pad2(p.m)}.${pad2(p.d)}  ·  ${dayStem.k}${BRANCHES[p.pillars.day.bi].k} 일주  ·  ${a.str.type}  ·  용신 ${EL_HAN[yongEl]}`,
-      foot: `五 幕  ·  ${dn.list[0].from}세부터의 다섯 번의 대운  ·  ${CN_PLACE[firstAct.scene.stage].ko}에서 시작`
+      meta: T(introMeta, introMetaEn),
+      foot: T(introFoot, introFootEn)
     },
     acts,
-    outroTitle: "다음 장면은 당신이 씁니다",
+    outroTitle: T("다음 장면은 당신이 씁니다", CEN.outroTitle || "You write the next scene"),
     outro: {
-      kicker: "五 幕 의   끝",
-      title: "다음 장면은 당신이 씁니다",
+      kicker: T("五 幕 의   끝", CEN.outroKicker || "THE END OF FIVE ACTS"),
+      title: T("다음 장면은 당신이 씁니다", CEN.outroTitle || "You write the next scene"),
       lines: [
-        `일간 ${dayStem.h}${dayStem.k}(${img}) · ${a.str.type} · 용신 ${EL_HAN[yongEl]}·${yongEl}`,
-        `가장 센 기운 ${dom} · 비어 있는 기운 ${missing.length ? missing.map(e => EL_HAN[e]).join("·") : "없음"}`,
-        `지금은 ${curAct ? curAct.ko + " 대운 · " + curAct.title : "새 장면"}의 자리`
+        T(`일간 ${dayStem.h}${dayStem.k}(${img}) · ${a.str.type} · 용신 ${EL_HAN[yongEl]}·${yongEl}`,
+          `${dayStem.h} ${(EX.stemName || [])[ds] || img} · ${stType(a.str.type)} · favourable ${EL_HAN[yongEl]}`),
+        T(`가장 센 기운 ${dom} · 비어 있는 기운 ${missing.length ? missing.map(e => EL_HAN[e]).join("·") : "없음"}`,
+          `Strongest ${EL_HAN[dom]} ${elName(dom)} · empty ${missing.length ? missing.map(e => EL_HAN[e] + " " + elName(e)).join(", ") : "none"}`),
+        T(`지금은 ${curAct ? curAct.ko + " 대운 · " + curAct.title : "새 장면"}의 자리`,
+          curAct ? `You are in the ${curAct.han} decade · ${curAct.title}` : "A new scene")
       ],
-      foot: "사주는 정해진 대본이 아니라 지금을 읽는 지도입니다"
+      foot: T("사주는 정해진 대본이 아니라 지금을 읽는 지도입니다", CEN.outroFoot || "")
     }
   };
 }
@@ -5207,16 +5387,17 @@ function buildCinema(p, a){
   const data = cinemaData(p, a);
   host.innerHTML = `
   <article class="card">
-    <div class="chead"><div><p class="k">五幕</p><h2>내 인생 시네마</h2></div>
-      <span class="side">5막 · 약 1분</span></div>
-    <p class="note" style="margin:0 0 12px">10년 대운의 흐름을 다섯 장면으로 옮긴 필름입니다. 고비와 인연이 오는 시기는 사람마다 달라 장면의 순서와 색감, 자막이 모두 달라집니다. 영상 저장을 누르면 webm 파일로 내려받습니다.</p>
+    <div class="chead"><div><p class="k">五幕</p><h2>${T("내 인생 시네마", "My life cinema")}</h2></div>
+      <span class="side">${T("5막 · 약 1분", "Five acts, about a minute")}</span></div>
+    <p class="note" style="margin:0 0 12px">${T("10년 대운의 흐름을 다섯 장면으로 옮긴 필름입니다. 고비와 인연이 오는 시기는 사람마다 달라 장면의 순서와 색감, 자막이 모두 달라집니다. 영상 저장을 누르면 webm 파일로 내려받습니다.",
+      "The decades of your life, cut into five scenes. When the hard stretches and the people arrive differs for everyone, so the order, the colour and the lines are yours alone. Press save video to keep it as a webm file.")}</p>
     <div id="cinemaMount"></div>
   </article>
   ${funnelHtml("cinema")}`;
   if (window.SajuCinema) {
     SajuCinema.mount($("#cinemaMount"), data);
   } else {
-    $("#cinemaMount").innerHTML = '<p class="note">시네마 플레이어를 불러오지 못했습니다. 새로고침해 주세요.</p>';
+    $("#cinemaMount").innerHTML = '<p class="note">' + T("시네마 플레이어를 불러오지 못했습니다. 새로고침해 주세요.", "The cinema player could not load. Please refresh.") + '</p>';
   }
 }
 
@@ -5233,18 +5414,19 @@ function buildDeep(p, a){
   const dm = deepMatch(partner, c);
   host.innerHTML = longDeepHtml(p, a) + `
   <article class="card">
-    <div class="chead"><div><p class="k">流</p><h2>${YEAR}~${YEAR + 1} 흐름 곡선</h2></div>
-      <span class="side">월별 재물 지수</span></div>
+    <div class="chead"><div><p class="k">流</p><h2>${T(YEAR + "~" + (YEAR + 1) + " 흐름 곡선", YEAR + "–" + (YEAR + 1) + " flow curve")}</h2></div>
+      <span class="side">${T("월별 재물 지수", "Monthly money index")}</span></div>
     ${fl.chart}
     ${fl.lines.map(t => `<p class="note" style="font-size:12px;line-height:1.7;margin:8px 0 0">${t}</p>`).join("")}
   </article>
 
   <article class="card">
-    <div class="chead"><div><p class="k">心</p><h2>2인 궁합 속마음</h2></div>
-      <span class="side">${dm ? "저장된 상대 기준" : "상대 미입력"}</span></div>
-    ${dm ? dm.map(t => `<div class="srow"><span class="sn">읽기</span><span>${t}</span></div>`).join("")
-         : `<p class="note" style="margin:0">궁합 탭에서 상대 생년월일을 넣으면, 그 사람의 기운과 부딪히는 지점까지 풀어 드립니다.</p>
-            <div class="cta" style="padding:12px 0 0"><button class="pri" data-goto="match">궁합 입력하러 가기</button></div>`}
+    <div class="chead"><div><p class="k">心</p><h2>${T("2인 궁합 속마음", "What the two of you do not say")}</h2></div>
+      <span class="side">${dm ? T("저장된 상대 기준", "From the saved partner") : T("상대 미입력", "No partner yet")}</span></div>
+    ${dm ? dm.map(t => `<div class="srow"><span class="sn">${T("읽기", "Read")}</span><span>${t}</span></div>`).join("")
+         : `<p class="note" style="margin:0">${T("궁합 탭에서 상대 생년월일을 넣으면, 그 사람의 기운과 부딪히는 지점까지 풀어 드립니다.",
+              "Add their birth date in the match tab and the reading goes right down to where the two of you collide.")}</p>
+            <div class="cta" style="padding:12px 0 0"><button class="pri" data-goto="match">${T("궁합 입력하러 가기", "Add their details")}</button></div>`}
   </article>
   ${funnelHtml("deep")}`;
   $$("[data-goto]", host).forEach(b => b.addEventListener("click", () => go(b.getAttribute("data-goto"))));
@@ -5479,13 +5661,19 @@ function monthPlan(p, a, year) {
 function longDeepHtml(p, a) {
   const si = p.pillars.day.si, bi = p.pillars.day.bi;
   const stem = STEMS[si].k, branch = BRANCHES[bi].k;
-  const S = STEM_LONG[stem] || STEM_LONG["갑"];
+  const ESL = (EX.stemLong || {});
+  const S = EN ? (ESL[stem] || ESL["갑"] || STEM_LONG[stem]) : (STEM_LONG[stem] || STEM_LONG["갑"]);
   const st = p.stats;
   const strong = ELS.slice().sort(function (x, y) { return st.count[y] - st.count[x]; })[0];
   const missing = st.missing;
   const ms = moneyStructure(p);
+  const GL = (EX.groupLong || {});
+  const GD = (EX.gsDecade || {});
   const G1 = GROUP_LONG[ms.top];
   const G2 = GROUP_LONG[ms.second] || GROUP_LONG["식상"];
+  const G1E = GL[ms.top] || { name: ms.top, money: "", work: "", love: "" };
+  const G2E = GL[ms.second] || GL["식상"] || { money: "", work: "" };
+  const g1Name = T(ms.top === "재성" ? "실리형" : G1.name, G1E.name);
   const dn = daeunOf(p);
   const cur = dn.list.filter(function (x) { return x.now; })[0] || dn.list[0];
   const nxt = dn.list[dn.list.indexOf(cur) + 1];
@@ -5493,127 +5681,191 @@ function longDeepHtml(p, a) {
   const plan27 = monthPlan(p, a, YEAR + 1);
   const love = monthScores(p, YEAR, "love").slice().sort(function (x, y) { return y.score - x.score; });
   const loveTop = love.slice(0, 2);
+  const age = p.age || (new Date().getFullYear() - p.y);
+  /* 영문 요약용: 첫 문장만 떼어 쓴다 */
+  const firstOf = (t) => String(t || "").split(". ")[0].replace(/\.$/, "") + ".";
+  const sFirst = EN ? firstOf(S.first) : String(S.first || "").split(".")[0] + ".";
+  const sAlone = EN ? firstOf(S.alone) : String(S.alone || "").split(".")[0] + ".";
+  const sPress = EN ? firstOf(S.pressure) : String(S.pressure || "").split(".")[0] + ".";
+  const ml = (arr) => arr.map(function (x) { return mo(x.m); }).join(" · ");
+  const yongPa = (p) => elName(p);
+  const gDecade = (gs) => T(GS_DECADE[gs] || "", GD[gs] || "");
 
   function monthLine(m, kind) {
-    const g = kind === "push" ? GS_PUSH[m.gs] : GS_HOLD[m.gs];
-    return "<li><b>" + m.m + "월</b> <span class=\"ld-han\">" + m.han + "·" + m.gs + "</span><span>" + g + "</span></li>";
+    const ko = kind === "push" ? GS_PUSH[m.gs] : GS_HOLD[m.gs];
+    const en = kind === "push" ? (EX.gsPush || {})[m.gs] : (EX.gsHold || {})[m.gs];
+    const g = T(ko, en);
+    return "<li><b>" + mo(m.m) + "</b> <span class=\"ld-han\">" + m.han + "·" + T(m.gs, gsName(m.gs)) + "</span><span>" + g + "</span></li>";
   }
 
   return `
   <article class="card ld-card ld-lead">
     <p class="k">論</p>
-    <h2>${stem}${branch} 일주, ${a.str.type} · ${ms.top === "재성" ? "실리형" : G1.name}</h2>
-    <p class="ld-sum">${S.core} ${S.first.split(".")[0]}. 그런데 혼자 있을 때는 ${S.alone.split(".")[0]}. 이 간극이 당신을 설명하는 첫 번째 열쇠입니다.</p>
+    <h2>${T(stem + branch + " 일주, " + a.str.type + " · " + (ms.top === "재성" ? "실리형" : G1.name),
+      STEMS[si].h + BRANCHES[bi].h + " day pillar, " + stType(a.str.type) + " · " + g1Name.charAt(0).toUpperCase() + g1Name.slice(1))}</h2>
+    <p class="ld-sum">${T(S.core + " " + sFirst + " 그런데 혼자 있을 때는 " + sAlone + " 이 간극이 당신을 설명하는 첫 번째 열쇠입니다.",
+      S.core + " " + sFirst + " " + sAlone + " That gap is the first key to you.")}</p>
     <div class="ld-tags">
-      <span>${STEMS[si].k}(${STEMS[si].h}) 일간</span>
+      <span>${T(STEMS[si].k + "(" + STEMS[si].h + ") 일간", (EX.stemRom || [])[si] + " (" + STEMS[si].h + ") day stem")}</span>
       <span>${EL_HAN[strong]} ${Math.round(st.count[strong] / 8 * 100)}%</span>
-      <span>${ms.top} ${G1.name}</span>
-      <span>${cur ? cur.ko + " 대운" : ""}</span>
+      <span>${T(ms.top + " " + G1.name, g1Name)}</span>
+      <span>${cur ? T(cur.ko + " 대운", cur.han + " decade") : ""}</span>
     </div>
   </article>
 
   <article class="card ld-card">
-    <div class="chead"><div><p class="k">01</p><h2>겉과 속이 다른 내 본캐</h2></div><span class="side">첫인상 → 혼자 → 압박</span></div>
+    <div class="chead"><div><p class="k">01</p><h2>${T("겉과 속이 다른 내 본캐", "The self behind the surface")}</h2></div><span class="side">${T("첫인상 → 혼자 → 압박", "First look → alone → pressure")}</span></div>
 
-    <h3 class="ld-h">남들이 보는 당신</h3>
+    <h3 class="ld-h">${T("남들이 보는 당신", "What people see")}</h3>
     <p>${S.first}</p>
 
-    <h3 class="ld-h">혼자 있을 때의 당신</h3>
+    <h3 class="ld-h">${T("혼자 있을 때의 당신", "Who you are alone")}</h3>
     <p>${S.alone}</p>
 
-    <h3 class="ld-h">압박받을 때 튀어나오는 본성</h3>
+    <h3 class="ld-h">${T("압박받을 때 튀어나오는 본성", "What comes out under pressure")}</h3>
     <p>${S.pressure}</p>
 
     <div class="ld-callout">
-      <b>본캐 한 줄</b>
-      <p>${S.core} 강점은 분명하지만, ${S.shadow}</p>
+      <b>${T("본캐 한 줄", "The self in one line")}</b>
+      <p>${T(S.core + " 강점은 분명하지만, " + S.shadow, S.core + " The strength is clear, and so is the cost: " + S.shadow.charAt(0).toLowerCase() + S.shadow.slice(1))}</p>
     </div>
 
-    <h3 class="ld-h">왜 이런 사람인가 — 명리 근거</h3>
-    <p>일간이 <b>${STEMS[si].k}(${STEMS[si].h})</b>입니다. ${EL_STRONG[STEMS[si].el]}이 성격의 바탕이고, 여기에 일지 <b>${BRANCHES[bi].k}(${BRANCHES[bi].h})</b>가 ${BRANCH_INNER[bi]} 쪽을 더합니다. 바깥으로 보이는 모습과 혼자일 때의 모습이 다른 이유가 여기 있습니다.</p>
-    <p>${EL_OVER[strong]} ${missing.length ? EL_LACK[missing[0]] : ""}</p>
-    <p>${a.str.type === "신강" ? "기운이 강한 명식(" + Math.round(a.str.ratio * 100) + "%)입니다. 밀고 나가는 힘이 좋지만, 그 힘이 사람에게 부담이 됩니다. 세게 말한 뒤 한 번 더 설명하는 습관 하나로 대인 손실이 크게 줄어듭니다." : a.str.type === "신약" ? "기운이 얇은 명식(" + Math.round(a.str.ratio * 100) + "%)입니다. 혼자 감당하려는 순간이 가장 위험합니다. 도움을 청하는 것을 능력으로 여기세요." : "기운이 균형에 가깝습니다(" + Math.round(a.str.ratio * 100) + "%). 대신 스스로 판을 정하지 않으면 남의 일정에 끌려갑니다."}</p>
+    <h3 class="ld-h">${T("왜 이런 사람인가 — 명리 근거", "Why you are like this — the chart behind it")}</h3>
+    <p>${T("일간이 <b>" + STEMS[si].k + "(" + STEMS[si].h + ")</b>입니다. " + EL_STRONG[STEMS[si].el] + "이 성격의 바탕이고, 여기에 일지 <b>" + BRANCHES[bi].k + "(" + BRANCHES[bi].h + ")</b>가 " + BRANCH_INNER[bi] + " 쪽을 더합니다. 바깥으로 보이는 모습과 혼자일 때의 모습이 다른 이유가 여기 있습니다.",
+      "The day stem is <b>" + (EX.stemRom || [])[si] + " (" + STEMS[si].h + ")</b>: " + (EX.elStrong || {})[STEMS[si].el] + " is the base of the character, and the day branch <b>" + (EX.branchRom || [])[bi] + " (" + BRANCHES[bi].h + ")</b> adds the " + (EX.innerPlain || [])[bi] + ". This is why the outside and the inside differ.")}</p>
+    <p>${T(EL_OVER[strong] + " " + (missing.length ? EL_LACK[missing[0]] : ""),
+      ((EX.elOver || {})[strong] || "") + " " + (missing.length ? ((EX.elLack || {})[missing[0]] || "") : ""))}</p>
+    <p>${a.str.type === "신강" ? T("기운이 강한 명식(" + Math.round(a.str.ratio * 100) + "%)입니다. 밀고 나가는 힘이 좋지만, 그 힘이 사람에게 부담이 됩니다. 세게 말한 뒤 한 번 더 설명하는 습관 하나로 대인 손실이 크게 줄어듭니다.",
+        "A strong chart (" + Math.round(a.str.ratio * 100) + "%). The push is good, and that same push weighs on people. One habit — explaining once more after saying it hard — cuts the cost sharply.")
+      : a.str.type === "신약" ? T("기운이 얇은 명식(" + Math.round(a.str.ratio * 100) + "%)입니다. 혼자 감당하려는 순간이 가장 위험합니다. 도움을 청하는 것을 능력으로 여기세요.",
+        "A light chart (" + Math.round(a.str.ratio * 100) + "%). The dangerous moment is when you try to hold it alone. Treat asking for help as a skill.")
+      : T("기운이 균형에 가깝습니다(" + Math.round(a.str.ratio * 100) + "%). 대신 스스로 판을 정하지 않으면 남의 일정에 끌려갑니다.",
+        "Close to balanced (" + Math.round(a.str.ratio * 100) + "%). But unless you set the table yourself, other people's schedules pull you along.")}</p>
   </article>
 
   <article class="card ld-card">
-    <div class="chead"><div><p class="k">02</p><h2>돈 버는 구조와 새는 구멍</h2></div><span class="side">${G1.name} · ${ms.counts.jae ? "재성 " + ms.counts.jae : "재성 약"}</span></div>
+    <div class="chead"><div><p class="k">02</p><h2>${T("돈 버는 구조와 새는 구멍", "How money arrives, and where it leaks")}</h2></div><span class="side">${T(G1.name + " · " + (ms.counts.jae ? "재성 " + ms.counts.jae : "재성 약"), g1Name + " · " + (ms.counts.jae ? "wealth " + ms.counts.jae : "little wealth"))}</span></div>
 
-    <h3 class="ld-h">당신은 ${G1.name}입니다</h3>
-    <p>${G1.money}</p>
-    <p>${G2.money}</p>
+    <h3 class="ld-h">${T("당신은 " + G1.name + "입니다", "You are " + G1E.name)}</h3>
+    <p>${T(G1.money, G1E.money)}</p>
+    <p>${T(G2.money, G2E.money)}</p>
     <p>${S.money}</p>
 
-    <h3 class="ld-h">피해야 할 손재 패턴</h3>
+    <h3 class="ld-h">${T("피해야 할 손재 패턴", "The patterns that cost you")}</h3>
     <ul class="ld-list">
-      ${ms.counts.bi >= 2 ? "<li><b>사람에게 거는 돈</b> — 동업·보증·공동결제. 금액이 아니라 관계로 나가는 돈이 가장 위험합니다. 서류 없이 시작하지 마세요.</li>" : ""}
-      ${ms.counts.jae >= 2 ? "<li><b>들어온 돈이 머무는 시간</b> — 통장 하나에 다 두면 반드시 새어 나갑니다. 수입의 20%를 다른 계좌로 자동이체하세요.</li>" : "<li><b>기회를 기다리는 비용</b> — 큰 판을 기다리다 작은 시작을 미루는 습관. 소액으로 먼저 시장에 나가야 눈이 뜹니다.</li>"}
-      ${ms.counts.sik >= 2 ? "<li><b>만들고 안 파는 재고</b> — 결과물을 쌓기만 하면 자산이 아니라 취미가 됩니다. 공개하는 날을 정하세요.</li>" : "<li><b>체면 유지비</b> — 쓰지 않아도 되는 자리값·모임값이 조용히 빠져나갑니다.</li>"}
-      ${a.str.type === "신약" ? "<li><b>무리한 확장</b> — 한 번에 두 개 이상 벌이면 둘 다 어정쩡해집니다. 하나만 남기세요.</li>" : "<li><b>과신 대출</b> — 잘 될 것 같을 때 레버리지가 커집니다. 상환액이 수입의 30%를 넘으면 멈추세요.</li>"}
+      ${ms.counts.bi >= 2 ? T("<li><b>사람에게 거는 돈</b> — 동업·보증·공동결제. 금액이 아니라 관계로 나가는 돈이 가장 위험합니다. 서류 없이 시작하지 마세요.</li>",
+        "<li><b>Money staked on people</b> — partnerships, guarantees, shared payments. What leaves through a relationship costs more than any amount. Start nothing without paper.</li>") : ""}
+      ${ms.counts.jae >= 2 ? T("<li><b>들어온 돈이 머무는 시간</b> — 통장 하나에 다 두면 반드시 새어 나갑니다. 수입의 20%를 다른 계좌로 자동이체하세요.</li>",
+        "<li><b>How long money stays</b> — kept in one account, it always leaks. Move 20% of income to another account automatically.</li>")
+        : T("<li><b>기회를 기다리는 비용</b> — 큰 판을 기다리다 작은 시작을 미루는 습관. 소액으로 먼저 시장에 나가야 눈이 뜹니다.</li>",
+        "<li><b>The cost of waiting</b> — holding off a small start while waiting for a big table. Go into the market with a small amount first; that is what opens your eyes.</li>")}
+      ${ms.counts.sik >= 2 ? T("<li><b>만들고 안 파는 재고</b> — 결과물을 쌓기만 하면 자산이 아니라 취미가 됩니다. 공개하는 날을 정하세요.</li>",
+        "<li><b>Inventory you make and never sell</b> — stacked output is a hobby, not an asset. Name the day you release it.</li>")
+        : T("<li><b>체면 유지비</b> — 쓰지 않아도 되는 자리값·모임값이 조용히 빠져나갑니다.</li>",
+        "<li><b>The upkeep of face</b> — the seat and the gathering you did not need quietly come out of the account.</li>")}
+      ${a.str.type === "신약" ? T("<li><b>무리한 확장</b> — 한 번에 두 개 이상 벌이면 둘 다 어정쩡해집니다. 하나만 남기세요.</li>",
+        "<li><b>Overreach</b> — start two things at once and both stay half-done. Keep one.</li>")
+        : T("<li><b>과신 대출</b> — 잘 될 것 같을 때 레버리지가 커집니다. 상환액이 수입의 30%를 넘으면 멈추세요.</li>",
+        "<li><b>Borrowing on confidence</b> — leverage grows exactly when it feels safe. Stop when repayments pass 30% of income.</li>")}
     </ul>
 
-    <h3 class="ld-h">돈이 붙는 시기</h3>
-    <p>${YEAR}년 재물 지수가 높은 달은 <b>${plan26.push.map(function (m) { return m.m + "월"; }).join(" · ")}</b>입니다. 반대로 <b>${plan26.hold.map(function (m) { return m.m + "월"; }).join(" · ")}</b>은 현금을 지키는 달입니다. ${YEAR + 1}년은 ${plan27.push.map(function (m) { return m.m + "월"; }).join(" · ")}에 다시 문이 열립니다.</p>
-    <p>${cur ? GS_DECADE[cur.gs] : ""} 지금 ${p.age || (new Date().getFullYear() - p.y)}세, ${cur ? cur.from + "~" + cur.to + "세" : ""} 구간입니다. 이 10년의 재물 성격은 <b>${cur ? cur.gs : ""}</b>입니다.</p>
+    <h3 class="ld-h">${T("돈이 붙는 시기", "When money sticks")}</h3>
+    <p>${T(YEAR + "년 재물 지수가 높은 달은 <b>" + ml(plan26.push) + "</b>입니다. 반대로 <b>" + ml(plan26.hold) + "</b>은 현금을 지키는 달입니다. " + (YEAR + 1) + "년은 " + ml(plan27.push) + "에 다시 문이 열립니다.",
+      "The high months of " + YEAR + " are <b>" + ml(plan26.push) + "</b>. The months to hold cash are <b>" + ml(plan26.hold) + "</b>. In " + (YEAR + 1) + " the door opens again in " + ml(plan27.push) + ".")}</p>
+    <p>${T((cur ? GS_DECADE[cur.gs] : "") + " 지금 " + age + "세, " + (cur ? cur.from + "~" + cur.to + "세" : "") + " 구간입니다. 이 10년의 재물 성격은 <b>" + (cur ? cur.gs : "") + "</b>입니다.",
+      gDecade(cur ? cur.gs : "") + " You are " + age + ", in the " + (cur ? cur.from + "–" + cur.to : "") + " stretch. The money character of this decade is <b>" + (cur ? gsName(cur.gs) : "") + "</b>.")}</p>
   </article>
 
   <article class="card ld-card">
-    <div class="chead"><div><p class="k">03</p><h2>연애 · 인간관계 팩폭</h2></div><span class="side">패턴 · 마찰 · 인연</span></div>
+    <div class="chead"><div><p class="k">03</p><h2>${T("연애 · 인간관계 팩폭", "Love and people, plainly")}</h2></div><span class="side">${T("패턴 · 마찰 · 인연", "Pattern · friction · match")}</span></div>
 
-    <h3 class="ld-h">자꾸 빠지는 연애 패턴</h3>
+    <h3 class="ld-h">${T("자꾸 빠지는 연애 패턴", "The pattern you keep falling into")}</h3>
     <p>${S.love}</p>
-    <p>${ms.top === "재성" ? "관계를 현실적으로 계산하는 편이라, 상대는 당신이 '조건을 본다'고 느낍니다. 다만 그 계산이 틀린 적은 적습니다. 문제는 계산을 말하지 않는다는 점입니다." : ms.top === "관성" ? "책임을 먼저 지려 합니다. 상대가 원하기 전에 미래를 정하고, 그 속도가 부담이 됩니다." : ms.top === "인성" ? "마음을 늦게 열어, 상대는 확신을 못 얻습니다. 다만 한번 열면 오래 갑니다." : ms.top === "식상" ? "재미와 표현으로 관계를 이끕니다. 상대의 진지한 이야기를 가볍게 넘길 때 신뢰가 상합니다." : "자기 영역을 지키려는 마음이 강해, 가까워질수록 거리를 두는 신호를 보냅니다."}</p>
+    <p>${ms.top === "재성" ? T("관계를 현실적으로 계산하는 편이라, 상대는 당신이 '조건을 본다'고 느낍니다. 다만 그 계산이 틀린 적은 적습니다. 문제는 계산을 말하지 않는다는 점입니다.",
+        "You weigh relationships realistically, and they feel you looking at the conditions. The calculation is rarely wrong. The problem is that you never say it out loud.")
+      : ms.top === "관성" ? T("책임을 먼저 지려 합니다. 상대가 원하기 전에 미래를 정하고, 그 속도가 부담이 됩니다.",
+        "You take responsibility first. You settle the future before they ask for it, and that speed is the weight.")
+      : ms.top === "인성" ? T("마음을 늦게 열어, 상대는 확신을 못 얻습니다. 다만 한번 열면 오래 갑니다.",
+        "You open late, so they never get the certainty. Once open, though, it lasts.")
+      : ms.top === "식상" ? T("재미와 표현으로 관계를 이끕니다. 상대의 진지한 이야기를 가볍게 넘길 때 신뢰가 상합니다.",
+        "You lead with fun and expression. Trust thins when their serious story is waved past.")
+      : T("자기 영역을 지키려는 마음이 강해, 가까워질수록 거리를 두는 신호를 보냅니다.",
+        "The urge to keep your own territory is strong, so the closer it gets the more you signal distance.")}</p>
 
-    <h3 class="ld-h">상대가 답답해하는 지점</h3>
+    <h3 class="ld-h">${T("상대가 답답해하는 지점", "Where they get stuck with you")}</h3>
     <ul class="ld-list">
-      <li>${S.pressure.split(".")[0]}. 이때 상대는 '나 때문인가'를 먼저 생각합니다. 짧게라도 이유를 말해 주세요.</li>
-      <li>${a.str.type === "신강" ? "결론을 먼저 말하고 설명을 나중에 합니다. 상대는 대화가 아니라 통보로 느낍니다." : "속마음을 늦게 말합니다. 상대는 확인할 방법이 없어 추측을 쌓습니다."}</li>
-      <li>${missing.length ? EL_HAN[missing[0]] + " 기운이 비어 있어, 그 자리를 상대에게 요구합니다. 요구가 아니라 부탁으로 말해야 관계가 오래 갑니다." : "기운이 고른 대신, 결정을 상대에게 미루는 순간이 있습니다."}</li>
+      <li>${T(sPress + " 이때 상대는 '나 때문인가'를 먼저 생각합니다. 짧게라도 이유를 말해 주세요.",
+        sPress + " In that moment they wonder whether it is their fault. Say the reason, even in one line.")}</li>
+      <li>${a.str.type === "신강" ? T("결론을 먼저 말하고 설명을 나중에 합니다. 상대는 대화가 아니라 통보로 느낍니다.",
+          "You give the conclusion first and the explanation later. It lands as a notice, not a conversation.")
+        : T("속마음을 늦게 말합니다. 상대는 확인할 방법이 없어 추측을 쌓습니다.",
+          "You say what is inside late. With nothing to check, they build guesses.")}</li>
+      <li>${missing.length ? T(EL_HAN[missing[0]] + " 기운이 비어 있어, 그 자리를 상대에게 요구합니다. 요구가 아니라 부탁으로 말해야 관계가 오래 갑니다.",
+          EL_HAN[missing[0]] + " " + elName(missing[0]) + " is empty, so you ask them to fill it. Put it as a request, not a demand, and it lasts.")
+        : T("기운이 고른 대신, 결정을 상대에게 미루는 순간이 있습니다.",
+          "Your elements are even; what happens instead is that you hand the decision to them.")}</li>
     </ul>
 
-    <h3 class="ld-h">잘 맞는 인연 vs 피해야 할 인연</h3>
+    <h3 class="ld-h">${T("잘 맞는 인연 vs 피해야 할 인연", "The match to keep, the match to avoid")}</h3>
     <p>${deepPeople(p).good[0]}</p>
     <p>${deepPeople(p).bad[0]}</p>
 
-    <h3 class="ld-h">${YEAR}년 인연이 움직이는 달</h3>
-    <p>${loveTop.map(function (m) { return "<b>" + m.m + "월</b>"; }).join(" · ")}입니다. 이 달에 새로운 사람을 만나거나, 이미 있는 관계에서 한 단계 더 나아가는 대화를 하세요. ${love.slice(-1)[0].m}월은 감정 소모가 큰 달이라 큰 결정을 미루는 게 좋습니다.</p>
+    <h3 class="ld-h">${T(YEAR + "년 인연이 움직이는 달", YEAR + " months when love moves")}</h3>
+    <p>${T("<b>" + mo(loveTop[0].m) + "</b> · <b>" + mo(loveTop[1].m) + "</b>입니다. 이 달에 새로운 사람을 만나거나, 이미 있는 관계에서 한 단계 더 나아가는 대화를 하세요. " + mo(love.slice(-1)[0].m) + "은 감정 소모가 큰 달이라 큰 결정을 미루는 게 좋습니다.",
+      "<b>" + mo(loveTop[0].m) + "</b> and <b>" + mo(loveTop[1].m) + "</b>. Meet someone new then, or have the conversation that moves an existing one a step further. " + mo(love.slice(-1)[0].m) + " drains feeling, so postpone big decisions there.")}</p>
   </article>
 
   <article class="card ld-card">
-    <div class="chead"><div><p class="k">04</p><h2>일 · 이직 · 사업 적성</h2></div><span class="side">${G1.name} · ${cur ? cur.gs + " 대운" : ""}</span></div>
+    <div class="chead"><div><p class="k">04</p><h2>${T("일 · 이직 · 사업 적성", "Work, moving, building")}</h2></div><span class="side">${T(G1.name + " · " + (cur ? cur.gs + " 대운" : ""), g1Name + " · " + (cur ? gsName(cur.gs) + " decade" : ""))}</span></div>
 
-    <h3 class="ld-h">맞는 일의 형태</h3>
-    <p>${G1.work}</p>
+    <h3 class="ld-h">${T("맞는 일의 형태", "The shape of work that fits")}</h3>
+    <p>${T(G1.work, G1E.work)}</p>
     <p>${S.work}</p>
-    <p>${ms.counts.gwan >= 2 ? "관성이 강해 조직·규제·평가가 있는 자리에서 오래 갑니다. 반대로 규칙이 없는 스타트업에서는 기준을 스스로 세우는 데 에너지를 다 씁니다." : "관성이 약해 스스로 규칙을 만들어야 하는 자리에서 오히려 강합니다. 누가 시키는 일만 하면 실력이 드러나지 않습니다."}</p>
+    <p>${ms.counts.gwan >= 2 ? T("관성이 강해 조직·규제·평가가 있는 자리에서 오래 갑니다. 반대로 규칙이 없는 스타트업에서는 기준을 스스로 세우는 데 에너지를 다 씁니다.",
+        "Authority is strong, so you last in places with structure, regulation and review. In a start-up with no rules you spend all your energy setting your own standard.")
+      : T("관성이 약해 스스로 규칙을 만들어야 하는 자리에서 오히려 강합니다. 누가 시키는 일만 하면 실력이 드러나지 않습니다.",
+        "Authority is weak, and you are stronger where you have to make the rules yourself. Given only assigned work, the ability never shows.")}</p>
 
-    <h3 class="ld-h">이직·사업 타이밍</h3>
-    <p>${cur ? "지금은 <b>" + cur.ko + "(" + cur.gs + ")</b> 대운 " + cur.from + "~" + cur.to + "세 구간입니다. " + GS_DECADE[cur.gs] : ""}</p>
-    <p>${nxt ? "다음 대운은 <b>" + nxt.ko + "(" + nxt.gs + ")</b>, " + nxt.from + "세부터입니다. " + GS_DECADE[nxt.gs] + " 그 전환점 1~2년은 준비 기간으로 쓰는 게 좋습니다." : ""}</p>
-    <p>${YEAR}년에 움직일 달은 <b>${plan26.push.map(function (m) { return m.m + "월"; }).join(" · ")}</b>입니다. 이직·지원·면담은 이 달에 넣으세요. ${plan26.hold.map(function (m) { return m.m + "월"; }).join(" · ")}은 계약을 새로 만들기보다 지키는 달입니다.</p>
+    <h3 class="ld-h">${T("이직·사업 타이밍", "Timing for a move")}</h3>
+    <p>${cur ? T("지금은 <b>" + cur.ko + "(" + cur.gs + ")</b> 대운 " + cur.from + "~" + cur.to + "세 구간입니다. " + GS_DECADE[cur.gs],
+      "You are in the <b>" + cur.han + " (" + gsName(cur.gs) + ")</b> decade, ages " + cur.from + "–" + cur.to + ". " + gDecade(cur.gs)) : ""}</p>
+    <p>${nxt ? T("다음 대운은 <b>" + nxt.ko + "(" + nxt.gs + ")</b>, " + nxt.from + "세부터입니다. " + GS_DECADE[nxt.gs] + " 그 전환점 1~2년은 준비 기간으로 쓰는 게 좋습니다.",
+      "The next decade is <b>" + nxt.han + " (" + gsName(nxt.gs) + ")</b>, from age " + nxt.from + ". " + gDecade(nxt.gs) + " Spend the one or two years at that turn as preparation.") : ""}</p>
+    <p>${T(YEAR + "년에 움직일 달은 <b>" + ml(plan26.push) + "</b>입니다. 이직·지원·면담은 이 달에 넣으세요. " + ml(plan26.hold) + "은 계약을 새로 만들기보다 지키는 달입니다.",
+      "The months to move in " + YEAR + " are <b>" + ml(plan26.push) + "</b>. Put applications, interviews and meetings there. " + ml(plan26.hold) + " are for keeping contracts, not making new ones.")}</p>
 
-    <h3 class="ld-h">${YEAR}년 월별 승부처</h3>
+    <h3 class="ld-h">${T(YEAR + "년 월별 승부처", YEAR + " month by month: where to push")}</h3>
     <ul class="ld-months">
       ${plan26.push.map(function (m) { return monthLine(m, "push"); }).join("")}
     </ul>
-    <h3 class="ld-h">${YEAR}년 버텨야 할 달</h3>
+    <h3 class="ld-h">${T(YEAR + "년 버텨야 할 달", YEAR + " months to hold")}</h3>
     <ul class="ld-months is-hold">
       ${plan26.hold.map(function (m) { return monthLine(m, "hold"); }).join("")}
     </ul>
 
-    <h3 class="ld-h">${YEAR + 1}년 상반기 미리보기</h3>
-    <p>${plan27.push.map(function (m) { return "<b>" + m.m + "월</b>(" + m.gs + ")"; }).join(" · ")}에 흐름이 다시 열립니다. 올해 잡은 구조를 내년 상반기에 한 번 점검하면 좋습니다. ${plan27.hold.map(function (m) { return m.m + "월"; }).join(" · ")}은 지출을 줄이는 달입니다.</p>
+    <h3 class="ld-h">${T(YEAR + 1 + "년 상반기 미리보기", "First half of " + (YEAR + 1))}</h3>
+    <p>${T("<b>" + mo(plan27.push[0].m) + "</b>(" + plan27.push[0].gs + ") · <b>" + mo(plan27.push[1].m) + "</b>(" + plan27.push[1].gs + ") · <b>" + mo(plan27.push[2].m) + "</b>(" + plan27.push[2].gs + ")에 흐름이 다시 열립니다. 올해 잡은 구조를 내년 상반기에 한 번 점검하면 좋습니다. " + ml(plan27.hold) + "은 지출을 줄이는 달입니다.",
+      "<b>" + mo(plan27.push[0].m) + "</b> (" + gsName(plan27.push[0].gs) + ") · <b>" + mo(plan27.push[1].m) + "</b> (" + gsName(plan27.push[1].gs) + ") · <b>" + mo(plan27.push[2].m) + "</b> (" + gsName(plan27.push[2].gs) + ") — the flow opens again. Check the structure you set this year once in the first half. " + ml(plan27.hold) + " are for cutting spending.")}</p>
   </article>
 
   <article class="card ld-card">
-    <div class="chead"><div><p class="k">05</p><h2>대운으로 보는 다음 10년</h2></div><span class="side">${cur ? cur.ko : ""}</span></div>
+    <div class="chead"><div><p class="k">05</p><h2>${T("대운으로 보는 다음 10년", "The next ten years, decade by decade")}</h2></div><span class="side">${cur ? T(cur.ko, cur.han) : ""}</span></div>
     ${dn.list.slice(0, 6).map(function (d) {
-      return '<div class="ld-dec' + (d.now ? " is-now" : "") + '"><b>' + d.ko + "</b><span>" + d.from + "–" + d.to + "세</span><em>" + d.gs + "</em><p>" + (GS_DECADE[d.gs] || "") + "</p></div>";
+      return '<div class="ld-dec' + (d.now ? " is-now" : "") + '"><b>' + T(d.ko, d.han) + "</b><span>" + T(d.from + "–" + d.to + "세", d.from + "–" + d.to) + "</span><em>" + gsName(d.gs) + "</em><p>" + gDecade(d.gs) + "</p></div>";
     }).join("")}
   </article>
   `;
 }
 
 renderNav(); renderAll(); fillProfileForm();
+
+/* 언어를 바꾸면 생성된 콘텐츠를 다시 그린다 (문장은 생성 시점의 언어로 만들어진다). */
+document.addEventListener("ms-langchange", function(e){
+  EN = !!(e && e.detail && e.detail.lang === "en");
+  try { renderAll(); } catch (err) {}
+  try { fillProfileForm(); } catch (err) {}
+  try { if (window.MS && window.MS.apply) window.MS.apply(); } catch (err) {}
+});
 
 document.addEventListener("click", e=>{
   const br = e.target.closest(".brand");

@@ -53,6 +53,15 @@
   t["두 사람의 일간·일지 관계와 서로 비어 있는 오행을 채워 주는 정도를 함께 봅니다."] = "It compares your day stems and branches and how each fills what the other lacks.";
   t["생년월일만 넣으면 만세력으로 사주 원국을 세우고, 한 줄 캐릭터·2026 돈 터지는 달·연애 타이밍·찰떡궁합·오늘의 운명패·신살과 대운까지 무료로 봅니다. 회원가입 없이 브라우저에서 바로."] = "One birth date sets the chart: a one-line character, the money months of 2026, love timing, compatibility, today's fortune card, shensha and decade luck, all free in the browser.";
   t["생년월일로 보는 오늘의 운"] = "Today's luck from your birth date";
+  t["사주팔자"] = "Saju";
+  t["는 태어난 해·달·일·시를 천간·지지 두 글자씩 여덟 글자로 세우는 동양의 역법입니다. 이 리포트는 1900년 1월 1일 甲戌日 기준 만세력과 태양 황경으로 구한 절기 경계로 원국을 세우고, 오행 분포와 십성 관계를 점수로 옮겨 성격·재물·인연을 풀어 냅니다."] = " is the Eastern calendar that sets the year, month, day and hour of birth into eight characters, two for each stem and branch. This report builds the chart from the Korean lunar calendar anchored on 1 January 1900 (甲戌日) and from the solar-term boundaries taken from the sun's ecliptic longitude, then turns the element balance and the ten-god relations into scores for character, money and love.";
+  t["이름"] = "Name";
+  t["내 사주 명함"] = "My saju card";
+  t["대화로 보는 우리 사이"] = "What your chat says about us";
+  t["만난 날·100일 세기"] = "Days together, the 100th day";
+  t["데이트 메뉴 정하기"] = "Pick a date-night menu";
+  t["오행 진단 레이더"] = "Five elements radar";
+  t["2026~2027 월별 재물 흐름 곡선"] = "Monthly money curve, 2026–2027";
   t["심층 풀이"] = "Deep reading";
   t["무기·약점·돈의 구멍"] = "Strengths, weak spots, money leaks";
   t["10년 대운"] = "Ten-year luck";
