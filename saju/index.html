@@ -2729,9 +2729,20 @@ window.SajuCinema = (function () {
         return on;
       },
       stop: function () { if (on) this.toggle(); },
+      dispose: function () {
+        on = false;
+        if (timer) { clearInterval(timer); timer = null; }
+        try { if (ambSrc && ambSrc.stop) ambSrc.stop(); } catch (e) { }
+        try { if (master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.value = 0; } } catch (e) { }
+        try { if (ctx && ctx.close) ctx.close(); } catch (e) { }
+        ctx = null; master = null; dest = null;
+      },
       stream: function () { return dest; }
     };
   }
+
+  /* 이전에 mount된 플레이어 — 새 사주로 다시 그릴 때 반드시 정리한다 */
+  var currentInstance = null;
 
   /* ── 플레이어 ───────────────────────────────────────── */
   function fmt(s) {
@@ -2741,6 +2752,11 @@ window.SajuCinema = (function () {
   function romanOf(i) { return ["I", "II", "III", "IV", "V"][i] || "I"; }
 
   function mount(host, data) {
+    /* 같은 페이지에서 사주 정보가 바뀌면 이전 재생 루프·오디오·옵저버를 완전히 멈춘 뒤 새로 만든다 */
+    if (currentInstance && currentInstance.destroy) {
+      try { currentInstance.destroy(); } catch (e) { }
+    }
+    currentInstance = null;
     data = data || {};
     var acts = (data.acts || []).slice(0, 5);
     for (var k = 0; acts.length < 5; k++) {
@@ -2776,6 +2792,7 @@ window.SajuCinema = (function () {
 
     var S = 1;
     var now = 0, playing = false, raf = 0, lastTs = 0, rec = null, chunks = [];
+    var destroyed = false, recTimer = 0, ro = null, io = null;
     var prevIdx = -1, prevP = 0, xfStart = -99, lastAct = -1;
     var scenes = {};
     var transCv = mk(W, PICT);
@@ -3042,7 +3059,7 @@ window.SajuCinema = (function () {
       if (st.phase === "act" && lastAct !== st.i) { lastAct = st.i; score.setAct(st.i, acts[st.i].theme, data.yongEl); }
     }
     function loop(ts) {
-      if (!playing) return;
+      if (!playing || destroyed) return;
       if (!lastTs) lastTs = ts;
       var dt = Math.min(0.07, (ts - lastTs) / 1000);
       lastTs = ts;
@@ -3148,10 +3165,11 @@ window.SajuCinema = (function () {
       var vb = host.querySelector('[data-act="video"]');
       if (vb) vb.textContent = "● 녹화 중…";
       if (!playing) play();
-      setTimeout(function () { if (rec && rec.state !== "inactive") rec.stop(); }, (TOTAL + 0.8) * 1000);
+      recTimer = setTimeout(function () { if (rec && rec.state !== "inactive") rec.stop(); }, (TOTAL + 0.8) * 1000);
     }
 
     function fit() {
+      if (destroyed) return;
       var r = cv.getBoundingClientRect();
       var cssW = Math.max(260, r.width || 640);
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3166,17 +3184,19 @@ window.SajuCinema = (function () {
     function onResize() { cancelAnimationFrame(rf); rf = requestAnimationFrame(fit); }
     window.addEventListener("resize", onResize);
     if (window.ResizeObserver) {
-      try { new ResizeObserver(onResize).observe(cv); } catch (e) { }
+      try { ro = new ResizeObserver(onResize); ro.observe(cv); } catch (e) { }
     }
 
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (en) {
-          if (en.isIntersecting && !playing && now === 0) play();
-        });
-      }, { threshold: 0.5 });
-      io.observe(cv);
+      try {
+        io = new IntersectionObserver(function (es) {
+          es.forEach(function (en) {
+            if (en.isIntersecting && !playing && now === 0 && !destroyed) play();
+          });
+        }, { threshold: 0.5 });
+        io.observe(cv);
+      } catch (e) { }
     }
 
     fit();
@@ -3186,10 +3206,32 @@ window.SajuCinema = (function () {
       scenes: function () {
         return acts.map(function (a) {
           var sc = a.scene || {};
-          return { no: a.no, stage: sc.stage, time: sc.time, weather: sc.weather, particle: sc.particle, props: sc.props, camera: sc.camera, chip: a.chip, title: a.title, lines: a.lines };
+          return {
+            no: a.no, stage: sc.stage, time: sc.time, weather: sc.weather, particle: sc.particle,
+            props: sc.props, camera: sc.camera, chip: a.chip, title: a.title, lines: a.lines, linesEn: a.linesEn,
+            accent: a.accent, sceneMeta: a.sceneMeta, theme: a.theme, cardSub: a.cardSub
+          };
         });
+      },
+      destroy: function () {
+        if (destroyed) return;
+        destroyed = true;
+        try { pause(); } catch (e) { }
+        cancelAnimationFrame(raf);
+        cancelAnimationFrame(rf);
+        window.removeEventListener("resize", onResize);
+        try { if (ro) ro.disconnect(); } catch (e) { }
+        try { if (io) io.disconnect(); } catch (e) { }
+        if (recTimer) { clearTimeout(recTimer); recTimer = 0; }
+        try { if (rec && rec.state !== "inactive") { rec.onstop = null; rec.stop(); } } catch (e) { }
+        rec = null;
+        try { score.dispose(); } catch (e) { }
+        if (currentInstance === api) currentInstance = null;
+        try { if (window.__sajuCinema === api) window.__sajuCinema = null; } catch (e) { }
+        try { if (host.__cinema === api) host.__cinema = null; } catch (e) { }
       }
     };
+    currentInstance = api;
     try { host.__cinema = api; window.__sajuCinema = api; } catch (e) { }
     return api;
   }
@@ -4961,32 +5003,53 @@ const CN_EL_TAIL = {
 };
 const CN_TITLE = {
   school: {
-    자기: "운동장, 제 목소리로 시작하던", 표현: "창가, 크레파스를 쥔 손", 실속: "동전을 세던 아이",
-    책임: "남의 것까지 챙기던", 통찰: "조용한 곳에서 알아챈"
+    자기: ["운동장, 제 목소리로 시작하던", "줄넘기 끝에서 이름을 부르던", "교실 맨 뒤, 손을 먼저 들던"],
+    표현: ["창가, 크레파스를 쥔 손", "책상 위에 만든 작은 무대", "반 아이들 앞에서 처음 말하던"],
+    실속: ["동전을 세던 아이", "문방구 앞에서 고민하던", "용돈을 반으로 접어 두던"],
+    책임: ["남의 것까지 챙기던", "학급 문고를 지키던", "우산 둘을 챙겨 가던"],
+    통찰: ["조용한 곳에서 알아챈", "도서관 구석, 책을 펴던", "아무도 안 물은 걸 묻던"]
   },
   studio: {
-    자기: "내 간판을 걸던", 표현: "만들어 내던 밤", 실속: "숫자와 친해지던",
-    책임: "불이 꺼지지 않던", 통찰: "먼지 앉은 도면"
+    자기: ["내 간판을 걸던", "작업대에 이름을 붙이던", "첫 작업실, 문을 열던"],
+    표현: ["만들어 내던 밤", "새벽까지 붓을 쥐던", "지하 연습실의 첫 곡"],
+    실속: ["숫자와 친해지던", "재료값을 적어 두던", "원가를 세던 밤"],
+    책임: ["불이 꺼지지 않던", "마감 앞에서 버티던", "남의 몫까지 마무리하던"],
+    통찰: ["먼지 앉은 도면", "쌓인 설계도 속 답", "아무도 안 본 자료를 펴던"]
   },
   tower: {
-    자기: "첫 출근, 이름표를 달던", 표현: "회의실 밖에서 이기던", 실속: "처음으로 남는 돈",
-    책임: "남는 사람이 되던", 통찰: "남이 지나친 것을 보던"
+    자기: ["첫 출근, 이름표를 달던", "내 책상이 생긴 날", "첫 월급 봉투를 들던"],
+    표현: ["회의실 밖에서 이기던", "발표 한 번으로 증명하던", "내 기획이 통했던 날"],
+    실속: ["처음으로 남는 돈", "통장이 불어나던 달", "첫 적금, 자동이체"],
+    책임: ["남는 사람이 되던", "불 켜진 층을 맡던", "마지막 검토를 도맡던"],
+    통찰: ["남이 지나친 것을 보던", "야근 끝에 찾은 답", "표를 다시 읽던 밤"]
   },
   lake: {
-    자기: "돌을 던져 보던 손", 표현: "빛을 종이로 옮기던", 실속: "짧은 낮을 쓰던",
-    책임: "오지 않은 사람을 기다리던", 통찰: "혼자 답을 내리던"
+    자기: ["돌을 던져 보던 손", "혼자 앉아 하루를 정리하던", "물가에 제 자리를 잡던"],
+    표현: ["빛을 종이로 옮기던", "수면에 하늘을 옮겨 그리던", "잔물결을 그림으로 남기던"],
+    실속: ["짧은 낮을 쓰던", "물가에서 시간을 세던", "한 그릇을 천천히 비우던"],
+    책임: ["오지 않은 사람을 기다리던", "건너편 불빛을 보며 지키던", "약속한 자리에 먼저 가 있던"],
+    통찰: ["혼자 답을 내리던", "잔물결의 규칙을 읽던", "물에 비친 하늘을 오래 보던"]
   },
   mountain: {
-    자기: "길을 스스로 만들던", 표현: "멈추지 않기로 한", 실속: "가볍게 가는 법",
-    책임: "앞사람을 기다리던", 통찰: "이정표를 접어 둔"
+    자기: ["길을 스스로 만들던", "지도 없이 오르던 길", "오르막에서 속도를 찾던"],
+    표현: ["멈추지 않기로 한", "숨이 차도 걷던 길", "바위에 이름을 남기던"],
+    실속: ["가볍게 가는 법", "짐을 줄이던 오르막", "물 한 병으로 버티던"],
+    책임: ["앞사람을 기다리던", "뒤따르는 사람을 살피던", "배낭을 대신 메던 길"],
+    통찰: ["이정표를 접어 둔", "계곡 소리를 믿던", "정상에서 내려다보던"]
   },
   garden: {
-    자기: "손때 묻은 흙", 표현: "순서를 적어 둔", 실속: "나눠 주는 법",
-    책임: "울타리를 고친", 통찰: "물러서서 보던"
+    자기: ["손때 묻은 흙", "제 손으로 심은 씨앗", "울타리 안을 가꾸던"],
+    표현: ["순서를 적어 둔", "꽃이 피는 날을 그리던", "꽃잎을 눌러 남기던"],
+    실속: ["나눠 주는 법", "열매를 세고 나누던", "씨앗을 갈무리하던"],
+    책임: ["울타리를 고친", "문을 닫고 지키던", "정원의 자리를 맡던"],
+    통찰: ["물러서서 보던", "지는 꽃을 오래 보던", "뿌리를 들여다보던"]
   },
   sea: {
-    자기: "등을 돌린 자리", 표현: "소리를 노래로 바꾸던", 실속: "때를 기다릴 줄 알던",
-    책임: "손을 놓지 않던", 통찰: "육지를 떠올리던"
+    자기: ["등을 돌린 자리", "수평선에 자리를 잡던", "부둣가에 서는 일"],
+    표현: ["소리를 노래로 바꾸던", "파도에 리듬을 얻던", "항구에서 첫 노래를"],
+    실속: ["때를 기다릴 줄 알던", "조수에 배를 대던", "만조를 계산하던 손"],
+    책임: ["손을 놓지 않던", "키를 잡으면 놓지 않던", "뱃머리를 지키던"],
+    통찰: ["육지를 떠올리던", "돌아갈 이유를 생각하던", "먼 섬을 보던 밤"]
   }
 };
 const CN_IMG = ["숲", "넝쿨", "한낮의 해", "등불", "큰 산", "밭", "칼날", "보석", "바다", "이슬비"];
@@ -5012,6 +5075,8 @@ const CN_EL_WEATHER = {
   수: ["shower", "storm", "fog"]
 };
 const CN_TIME_ORDER = ["dawn", "morning", "afternoon", "dusk", "sunset", "night"];
+/* 출생 시지(子丑寅…) → 그 시각의 시간대 */
+const CN_BRANCH_TIME = ["night", "dawn", "dawn", "dawn", "morning", "morning", "afternoon", "afternoon", "afternoon", "sunset", "dusk", "night"];
 const CN_STAGE_ORDER = ["school", "studio", "tower", "lake", "mountain", "garden", "sea"];
 const CN_GROUP_LIST = ["자기", "표현", "실속", "책임", "통찰"];
 
@@ -5088,7 +5153,29 @@ function cinemaData(p, a) {
   const natal = p.stats;
   const dom = ELS.slice().sort((x, y) => natal.count[y] - natal.count[x])[0];
   const missing = natal.missing || [];
-  const seedBase = p.date + "|" + ds + "|" + p.pillars.day.bi + "|" + a.str.type;
+  /* 시드: 네 기둥 8글자 · 생년월일시 · 성별 · 강약 · 용신 · 주 기운 · 빈 기운을 모두 반영.
+     (이전에는 date|일진|강약 뿐이라 출생 시간만 바꾸면 영화가 거의 그대로였다) */
+  const pl = p.pillars;
+  const pillarKey = [pl.year, pl.month, pl.day, pl.hour].filter(Boolean)
+    .map(x => STEMS[x.si].h + BRANCHES[x.bi].h).join("/");
+  const hourEl = pl.hour ? STEMS[pl.hour.si].el : null;
+  const hourBrEl = pl.hour ? BRANCHES[pl.hour.bi].el : null;
+  const hourTime = pl.hour ? CN_BRANCH_TIME[pl.hour.bi] : null;
+  const monthBrEl = BRANCHES[pl.month.bi].el;
+  const dayBrEl = BRANCHES[pl.day.bi].el;
+  const yearBrEl = BRANCHES[pl.year.bi].el;
+  /* 색감: 대운 오행 색에 태어난 시간(없으면 일지) 오행 색을 섞어 사주마다 다른 톤으로 */
+  const accentSeedEl = hourBrEl || dayBrEl || stemEl;
+  const mixElHex = (a, b, t) => {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const r = Math.round(((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t);
+    const g = Math.round(((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t);
+    const bl = Math.round((pa & 255) * (1 - t) + (pb & 255) * t);
+    return "#" + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
+  };
+  const seedBase = pillarKey + "|" + p.date + "|" + (p.time || "") + "|" + (p.noTime ? "NT" : "T")
+    + "|" + (p.gender === "여" ? "F" : "M") + "|" + a.str.type + "|" + a.str.yong
+    + "|" + dom + "|" + (missing.join("") || "-");
   const stemEl = STEMS[ds].el;
   const narr = cnNarrator(seedBase);
 
@@ -5112,12 +5199,17 @@ function cinemaData(p, a) {
   /* ── 1. 무대: 십신군 · 대운 오행 · 길흉 · 일간으로 매 막 새로 고른다 ── */
   const usedStage = {}, usedPair = {}, usedWeather = {}, usedTime = {}, usedCam = {};
   function hashPick(list, key) { return hash32(seedBase + "|" + key) % 1000 / 1000; }
+  const elAff = (el, st, k) => ((el && CN_EL_STAGE[el] && CN_EL_STAGE[el][st]) || 0) * k;
   const stageFor = rows.map((r, i) => {
     const cand = CN_STAGE_ORDER.map(st => {
       let s = (CN_STAGE_AFF[r.grp] && CN_STAGE_AFF[r.grp][st]) || 0;
-      s += (CN_EL_STAGE[r.el] && CN_EL_STAGE[r.el][st]) || 0;
-      s += ((hash32(seedBase + st + i + ds) % 100) / 100) * 1.1;
-      if (CN_STEM_STAGE[ds] === st) s += 2.6;          /* 일간의 이미지가 무대를 고른다 */
+      s += elAff(r.el, st, 1.0);                     /* 그 10년의 대운 오행 */
+      s += elAff(hourBrEl, st, 1.0);                  /* 태어난 시지의 오행 */
+      s += elAff(monthBrEl, st, 0.8);                 /* 태어난 달의 오행 */
+      s += elAff(dayBrEl, st, 0.6);                   /* 일지의 오행 */
+      s += elAff(yongEl, st, 0.6);                    /* 용신 오행 */
+      s += ((hash32(seedBase + st + i + ds) % 100) / 100) * 2.4;   /* 사주마다 다른 지터 */
+      if (CN_STEM_STAGE[ds] === st) s += 2.0;          /* 일간의 이미지가 무대를 고른다 */
       if (r.score > 1.1) s += (st === "garden" || st === "sea" || st === "studio") ? 1.1 : 0;
       if (r.score < -0.25) s += (st === "mountain" || st === "lake") ? 1.0 : 0;
       if (usedStage[st]) s -= 9;                    /* 한 편에서 같은 무대 반복 금지 */
@@ -5131,25 +5223,38 @@ function cinemaData(p, a) {
   /* ── 2. 시간대 · 날씨: 오행과 길흉 ── */
   const timeFor = [], weatherFor = [];
   rows.forEach((r, i) => {
-    let candT;
-    if (i === 0) candT = [CN_EL_TIME[stemEl], "morning", "afternoon"];
-    else {
-      const base = CN_EL_TIME[r.el] || "afternoon";
-      const idx = CN_TIME_ORDER.indexOf(base);
-      const shift = r.score > 1.15 ? 1 : r.score < -0.35 ? -1 : 0;
-      const alt = CN_TIME_ORDER[(idx + shift + 6) % 6];
-      const alt2 = CN_TIME_ORDER[(idx + 2) % 6];
-      candT = [alt, base, alt2];
+    /* 첫 막은 태어난 시각의 시간대를 먼저 보고, 이후 막은 대운 오행 + 사주 시드로 돌린다 */
+    const base = (i === 0 && hourTime) ? hourTime : (i === 0 ? CN_EL_TIME[stemEl] : (CN_EL_TIME[r.el] || "afternoon"));
+    const idx = CN_TIME_ORDER.indexOf(base);
+    const shift = r.score > 1.15 ? 1 : r.score < -0.35 ? -1 : 0;
+    const rot = hash32(seedBase + "|tm|" + i) % 3;
+    const pref = [
+      (idx + shift + 6) % 6, idx, (idx + 2) % 6,
+      (idx - 1 + 6) % 6, (idx + 3) % 6, (idx + 4) % 6
+    ];
+    let t = null;
+    for (let k = 0; k < 6; k++) {
+      const cand = CN_TIME_ORDER[pref[(k + rot) % 6]];
+      if (!usedTime[cand] && (usedTime[cand] || 0) < 2) { t = cand; break; }
     }
-    let t = candT.find(x => !usedTime[x]) || candT[0];
-    if ((usedTime[t] || 0) >= 2) t = CN_TIME_ORDER.find(x => !usedTime[x] || usedTime[x] < 2) || t;
+    if (!t) t = CN_TIME_ORDER[(idx + rot) % 6];
+    if ((usedTime[t] || 0) >= 2) t = CN_TIME_ORDER.find(x => (usedTime[x] || 0) < 2) || t;
     usedTime[t] = (usedTime[t] || 0) + 1;
     timeFor.push(t);
   });
   const rainUsed = { n: 0 };
   const isRain = x => x === "shower" || x === "storm";
   rows.forEach((r, i) => {
-    let candW = (CN_EL_WEATHER[r.el] || ["clear"]).slice();
+    /* 날씨 풀: 막마다 다른 기둥(시지→일지→월지→연지→용신)과 대운 오행을 함께 본다 */
+    let candW = [];
+    const addW = el => { (CN_EL_WEATHER[el] || []).forEach(x => candW.push(x)); };
+    const pillarEls = [hourBrEl || dom, dayBrEl, monthBrEl, yearBrEl, yongEl];
+    const keyEl = pillarEls[i] || r.el;
+    addW(keyEl); addW(keyEl);
+    addW(r.el);
+    if (hourBrEl) addW(hourBrEl);
+    if (dom) addW(dom);
+    if (!candW.length) candW = ["clear"];
     if (r.score < -0.45) candW = ["storm", "shower", "fog"].concat(candW);
     if (r.score > 1.25) candW = ["clear", "blossom"].concat(candW);
     if (stageFor[i] === "sea" || stageFor[i] === "lake") candW = candW.concat(["fog"]);
@@ -5158,11 +5263,21 @@ function cinemaData(p, a) {
       if (!candW.length) candW = ["clear"];
     }
     if (stageFor[i] === "mountain") candW = candW.concat(["snow", "fog"]);
-    const pairKey = timeFor[i] + ":" + candW[0];
-    let w = candW.find(x => !usedPair[timeFor[i] + ":" + x] && (usedWeather[x] || 0) < 2 && !(isRain(x) && rainUsed.n >= 2));
-    if (!w) w = candW.find(x => !usedPair[timeFor[i] + ":" + x] && !(isRain(x) && rainUsed.n >= 2));
-    if (!w) w = candW.find(x => !usedPair[timeFor[i] + ":" + x]);
-    if (!w) w = candW[0];
+    const startW = hash32(seedBase + "|w|" + i) % candW.length;
+    let w = null;
+    for (let k = 0; k < candW.length; k++) {
+      const c = candW[(startW + k) % candW.length];
+      if (!usedPair[timeFor[i] + ":" + c] && (usedWeather[c] || 0) < 2 && !(isRain(c) && rainUsed.n >= 2)) { w = c; break; }
+    }
+    if (!w) for (let k = 0; k < candW.length; k++) {
+      const c = candW[(startW + k) % candW.length];
+      if (!usedPair[timeFor[i] + ":" + c] && !(isRain(c) && rainUsed.n >= 2)) { w = c; break; }
+    }
+    if (!w) for (let k = 0; k < candW.length; k++) {
+      const c = candW[(startW + k) % candW.length];
+      if (!usedPair[timeFor[i] + ":" + c]) { w = c; break; }
+    }
+    if (!w) w = candW[startW];
     if (isRain(w)) rainUsed.n++;
     usedPair[timeFor[i] + ":" + w] = 1;
     usedWeather[w] = (usedWeather[w] || 0) + 1;
@@ -5183,34 +5298,40 @@ function cinemaData(p, a) {
 
   /* ── 3. 파티클 · 소품 · 카메라 ── */
   const particleFor = weatherFor.map((w, i) => {
+    const h = hash32(seedBase + "|pt|" + i) % 3;
     if (w === "blossom") return "petal";
     if (w === "shower" || w === "storm") return "rain";
     if (w === "snow") return "snow";
-    if (w === "fog") return "dust";
+    if (w === "fog") return h === 0 ? "gold" : "dust";
     if (timeFor[i] === "night") return "firefly";
-    if (rows[i].el === "화") return "ember";
-    return rows[i].score > 0.6 ? "gold" : "dust";
+    if (rows[i].el === "화" || hourBrEl === "화") return h === 0 ? "ember" : (h === 1 ? "gold" : "dust");
+    return h === 0 ? "gold" : h === 1 ? "dust" : (rows[i].score > 0.6 ? "gold" : "dust");
   });
   const propFor = rows.map((r, i) => {
     const st = stageFor[i], w = weatherFor[i], t = timeFor[i], out = [];
+    const h = hash32(seedBase + "|pr|" + i) % 4;
     if (i === 0) out.push("backpack");
     else if (st === "school") out.push("backpack");
-    else if (st === "studio" || st === "tower") out.push("laptop");
+    else if (st === "studio" || st === "tower") out.push(h === 3 ? "lantern" : "laptop");
     if (w === "shower" || w === "storm") out.push("umbrella");
-    if ((t === "night" || t === "dusk" || t === "dawn") && (st === "mountain" || st === "garden" || st === "lake")) out.push("lantern");
+    if ((t === "night" || t === "dusk" || t === "sunset" || t === "dawn")
+        && (st === "mountain" || st === "garden" || st === "lake" || st === "sea" || st === "studio" || st === "tower")
+        && h !== 3) out.push("lantern");
     if (i > 0 && r.love > 0.55 && r.score > 0.35) out.push("two");
     return out;
   });
   const camFor = rows.map((r, i) => {
     const st = stageFor[i], t = timeFor[i], w = weatherFor[i];
+    const ch = hash32(seedBase + "|cam|" + i) % 4;
     let c;
     if (i === 4 && r.score > 0.7) c = "push";
     else if (r.score < -0.35) c = "rack";
-    else if ((t === "night" || t === "dusk" || t === "sunset") && (st === "sea" || st === "mountain" || st === "lake")) c = "silhouette";
-    else if (st === "school" || st === "tower" || st === "studio" || st === "sea") c = "pan";
-    else c = "slowzoom";
+    else if ((t === "night" || t === "dusk" || t === "sunset") && (st === "sea" || st === "mountain" || st === "lake"))
+      c = ch === 0 ? "pan" : (ch === 1 ? "slowzoom" : "silhouette");
+    else if (st === "school" || st === "tower" || st === "studio" || st === "sea")
+      c = ch % 2 ? "pan" : "slowzoom";
+    else c = ch % 3 === 0 ? "pan" : "slowzoom";
     if (usedCam[c] >= 2) c = ["slowzoom", "pan", "push", "rack", "silhouette"].find(x => !usedCam[x] || usedCam[x] < 2) || c;
-    if (c === "silhouette") { /* 실루엣은 소품으로도 표시 */ }
     usedCam[c] = (usedCam[c] || 0) + 1;
     return c;
   });
@@ -5297,8 +5418,13 @@ function cinemaData(p, a) {
     narr.claim(l3);
     narr.claim(l3en);
 
-    const title = (CN_TITLE[st] && CN_TITLE[st][r.grp]) || CN_TITLE[st]["자기"];
-    const titleEn = (EN_TITLE[st] && EN_TITLE[st][r.grp]) || (EN_TITLE[st] && EN_TITLE[st]["자기"]) || (EN_TITLE.school || {}).자기 || "";
+    const koTitleRaw = (CN_TITLE[st] && CN_TITLE[st][r.grp]) || CN_TITLE[st]["자기"];
+    const enTitleRaw = (EN_TITLE[st] && EN_TITLE[st][r.grp]) || (EN_TITLE[st] && EN_TITLE[st]["자기"]) || (EN_TITLE.school || {}).자기 || "";
+    const koTitleArr = Array.isArray(koTitleRaw) ? koTitleRaw : [koTitleRaw];
+    const enTitleArr = Array.isArray(enTitleRaw) ? enTitleRaw : [enTitleRaw];
+    const titleIdx = hash32(seedBase + "|ttl|" + st + "|" + r.grp) % koTitleArr.length;
+    const title = koTitleArr[titleIdx];
+    const titleEn = enTitleArr[titleIdx % enTitleArr.length];
     const sceneMeta = `${place.ko} · ${time.ko} · ${weather.ko} · ${CN_PARTICLE_KO[particleFor[i]]}`;
     const sceneMetaEn = `${(CEN.placeCap || {})[st] || st} · ${(CEN.timeCap || {})[tm] || tm} · ${(CEN.weather || {})[w] || w} · ${(CEN.particle || {})[particleFor[i]] || ""}`;
     const scopeEn = (CEN.scope || [])[i] || r.st.scope;
@@ -5311,12 +5437,13 @@ function cinemaData(p, a) {
       cardSub: T(`${d.han}大運 · ${d.from}–${d.to}세 · ${gs}${gb !== gs ? "/" + gb : ""}`,
         `${d.han} decade luck · ${d.from}–${d.to} · ${gsName(gs)}${gb !== gs ? " / " + gsName(gb) : ""}`),
       sceneMeta: T(sceneMeta, sceneMetaEn),
-      el: r.el, elHan: EL_HAN[r.el], accent: elKo.hex,
+      el: r.el, elHan: EL_HAN[r.el], accent: mixElHex(elKo.hex, EL_LUCK[accentSeedEl].hex, 0.34),
       now: r.now, future: r.future,
       scene: {
         stage: st, time: tm, weather: w, particle: particleFor[i],
         props: props.concat(sil ? [sil] : []), camera: cam,
-        accent: elKo.hex, child: i === 0, sceneKey: st + "|" + tm + "|" + w + "|" + ds + "|" + d.han
+        accent: mixElHex(elKo.hex, EL_LUCK[accentSeedEl].hex, 0.34), child: i === 0,
+        sceneKey: st + "|" + tm + "|" + w + "|" + ds + "|" + d.han + "|" + (hash32(seedBase) % 99991)
       },
       lines: [l1, l2, l3],
       linesEn: [l1, l2en, l3en],
@@ -5384,6 +5511,10 @@ function cnMood(st, tm, w) {
 function buildCinema(p, a){
   const host = $("#b-cinema");
   if (!host) return;
+  /* 사주 정보가 바뀌어 다시 그릴 때: 이전 시네마의 재생 루프·오디오·옵저버를 완전히 정리 */
+  const prevMount = $("#cinemaMount");
+  const prevApi = prevMount && prevMount.__cinema;
+  if (prevApi && prevApi.destroy) { try { prevApi.destroy(); } catch (e) { } }
   const data = cinemaData(p, a);
   host.innerHTML = `
   <article class="card">

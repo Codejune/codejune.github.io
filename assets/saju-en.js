@@ -640,13 +640,55 @@ window.SAJU_EN.cn = {
     수: ["Let it flow and the way opens.", "You need the wisdom to go around a block.", "The one who sees far laughs last.", "Going the long way round still arrives."]
   },
   title: {
-    school: { 자기: "the playground, starting in your own voice", 표현: "the window seat, a hand holding a crayon", 실속: "the child counting coins", 책임: "the one who carried other people's things", 통찰: "the quiet place where you noticed" },
-    studio: { 자기: "hanging your own sign", 표현: "the night you made it", 실속: "getting friendly with numbers", 책임: "where the lights stayed on", 통찰: "drawings under dust" },
-    tower: { 자기: "first day, clipping on a name badge", 표현: "winning outside the meeting room", 실속: "the first money that stayed", 책임: "becoming the one who stays", 통찰: "seeing what others walked past" },
-    lake: { 자기: "a hand that threw a stone", 표현: "moving light onto paper", 실속: "using the short day", 책임: "waiting for someone who did not come", 통찰: "deciding alone" },
-    mountain: { 자기: "making your own path", 표현: "choosing not to stop", 실속: "the art of going light", 책임: "waiting for the one ahead", 통찰: "folding the signpost away" },
-    garden: { 자기: "earth marked by your hands", 표현: "writing down the order", 실속: "the way of sharing", 책임: "the one who mended the fence", 통찰: "stepping back to look" },
-    sea: { 자기: "a place with your back to it", 표현: "turning sound into song", 실속: "knowing how to wait for the tide", 책임: "not letting go of the wheel", 통찰: "thinking of the land" }
+    school: {
+      자기: ["the playground, starting in your own voice", "at the end of the rope, calling your own name", "back row, the first hand up"],
+      표현: ["the window seat, a hand holding a crayon", "a small stage built on a school desk", "the first time you spoke to the whole class"],
+      실속: ["the child counting coins", "hesitating outside the stationery shop", "pocket money folded in half"],
+      책임: ["the one who carried other people's things", "the keeper of the class bookshelf", "the one who packed two umbrellas"],
+      통찰: ["the quiet place where you noticed", "the library corner, a book opened", "asking what nobody else asked"]
+    },
+    studio: {
+      자기: ["hanging your own sign", "your name on the workbench", "the first workshop, door open"],
+      표현: ["the night you made it", "holding the brush until dawn", "the first song in the basement room"],
+      실속: ["getting friendly with numbers", "writing down the cost of materials", "the night you counted the margin"],
+      책임: ["where the lights stayed on", "holding on before the deadline", "finishing someone else's share too"],
+      통찰: ["drawings under dust", "the answer inside a stack of plans", "opening the file nobody read"]
+    },
+    tower: {
+      자기: ["first day, clipping on a name badge", "the day your own desk appeared", "holding the first pay envelope"],
+      표현: ["winning outside the meeting room", "proving it in one presentation", "the day your idea landed"],
+      실속: ["the first money that stayed", "the month the account grew", "the first automatic transfer"],
+      책임: ["becoming the one who stays", "putting in charge of the lit floor", "taking the last review again"],
+      통찰: ["seeing what others walked past", "the answer found at the end of overtime", "the night you reread the figures"]
+    },
+    lake: {
+      자기: ["a hand that threw a stone", "sitting alone to sort the day", "taking your place by the water"],
+      표현: ["moving light onto paper", "painting the sky onto the water", "keeping the small ripples in a drawing"],
+      실속: ["using the short day", "counting hours at the water's edge", "slowly emptying one bowl"],
+      책임: ["waiting for someone who did not come", "keeping watch by the far lights", "arriving first where you promised"],
+      통찰: ["deciding alone", "reading the rule in the small ripples", "watching the sky in the water a long time"]
+    },
+    mountain: {
+      자기: ["making your own path", "climbing without a map", "finding your pace on the rise"],
+      표현: ["choosing not to stop", "walking on with your breath short", "leaving a name on the rock"],
+      실속: ["the art of going light", "the climb where you shed weight", "getting by on one bottle of water"],
+      책임: ["waiting for the one ahead", "watching over the one behind", "carrying another's pack up the trail"],
+      통찰: ["folding the signpost away", "trusting the valley sound", "looking down from the top"]
+    },
+    garden: {
+      자기: ["earth marked by your hands", "the seed you planted yourself", "tending the inside of the fence"],
+      표현: ["writing down the order", "painting the day the flowers open", "pressing a petal to keep it"],
+      실속: ["the way of sharing", "counting the fruit and sharing it", "storing the seeds away"],
+      책임: ["the one who mended the fence", "closing the gate and keeping it", "taking charge of the garden"],
+      통찰: ["stepping back to look", "looking long at a flower going over", "looking down at the roots"]
+    },
+    sea: {
+      자기: ["a place with your back to it", "taking your place at the horizon", "standing at the dock"],
+      표현: ["turning sound into song", "taking a rhythm from the waves", "the first song at the harbour"],
+      실속: ["knowing how to wait for the tide", "bringing the boat in with the tide", "the hand that figured the high tide"],
+      책임: ["not letting go of the wheel", "once on the wheel, never letting go", "holding the bow steady"],
+      통찰: ["thinking of the land", "thinking of a reason to return", "the night you watched a far island"]
+    }
   },
   scope: ["ages 0–19", "ages 20–29", "ages 30–39", "ages 40–49", "ages 50 and on"],
   img: ["forest", "vine", "noon sun", "lantern", "great mountain", "field", "blade", "jewel", "sea", "drizzle"],
