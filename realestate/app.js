@@ -1185,7 +1185,7 @@
      숨겨져 있던 지도 컨테이너 크기를 다시 재도록 relayout() 을 부른다. */
   var TAB_NAMES = ["map", "rank", "deal", "news"];
   var SECTION_TAB = {
-    budget: "map", map: "map", "official-links": "map",
+    budget: "map", afford: "map", map: "map", "official-links": "map",
     rankings: "rank", watch: "rank", table: "rank",
     subs: "deal", "jeonse-check": "deal", calc: "deal", cost: "deal",
     "live-news": "news", read: "news", faq: "news"
@@ -1260,11 +1260,13 @@
       if (href.charAt(0) === "#" || href.indexOf("/realestate/") === 0) showTab(SECTION_TAB[hash]);
     }, true);
     /* 처음 열 때 해시(#jeonse-check, #afford …)로 들어온 경우 */
+    /* #afford 는 '매수 가능 지역' 메뉴가 가리키는 자금·목적 필터 블록 */
+    var HASH_ALIAS = { afford: "budget" };
     var h0 = (location.hash || "").replace("#", "");
     if (h0 && SECTION_TAB[h0]) {
       showTab(SECTION_TAB[h0]);
       window.setTimeout(function () {
-        var el = document.getElementById(h0);
+        var el = document.getElementById(HASH_ALIAS[h0] || h0);
         if (el) el.scrollIntoView({ block: "start" });
       }, 80);
     }
