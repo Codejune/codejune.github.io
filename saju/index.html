@@ -3867,7 +3867,7 @@ function cinemaData(p, a) {
   const first = acts[0], last = acts[4];
 
   const introMetaKo = `${p.y}.${pad2m(p.m)}.${pad2m(p.d)}${p.noTime ? "" : " " + pad2m(p.hh) + ":" + pad2m(p.mi)} · ${dayStem.k}${BRANCHES[pl.day.bi].k} 일주 · ${a.str.type} · 용신 ${yongHan}`;
-  const introMetaEn = `${p.y}.${pad2m(p.m)}.${pad2m(p.d)}${p.noTime ? "" : " " + pad2m(p.hh) + ":" + pad2m(p.mi)} · ${(EX.stemRom || [])[ds] || dayStem.k}${(EX.branchRom || [])[pl.day.bi] || ""} day pillar · ${(CEN.strengthType && CEN.strengthType[a.str.type]) || a.str.type} · needs ${EL_HAN[yongEl]}`;
+  const introMetaEn = `${p.y}.${pad2m(p.m)}.${pad2m(p.d)}${p.noTime ? "" : " " + pad2m(p.hh) + ":" + pad2m(p.mi)} · ${(EX.stemRom || [])[ds] || ""}-${(EX.branchRom || [])[pl.day.bi] || ""} day pillar · ${(CEN.strengthType && CEN.strengthType[a.str.type]) || a.str.type} · needs ${({목:"Wood",화:"Fire",토:"Earth",금:"Metal",수:"Water"})[yongEl] || EL_HAN[yongEl]}`;
 
   return {
     name: p.name,
