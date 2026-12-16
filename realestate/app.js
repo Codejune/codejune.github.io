@@ -1622,8 +1622,8 @@
     var hint = document.getElementById("map-hint");
     if (hint) {
       hint.textContent = budgetActive()
-        ? "자금 조건에 맞는 지역만 선명하게 표시합니다 · 경계를 클릭하면 상세가 열립니다"
-        : "권역 배지를 누르면 확대됩니다 · 경계를 클릭하면 상세가 열립니다";
+        ? "자금 조건에 맞는 지역만 선명하게 표시합니다 · 배지를 누르면 확대됩니다"
+        : "권역·지역 배지를 누르면 확대됩니다 · 아파트 가격 핀을 누르면 상세가 열립니다";
     }
     updateMapLegend();
   }

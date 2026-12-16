@@ -71,6 +71,7 @@
   t["전세가율 65%+"] = "Jeonse ratio 65%+";
   t["지역 검색"] = "Find an area";
   t["권역·지역 배지를 누르면 확대됩니다 · 아파트 가격 핀을 누르면 상세가 열립니다"] = "Tap a region or district badge to zoom in, and an apartment price pin for details";
+  t["자금 조건에 맞는 지역만 선명하게 표시합니다 · 배지를 누르면 확대됩니다"] = "Only areas matching your budget are highlighted. Tap a badge to zoom in.";
   t["보합"] = "Flat";
   t["선택"] = "Selected";
   t["지역 목록"] = "Area list";
