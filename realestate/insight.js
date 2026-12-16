@@ -353,7 +353,11 @@
           renderCost();
         }
         var host = $("#cost");
-        if (host) host.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (host) {
+          /* 5년 총비용은 ‘청약·전세’ 탭에 있으므로 탭을 바꾼 뒤 이동한다 */
+          if (window.REApp && typeof window.REApp.tab === "function") window.REApp.tab("deal");
+          setTimeout(function () { host.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+        }
       }
     });
   }

@@ -161,13 +161,17 @@ def build_sources(anchors, hma, aptmap):
 
 
 # ------------------------------------------------------------ parse listings
-def parse_hma_region(s, code):
+def parse_hma_region(s, code=None):
+    """howmuchapt 지역(/r/{code})·동(/d/{code}-{dong}) 목록 파싱.
+    code 를 주면 그 지역 코드의 단지만, 주지 않으면(동 페이지) 전부 받는다."""
     rows = []
     for tr in re.findall(r"<tr[^>]*>.*?</tr>", s, flags=re.S):
         if "cx-name" not in tr:
             continue
         m = re.search(r'<a class="cx-name" href="/c/(\d+)-(\d+)">([^<]+)</a>', tr)
-        if not m or m.group(1) != code:
+        if not m:
+            continue
+        if code and m.group(1) != code:
             continue
         lawd, cid, name = m.groups()
         sm = re.search(r'<div class="cx-sub">([^<]*)', tr)
@@ -382,37 +386,28 @@ def parse_aptinfo_detail(s, row):
 
 
 # ------------------------------------------------------------ selection
-def pick_three(rows):
-    """거래 많은 대표 단지 + 최고가 단지 + 그다음 거래 활발 단지 (중복 제거)."""
+def pick_many(rows, limit=20):
+    """거래가 많은 순서(동점이면 가격 높은 순)로 지역당 최대 limit 곳.
+    지도에서 확대했을 때 그 지역 단지를 촘촘히 보여주기 위해 3곳 제한을 풀었다."""
     if not rows:
         return []
     rows = [r for r in rows if r.get("price") and r.get("name")]
     uniq, seen = [], set()
     for r in rows:
-        k = (r["name"], r.get("dong"), r.get("ref"))
+        k = (r["name"], r.get("dong"))
         if k in seen:
             continue
         seen.add(k)
         uniq.append(r)
     if not uniq:
         return []
-    picked = []
-    ranked_deals = sorted(uniq, key=lambda r: (-(r.get("yearDeals") or 0), -r["price"]))
-    ranked_price = sorted(uniq, key=lambda r: -r["price"])
-    def add(r):
-        if r not in picked:
-            picked.append(r)
-    add(ranked_deals[0])
-    add(ranked_price[0])
-    for r in ranked_deals[1:]:
-        if len(picked) >= 3:
-            break
-        add(r)
-    for r in ranked_price[1:]:
-        if len(picked) >= 3:
-            break
-        add(r)
-    return picked[:3]
+    ranked = sorted(uniq, key=lambda r: (-(r.get("yearDeals") or 0), -r["price"]))
+    return ranked[:limit]
+
+
+def pick_three(rows):
+    """(예전 기본값) 지역당 3곳."""
+    return pick_many(rows, 3)
 
 
 def enrich_flags(c):
@@ -444,7 +439,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="캐시 무시하고 다시 받기")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--top", type=int, default=20,
+                    help="지역당 수집할 단지 수 (기본 20, 최대 40)")
+    ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--out", default=OUT_PATH)
     args = ap.parse_args()
 
@@ -478,7 +475,8 @@ def main():
         for slug, text in pool.map(get_apt, apt_slugs):
             apt_pages[slug] = text
 
-    # 지역별 후보 3개 선정
+    # 지역별 후보 선정 (지역당 --top 곳)
+    top_n = max(1, min(40, args.top))
     chosen = {}  # anchor id -> list of row dicts
     for r in anchors:
         src = sources.get(r["id"])
@@ -488,10 +486,23 @@ def main():
         if src["kind"] == "hma":
             for code in src["codes"]:
                 rows.extend(parse_hma_region(hma_pages.get(code, ""), code))
+            if len(rows) < 5:
+                # 일부 지역(예: 화성시)은 지역 페이지가 동 목록만 보여준다.
+                # 그때는 단지 수가 많은 동 페이지(/d/{code}-{dong})를 따른다.
+                dongs = []
+                for code in src["codes"]:
+                    page = hma_pages.get(code, "")
+                    for m in re.finditer(r'href="/d/(' + code + r')-([^"#]+)"[^>]*>[^<]*</a></td><td>(\d+)개', page):
+                        dongs.append((int(m.group(3)), m.group(1) + "-" + m.group(2)))
+                dongs.sort(reverse=True)
+                for _, slug in dongs[:10]:
+                    text = fetch("https://howmuchapt.com/d/" + slug, cache_key="hma_d_" + slug + ".html")
+                    if text:
+                        rows.extend(parse_hma_region(text))
         else:
             for slug in src["codes"]:
                 rows.extend(parse_aptinfo_region(apt_pages.get(slug, ""), slug))
-        chosen[r["id"]] = pick_three(rows)
+        chosen[r["id"]] = pick_many(rows, top_n)
     print("  선정 단지:", sum(len(v) for v in chosen.values()), "곳 /", sum(1 for v in chosen.values() if v), "지역")
 
     # 단지 상세 페이지
@@ -551,7 +562,7 @@ def main():
     payload = {
         "updatedAt": datetime.now(KST).strftime("%Y-%m-%d"),
         "note": "국토교통부 실거래가 공개시스템 자료를 가공한 howmuchapt.com(서울·경기)과 apt-info.com(그 외)에서 "
-                "지역별 대표 단지 3곳 이내를 고른 참고 데이터. 최근 거래·전세가는 단지 대표 평형 기준 실거래이며 투자 권유가 아닙니다.",
+                "지역별 거래가 많은 단지를 최대 " + str(top_n) + "곳까지 고른 참고 데이터. 최근 거래·전세가는 단지 대표 평형 기준 실거래이며 투자 권유가 아닙니다.",
         "sources": ["https://howmuchapt.com", "https://apt-info.com", "국토교통부 실거래가 공개시스템"],
         "regions": out_regions,
     }

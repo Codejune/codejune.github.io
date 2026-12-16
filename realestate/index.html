@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://dapi.kakao.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tools.css">
-<link rel="stylesheet" href="style.css?v=20261216a">
+<link rel="stylesheet" href="style.css?v=20261216d">
 <link rel="stylesheet" href="insight.css?v=20261215a">
 <script type="application/ld+json">
 {
@@ -152,29 +152,87 @@
         <li id="meta-index">주간지수 기준 확인 중</li>
         <li>입력값은 브라우저에서만 처리</li>
       </ul>
-      <div class="kpis" id="kpis"></div>
-      <ul class="summary-points" id="summary-points"></ul>
     </section>
 
     <!-- ============ 랭킹 ============ -->
-    <section id="rankings" aria-labelledby="rank-title">
+
+    <nav class="re-tabs" id="re-tabs" role="tablist" aria-label="부동산 지도 보기 선택">
+      <button class="re-tab" type="button" role="tab" id="tab-map" aria-controls="pane-map" aria-selected="true">
+        <span class="re-tab-ico" aria-hidden="true">🗺️</span><span class="re-tab-txt">시세 지도</span>
+      </button>
+      <button class="re-tab" type="button" role="tab" id="tab-rank" aria-controls="pane-rank" aria-selected="false" tabindex="-1">
+        <span class="re-tab-ico" aria-hidden="true">📊</span><span class="re-tab-txt">랭킹 · 비교</span>
+      </button>
+      <button class="re-tab" type="button" role="tab" id="tab-deal" aria-controls="pane-deal" aria-selected="false" tabindex="-1">
+        <span class="re-tab-ico" aria-hidden="true">🏠</span><span class="re-tab-txt">청약 · 전세</span>
+      </button>
+      <button class="re-tab" type="button" role="tab" id="tab-news" aria-controls="pane-news" aria-selected="false" tabindex="-1">
+        <span class="re-tab-ico" aria-hidden="true">📰</span><span class="re-tab-txt">뉴스 · 안내</span>
+      </button>
+    </nav>
+
+    <div class="re-pane is-on" id="pane-map" role="tabpanel" aria-labelledby="tab-map">
+    <section id="map" aria-labelledby="map-title">
       <div class="section-head">
-        <h2 id="rank-title">지역 랭킹 <span class="head-badge">매일 갱신</span></h2>
-        <p>탭을 바꿔 요즘 뜨는 지역·상승률·조정 폭·전세가율을 확인하고, 항목을 누르면 지도에서 바로 열립니다.</p>
+        <h2 id="map-title">지역별 시세 지도</h2>
+        <p>경계를 누르면 상세가 열립니다. 확대하면 단지명과 실거래 가격 핀이 표시됩니다.</p>
       </div>
-      <div class="rank-tabs" role="tablist" aria-label="랭킹 종류" id="rank-tabs">
-        <button class="rank-tab" type="button" role="tab" data-rank="hot" aria-selected="true">요즘 뜨는 지역</button>
-        <button class="rank-tab" type="button" role="tab" data-rank="rising" aria-selected="false">주간 상승률</button>
-        <button class="rank-tab" type="button" role="tab" data-rank="falling" aria-selected="false">조정 폭</button>
-        <button class="rank-tab" type="button" role="tab" data-rank="jeonse" aria-selected="false">전세가율 주의</button>
+      <div class="toolbar" role="group" aria-label="지역 필터">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="rise" aria-pressed="false"><span class="dot" style="background:#b91c1c"></span>상승</button>
+        <button class="chip" type="button" data-filter="fall" aria-pressed="false"><span class="dot" style="background:#1d4ed8"></span>조정</button>
+        <button class="chip" type="button" data-filter="emerging" aria-pressed="false"><span class="dot" style="background:#a16207"></span>호재</button>
+        <button class="chip" type="button" data-filter="school" aria-pressed="false"><span class="dot" style="background:#0e7490"></span>학군지</button>
+        <button class="chip" type="button" data-filter="biz" aria-pressed="false"><span class="dot" style="background:#6d28d9"></span>상업·업무</button>
+        <button class="chip" type="button" data-filter="danger" aria-pressed="false"><span class="dot" style="background:#991b1b"></span>전세가율 65%+</button>
+        <label class="sr-only" for="region-search">지역 검색</label>
+        <input class="search" id="region-search" type="search" placeholder="지역·동·역 검색 (예: 구리, 인창동, 잠실역)" autocomplete="off" list="region-options">
+        <datalist id="region-options"></datalist>
+        <span class="count" id="region-count">—</span>
       </div>
-      <ol class="rank-list" id="rank-list" aria-live="polite">
-        <li class="rank-empty">랭킹을 불러오는 중입니다…</li>
-      </ol>
-      <p class="note-line" id="rank-note"></p>
+
+      <div class="layout">
+        <div class="map-shell">
+          <div id="map-canvas" role="application" aria-label="수도권 아파트 시세 경계 지도"></div>
+          <div class="map-hint" id="map-hint">권역·지역 배지를 누르면 확대됩니다 · 아파트 가격 핀을 누르면 상세가 열립니다</div>
+          <div class="legend" id="map-legend" aria-hidden="true">
+            <span><i style="background:#dc2626"></i>상승</span>
+            <span><i style="background:#2563eb"></i>조정</span>
+            <span><i style="background:#0f766e"></i>보합</span>
+            <span><i style="background:#111827"></i>선택</span>
+          </div>
+          <div class="map-zoom" id="map-zoom" role="group" aria-label="지도 확대·축소">
+            <button class="map-zoom-btn" type="button" id="map-zoom-in" aria-label="지도 확대" title="지도 확대">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+            </button>
+            <button class="map-zoom-btn" type="button" id="map-zoom-out" aria-label="지도 축소" title="지도 축소">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 12h13"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="panel">
+            <div class="panel-head"><h3>지역 목록</h3><span class="hint" id="list-hint">지도 클릭과 연동</span></div>
+            <ul class="region-list" id="region-list" aria-label="지역 목록"></ul>
+          </div>
+          <div class="panel" id="detail-panel">
+            <div class="panel-head"><h3>지역 상세</h3><span class="hint">84㎡ 기준 · 참고 시세</span></div>
+            <div class="detail" id="detail">
+              <p class="detail-empty">지도에서 지역을 클릭하거나 위 목록에서 골라 주세요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note-line">
+        경계 테두리 색은 이번 주 매매 변동률(상승 빨강 · 조정 파랑 · 보합 청록, 또는 선택한 필터)이고, 안쪽 채색은 그 방향의 진하기입니다. 시세는 기준 시점 값에 한국부동산원 주간지수 변동을 반영한 참고값이며,
+        개별 단지·층·향에 따라 크게 다릅니다.
+      </p>
     </section>
 
-    <!-- ============ 자금·목적 필터 ============ -->
+
+    <!-- ============ 5년 총비용 ============ -->
+
     <section id="budget" aria-labelledby="budget-title">
       <div class="section-head">
         <h2 id="budget-title">내 자금으로 살 수 있는 곳 <span class="head-badge">자금·목적 필터</span></h2>
@@ -247,7 +305,6 @@
       </p>
     </section>
 
-
       <div class="official-links">
         <span>공식 확인</span>
         <a href="https://www.applyhome.co.kr/" target="_blank" rel="noopener noreferrer">청약홈</a>
@@ -257,6 +314,32 @@
       </div>
 
     <!-- ============ 관심 지역 · 비교함 ============ -->
+
+    </div>
+
+    <div class="re-pane" id="pane-rank" role="tabpanel" aria-labelledby="tab-rank" hidden>
+      <div class="kpis" id="kpis"></div>
+      <ul class="summary-points" id="summary-points"></ul>
+
+    <section id="rankings" aria-labelledby="rank-title">
+      <div class="section-head">
+        <h2 id="rank-title">지역 랭킹 <span class="head-badge">매일 갱신</span></h2>
+        <p>탭을 바꿔 요즘 뜨는 지역·상승률·조정 폭·전세가율을 확인하고, 항목을 누르면 지도에서 바로 열립니다.</p>
+      </div>
+      <div class="rank-tabs" role="tablist" aria-label="랭킹 종류" id="rank-tabs">
+        <button class="rank-tab" type="button" role="tab" data-rank="hot" aria-selected="true">요즘 뜨는 지역</button>
+        <button class="rank-tab" type="button" role="tab" data-rank="rising" aria-selected="false">주간 상승률</button>
+        <button class="rank-tab" type="button" role="tab" data-rank="falling" aria-selected="false">조정 폭</button>
+        <button class="rank-tab" type="button" role="tab" data-rank="jeonse" aria-selected="false">전세가율 주의</button>
+      </div>
+      <ol class="rank-list" id="rank-list" aria-live="polite">
+        <li class="rank-empty">랭킹을 불러오는 중입니다…</li>
+      </ol>
+      <p class="note-line" id="rank-note"></p>
+    </section>
+
+    <!-- ============ 자금·목적 필터 ============ -->
+
     <section id="watch" aria-labelledby="watch-title">
       <div class="section-head">
         <h2 id="watch-title">관심 지역 · 비교함 <span class="head-badge">이 브라우저에 저장</span></h2>
@@ -275,91 +358,42 @@
     </section>
 
     <!-- ============ 지도 ============ -->
-    <section id="map" aria-labelledby="map-title">
+
+    <section id="table" aria-labelledby="table-title">
       <div class="section-head">
-        <h2 id="map-title">지역별 시세 지도</h2>
-        <p>경계를 누르면 상세가 열립니다. 확대하면 단지명과 실거래 가격 핀이 표시됩니다.</p>
+        <h2 id="table-title">지역별 시세 요약 표</h2>
+        <p>전세가율이 높은 순서입니다. 지역명을 누르면 지도에서 열립니다.</p>
       </div>
-      <div class="toolbar" role="group" aria-label="지역 필터">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
-        <button class="chip" type="button" data-filter="rise" aria-pressed="false"><span class="dot" style="background:#b91c1c"></span>상승</button>
-        <button class="chip" type="button" data-filter="fall" aria-pressed="false"><span class="dot" style="background:#1d4ed8"></span>조정</button>
-        <button class="chip" type="button" data-filter="emerging" aria-pressed="false"><span class="dot" style="background:#a16207"></span>호재</button>
-        <button class="chip" type="button" data-filter="school" aria-pressed="false"><span class="dot" style="background:#0e7490"></span>학군지</button>
-        <button class="chip" type="button" data-filter="biz" aria-pressed="false"><span class="dot" style="background:#6d28d9"></span>상업·업무</button>
-        <button class="chip" type="button" data-filter="danger" aria-pressed="false"><span class="dot" style="background:#991b1b"></span>전세가율 65%+</button>
-        <label class="sr-only" for="region-search">지역 검색</label>
-        <input class="search" id="region-search" type="search" placeholder="지역·동·역 검색 (예: 구리, 인창동, 잠실역)" autocomplete="off" list="region-options">
-        <datalist id="region-options"></datalist>
-        <span class="count" id="region-count">—</span>
+      <p class="table-hint">표는 좌우로 밀어서 1주·1년 변동과 특징까지 볼 수 있어요.</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <caption id="table-caption">84㎡ 참고 시세 · 월세는 6.5% 환산값 · 단위 만원</caption>
+          <thead>
+            <tr>
+              <th scope="col">지역</th>
+              <th scope="col">84㎡ 매매</th>
+              <th scope="col">84㎡ 전세</th>
+              <th scope="col">84㎡ 월세(환산)</th>
+              <th scope="col">전세가율</th>
+              <th scope="col">1주</th>
+              <th scope="col">1년</th>
+              <th scope="col">특징</th>
+            </tr>
+          </thead>
+          <tbody id="region-tbody"></tbody>
+        </table>
       </div>
-
-      <div class="layout">
-        <div class="map-shell">
-          <div id="map-canvas" role="application" aria-label="수도권 아파트 시세 경계 지도"></div>
-          <div class="map-hint" id="map-hint">권역·지역 배지를 누르면 확대됩니다 · 아파트 가격 핀을 누르면 상세가 열립니다</div>
-          <div class="legend" id="map-legend" aria-hidden="true">
-            <span><i style="background:#dc2626"></i>상승</span>
-            <span><i style="background:#2563eb"></i>조정</span>
-            <span><i style="background:#0f766e"></i>보합</span>
-            <span><i style="background:#111827"></i>선택</span>
-          </div>
-        </div>
-
-        <div class="side">
-          <div class="panel">
-            <div class="panel-head"><h3>지역 목록</h3><span class="hint" id="list-hint">지도 클릭과 연동</span></div>
-            <ul class="region-list" id="region-list" aria-label="지역 목록"></ul>
-          </div>
-          <div class="panel" id="detail-panel">
-            <div class="panel-head"><h3>지역 상세</h3><span class="hint">84㎡ 기준 · 참고 시세</span></div>
-            <div class="detail" id="detail">
-              <p class="detail-empty">지도에서 지역을 클릭하거나 위 목록에서 골라 주세요.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button type="button" class="more-link table-more" id="table-more" hidden>지역 전체 보기</button>
       <p class="note-line">
-        경계 테두리 색은 이번 주 매매 변동률(상승 빨강 · 조정 파랑 · 보합 청록, 또는 선택한 필터)이고, 안쪽 채색은 그 방향의 진하기입니다. 시세는 기준 시점 값에 한국부동산원 주간지수 변동을 반영한 참고값이며,
-        개별 단지·층·향에 따라 크게 다릅니다.
+        전세가율 80% 이상 지역은 빨간 위험 표시가 붙습니다. 1주·1년 변동은 한국부동산원 주간 아파트 매매가격지수에서 계산했습니다.
       </p>
     </section>
 
+    <!-- ============ 읽는 법 ============ -->
 
-    <!-- ============ 5년 총비용 ============ -->
-    <section id="cost" aria-labelledby="cost-title">
-      <div class="section-head">
-        <h2 id="cost-title">전세 vs 매매 vs 월세, 5년 총비용 <span class="head-badge">손익분기</span></h2>
-        <p>같은 집값에서 5년 동안 실제로 나가는 돈을 비교합니다. 보증금·자기자본 원금은 돌려받는 돈이라 비용에서 뺍니다.</p>
-      </div>
-      <div class="calc-card re-cost-card-wrap">
-        <form class="re-cost-form" id="re-cost-form" autocomplete="off">
-          <label class="field"><span class="lbl">지역에서 채우기</span>
-            <select id="re-cost-region"><option value="">지역 선택</option></select>
-          </label>
-          <label class="field"><span class="lbl">매매가 <em>만원</em></span>
-            <input type="number" data-key="buy" min="0" step="100" inputmode="numeric"></label>
-          <label class="field"><span class="lbl">전세보증금 <em>만원</em></span>
-            <input type="number" data-key="jeonse" min="0" step="100" inputmode="numeric"></label>
-          <label class="field"><span class="lbl">월세 보증금 <em>만원</em></span>
-            <input type="number" data-key="deposit" min="0" step="100" inputmode="numeric"></label>
-          <label class="field"><span class="lbl">월세 <em>만원/월</em></span>
-            <input type="number" data-key="rent" min="0" step="5" inputmode="numeric"></label>
-          <label class="field"><span class="lbl">매매 대출 비율 <em>%</em></span>
-            <input type="number" data-key="loanPct" min="0" max="90" step="5" inputmode="numeric"></label>
-          <label class="field"><span class="lbl">대출 금리 <em>%</em></span>
-            <input type="number" data-key="rate" min="0" max="15" step="0.1" inputmode="decimal"></label>
-          <label class="field"><span class="lbl">집값 상승률 <em>% / 년</em></span>
-            <input type="number" data-key="growth" min="-10" max="20" step="0.1" inputmode="decimal"></label>
-          <label class="field"><span class="lbl">내 자본 기회비용 <em>% / 년</em></span>
-            <input type="number" data-key="alt" min="0" max="15" step="0.1" inputmode="decimal"></label>
-        </form>
-        <div id="re-cost" class="re-cost-out" aria-live="polite"></div>
-      </div>
-      <div class="ms-aff" data-affiliate="realestate-cost" hidden></div>
-    </section>
+    </div>
 
-    <!-- ============ 청약·분양 공고 ============ -->
+    <div class="re-pane" id="pane-deal" role="tabpanel" aria-labelledby="tab-deal" hidden>
     <section id="subs" aria-labelledby="subs-title">
       <div class="section-head">
         <h2 id="subs-title">청약·분양 공고 모니터 <span class="head-badge">매일 갱신</span></h2>
@@ -371,17 +405,7 @@
     </section>
 
     <!-- ============ 실시간 뉴스 ============ -->
-    <section id="live-news" aria-labelledby="news-title">
-      <div class="section-head">
-        <h2 id="news-title">실시간 부동산 뉴스 <span class="head-badge">최근 7일</span></h2>
-        <p>구글뉴스에서 모은 부동산 기사입니다. 제목을 누르면 기사 원문으로 이동합니다.</p>
-      </div>
-      <ul class="news-feed" id="news-feed">
-        <li class="rank-empty">뉴스를 불러오는 중입니다…</li>
-      </ul>
-    </section>
 
-    <!-- ============ 전세사기 진단 ============ -->
     <section id="jeonse-check" aria-labelledby="jeonse-title">
       <div class="section-head">
         <h2 id="jeonse-title">전세사기 위험도 자가진단</h2>
@@ -492,6 +516,7 @@
     </section>
 
     <!-- ============ 계산기 ============ -->
+
     <section id="calc" aria-labelledby="calc-title">
       <div class="section-head">
         <h2 id="calc-title">전월세 전환 · 수익률 계산기</h2>
@@ -584,36 +609,56 @@
     </section>
 
     <!-- ============ 표 ============ -->
-    <section id="table" aria-labelledby="table-title">
+
+    <section id="cost" aria-labelledby="cost-title">
       <div class="section-head">
-        <h2 id="table-title">지역별 시세 요약 표</h2>
-        <p>전세가율이 높은 순서입니다. 지역명을 누르면 지도에서 열립니다.</p>
+        <h2 id="cost-title">전세 vs 매매 vs 월세, 5년 총비용 <span class="head-badge">손익분기</span></h2>
+        <p>같은 집값에서 5년 동안 실제로 나가는 돈을 비교합니다. 보증금·자기자본 원금은 돌려받는 돈이라 비용에서 뺍니다.</p>
       </div>
-      <p class="table-hint">표는 좌우로 밀어서 1주·1년 변동과 특징까지 볼 수 있어요.</p>
-      <div class="table-wrap">
-        <table class="tbl">
-          <caption id="table-caption">84㎡ 참고 시세 · 월세는 6.5% 환산값 · 단위 만원</caption>
-          <thead>
-            <tr>
-              <th scope="col">지역</th>
-              <th scope="col">84㎡ 매매</th>
-              <th scope="col">84㎡ 전세</th>
-              <th scope="col">84㎡ 월세(환산)</th>
-              <th scope="col">전세가율</th>
-              <th scope="col">1주</th>
-              <th scope="col">1년</th>
-              <th scope="col">특징</th>
-            </tr>
-          </thead>
-          <tbody id="region-tbody"></tbody>
-        </table>
+      <div class="calc-card re-cost-card-wrap">
+        <form class="re-cost-form" id="re-cost-form" autocomplete="off">
+          <label class="field"><span class="lbl">지역에서 채우기</span>
+            <select id="re-cost-region"><option value="">지역 선택</option></select>
+          </label>
+          <label class="field"><span class="lbl">매매가 <em>만원</em></span>
+            <input type="number" data-key="buy" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">전세보증금 <em>만원</em></span>
+            <input type="number" data-key="jeonse" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">월세 보증금 <em>만원</em></span>
+            <input type="number" data-key="deposit" min="0" step="100" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">월세 <em>만원/월</em></span>
+            <input type="number" data-key="rent" min="0" step="5" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">매매 대출 비율 <em>%</em></span>
+            <input type="number" data-key="loanPct" min="0" max="90" step="5" inputmode="numeric"></label>
+          <label class="field"><span class="lbl">대출 금리 <em>%</em></span>
+            <input type="number" data-key="rate" min="0" max="15" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span class="lbl">집값 상승률 <em>% / 년</em></span>
+            <input type="number" data-key="growth" min="-10" max="20" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span class="lbl">내 자본 기회비용 <em>% / 년</em></span>
+            <input type="number" data-key="alt" min="0" max="15" step="0.1" inputmode="decimal"></label>
+        </form>
+        <div id="re-cost" class="re-cost-out" aria-live="polite"></div>
       </div>
-      <p class="note-line">
-        전세가율 80% 이상 지역은 빨간 위험 표시가 붙습니다. 1주·1년 변동은 한국부동산원 주간 아파트 매매가격지수에서 계산했습니다.
-      </p>
+      <div class="ms-aff" data-affiliate="realestate-cost" hidden></div>
     </section>
 
-    <!-- ============ 읽는 법 ============ -->
+    <!-- ============ 청약·분양 공고 ============ -->
+
+    </div>
+
+    <div class="re-pane" id="pane-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+    <section id="live-news" aria-labelledby="news-title">
+      <div class="section-head">
+        <h2 id="news-title">실시간 부동산 뉴스 <span class="head-badge">최근 7일</span></h2>
+        <p>구글뉴스에서 모은 부동산 기사입니다. 제목을 누르면 기사 원문으로 이동합니다.</p>
+      </div>
+      <ul class="news-feed" id="news-feed">
+        <li class="rank-empty">뉴스를 불러오는 중입니다…</li>
+      </ul>
+    </section>
+
+    <!-- ============ 전세사기 진단 ============ -->
+
     <section id="read" aria-labelledby="read-title">
       <div class="section-head">
         <h2 id="read-title">학군지·상업지역·호재, 이렇게 읽습니다</h2>
@@ -664,6 +709,7 @@
     </section>
 
     <!-- ============ FAQ ============ -->
+
     <section id="faq" aria-labelledby="faq-title">
       <div class="section-head">
         <h2 id="faq-title">자주 묻는 질문</h2>
@@ -702,17 +748,19 @@
       투자 권유나 법률·세무 자문이 아닙니다. 계약과 투자 판단의 책임은 이용자에게 있습니다.
     </p>
 
+    </div>
+
     <div class="contact">
       <h2>문의</h2>
       <p>데이터 오류 제보, 지역 추가 요청은 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a>으로 보내 주세요. 개인정보 처리 방침은 <a href="/finance-calc/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     </div>
   </div>
-</main>
+  </main>
 
 <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=d0538b78613af39a75d9ea4a3cd07540&libraries=services&autoload=false" defer></script>
 <script src="data.js?v=20261215c" defer></script>
-<script src="app.js?v=20261216b" defer></script>
-<script src="insight.js?v=20261215" defer></script>
+<script src="app.js?v=20261216d" defer></script>
+<script src="insight.js?v=20261216d" defer></script>
 <div class="ms-inner"><aside class="ms-next" aria-labelledby="nextup-title"><h2 class="ms-next-title" id="nextup-title">다음에 많이 쓰는 도구</h2><ul class="ms-next-list"><li><a href="/finance-calc/loan.html"><span><span class="ms-next-name">대출 이자</span><span class="ms-next-desc">상환액·총 이자 비교</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/finance-calc/yearend.html"><span><span class="ms-next-name">연말정산 환급액</span><span class="ms-next-desc">주택자금 공제 확인</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li><li><a href="/kakao-recap/"><span><span class="ms-next-name">카톡 대화 분석</span><span class="ms-next-desc">이사·집 얘기 흐름 보기</span></span><span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></li></ul></aside></div>
 <footer class="ms-footer">
   <div class="ms-inner">

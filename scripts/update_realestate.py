@@ -864,7 +864,8 @@ def main():
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fp:
-        json.dump(payload, fp, ensure_ascii=False, indent=1)
+        # 브라우저가 바로 내려받는 파일이라 공백 없이 저장한다 (2.0MB → 1.5MB)
+        json.dump(payload, fp, ensure_ascii=False, separators=(",", ":"))
     kb = os.path.getsize(args.out) / 1024
     print(f"✓ {args.out} ({kb:.0f}KB) 지역 {len(regions_out)} · 부동산 기사 {len(relevant_articles)} · "
           f"{payload['stats']['elapsedSec']}s")

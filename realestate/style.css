@@ -85,7 +85,52 @@
   flex: 1 1 150px; max-width: 200px;
 }
 .search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.count { margin-left: auto; font-size: 0.75rem; color: var(--text-4); font-variant-numeric: tabular-nums; }
+
+/* ---------- 상단 탭 (지도 · 랭킹 · 청약/전세 · 뉴스/안내) ---------- */
+.re-tabs {
+  position: sticky; top: calc(var(--ms-header-h, 58px) + 6px); z-index: 30;
+  display: flex; gap: 4px; margin: 0 0 var(--s4); padding: 5px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 30px -22px rgba(15, 23, 42, .45);
+  overflow-x: auto; scrollbar-width: none;
+}
+.re-tabs::-webkit-scrollbar { display: none; }
+.re-tab {
+  flex: 1 1 0; min-width: 0; min-height: 42px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 10px; border: 0; border-radius: 10px; background: transparent;
+  color: var(--text-2); font: inherit; font-size: 0.8125rem; font-weight: 600;
+  letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.re-tab-ico { font-size: 0.95rem; line-height: 1; }
+.re-tab:hover { background: var(--surface-2); color: var(--text); }
+.re-tab[aria-selected="true"] {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(15, 118, 110, .85);
+}
+.re-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.re-pane { display: none; }
+.re-pane.is-on { display: block; }
+.re-pane[hidden] { display: none; }
+/* 좁은 화면에서는 머리말을 줄여 탭·지도가 첫 화면에 들어오게 한다 */
+@media (max-width: 620px) {
+  .page-head { padding: var(--s4) 0 var(--s3); }
+  .page-head h1 { font-size: 1.5rem; line-height: 1.28; }
+  .page-head .lead {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; font-size: 0.875rem; margin-top: 8px;
+  }
+  .hero-meta { display: none; }
+  .live-bar { flex-wrap: nowrap; overflow: hidden; }
+  .live-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 620px) {
+  .re-tabs { border-radius: 12px; gap: 2px; padding: 4px; }
+  .re-tab { flex: 1 1 0; padding: 8px 4px; font-size: 0.75rem; gap: 0; }
+  .re-tab-ico { display: none; }
+}
 
 /* ---------- 지도 ---------- */
 .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s3); align-items: start; }
@@ -350,9 +395,38 @@ section[id] { scroll-margin-top: 72px; }
   position: absolute; left: 10px; bottom: 10px; z-index: 4;
   padding: 5px 9px; border-radius: 8px;
   background: rgba(17,24,39,.78); color: #fff; font-size: 0.6875rem; line-height: 1.4;
-  max-width: calc(100% - 20px); pointer-events: none;
+  max-width: calc(100% - 68px); pointer-events: none;
 }
 .legend { z-index: 4; }
+.legend, .map-hint { z-index: 44; }
+/* 지도 확대·축소 플로팅 컨트롤 (우측하단) */
+.map-zoom {
+  position: absolute; right: 10px; bottom: 10px; z-index: 50;
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 6px 16px rgba(15,23,42,.14);
+}
+.map-zoom[hidden] { display: none; }
+.map-zoom, .map-hint { transition: opacity .18s ease; }
+.map-shell.is-card-open .map-zoom,
+.map-shell.is-card-open .map-hint { opacity: 0; pointer-events: none; }
+.map-zoom-btn {
+  width: 40px; height: 40px; display: grid; place-items: center;
+  padding: 0; border: 0; background: transparent; color: var(--text);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, color .15s ease;
+}
+.map-zoom-btn + .map-zoom-btn { border-top: 1px solid var(--border); }
+.map-zoom-btn svg { width: 18px; height: 18px; }
+.map-zoom-btn:hover:not(:disabled) { background: var(--surface-2); }
+.map-zoom-btn:active:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+.map-zoom-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.map-zoom-btn:disabled { opacity: .35; cursor: default; }
+@media (max-width: 560px) {
+  .map-zoom { right: 8px; bottom: 8px; }
+  .map-hint { max-width: calc(100% - 62px); }
+}
 .map-badge-wrap { position: relative; }
 .map-badge {
   display: inline-flex; flex-direction: column; align-items: center; gap: 0;
@@ -559,6 +633,9 @@ section[id] { scroll-margin-top: 72px; }
 .map-apt.is-up span { color: #b3261e; }
 .map-apt.is-pick { border-color: #0f766e; }
 .map-apt.is-pick::after { border-top-color: #0f766e; }
+.map-apt.is-compact { padding: 2px 6px; font-size: 0.625rem; border-width: 1px; gap: 0; }
+.map-apt.is-compact span { font-size: 0.625rem; }
+.map-apt.is-compact::after { bottom: -4px; margin-left: -4px; border-width: 4px; border-bottom: 0; }
 .map-apt:hover { background: #111827; color: #fff; }
 .map-apt:hover span { color: #fde68a; }
 

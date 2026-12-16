@@ -9,6 +9,8 @@
   var LEGAL_CAP = 5.25;   /* 기준금리 3.25% + 2%p */
   var KAKAO_KEY = "d0538b78613af39a75d9ea4a3cd07540";
   var GEOJSON_URL = "sigungu.geojson";
+  var ZOOM_MIN = 1;   /* 카카오 지도 최대 확대 */
+  var ZOOM_MAX = 13;  /* 카카오 지도 최대 축소 */
   var CAT = {
     rise: { label: "상승", color: "#c9302c", cls: "tag-rise" },
     fall: { label: "조정", color: "#1a5fb4", cls: "tag-fall" },
@@ -26,7 +28,9 @@
     regions: [],
     byId: {},
     data: null,
-    source: "loading"
+    source: "loading",
+    tab: "map",
+    tableAll: false
   };
 
   /* ---------- 숫자 도우미 ---------- */
@@ -395,11 +399,25 @@
   }
 
   /* ---------- 표 ---------- */
+  var TABLE_LIMIT = 20;
   function buildTable() {
     var tbody = document.getElementById("region-tbody");
     if (!tbody) return;
     var rows = state.regions.slice().sort(function (a, b) { return (ratio(b) || 0) - (ratio(a) || 0); });
-    tbody.innerHTML = rows.map(function (r) {
+    var more = document.getElementById("table-more");
+    var shown = state.tableAll ? rows : rows.slice(0, TABLE_LIMIT);
+    if (more) {
+      more.hidden = rows.length <= TABLE_LIMIT;
+      more.textContent = state.tableAll ? "접기" : "지역 " + rows.length + "곳 전체 보기";
+      if (!more.__bound) {
+        more.__bound = true;
+        more.addEventListener("click", function () {
+          state.tableAll = !state.tableAll;
+          buildTable();
+        });
+      }
+    }
+    tbody.innerHTML = shown.map(function (r) {
       var rt = ratio(r), m = r.jeonse84 ? monthly(r) : null;
       return "<tr>" +
         '<td class="nm"><button type="button" class="link-btn" data-id="' + r.id + '">' + r.name + "</button></td>" +
@@ -413,13 +431,16 @@
         '<td class="tags">' + tagsHtml(r) + "</td>" +
         "</tr>";
     }).join("");
-    tbody.addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest(".link-btn") : null;
-      if (!btn) return;
-      selectRegion(btn.getAttribute("data-id"), true);
-      var mapSec = document.getElementById("map");
-      if (mapSec) mapSec.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    if (!tbody.__bound) {
+      tbody.__bound = true;
+      tbody.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".link-btn") : null;
+        if (!btn) return;
+        selectRegion(btn.getAttribute("data-id"), true);
+        var mapSec = document.getElementById("map");
+        if (mapSec) mapSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   }
 
   /* ================= 카카오 지도 ================= */
@@ -435,6 +456,7 @@
     tempMarker: null,
     centers: {},
     pendingZoom: false,
+    aptCompact: null,
     ready: false
   };
 
@@ -455,7 +477,9 @@
         MapView.geocoder = new kakao.maps.services.Geocoder();
         MapView.ready = true;
         loadGeoJson();
+        bindZoom();
         kakao.maps.event.addListener(MapView.map, "zoom_changed", toggleBadges);
+        kakao.maps.event.addListener(MapView.map, "zoom_changed", syncZoomButtons);
         kakao.maps.event.addListener(MapView.map, "idle", function () {
           /* setBounds 뒤 실제 경계가 잡힌 시점에 배지·아파트 핀을 다시 계산한다 */
           if (MapView.pendingZoom) {
@@ -475,12 +499,57 @@
     }
   }
 
+  /* ── 지도 확대·축소 버튼 ──
+     휠·핀치를 모르는 사용자도 쓸 수 있게 우측하단에 +/- 컨트롤을 둔다.
+     레벨 한 단계는 확대(-1)·축소(+1)이고, 바뀐 뒤 zoom_changed→idle 리스너가
+     권역 클러스터·구역 배지·아파트 핀을 다시 그린다. */
+  function bindZoom() {
+    var zin = document.getElementById("map-zoom-in");
+    var zout = document.getElementById("map-zoom-out");
+    if (!zin || !zout || !MapView.map) return;
+    function step(delta) {
+      if (!MapView.map) return;
+      var cur = MapView.map.getLevel();
+      var next = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, cur + delta));
+      if (next === cur) { syncZoomButtons(); return; }
+      try {
+        MapView.map.setLevel(next, { animate: true });
+      } catch (e) {
+        MapView.map.setLevel(next);
+      }
+      syncZoomButtons();
+    }
+    if (!zin.__zoomBound) {
+      zin.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        step(-1);
+      });
+      zout.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        step(1);
+      });
+      zin.__zoomBound = true;
+    }
+    syncZoomButtons();
+  }
+
+  function syncZoomButtons() {
+    var zin = document.getElementById("map-zoom-in");
+    var zout = document.getElementById("map-zoom-out");
+    if (!zin || !zout || !MapView.map) return;
+    var lv = MapView.map.getLevel();
+    zin.disabled = lv <= ZOOM_MIN;
+    zout.disabled = lv >= ZOOM_MAX;
+  }
+
   function mapFallback(el, msg) {
     el.innerHTML = '<div class="map-fallback">' + msg +
       '<br>아래 목록·랭킹·표에서 지역별 시세를 확인할 수 있습니다.</div>';
     el.classList.add("is-fallback");
     var hint = document.getElementById("map-hint");
     if (hint) hint.hidden = true;
+    var zoom = document.getElementById("map-zoom");
+    if (zoom) zoom.hidden = true;
   }
 
   function loadGeoJson() {
@@ -837,9 +906,14 @@
         lng >= sw.getLng() - 0.015 && lng <= ne.getLng() + 0.015;
     } catch (e) { return false; }
   }
-  function aptPinHtml(r, c) {
+  function aptPinHtml(r, c, compact) {
     var tags = c.tags || [];
     var extra = tags.indexOf("급등") >= 0 ? " is-up" : (tags.indexOf("추천") >= 0 ? " is-pick" : "");
+    /* 가까이 확대했을 때는 단지명을 줄이고 가격만 남겨, 좁은 화면에도 많은 단지가 겹치지 않게 보인다 */
+    if (compact) {
+      return '<button type="button" class="map-apt is-compact' + extra + '" title="' + escHtml(c.name) + " " +
+        shortEok(c.price) + ' 시세 보기"><span>' + shortEok(c.price) + "</span></button>";
+    }
     return '<button type="button" class="map-apt' + extra + '" title="' + escHtml(c.name) + ' 시세 보기">' +
       "<b>" + escHtml(c.name) + "</b><span>" + shortEok(c.price) + "</span></button>";
   }
@@ -881,6 +955,8 @@
   }
   function closeAptPop() {
     if (MapView.aptPop) { MapView.aptPop.setMap(null); MapView.aptPop = null; }
+    var shell = document.querySelector(".map-shell");
+    if (shell) shell.classList.remove("is-card-open");
   }
   function openAptPop(region, c) {
     closeAptPop();
@@ -896,7 +972,7 @@
       content: content,
       yAnchor: 1,
       xAnchor: 0.5,
-      zIndex: 30,
+      zIndex: 60,
       clickable: true
     });
     MapView.aptPop.setMap(MapView.map);
@@ -927,6 +1003,29 @@
       card.style.transform = "translate(" + Math.round(dx) + "px, " + Math.round(dy) + "px)";
       card.style.setProperty("--arrow-x", Math.max(16, Math.min(w - 16, px - left)) + "px");
       if (below) card.classList.add("is-below");
+      /* 우측하단 확대·축소 버튼을 가리지 않도록, 겹치는 만큼 카드를 위로 밀어 올린다 */
+      var zoomEl = document.getElementById("map-zoom");
+      if (zoomEl && !zoomEl.hidden) {
+        var zr = zoomEl.getBoundingClientRect();
+        var cr = card.getBoundingClientRect();
+        var hitX = cr.right > zr.left - 8 && cr.left < zr.right + 8;
+        var hitY = cr.bottom > zr.top - 8 && cr.top < zr.bottom + 8;
+        if (hitX && hitY) {
+          var up = cr.bottom - zr.top + 8;
+          if (top - up >= 6) {
+            dy -= up;
+            card.style.transform = "translate(" + Math.round(dx) + "px, " + Math.round(dy) + "px)";
+            cr = card.getBoundingClientRect();
+            hitX = cr.right > zr.left - 8 && cr.left < zr.right + 8;
+            hitY = cr.bottom > zr.top - 8 && cr.top < zr.bottom + 8;
+          }
+        }
+        /* 좁은 화면에서는 카드가 지도를 거의 다 덮으므로, 컨트롤을 잠시 숨긴다 */
+        if (hitX && hitY) {
+          var shell2 = document.querySelector(".map-shell");
+          if (shell2) shell2.classList.add("is-card-open");
+        }
+      }
     }, 0);
   }
   function renderApartments() {
@@ -934,6 +1033,31 @@
     if (!MapView.apts) MapView.apts = {};
     var level = MapView.map.getLevel();
     var sel = state.selected ? findRegion(state.selected) : null;
+    /* 확대 단계별 "지역당 표시 수"와 "핀 충돌 허용 간격".
+       확대할수록 그 지역 단지를 촘촘히 쭉 보여주고, 줌아웃하면 대표 단지만 남긴다. */
+    var rule = level >= 10 ? { self: 4, other: 0, dx: 96, dy: 34 }
+      : level === 9 ? { self: 12, other: 0, dx: 74, dy: 26 }
+      : level === 8 ? { self: 24, other: 10, dx: 54, dy: 21 }
+      : level === 7 ? { self: 40, other: 20, dx: 40, dy: 17 }
+      : level === 6 ? { self: 60, other: 30, dx: 34, dy: 14, compact: true }
+      : { self: 80, other: 40, dx: 24, dy: 11, compact: true };
+    var compact = !!rule.compact;
+    /* 현재 화면 범위 (경계에 걸친 단지도 놓치지 않도록 살짝 여유) */
+    var view = null;
+    try {
+      var bd = MapView.map.getBounds();
+      if (bd) {
+        var sww = bd.getSouthWest(), nee = bd.getNorthEast();
+        view = {
+          lat1: sww.getLat() - 0.004, lat2: nee.getLat() + 0.004,
+          lng1: sww.getLng() - 0.004, lng2: nee.getLng() + 0.004
+        };
+      }
+    } catch (e) { view = null; }
+    function inView(c) {
+      if (!view) return true;
+      return c.lat >= view.lat1 && c.lat <= view.lat2 && c.lng >= view.lng1 && c.lng <= view.lng2;
+    }
     var want = {};
     function addRegion(r, limitPer) {
       if (!r || !match(r)) return;
@@ -942,26 +1066,24 @@
       for (var i = 0; i < list.length && n < limitPer; i++) {
         var c = list[i];
         if (!c || !c.lat || !c.lng || !c.price) continue;
+        if (!inView(c)) continue;
         want[r.id + "|" + i] = { r: r, c: c };
         n++;
       }
     }
-    if (sel) addRegion(sel, 3);
-    if (level <= 7) {
-      /* 더 확대하면 화면 안 다른 지역의 대표 단지 1곳씩도 함께 보여준다 */
+    if (sel) addRegion(sel, rule.self);
+    if (rule.other) {
+      /* 화면 안에 단지가 들어온 다른 지역도 함께 보여준다 */
       state.regions.forEach(function (r) {
         if (sel && r.id === sel.id) return;
         var list = r.complexes || [];
         for (var i = 0; i < list.length; i++) {
           var c = list[i];
-          if (c && c.lat && c.lng && inViewCenter([c.lng, c.lat])) {
-            addRegion(r, level <= 6 ? 2 : 1);
-            break;
-          }
+          if (c && c.lat && c.lng && inView(c)) { addRegion(r, rule.other); break; }
         }
       });
     }
-    /* 화면 좌표로 겹침을 줄인다 — 선택 지역을 먼저 놓고, 너무 가까운 다른 핀은 건너뛴다 */
+    /* 화면 좌표로 겹침을 줄인다 — 선택 지역을 먼저 놓고, 간격보다 가까운 핀은 건너뛴다 */
     var keys = Object.keys(want).sort(function (a, b) {
       var as = want[a].r.id === state.selected ? 0 : 1;
       var bs = want[b].r.id === state.selected ? 0 : 1;
@@ -977,13 +1099,22 @@
         try {
           var pt = proj.containerPointFromCoords(new kakao.maps.LatLng(item.c.lat, item.c.lng));
           for (var j = 0; j < placed.length; j++) {
-            if (Math.abs(placed[j].x - pt.x) < 96 && Math.abs(placed[j].y - pt.y) < 34) { ok = false; break; }
+            if (Math.abs(placed[j].x - pt.x) < rule.dx && Math.abs(placed[j].y - pt.y) < rule.dy) { ok = false; break; }
           }
           if (ok) placed.push({ x: pt.x, y: pt.y });
         } catch (e) { ok = true; }
       }
       if (ok) keep[key] = item;
     });
+    if (MapView.aptCompact !== compact) {
+      /* 확대 단계가 바뀌어 핀 모양(이름 표시 여부)이 달라지면 모두 새로 그린다 */
+      Object.keys(MapView.apts).forEach(function (key) {
+        MapView.apts[key].setMap(null);
+        delete MapView.apts[key];
+      });
+      closeAptPop();
+      MapView.aptCompact = compact;
+    }
     Object.keys(MapView.apts).forEach(function (key) {
       if (!keep[key]) {
         MapView.apts[key].setMap(null);
@@ -996,7 +1127,7 @@
       var item = keep[key];
       var content = document.createElement("div");
       content.className = "map-apt-wrap";
-      content.innerHTML = aptPinHtml(item.r, item.c);
+      content.innerHTML = aptPinHtml(item.r, item.c, compact);
       content.addEventListener("click", function (e) {
         var btn = e.target.closest ? e.target.closest(".map-apt") : null;
         if (!btn) return;
@@ -1049,7 +1180,107 @@
     state.regions.forEach(paintPolygon);
   }
 
+  /* ── 상단 탭 (🗺️ 지도 · 📊 랭킹/비교 · 🏠 청약/전세 · 📰 뉴스/안내) ──
+     긴 세로 스크롤을 네 묶음으로 나눠 한 화면에서 보이게 한다. 지도 탭으로 돌아올 때는
+     숨겨져 있던 지도 컨테이너 크기를 다시 재도록 relayout() 을 부른다. */
+  var TAB_NAMES = ["map", "rank", "deal", "news"];
+  var SECTION_TAB = {
+    budget: "map", map: "map", "official-links": "map",
+    rankings: "rank", watch: "rank", table: "rank",
+    subs: "deal", "jeonse-check": "deal", calc: "deal", cost: "deal",
+    "live-news": "news", read: "news", faq: "news"
+  };
+
+  function relayoutMap() {
+    if (!MapView.ready) return;
+    window.setTimeout(function () {
+      if (!MapView.map) return;
+      try { MapView.map.relayout(); } catch (e) { /* 지도 미초기화 */ }
+      renderApartments();
+    }, 90);
+  }
+
+  function showTab(name, opts) {
+    if (TAB_NAMES.indexOf(name) < 0) name = "map";
+    var wasMap = state.tab === "map";
+    state.tab = name;
+    TAB_NAMES.forEach(function (t) {
+      var btn = document.getElementById("tab-" + t);
+      var pane = document.getElementById("pane-" + t);
+      var on = t === name;
+      if (btn) {
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.tabIndex = on ? 0 : -1;
+      }
+      if (pane) {
+        pane.classList.toggle("is-on", on);
+        if (on) pane.removeAttribute("hidden");
+        else pane.setAttribute("hidden", "");
+      }
+    });
+    if (name === "map" && !wasMap) relayoutMap();
+    if (opts && opts.focus) {
+      var b2 = document.getElementById("tab-" + name);
+      if (b2) b2.focus();
+    }
+    if (opts && opts.scroll) {
+      var sec = document.getElementById(opts.scroll);
+      if (sec) sec.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
+
+  function bindTabs() {
+    var bar = document.getElementById("re-tabs");
+    if (!bar) return;
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".re-tab") : null;
+      if (!btn) return;
+      showTab(btn.id.replace("tab-", ""));
+    });
+    bar.addEventListener("keydown", function (e) {
+      var idx = TAB_NAMES.indexOf(state.tab || "map");
+      if (idx < 0) idx = 0;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var n = e.key === "ArrowRight" ? (idx + 1) % TAB_NAMES.length
+          : (idx + TAB_NAMES.length - 1) % TAB_NAMES.length;
+        showTab(TAB_NAMES[n], { focus: true });
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault();
+        showTab(TAB_NAMES[e.key === "Home" ? 0 : TAB_NAMES.length - 1], { focus: true });
+      }
+    });
+    /* 같은 페이지 안 앵커(#jeonse-check 등)는 그 섹션이 있는 탭을 연다 */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      var hash = href.indexOf("#") >= 0 ? href.slice(href.indexOf("#") + 1) : "";
+      if (!hash || !SECTION_TAB[hash]) return;
+      if (href.charAt(0) === "#" || href.indexOf("/realestate/") === 0) showTab(SECTION_TAB[hash]);
+    }, true);
+    /* 처음 열 때 해시(#jeonse-check, #afford …)로 들어온 경우 */
+    var h0 = (location.hash || "").replace("#", "");
+    if (h0 && SECTION_TAB[h0]) {
+      showTab(SECTION_TAB[h0]);
+      window.setTimeout(function () {
+        var el = document.getElementById(h0);
+        if (el) el.scrollIntoView({ block: "start" });
+      }, 80);
+    }
+    window.addEventListener("hashchange", function () {
+      var h = (location.hash || "").replace("#", "");
+      if (h && SECTION_TAB[h]) showTab(SECTION_TAB[h], { scroll: h });
+    });
+    var rt = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (state.tab === "map") relayoutMap(); }, 180);
+    });
+  }
+
   function selectRegion(id, pan) {
+    if (pan) showTab("map");
     state.selected = id;
     var r = findRegion(id);
     renderList();
@@ -1779,6 +2010,7 @@
     bindCalculators();
     renderBudget();
     syncBudgetUi();
+    bindTabs();
     initMap();
 
     if (listEl) {
@@ -1801,7 +2033,11 @@
   window.REApp = {
     select: function (id) { selectRegion(id, true); },
     budget: function () { return B; },
-    regions: function () { return state.regions; }
+    regions: function () { return state.regions; },
+    /* 현재 지도 확대 단계(작을수록 확대) — 확대·축소 버튼과 동기 */
+    level: function () { return MapView.ready ? MapView.map.getLevel() : null; },
+    /* 탭 전환 (다른 스크립트에서 지도/청약 탭으로 보낼 때) */
+    tab: function (name) { showTab(name); }
   };
 
   function start() {
