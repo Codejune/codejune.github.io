@@ -3988,7 +3988,7 @@ function buildHero(p, a){
       <div class="hscore"><b>${f.total}</b><small>${T("오늘 · " + scoreWord, "Today · " + scoreWord)}</small></div>
     </div>
     <div class="hkeys">
-      <span class="key accent">#${T(g.kw, (EX.groupText[a.grp] || {}).kw || g.kw)}</span>
+      <span class="key accent">#${cap1(T(g.kw, (EX.groupText[a.grp] || {}).kw || g.kw))}</span>
       <span class="key">${sName}</span>
       <span class="key">${stType(a.str.type)}</span>
       <span class="key">${T("용신 " + a.str.yong, "Favourable element " + elName(a.str.yong))}</span>
@@ -4116,7 +4116,7 @@ function keywordsOf(p, a){
   const K = {목:["성장","기획"],화:["표현","열정"],토:["안정","신뢰"],금:["결단","정리"],수:["지혜","유연"]};
   const KE = {목:["Growth","Planning"],화:["Expression","Passion"],토:["Stability","Trust"],금:["Decision","Order"],수:["Wisdom","Flexibility"]};
   const typeWord = a.str.type==="신강" ? T("밀어붙임","Push") : a.str.type==="신약" ? T("눈치","Reading the room") : T("균형","Balance");
-  const out = [(EX.groupText && EX.groupText[a.grp] ? T(GROUP_TEXT[a.grp].kw, EX.groupText[a.grp].kw) : GROUP_TEXT[a.grp].kw)]
+  const out = [cap1(EX.groupText && EX.groupText[a.grp] ? T(GROUP_TEXT[a.grp].kw, EX.groupText[a.grp].kw) : GROUP_TEXT[a.grp].kw)]
     .concat(EN ? KE[dom] : K[dom], [typeWord]);
   return out.filter((v,i)=>out.indexOf(v)===i).slice(0,3);
 }
