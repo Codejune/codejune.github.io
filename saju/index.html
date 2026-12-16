@@ -458,6 +458,9 @@ html[data-lang="en"] .srow .sn{flex:0 0 92px}
 }
 .cn-bigplay:hover { transform: scale(1.05); background: rgba(8,9,13,.58); }
 .cn-bigplay.is-hidden { opacity: 0; pointer-events: none; }
+.cn-bigplay.is-end { inset: auto 16px 16px auto; margin: 0; width: 46px; height: 46px; font-size: 14px; background: rgba(8,9,13,.55); }
+.cn-bp-txt { display: block; margin-top: 3px; font-size: 8.5px; letter-spacing: .04em; opacity: .55; font-family: Pretendard, system-ui, sans-serif; }
+.cn-bigplay.is-end .cn-bp-txt { display: none; }
 .cn-chapters { display: flex; gap: 6px; overflow-x: auto; margin: 14px 0 10px; padding-bottom: 2px; scrollbar-width: none; }
 .cn-chapters::-webkit-scrollbar { display: none; }
 .cn-chip {
@@ -1533,6 +1536,7 @@ window.SajuCinema = (function () {
       if (now >= TOTAL) { now = 0; prevIdx = -1; }
       playing = true; lastTs = 0;
       bigPlay.classList.add("is-hidden");
+      bigPlay.classList.remove("is-end");
       var tb = host.querySelector('[data-act="toggle"]');
       if (tb) tb.textContent = EN ? "❚❚ Pause" : "❚❚ 일시정지";
       if (wantsSound) {
@@ -1547,7 +1551,8 @@ window.SajuCinema = (function () {
       playing = false;
       cancelAnimationFrame(raf);
       bigPlay.classList.remove("is-hidden");
-      bigPlay.querySelector(".cn-bp-ico").textContent = "▶";
+      bigPlay.querySelector(".cn-bp-ico").textContent = now >= TOTAL - 0.2 ? "↺" : "▶";
+      bigPlay.classList.toggle("is-end", now >= TOTAL - 0.2);
       var tb = host.querySelector('[data-act="toggle"]');
       if (tb) tb.textContent = EN ? "▶ Play" : "▶ 재생";
     }
@@ -1577,7 +1582,7 @@ window.SajuCinema = (function () {
     function soundLabel(on) {
       sb.textContent = on ? (EN ? "♪ Sound on" : "♪ 소리 켬") : (EN ? "♪ Sound off" : "♪ 소리 끔");
       sb.setAttribute("aria-pressed", on ? "true" : "false");
-      bigPlay.querySelector(".cn-bp-txt").textContent = EN ? (on ? "with sound" : "muted") : (on ? "소리 켜짐" : "소리 꺼짐");
+      bigPlay.querySelector(".cn-bp-txt").textContent = on ? "" : (EN ? "muted" : "소리 꺼짐");
     }
     function note(msg) { var n = host.querySelector(".cn-note"); if (n) n.textContent = msg; }
 
