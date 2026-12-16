@@ -62,7 +62,7 @@
   t["비교함"] = "Compare";
   t["매매·전세·전세가율·변동"] = "Sale, jeonse, ratio and change";
   t["지역별 시세 지도"] = "Prices by area";
-  t["행정구역 경계를 누르면 상세가 열립니다. 검색창에 동·역·단지 이름을 넣어도 바로 찾아갑니다."] = "Tap a boundary for details, or search a neighbourhood, station or complex.";
+  t["경계를 누르면 상세가 열립니다. 확대하면 단지명과 실거래 가격 핀이 표시됩니다."] = "Tap a boundary for details. Zoom in to see apartment names and recent transaction prices.";
   t["상승"] = "Rising";
   t["조정"] = "Falling";
   t["호재"] = "Upside";
@@ -70,7 +70,7 @@
   t["상업·업무"] = "Business district";
   t["전세가율 65%+"] = "Jeonse ratio 65%+";
   t["지역 검색"] = "Find an area";
-  t["권역 배지를 누르면 확대됩니다 · 경계를 클릭하면 상세가 열립니다"] = "Tap a region badge to zoom in, a boundary for details";
+  t["권역·지역 배지를 누르면 확대됩니다 · 아파트 가격 핀을 누르면 상세가 열립니다"] = "Tap a region or district badge to zoom in, and an apartment price pin for details";
   t["보합"] = "Flat";
   t["선택"] = "Selected";
   t["지역 목록"] = "Area list";

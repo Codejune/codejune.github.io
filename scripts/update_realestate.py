@@ -37,6 +37,7 @@ ANCHORS_PATH = os.path.join(ROOT, "scripts", "realestate_anchors.json")
 GEO_PATH = os.path.join(ROOT, "realestate", "sigungu.geojson")
 OUT_PATH = os.path.join(ROOT, "realestate", "data.json")
 LOCAL_PATH = os.path.join(ROOT, "scripts", "realestate_local.json")
+COMPLEXES_PATH = os.path.join(ROOT, "scripts", "realestate_complexes.json")
 
 
 KST = timezone(timedelta(hours=9))
@@ -511,6 +512,12 @@ def main():
     if os.path.exists(LOCAL_PATH):
         with open(LOCAL_PATH, encoding="utf-8") as fp:
             local_map = json.load(fp)
+    complexes_meta = {}
+    complex_map = {}
+    if os.path.exists(COMPLEXES_PATH):
+        with open(COMPLEXES_PATH, encoding="utf-8") as fp:
+            complexes_meta = json.load(fp)
+        complex_map = complexes_meta.get("regions") or {}
     anchors = anchor_meta["regions"]
     if args.limit:
         anchors = anchors[: args.limit]
@@ -701,6 +708,7 @@ def main():
         hot_list, caution_list = insight_for(region, ratio, week, year, news_items, local_map)
         regions_out[-1]["hotComplexes"] = hot_list
         regions_out[-1]["cautionZones"] = caution_list
+        regions_out[-1]["complexes"] = complex_map.get(region["id"], [])
 
     # 폴리곤 없는 상위 지역 중심점 보정
     for r in regions_out:
@@ -832,6 +840,11 @@ def main():
             for a in relevant_articles[:36]
         ],
         "regions": regions_out,
+        "complexesMeta": {
+            "updatedAt": complexes_meta.get("updatedAt"),
+            "note": complexes_meta.get("note"),
+            "sources": complexes_meta.get("sources") or [],
+        },
         "subscriptions": subscriptions,
         "subscriptionMeta": {
             "updatedAt": today.strftime("%Y-%m-%d %H:%M"),

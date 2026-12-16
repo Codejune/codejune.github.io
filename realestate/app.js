@@ -428,10 +428,13 @@
     polygons: {},
     badges: {},
     clusters: {},
+    apts: {},
+    aptPop: null,
     bounds: {},
     paintLevel: null,
     tempMarker: null,
     centers: {},
+    pendingZoom: false,
     ready: false
   };
 
@@ -453,8 +456,18 @@
         MapView.ready = true;
         loadGeoJson();
         kakao.maps.event.addListener(MapView.map, "zoom_changed", toggleBadges);
+        kakao.maps.event.addListener(MapView.map, "idle", function () {
+          /* setBounds 뒤 실제 경계가 잡힌 시점에 배지·아파트 핀을 다시 계산한다 */
+          if (MapView.pendingZoom) {
+            MapView.pendingZoom = false;
+            toggleBadges();
+          } else {
+            renderApartments();
+          }
+        });
         kakao.maps.event.addListener(MapView.map, "click", function () {
-          /* 빈 곳 클릭: 선택 유지 */
+          /* 빈 곳 클릭: 선택 유지, 열린 단지 상세만 닫는다 */
+          closeAptPop();
         });
       });
     } catch (err) {
@@ -652,12 +665,42 @@
       (c.avg === null ? "" : "<em>" + pct(c.avg) + "</em>") + "</button>";
   }
 
+  function clusterBounds(c) {
+    var minLat = 90, maxLat = -90, minLng = 180, maxLng = -180, n = 0;
+    state.regions.filter(match).forEach(function (r) {
+      if (!c.test(r)) return;
+      var b = MapView.bounds[r.id];
+      if (!b) return;
+      if (b.sw[0] < minLat) minLat = b.sw[0];
+      if (b.ne[0] > maxLat) maxLat = b.ne[0];
+      if (b.sw[1] < minLng) minLng = b.sw[1];
+      if (b.ne[1] > maxLng) maxLng = b.ne[1];
+      n++;
+    });
+    if (!n) return null;
+    return { sw: [minLat, minLng], ne: [maxLat, maxLng] };
+  }
+
   function zoomCluster(c) {
-    var pos = new kakao.maps.LatLng(c.lat, c.lng);
-    MapView.map.setCenter(pos);
-    MapView.map.setLevel(c.level);
+    closeAptPop();
+    MapView.pendingZoom = true;
+    MapView.clusterFocus = c.id;
+    MapView.clusterTest = c.test;
+    var b = clusterBounds(c);
+    if (b && window.kakao && kakao.maps.LatLngBounds && MapView.map.setBounds) {
+      /* 권역에 속한 지역들의 경계를 모두 담도록 이동한다.
+         다만 배지 모드는 9단계 이하에서만 켜지므로, 너무 넓게 잡혀 10단계 이상이 되면 9단계로 맞춘다. */
+      MapView.map.setBounds(new kakao.maps.LatLngBounds(
+        new kakao.maps.LatLng(b.sw[0], b.sw[1]),
+        new kakao.maps.LatLng(b.ne[0], b.ne[1])));
+      var lv = MapView.map.getLevel();
+      if (lv >= 10) MapView.map.setLevel(9);
+    } else {
+      MapView.map.setCenter(new kakao.maps.LatLng(c.lat, c.lng));
+      MapView.map.setLevel(c.level);
+    }
     var hint = document.getElementById("map-hint");
-    if (hint) hint.textContent = c.name + " " + c.count + "곳으로 확대했습니다 · 구역 배지를 누르면 상세가 열립니다";
+    if (hint) hint.textContent = c.name + " " + c.count + "곳으로 확대했습니다 · 지역 배지를 누르면 더 확대됩니다";
   }
 
   function renderClusters(pool, level) {
@@ -686,13 +729,17 @@
       content.className = "map-cluster-wrap";
       content.setAttribute("data-c", c.id);
       content.innerHTML = clusterHtml(c);
-      content.addEventListener("click", function () { zoomCluster(c); });
+      content.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        zoomCluster(c);
+      });
       MapView.clusters[c.id] = new kakao.maps.CustomOverlay({
         position: new kakao.maps.LatLng(c.lat, c.lng),
         content: content,
         yAnchor: 0.5,
         xAnchor: 0.5,
-        zIndex: 10 + members.length
+        zIndex: 10 + members.length,
+        clickable: true
       });
       MapView.clusters[c.id].setMap(MapView.map);
     });
@@ -711,10 +758,24 @@
     var limit = clusterMode ? 0 : level === 9 ? 18 : level === 8 ? 45 : 999;
     var focus = MsgFocus();
     var ranked = pool.slice().sort(badgePriority);
+    /* 화면 안에 들어온 지역을 우선 보여준다 — 권역 배지로 확대했을 때 그 권역의 지역 배지가 바로 보이도록.
+       화면 밖이라도 방금 누른 권역의 나머지 지역을 그다음 순위로 둔다. */
+    var inside = [], outside = [];
+    ranked.forEach(function (r) {
+      var center = centerOf(r);
+      (center && inViewCenter(center) ? inside : outside).push(r);
+    });
+    var insideIds = {};
+    inside.forEach(function (r) { insideIds[r.id] = 1; });
+    var focus = [], rest = [];
+    var ctest = clusterMode ? null : MapView.clusterTest;
+    outside.forEach(function (r) {
+      ((ctest && ctest(r)) ? focus : rest).push(r);
+    });
     var allowed = {};
-    ranked.slice(0, limit).forEach(function (r) { allowed[r.id] = true; });
+    inside.concat(focus, rest).slice(0, limit).forEach(function (r) { allowed[r.id] = true; });
     state.regions.forEach(function (r) {
-      var center = MapView.centers[String(r.rebCode)] || (r.lat && r.lng ? [r.lng, r.lat] : null);
+      var center = centerOf(r);
       if (!center) return;
       var badge = MapView.badges[r.id];
       var want = (allowed[r.id] || (!clusterMode && r.id === focus)) && match(r);
@@ -723,15 +784,18 @@
         content.className = "map-badge-wrap";
         content.innerHTML = badgeHtml(r);
         content.addEventListener("click", function (e) {
-          var btn = e.target.closest(".map-badge");
-          if (btn) selectRegion(btn.getAttribute("data-id"), false);
+          var btn = e.target.closest ? e.target.closest(".map-badge") : null;
+          if (!btn) return;
+          if (e && e.stopPropagation) e.stopPropagation();
+          selectRegion(btn.getAttribute("data-id"), true);
         });
         badge = new kakao.maps.CustomOverlay({
           position: new kakao.maps.LatLng(center[1], center[0]),
           content: content,
           yAnchor: 0.5,
           xAnchor: 0.5,
-          zIndex: 3
+          zIndex: 3,
+          clickable: true
         });
         MapView.badges[r.id] = badge;
         if (want) badge.setMap(MapView.map);
@@ -740,12 +804,223 @@
       }
     });
     renderClusters(clusterMode ? pool : null, level);
+    renderApartments();
   }
   function MsgFocus() { return state.selected; }
+
+  /* ── 단지별 아파트 가격 핀 ──
+     data.json의 regions[].complexes (국토교통부 실거래가 기반)를 지도 위에 "단지명 + 가격" 말풍선으로 띄운다.
+     선택한 지역의 단지는 항상, 더 확대하면 화면 안 다른 지역의 대표 단지도 보여준다. */
+  function escHtml(s) {
+    return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function shortEok(manwon) {
+    if (manwon === null || manwon === undefined || !isFinite(manwon) || !manwon) return "—";
+    var eok = manwon / 10000;
+    if (eok >= 10) return (Math.round(eok * 10) / 10).toString().replace(/\.0$/, "") + "억";
+    if (eok >= 1) return (Math.round(eok * 100) / 100).toString().replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") + "억";
+    return Math.round(manwon).toLocaleString("ko-KR") + "만";
+  }
+  function centerOf(r) {
+    return MapView.centers[String(r.rebCode)] || (r.lat && r.lng ? [r.lng, r.lat] : null);
+  }
+  function inViewCenter(center) {
+    if (!MapView.map || !center) return false;
+    try {
+      var b = MapView.map.getBounds();
+      if (!b) return false;
+      var sw = b.getSouthWest(), ne = b.getNorthEast();
+      var lat = center[1], lng = center[0];
+      return lat >= sw.getLat() - 0.015 && lat <= ne.getLat() + 0.015 &&
+        lng >= sw.getLng() - 0.015 && lng <= ne.getLng() + 0.015;
+    } catch (e) { return false; }
+  }
+  function aptPinHtml(r, c) {
+    var tags = c.tags || [];
+    var extra = tags.indexOf("급등") >= 0 ? " is-up" : (tags.indexOf("추천") >= 0 ? " is-pick" : "");
+    return '<button type="button" class="map-apt' + extra + '" title="' + escHtml(c.name) + ' 시세 보기">' +
+      "<b>" + escHtml(c.name) + "</b><span>" + shortEok(c.price) + "</span></button>";
+  }
+  function aptDetailHtml(region, c) {
+    var tags = (c.tags || []).map(function (t) {
+      var k = t === "급등" ? " up" : (t === "전세가율 주의" ? " warn" : (t === "추천" ? " ok" : ""));
+      return '<span class="apt-tag' + k + '">' + escHtml(t) + "</span>";
+    }).join("");
+    var change = "—";
+    if (c.yearChange !== null && c.yearChange !== undefined) change = "1년 " + pct(c.yearChange, 1);
+    else if (c.pyeongChange3m !== null && c.pyeongChange3m !== undefined) change = "3개월 평당 " + pct(c.pyeongChange3m, 1);
+    var vsPeak = "—";
+    if (c.vsPeak !== null && c.vsPeak !== undefined) {
+      vsPeak = (c.vsPeak >= -0.05 || c.record) ? "최고가권" : pct(c.vsPeak, 1);
+    }
+    var meta = [region.name, c.dong, c.households ? c.households.toLocaleString("ko-KR") + "세대" : ""]
+      .filter(function (x) { return !!x; }).map(escHtml).join(" · ");
+    var dateText = c.dealDate ? String(c.dealDate).slice(2).replace(/-/g, ".") + " 거래" : "최근 거래";
+    var srcName = c.source === "howmuchapt" ? "아파트 얼마" : "아파트정보";
+    return '<div class="map-apt-card" role="dialog" aria-label="' + escHtml(c.name) + ' 시세">' +
+      '<button type="button" class="apt-close" aria-label="닫기">×</button>' +
+      '<div class="apt-head"><b>' + escHtml(c.name) + "</b><span>" + meta + "</span></div>" +
+      '<div class="apt-main"><strong>' + shortEok(c.price) + "</strong><span>전용 " +
+      (c.area || "—") + "㎡ · " + dateText + (c.floor ? " · " + c.floor + "층" : "") + "</span></div>" +
+      '<dl class="apt-grid">' +
+      "<div><dt>최근 거래가</dt><dd>" + fmt(c.price) + "</dd></div>" +
+      "<div><dt>전세가</dt><dd>" + (c.jeonse ? fmt(c.jeonse) + (c.ratio ? " (" + c.ratio + "%)" : "") : "—") + "</dd></div>" +
+      "<div><dt>매매-전세 갭</dt><dd>" + (c.gap ? fmt(c.gap) : "—") + "</dd></div>" +
+      "<div><dt>전고점 대비</dt><dd>" + vsPeak + "</dd></div>" +
+      "<div><dt>흐름</dt><dd>" + change + "</dd></div>" +
+      "<div><dt>평당가</dt><dd>" + (c.pyeongPrice ? "평 " + Math.round(c.pyeongPrice).toLocaleString("ko-KR") + "만" : "—") + "</dd></div>" +
+      "</dl>" +
+      '<div class="apt-flags">' + tags +
+      '<span class="apt-flag-line">급등 ' + (c.surge ? "예" : "아니오") + " · 추천 " + (c.recommend ? "예" : "아니오") + "</span></div>" +
+      '<p class="apt-src">국토교통부 실거래가 기준 · ' + srcName +
+      (c.jeonseApprox ? " · 전세는 단지 평균 보증금" : "") + "</p>" +
+      '<a class="apt-link" href="' + escHtml(c.sourceUrl || "#") + '" target="_blank" rel="noopener noreferrer">단지 상세 보기 ↗</a>' +
+      "</div>";
+  }
+  function closeAptPop() {
+    if (MapView.aptPop) { MapView.aptPop.setMap(null); MapView.aptPop = null; }
+  }
+  function openAptPop(region, c) {
+    closeAptPop();
+    var content = document.createElement("div");
+    content.className = "map-apt-pop";
+    content.innerHTML = aptDetailHtml(region, c);
+    content.addEventListener("click", function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (e.target.closest && e.target.closest(".apt-close")) closeAptPop();
+    });
+    MapView.aptPop = new kakao.maps.CustomOverlay({
+      position: new kakao.maps.LatLng(c.lat, c.lng),
+      content: content,
+      yAnchor: 1,
+      xAnchor: 0.5,
+      zIndex: 30,
+      clickable: true
+    });
+    MapView.aptPop.setMap(MapView.map);
+    /* 카드가 지도 위·좌우 밖으로 잘리지 않도록 핀 위치에 맞춰 위/아래와 가로 위치를 조절한다 */
+    setTimeout(function () {
+      if (!MapView.aptPop || !content.parentNode) return;
+      var card = content.querySelector(".map-apt-card");
+      var canvas = document.getElementById("map-canvas");
+      if (!card || !canvas) return;
+      var cw = canvas.clientWidth, ch = canvas.clientHeight;
+      var px = cw / 2, py = ch / 2;
+      try {
+        var pt = MapView.map.getProjection().containerPointFromCoords(new kakao.maps.LatLng(c.lat, c.lng));
+        px = pt.x; py = pt.y;
+      } catch (e) { /* projection 없으면 기본값 */ }
+      var w = card.offsetWidth, h = card.offsetHeight;
+      var topDefault = py - h - 46;
+      var below = topDefault < 6;
+      var top = below ? py + 18 : topDefault;
+      /* 하단 지도 안내막대(map-hint)에 가리지 않도록 아래 여백을 남긴다 */
+      if (top + h > ch - 42) top = Math.max(6, ch - 42 - h);
+      var left = px - w / 2;
+      if (left < 6) left = 6;
+      if (left + w > cw - 6) left = Math.max(6, cw - 6 - w);
+      var layoutTop = py - h;   /* yAnchor:1 기준 변환 전 카드 상단 */
+      var dx = left - (px - w / 2);
+      var dy = top - layoutTop;
+      card.style.transform = "translate(" + Math.round(dx) + "px, " + Math.round(dy) + "px)";
+      card.style.setProperty("--arrow-x", Math.max(16, Math.min(w - 16, px - left)) + "px");
+      if (below) card.classList.add("is-below");
+    }, 0);
+  }
+  function renderApartments() {
+    if (!MapView.ready) return;
+    if (!MapView.apts) MapView.apts = {};
+    var level = MapView.map.getLevel();
+    var sel = state.selected ? findRegion(state.selected) : null;
+    var want = {};
+    function addRegion(r, limitPer) {
+      if (!r || !match(r)) return;
+      var list = r.complexes || [];
+      var n = 0;
+      for (var i = 0; i < list.length && n < limitPer; i++) {
+        var c = list[i];
+        if (!c || !c.lat || !c.lng || !c.price) continue;
+        want[r.id + "|" + i] = { r: r, c: c };
+        n++;
+      }
+    }
+    if (sel) addRegion(sel, 3);
+    if (level <= 7) {
+      /* 더 확대하면 화면 안 다른 지역의 대표 단지 1곳씩도 함께 보여준다 */
+      state.regions.forEach(function (r) {
+        if (sel && r.id === sel.id) return;
+        var list = r.complexes || [];
+        for (var i = 0; i < list.length; i++) {
+          var c = list[i];
+          if (c && c.lat && c.lng && inViewCenter([c.lng, c.lat])) {
+            addRegion(r, level <= 6 ? 2 : 1);
+            break;
+          }
+        }
+      });
+    }
+    /* 화면 좌표로 겹침을 줄인다 — 선택 지역을 먼저 놓고, 너무 가까운 다른 핀은 건너뛴다 */
+    var keys = Object.keys(want).sort(function (a, b) {
+      var as = want[a].r.id === state.selected ? 0 : 1;
+      var bs = want[b].r.id === state.selected ? 0 : 1;
+      return as - bs;
+    });
+    var proj = null;
+    try { proj = MapView.map.getProjection(); } catch (e) { proj = null; }
+    var placed = [], keep = {};
+    keys.forEach(function (key) {
+      var item = want[key];
+      var ok = true;
+      if (proj && proj.containerPointFromCoords) {
+        try {
+          var pt = proj.containerPointFromCoords(new kakao.maps.LatLng(item.c.lat, item.c.lng));
+          for (var j = 0; j < placed.length; j++) {
+            if (Math.abs(placed[j].x - pt.x) < 96 && Math.abs(placed[j].y - pt.y) < 34) { ok = false; break; }
+          }
+          if (ok) placed.push({ x: pt.x, y: pt.y });
+        } catch (e) { ok = true; }
+      }
+      if (ok) keep[key] = item;
+    });
+    Object.keys(MapView.apts).forEach(function (key) {
+      if (!keep[key]) {
+        MapView.apts[key].setMap(null);
+        delete MapView.apts[key];
+        if (MapView.aptPop && MapView.aptPop.__key === key) closeAptPop();
+      }
+    });
+    Object.keys(keep).forEach(function (key) {
+      if (MapView.apts[key]) return;
+      var item = keep[key];
+      var content = document.createElement("div");
+      content.className = "map-apt-wrap";
+      content.innerHTML = aptPinHtml(item.r, item.c);
+      content.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".map-apt") : null;
+        if (!btn) return;
+        if (e && e.stopPropagation) e.stopPropagation();
+        openAptPop(item.r, item.c);
+        if (MapView.aptPop) MapView.aptPop.__key = key;
+      });
+      var ov = new kakao.maps.CustomOverlay({
+        position: new kakao.maps.LatLng(item.c.lat, item.c.lng),
+        content: content,
+        yAnchor: 1,
+        xAnchor: 0.5,
+        zIndex: 7,
+        clickable: true
+      });
+      ov.setMap(MapView.map);
+      MapView.apts[key] = ov;
+    });
+  }
 
   function ensureVisible(region) {
     if (!MapView.ready) return false;
     /* 폴리곤 경계 상자로 그 지역이 화면에 들어오게 이동하고, 동네 하나가 화면을 꽉 채우지 않도록 7~8단계로 맞춘다 */
+    MapView.pendingZoom = true;
     var b = MapView.bounds[region.id];
     if (b && window.kakao && kakao.maps.LatLngBounds) {
       MapView.map.setBounds(new kakao.maps.LatLngBounds(
@@ -783,9 +1058,18 @@
       c.setAttribute("aria-current", c.getAttribute("data-id") === id ? "true" : "false");
     });
     if (MapView.ready && r) {
-      if (pan) ensureVisible(r);
+      if (pan) {
+        MapView.clusterFocus = null;
+        MapView.clusterTest = null;
+        ensureVisible(r);
+      }
+      closeAptPop();
       highlightSelected();
       toggleBadges();
+      if (pan) {
+        var h = document.getElementById("map-hint");
+        if (h) h.textContent = "‘" + r.name + "’으로 확대했습니다 · 아파트 가격 핀을 누르면 상세가 열립니다";
+      }
     }
     var d = document.getElementById("detail-panel");
     if (pan && d && window.matchMedia("(max-width: 900px)").matches) {
