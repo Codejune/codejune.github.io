@@ -962,36 +962,103 @@ window.SajuCinema = (function () {
   }
 
   /* ── 사운드 — assets/cinema/ost-*.mp3 실제 OST 트랙을 먼저 쓰고,
-        파일을 못 받을 때만 위 신스로 내려간다. ───────────────────── */
+        파일을 못 받을 때만 위 신스로 내려간다.
+        · 아이폰 Safari 는 <audio>.volume 이 읽기 전용(항상 1)이라서 볼륨 페이드가
+          아예 먹지 않는다 → MediaElementSource → GainNode 체인으로 소리를 넘겨
+          모든 기기에서 같은 등가(equal-power) 크로스페이드를 쓴다. ───────── */
   function Sound() {
     var OST = {
       warm: { src: ART + "ost-warm.mp3", vol: 0.7 },     /* 달콤한 피아노·기타 · 따뜻한 대운 */
       calm: { src: ART + "ost-calm.mp3", vol: 0.62 },     /* 잔잔한 피아노·첼로 · 버티는 대운 */
       grand: { src: ART + "ost-grand.mp3", vol: 0.78 }    /* 웅장한 오케스트라 · 전성기와 엔딩 */
     };
+    var XFADE = 2.2;                                    /* 곡이 바뀔 때 겹쳐 넘기는 길이(초) */
     var synth = Synth();
     var els = {}, jobs = [], timer = 0, primed = {};
     var map = { intro: "warm", outro: "grand" }, keys = ["warm"];
     var stageKey = "warm", cur = null, want = false, muted = false;
     var usingSynth = false, lastErr = "";
 
+    /* ── Web Audio — GainNode 로만 볼륨을 만진다 (아이폰 포함) ── */
+    var AC = null, ACdest = null, gainOn = false, GAIN = {}, GV = {}, PTIMER = {};
+    function audioCtx() {
+      if (AC !== null) return AC;
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) { AC = false; return AC; }
+      try {
+        AC = new C();
+        gainOn = true;
+        try { ACdest = AC.createMediaStreamDestination(); } catch (e) { ACdest = null; }
+      } catch (e) { AC = false; gainOn = false; }
+      return AC;
+    }
+    function resumeCtx() {
+      if (!AC) return;
+      try { if (AC.state === "suspended" && AC.resume) { var r = AC.resume(); if (r && r.catch) r.catch(function () { }); } } catch (e) { }
+    }
+    function wire(el, k) {
+      if (!gainOn || GAIN[k]) return !!GAIN[k];
+      try {
+        var src = AC.createMediaElementSource(el);
+        var g = AC.createGain();
+        g.gain.value = 0;
+        src.connect(g);
+        g.connect(AC.destination);
+        if (ACdest) { try { g.connect(ACdest); } catch (e) { } }
+        GAIN[k] = g; GV[k] = 0;
+        el.volume = 1;
+        return true;
+      } catch (e) {
+        lastErr = "gain:" + k;
+        gainOn = false;
+        try { el.volume = 0; } catch (e2) { }
+        return false;
+      }
+    }
+    /* 등가 크로스페이드: 오르는 곡은 sin, 내리는 곡은 cos 로 같은 에너지를 유지한다 */
+    function ramp(k, to, secs, shape) {
+      var g = GAIN[k];
+      if (!g) return;
+      var t = AC.currentTime, d = Math.max(0.08, secs == null ? XFADE : secs);
+      var from = 0;
+      try { from = clamp(g.gain.value, 0, 1); } catch (e) { from = GV[k] || 0; }
+      if (GV[k] == null) GV[k] = from;
+      var N = 33, curve = new Float32Array(N), i, u;
+      try { g.gain.cancelScheduledValues(t); } catch (e) { }
+      for (i = 0; i < N; i++) {
+        u = i / (N - 1);
+        if (shape === "out") curve[i] = to + (from - to) * Math.cos(u * Math.PI / 2);         /* 내려가는 곡 */
+        else if (shape === "in") curve[i] = from + (to - from) * Math.sin(u * Math.PI / 2);   /* 올라오는 곡 */
+        else curve[i] = from + (to - from) * u;
+        if (curve[i] < 0) curve[i] = 0;
+      }
+      try { g.gain.setValueCurveAtTime(curve, t, d); } catch (e) {
+        try { g.gain.linearRampToValueAtTime(to, t + d); } catch (e2) { }
+      }
+      GV[k] = to;
+    }
+
     function make(k) {
       if (els[k]) return els[k];
       var cfg = OST[k] || OST.warm, a = null;
       try { a = document.createElement("audio"); } catch (e) { return null; }
       if (!a || !a.play) return null;
-      a.preload = "auto"; a.loop = true; a.volume = 0; a.muted = false;
+      audioCtx();
+      a.preload = "auto"; a.loop = true; a.muted = false;
+      a.volume = gainOn ? 1 : 0;
       a.setAttribute("playsinline", "");
       a.setAttribute("webkit-playsinline", "");
+      a.setAttribute("crossorigin", "anonymous");
       a.addEventListener("error", function () { lastErr = "load:" + k; });
       a.src = cfg.src;
       a.style.display = "none";
       try { document.body.appendChild(a); } catch (e) { }
       els[k] = a;
+      wire(a, k);
       return a;
     }
 
-    /* 페이드: 볼륨만 부드럽게 옮긴다 (audio.pause/play 는 여전히 우리가 직접 부른다) */
+    /* 폴백(볼륨) 페이드: GainNode 를 못 쓰는 환경에서만 */
     function tick() {
       var t = Date.now(), keep = [];
       for (var i = 0; i < jobs.length; i++) {
@@ -1021,6 +1088,7 @@ window.SajuCinema = (function () {
       } catch (e) { lastErr = "play:" + key; }
     }
 
+    /* 한 곡을 켠다: 이전 곡은 같은 길이로 겹쳐 내리고, 새 곡은 그 위로 올린다 */
     function playKey(k, secs) {
       if (!OST[k]) k = "warm";
       stageKey = k;
@@ -1030,13 +1098,28 @@ window.SajuCinema = (function () {
       }
       var a = make(k);
       if (!a) { fallback(); return; }
+      resumeCtx();
+      if (PTIMER[k]) { clearTimeout(PTIMER[k]); PTIMER[k] = 0; }
       var prev = (cur && cur !== k) ? els[cur] : null;
-      if (prev) fadeTo(prev, 0, 0.9, function () { try { prev.pause(); prev.currentTime = 0; } catch (e) { } });
+      if (prev) {
+        if (gainOn && GAIN[cur]) {
+          ramp(cur, 0, secs == null ? XFADE : secs, "out");
+          if (PTIMER[cur]) clearTimeout(PTIMER[cur]);
+          PTIMER[cur] = window.setTimeout(function (el) {
+            return function () { try { el.pause(); } catch (e) { } };
+          }(prev), ((secs == null ? XFADE : secs) + 0.15) * 1000);
+        } else {
+          fadeTo(prev, 0, 0.9, function () { try { prev.pause(); prev.currentTime = 0; } catch (e) { } });
+        }
+      }
       cur = k;
-      a.muted = muted;
+      a.muted = false;
       if (want && !muted) {
         talk(a, k);
-        fadeTo(a, OST[k].vol, secs == null ? 2.0 : secs);
+        if (gainOn && GAIN[k]) ramp(k, OST[k].vol, secs == null ? XFADE : secs, "in");
+        else fadeTo(a, OST[k].vol, secs == null ? 2.0 : secs);
+      } else if (gainOn && GAIN[k]) {
+        ramp(k, 0, 0.4, "out");
       }
     }
 
@@ -1051,6 +1134,8 @@ window.SajuCinema = (function () {
     /* 사용자 제스처 안에서만: 트랙 엘리먼트를 만들어 무음으로 한 번 재생해 잠금을 풀어 둔다 */
     function unlock() {
       if (usingSynth) { try { synth.unlock(); } catch (e) { } return "synth"; }
+      audioCtx();
+      resumeCtx();
       var ok = false;
       for (var i = 0; i < keys.length; i++) {
         var k = keys[i], a = make(k);
@@ -1058,13 +1143,14 @@ window.SajuCinema = (function () {
         ok = true;
         if (primed[k] || (cur === k && want)) continue;
         primed[k] = 1;
-        a.muted = muted; a.volume = 0;
+        a.muted = false;
+        if (gainOn && GAIN[k]) { GV[k] = 0; try { GAIN[k].gain.value = 0; } catch (e) { } } else a.volume = 0;
         try {
           var p = a.play();
           if (p && p.then) {
             var pr = p.then(function (el, kk) {
               return function () {
-                if (kk !== cur || !want || muted) { try { el.pause(); el.currentTime = 0; el.volume = 0; } catch (e) { } }
+                if (kk !== cur || !want || muted) { try { el.pause(); el.currentTime = 0; } catch (e) { } if (gainOn && GAIN[kk]) { try { GAIN[kk].gain.value = 0; GV[kk] = 0; } catch (e) { } } else { try { el.volume = 0; } catch (e) { } } }
               };
             }(a, k));
             if (pr && pr.catch) pr.catch(function () { lastErr = "blocked:" + k; });
@@ -1080,7 +1166,8 @@ window.SajuCinema = (function () {
         try { synth.unlock(); synth.setAct(0, stageKey === "calm" ? "rain" : stageKey === "grand" ? "sunset" : "spring", null); synth.start(); } catch (e) { }
         return true;
       }
-      playKey(stageKey, 2.0);
+      resumeCtx();
+      playKey(stageKey, XFADE);
       window.setTimeout(function () {
         if (usingSynth || !want) return;
         var a = cur && els[cur];
@@ -1094,23 +1181,40 @@ window.SajuCinema = (function () {
       want = false;
       for (var k in els) {
         if (!els[k]) continue;
-        (function (el) {
-          fadeTo(el, 0, 0.6, function () { try { el.pause(); } catch (e) { } });
-        })(els[k]);
+        if (gainOn && GAIN[k]) {
+          ramp(k, 0, 0.6, "out");
+          if (PTIMER[k]) clearTimeout(PTIMER[k]);
+          PTIMER[k] = window.setTimeout(function (el) {
+            return function () { try { el.pause(); } catch (e) { } };
+          }(els[k]), 750);
+        } else {
+          (function (el) {
+            fadeTo(el, 0, 0.6, function () { try { el.pause(); } catch (e) { } });
+          })(els[k]);
+        }
       }
       if (usingSynth) { try { synth.stop(); } catch (e) { } }
     }
 
     function setMuted(m) {
       muted = !!m;
-      for (var k in els) if (els[k]) els[k].muted = muted;
+      for (var k in els) {
+        if (!els[k]) continue;
+        if (gainOn && GAIN[k]) {
+          ramp(k, muted ? 0 : (cur === k && want ? (OST[k] ? OST[k].vol : 0.7) : 0), 0.45, muted ? "out" : "in");
+          els[k].muted = false;
+        } else {
+          els[k].muted = muted;
+        }
+      }
       if (usingSynth) { try { if (muted) synth.stop(); else if (want) synth.start(); } catch (e) { } }
     }
 
     function setStage(stage) {
       var k = map[stage] || stageKey || "warm";
+      /* 같은 곡이 이어지는 막은 처음부터 다시 틀지 않고 그대로 흘려보낸다 */
       if (k === stageKey && cur === k) return;
-      playKey(k, 1.8);
+      playKey(k, XFADE);
     }
 
     function plan(m) {
@@ -1126,6 +1230,7 @@ window.SajuCinema = (function () {
 
     function stream() {
       if (usingSynth) return synth.stream();
+      if (gainOn && ACdest && ACdest.stream) return { stream: ACdest.stream };
       var a = (cur && els[cur]) ? els[cur] : null;
       if (a) {
         try {
@@ -1143,8 +1248,10 @@ window.SajuCinema = (function () {
         mode: usingSynth ? "synth" : "ost", want: want, muted: muted,
         stageKey: stageKey, key: cur, paused: a ? a.paused : true,
         t: a ? Math.round(a.currentTime * 100) / 100 : 0,
-        vol: a ? Math.round(a.volume * 1000) / 1000 : 0,
-        ready: a ? a.readyState : 0, playing: play, keys: keys, err: lastErr,
+        vol: gainOn && GAIN[cur] ? Math.round((GV[cur] || 0) * 1000) / 1000 : (a ? Math.round(a.volume * 1000) / 1000 : 0),
+        gain: gainOn, ctx: AC ? AC.state : "none",
+        ramp: (function () { var o = {}; for (var kk in GAIN) o[kk] = Math.round((GV[kk] || 0) * 1000) / 1000; return o; })(),
+        ready: a ? a.readyState : 0, playing: play, keys: keys, map: map, err: lastErr,
         syn: usingSynth ? synth.debug() : null
       };
     }
@@ -1157,7 +1264,11 @@ window.SajuCinema = (function () {
         if (!els[k]) continue;
         try { els[k].pause(); els[k].removeAttribute("src"); els[k].load(); if (els[k].remove) els[k].remove(); } catch (e) { }
       }
-      els = {}; primed = {}; cur = null;
+      for (var tk in PTIMER) if (PTIMER[tk]) clearTimeout(PTIMER[tk]);
+      PTIMER = {};
+      els = {}; primed = {}; cur = null; GAIN = {}; GV = {};
+      try { if (AC && AC.state !== "closed") AC.close(); } catch (e) { }
+      AC = null; ACdest = null;
       try { synth.dispose(); } catch (e) { }
     }
 
@@ -1216,17 +1327,26 @@ window.SajuCinema = (function () {
     var chBox = host.querySelector(".cn-chapters");
     var score = Sound();
 
-    /* 이 사주에서 쓸 OST — 대운의 결(점수)과 장면 분위기로 세 곡을 고른다 */
+    /* 이 사주에서 쓸 OST — 한 편 안에서 최소 2~3곡이 서사에 맞춰 갈아탄다.
+       구성: Ⅰ·Ⅱ 여는 장 / Ⅲ 전환 / Ⅳ·Ⅴ 결실 — 대운 점수(대략 -2.5~3.5)와 날씨로 결을 정한다. */
     (function () {
       var sc = function (a) { return (a.scene && typeof a.scene.score === "number") ? a.scene.score : 0; };
-      var ak = acts.map(function (a) {
-        var th = a.theme || "spring";
-        return (sc(a) < 0.06 || th === "rain" || th === "stars") ? "calm" : "warm";
+      var th = function (a) { return a.theme || "spring"; };
+      var scores = acts.map(sc);
+      var maxS = Math.max.apply(null, scores);
+      var ak = acts.map(function (a, i) {
+        var s = sc(a), w = th(a);
+        if (i <= 1) return (s < -0.6 || w === "rain") ? "calm" : "warm";
+        if (i === 2) return (s < -0.35 || w === "rain" || w === "stars") ? "calm" : (s >= 0.9 ? "grand" : "warm");
+        if (s < -0.5) return "calm";
+        return (s >= 0.5 || i === 4) ? "grand" : "warm";
       });
-      var best = -9, bi = -1;
-      acts.forEach(function (a, i) { if (sc(a) > best) { best = sc(a); bi = i; } });
-      if (bi >= 0 && best >= 0.45) ak[bi] = "grand";
-      var map = { intro: ak[0] === "calm" ? "calm" : "warm", outro: "grand" };
+      var uniq = function (arr) { var o = {}, n = 0; for (var i = 0; i < arr.length; i++) { if (!o[arr[i]]) { o[arr[i]] = 1; n++; } } return n; };
+      /* 한 곡만 도는 편이면 Ⅲ막을 반대 곡으로 틀어 결을 만든다 */
+      if (uniq(ak) < 2) ak[2] = ak[0] === "warm" ? "calm" : "warm";
+      /* 두 곡만 도는 편이면 Ⅲ막에 잔잔한 곡을 한 번 깔아 세 곡으로 */
+      if (uniq(ak) < 3 && ak[0] !== "calm" && ak[3] !== "calm") ak[2] = "calm";
+      var map = { intro: ak[0] === "calm" ? "calm" : (maxS >= 1.6 && ak[0] === "grand" ? "grand" : "warm"), outro: "grand" };
       ak.forEach(function (k, i) { map[i] = k; });
       score.plan(map);
     })();
@@ -1235,7 +1355,20 @@ window.SajuCinema = (function () {
     var destroyed = false, recTimer = 0, ro = null, io = null;
     var prevIdx = -1, prevP = 0, xfStart = -99, lastStage = -2, lastDraw = 0;
     var wantsSound = true;
-    var transCv = mk(W, PICT), tctx = transCv.getContext("2d");
+    /* 그림(스틸·영상)은 언제나 W×PICT 버퍼에 담고 PT 위치에 그대로 붙인다.
+       그림 좌표(0..PICT)와 화면 좌표(PT..PB)가 섞이면 하단에 밝은 틈이 생긴다. */
+    var picA = mk(W, PICT), pctxA = picA.getContext("2d");
+    var picB = mk(W, PICT), pctxB = picB.getContext("2d");
+    var BSCALE = 1;
+    /* 그림 버퍼는 기기 해상도에 맞춰 키운다 — 레티나에서 영상이 흐려지지 않게 */
+    function ensurePic() {
+      var s = clamp(S || 1, 1, 2);
+      if (Math.abs(s - BSCALE) < 0.02 && picA.width === Math.round(W * s)) return;
+      BSCALE = s;
+      var bw = Math.round(W * s), bh = Math.round(PICT * s);
+      picA.width = bw; picA.height = bh;
+      picB.width = bw; picB.height = bh;
+    }
 
     /* ── 화면 폭 비례 타이포그래피 — 모든 글자 크기는 CSS px 로 정하고 캔버스 논리 px 로 환산 ── */
     var CSSW = 960, K = 1;
@@ -1281,6 +1414,75 @@ window.SajuCinema = (function () {
       return v;
     }
     function videoReady(v) { return !!(v && v.readyState >= 2 && v.videoWidth > 0); }
+
+    /* ── 클립 이음새 ──────────────────────────────────────
+       5.5초 클립을 <video loop> 로 되감으면 0초로 튀는 한 프레임이 보인다.
+       같은 클립을 하나 더 물려 두고, 끝나기 0.85초 전부터 처음부터 시작한 쪽을
+       겹쳐 디졸브해 튐을 감춘다. ─────────────────────────────── */
+    var VIDTWIN = {}, LOOPFADE = {}, LFRUN = {}, MIX = {}, LCTC = {};
+    var LOOPFADE_SECS = 0.85, MIX_SECS = 0.7;
+    function vidTwin(key) {
+      if (VIDTWIN[key]) return VIDTWIN[key];
+      var v = null;
+      try { v = document.createElement("video"); } catch (e) { return null; }
+      if (!v || !v.canPlayType) return null;
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      v.setAttribute("crossorigin", "anonymous"); v.setAttribute("aria-hidden", "true");
+      v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1";
+      v.src = ART + key + ".mp4";
+      try { document.body.appendChild(v); } catch (e) { }
+      VIDTWIN[key] = v;
+      return v;
+    }
+    function playEl(el) {
+      if (!el || !el.paused) return;
+      try { var p = el.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { }
+    }
+    /* 매 프레임: 스틸→영상 디졸브 농도와 루프 크로스페이드 진행을 관리한다 */
+    function tickClip(key, dt) {
+      var v = VIDS[key];
+      if (!playing) {
+        MIX[key] = videoReady(v) ? 1 : 0;
+        LOOPFADE[key] = 0; LFRUN[key] = 0; return;
+      }
+      /* 되감기 직후 한두 프레임은 readyState 가 떨어질 수 있다 — 페이드 상태를 지우지 않고 기다린다 */
+      if (!videoReady(v)) { MIX[key] = 0; return; }
+      MIX[key] = clamp((MIX[key] || 0) + dt / MIX_SECS, 0, 1);
+      var d = v.duration;
+      if (!d || !isFinite(d) || d < LOOPFADE_SECS * 3) return;
+      var ct = v.currentTime, prev = LCTC[key];
+      LCTC[key] = ct;
+      var wrapped = prev != null && ct + 0.8 < prev;
+      if (!v.paused && !wrapped && ct > d - LOOPFADE_SECS) {
+        if (!LFRUN[key]) {
+          var tw0 = vidTwin(key);
+          if (tw0) {
+            try { tw0.currentTime = 0; } catch (e) { }
+            playEl(tw0);
+          }
+          LFRUN[key] = 1;
+        }
+        LOOPFADE[key] = clamp((ct - (d - LOOPFADE_SECS)) / LOOPFADE_SECS, 0, 1);
+        return;
+      }
+      if (!LFRUN[key]) return;
+      /* 원본이 0초로 되감겼다 — 처음부터 돌고 있던 쪽을 주 화면으로 바꾸고, 원본은 쉬게 한다 */
+      var tw = VIDTWIN[key];
+      if (tw && !tw.paused && tw.currentTime > 0.25 && tw.currentTime < d - 0.4) {
+        VIDS[key] = tw; VIDTWIN[key] = v;
+        try { v.pause(); v.currentTime = 0; } catch (e) { }
+        LCTC[key] = tw.currentTime;
+      } else if (tw) {
+        try { tw.pause(); tw.currentTime = 0; } catch (e) { }
+      }
+      LOOPFADE[key] = 0; LFRUN[key] = 0;
+    }
+    function resetClip(key) {
+      LOOPFADE[key] = 0; LFRUN[key] = 0; LCTC[key] = null;
+      var tw = VIDTWIN[key];
+      if (tw) { try { tw.pause(); tw.currentTime = 0; } catch (e) { } }
+    }
 
     /* 그레인 타일 2장 */
     var grainCv = [], grainPat = [];
@@ -1334,60 +1536,80 @@ window.SajuCinema = (function () {
       return { zoom: zoom, fx: clamp(fx, 0.06, 0.94), fy: clamp(fy, 0.06, 0.94) };
     }
 
-    /* ── 스틸 한 장 + 그레이딩 ────────────────────────── */
+    /* ── 스틸/영상 한 겹 — 0..PICT 를 꽉 채우는 cover 배치 ── */
+    function drawCover(ctx, im, iw, ih, cam, alpha) {
+      if (!im || !iw || !ih) return;
+      var base = Math.max(W / iw, PICT / ih);
+      var sc = base * (cam ? cam.zoom : 1);
+      var dw = iw * sc, dh = ih * sc;
+      var fx = cam ? cam.fx : 0.5, fy = cam ? cam.fy : 0.5;
+      var dx = clamp((W / 2) - fx * dw, W - dw, 0);
+      var dy = clamp((PICT / 2) - fy * dh, PICT - dh, 0);
+      ctx.globalAlpha = alpha == null ? 1 : clamp(alpha, 0, 1);
+      ctx.drawImage(im, dx, dy, dw, dh);
+      ctx.globalAlpha = 1;
+    }
+
+    /* ── 스틸 한 장(또는 영상) + 그레이딩 ────────────────────── */
     function drawStill(ctx, key, act, p, t, phase) {
       var vv = VIDS[key];
       var useV = videoReady(vv);
-      var im = useV ? vv : art(key);
+      var mix = useV ? clamp(MIX[key] || 0, 0, 1) : 0;
+      var still = art(key);
       var cam = camOf(key, act, p, t, phase);
-      var cw = W, chh = PICT;
-      if (!im) {
-        var gr = ctx.createLinearGradient(0, 0, 0, chh);
-        gr.addColorStop(0, "#0b0d14"); gr.addColorStop(1, "#05060a");
-        ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
-        return;
-      }
-      var iw = useV ? vv.videoWidth : (im.naturalWidth || 1600);
-      var ih = useV ? vv.videoHeight : (im.naturalHeight || 900);
-      var base = Math.max(cw / iw, chh / ih);
-      var sc = base * cam.zoom;
-      var dw = iw * sc, dh = ih * sc;
-      var dx = clamp((cw / 2) - cam.fx * dw, cw - dw, 0);
-      var dy = clamp((chh / 2) - cam.fy * dh, chh - dh, 0);
-      ctx.save();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(im, dx, dy, dw, dh);
+
+      if (!still && !useV) {
+        var gr = ctx.createLinearGradient(0, 0, 0, PICT);
+        gr.addColorStop(0, "#0b0d14"); gr.addColorStop(1, "#05060a");
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, W, PICT);
+        return;
+      }
+      /* 1) 스틸 — 영상이 준비되면 0.7초 동안 그 위로 녹아들며 자리를 넘긴다 */
+      if (still && mix < 0.995) {
+        drawCover(ctx, still, still.naturalWidth || 1600, still.naturalHeight || 900, cam, 1);
+      }
+      /* 2) 영상 */
+      if (useV && mix > 0.001) {
+        drawCover(ctx, vv, vv.videoWidth, vv.videoHeight, cam, mix);
+        /* 3) 루프 이음새 — 클립 끝물 위로 처음부터 시작한 같은 클립을 겹쳐 디졸브 */
+        var tw = VIDTWIN[key], lf = clamp(LOOPFADE[key] || 0, 0, 1);
+        if (tw && lf > 0.001 && videoReady(tw)) {
+          drawCover(ctx, tw, tw.videoWidth, tw.videoHeight, cam, lf * mix);
+        }
+      }
 
       /* 톤 그레이딩 */
       var grd = GRADE[act.scene.time] || GRADE.afternoon;
       ctx.globalCompositeOperation = "multiply";
       ctx.globalAlpha = grd.mulA;
-      ctx.fillStyle = grd.mul; ctx.fillRect(0, 0, cw, chh);
+      ctx.fillStyle = grd.mul; ctx.fillRect(0, 0, W, PICT);
       ctx.globalCompositeOperation = "screen";
       ctx.globalAlpha = grd.scrA * 0.62;
-      ctx.fillStyle = grd.scr; ctx.fillRect(0, 0, cw, chh);
+      ctx.fillStyle = grd.scr; ctx.fillRect(0, 0, W, PICT);
       ctx.globalCompositeOperation = "overlay";
       ctx.globalAlpha = 0.16;
-      ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, cw, chh);
+      ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, W, PICT);
       /* 오행 색 */
       ctx.globalCompositeOperation = "soft-light";
       ctx.globalAlpha = 0.16;
       ctx.fillStyle = EL_TINT[act.scene.el] || "#b9a37a";
-      ctx.fillRect(0, 0, cw, chh);
+      ctx.fillRect(0, 0, W, PICT);
       /* 어두운 스틸을 살리는 바닥광 */
       ctx.globalCompositeOperation = "lighter";
       ctx.globalAlpha = 0.22;
       ctx.fillStyle = "#0b1018";
-      ctx.fillRect(0, 0, cw, chh);
+      ctx.fillRect(0, 0, W, PICT);
       /* 하늘·땅 방향광 */
       ctx.globalCompositeOperation = "screen";
-      var lg = ctx.createLinearGradient(0, 0, 0, chh);
+      var lg = ctx.createLinearGradient(0, 0, 0, PICT);
       lg.addColorStop(0, "rgba(255,236,206," + (0.09 + grd.lift) + ")");
       lg.addColorStop(0.42, "rgba(255,236,206,0)");
       lg.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.globalAlpha = 1; ctx.fillStyle = lg; ctx.fillRect(0, 0, cw, chh);
-      ctx.restore();
+      ctx.globalAlpha = 1; ctx.fillStyle = lg; ctx.fillRect(0, 0, W, PICT);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
     }
 
     /* ── 아나모픽 플레어 · 안개 ───────────────────────── */
@@ -1531,33 +1753,38 @@ window.SajuCinema = (function () {
       g.save();
       g.beginPath(); g.rect(0, PT, W, PICT); g.clip();
 
+      var xf = (now - xfStart) / XF;
+      var inXf = st.phase === "act" && prevIdx >= 0 && xf < 1;
+      pctxA.setTransform(BSCALE, 0, 0, BSCALE, 0, 0);
       if (st.phase === "intro") {
-        paint(g, "intro", acts[0], 0.05, now, "intro", 1);
+        paint(pctxA, "intro", acts[0], 0.05, now, "intro", 1);
+      } else if (st.phase === "outro") {
+        paint(pctxA, "outro", acts[ACTS - 1], 1, now, "outro", 0.7);
+      } else {
+        paint(pctxA, (act.scene && act.scene.art) || "garden", act, st.p, now, "act", 1);
+      }
+      if (inXf) {
+        pctxB.setTransform(BSCALE, 0, 0, BSCALE, 0, 0);
+        paint(pctxB, (acts[prevIdx].scene && acts[prevIdx].scene.art) || "garden", acts[prevIdx], Math.min(1, prevP + xf * 0.5), now, "act", 1);
+      }
+      /* 그림은 PT 에서 시작해 PB 에서 정확하게 끝난다 — 레터박스와 맞물리는 자리에 틈이 없다 */
+      g.drawImage(picA, 0, PT, W, PICT);
+      if (inXf) {
+        g.globalAlpha = clamp(1 - xf, 0, 1);
+        g.drawImage(picB, 0, PT, W, PICT);
+        g.globalAlpha = 1;
+      }
+
+      if (st.phase === "intro") {
         g.fillStyle = "rgba(5,6,10," + (0.52 - 0.28 * smooth(clamp((st.p - 0.82) / 0.18, 0, 1))).toFixed(3) + ")";
         g.fillRect(0, PT, W, PICT);
       } else if (st.phase === "outro") {
-        paint(g, "outro", acts[ACTS - 1], 1, now, "outro", 0.7);
         g.fillStyle = "rgba(5,6,10," + (0.26 + 0.52 * smooth(st.p)).toFixed(2) + ")";
         g.fillRect(0, PT, W, PICT);
-      } else {
-        var xf = (now - xfStart) / XF;
-        if (prevIdx >= 0 && xf < 1) {
-          tctx.setTransform(1, 0, 0, 1, 0, 0);
-          paint(tctx, (acts[prevIdx].scene && acts[prevIdx].scene.art) || "garden", acts[prevIdx], Math.min(1, prevP + xf * 0.5), now, "act", 1);
-          paint(g, (act.scene && act.scene.art) || "garden", act, st.p, now, "act", 1);
-          g.setTransform(S, 0, 0, S, 0, 0);
-          g.globalAlpha = clamp(1 - xf, 0, 1);
-          g.drawImage(transCv, 0, PT, W, PICT);
-          g.globalAlpha = 1;
-        } else {
-          paint(g, (act.scene && act.scene.art) || "garden", act, st.p, now, "act", 1);
-        }
+      } else if (inXf) {
         /* 크로스페이드 순간의 부드러운 빛 번짐 */
-        if (prevIdx >= 0 && xf < 1) {
-          g.setTransform(S, 0, 0, S, 0, 0);
-          g.fillStyle = "rgba(255,246,230," + (0.045 * Math.sin(clamp(xf, 0, 1) * Math.PI)).toFixed(3) + ")";
-          g.fillRect(0, PT, W, PICT);
-        }
+        g.fillStyle = "rgba(255,246,230," + (0.045 * Math.sin(clamp(xf, 0, 1) * Math.PI)).toFixed(3) + ")";
+        g.fillRect(0, PT, W, PICT);
       }
 
       /* 필름 그레인 + 미세한 위빙 */
@@ -1841,7 +2068,13 @@ window.SajuCinema = (function () {
       if (!v.paused) return;
       try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { }); } catch (e) { }
     }
-    function pauseVid(k) { var v = VIDS[k]; if (v && !v.paused) { try { v.pause(); } catch (e) { } } }
+    function pauseVid(k) {
+      var v = VIDS[k];
+      if (v && !v.paused) { try { v.pause(); } catch (e) { } }
+      var tw = VIDTWIN[k];
+      if (tw && !tw.paused) { try { tw.pause(); } catch (e) { } }
+      resetClip(k);
+    }
     function syncVideos(force) {
       if (force) vidSig = "";
       var ks = activeVidKeys();
@@ -1884,6 +2117,7 @@ window.SajuCinema = (function () {
       for (var i = 0; i < ks.length; i++) {
         var v = VIDS[ks[i]] || vid(ks[i]);
         if (v) { try { v.currentTime = 0; } catch (e) { } }
+        resetClip(ks[i]);
       }
     }
 
@@ -1905,6 +2139,7 @@ window.SajuCinema = (function () {
       lastTs = ts;
       var before = stateAt(now), beforePhase = before.phase, beforeI = before.i;
       now += dt;
+      for (var vk in VIDS) tickClip(vk, dt);
       var st = stateAt(now);
       if (st.phase === "act" && beforePhase === "act" && st.i !== beforeI) {
         prevIdx = beforeI; prevP = 1; xfStart = now;
@@ -1948,6 +2183,7 @@ window.SajuCinema = (function () {
       prevIdx = -1;
       lastStage = -2;
       resetActiveVideos();
+      for (var vk in VIDS) tickClip(vk, 0);
       drawFrame(); render();
       syncVideos(true);
     }
@@ -2055,6 +2291,7 @@ window.SajuCinema = (function () {
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
       S = cv.width / W;
       CSSW = cssW; K = cssW / W; F = resp();
+      ensurePic();
       drawFrame(); render();
     }
     var rf = 0;
@@ -2091,16 +2328,16 @@ window.SajuCinema = (function () {
         return d;
       },
       videos: function () {
-        var out = [];
-        for (var k in VIDS) if (VIDS[k]) {
-          var vv = VIDS[k];
+        var out = [], add = function (k, vv, isTwin) {
+          if (!vv) return;
           out.push({
-            key: k, src: vv.currentSrc || vv.src, paused: vv.paused,
+            key: k, twin: !!isTwin, src: vv.currentSrc || vv.src, paused: vv.paused,
             currentTime: Math.round(vv.currentTime * 1000) / 1000, readyState: vv.readyState,
             videoWidth: vv.videoWidth, videoHeight: vv.videoHeight,
             error: vv.error ? vv.error.code : 0, active: !!VACTIVE[k]
           });
-        }
+        };
+        for (var k in VIDS) { add(k, VIDS[k], false); add(k, VIDTWIN[k], true); }
         return out;
       },
       layout: function () {
