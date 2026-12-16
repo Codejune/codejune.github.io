@@ -769,6 +769,22 @@ window.SajuCinema = (function () {
     if (cur) out.push(cur);
     return out;
   }
+  /* 두 줄로 나뉠 때 단어 중간을 고르게 나눠 고아 줄(한 단어만 남는 줄)을 막는다 */
+  function splitBal(g, str, size, fam, weight, maxW) {
+    setFont(g, size, fam || SERIF, weight || 500);
+    var words = String(str).split(" ");
+    if (words.length < 2) return null;
+    var best = null, bestScore = 1e9;
+    for (var i = 1; i < words.length; i++) {
+      var a = words.slice(0, i).join(" "), b = words.slice(i).join(" ");
+      var wa = g.measureText(a).width, wb = g.measureText(b).width;
+      if (wa <= maxW && wb <= maxW) {
+        var score = Math.abs(wa - wb);
+        if (score < bestScore) { bestScore = score; best = [a, b]; }
+      }
+    }
+    return best;
+  }
   function fitBlock(g, str, size, fam, weight, maxW, maxLines, minSize) {
     var s = size, lines = wrap(g, str, s, fam, weight, maxW);
     while (lines.length > maxLines && s > (minSize || size * 0.7)) {
@@ -1215,11 +1231,56 @@ window.SajuCinema = (function () {
       score.plan(map);
     })();
 
-    var S = 1, TS = 1, now = 0, playing = false, raf = 0, lastTs = 0, rec = null, chunks = [];
+    var S = 1, now = 0, playing = false, raf = 0, lastTs = 0, rec = null, chunks = [];
     var destroyed = false, recTimer = 0, ro = null, io = null;
     var prevIdx = -1, prevP = 0, xfStart = -99, lastStage = -2, lastDraw = 0;
     var wantsSound = true;
     var transCv = mk(W, PICT), tctx = transCv.getContext("2d");
+
+    /* ── 화면 폭 비례 타이포그래피 — 모든 글자 크기는 CSS px 로 정하고 캔버스 논리 px 로 환산 ── */
+    var CSSW = 960, K = 1;
+    function resp() {
+      var w = CSSW;
+      return {
+        sub: clamp(w * 0.034, 12.5, 19),            /* 자막 */
+        title: clamp(w * 0.055, 18, 32),            /* 타이틀 카드 제목 */
+        kicker: clamp(w * 0.017, 8.5, 11.5),        /* 작은 라벨·슬레이트 */
+        cardSub: clamp(w * 0.0235, 10.5, 14),       /* 타이틀 카드 부제 */
+        slate: clamp(w * 0.0185, 8.5, 11.5),        /* 상단 슬레이트 */
+        stripK: clamp(w * 0.0155, 7.5, 9.5),        /* 4열 스트립 라벨 */
+        stripV: clamp(w * 0.0205, 9.5, 12.5),       /* 4열 스트립 값 */
+        introTitle: clamp(w * 0.072, 23, 42),       /* 인트로 제목 */
+        introMeta: clamp(w * 0.021, 10, 13.5),      /* 인트로 메타 */
+        outroTitle: clamp(w * 0.056, 19, 33),       /* 아웃트로 제목 */
+        outroLine: clamp(w * 0.0225, 10, 14),       /* 아웃트로 문장 */
+        mark: clamp(w * 0.0155, 7.5, 9.5),          /* 우하단 五 幕 */
+        padX: clamp(w * 0.045, 12, 40),             /* 좌우 안전 여백 */
+        padBottom: clamp(w * 0.04, 10, 22)          /* 하단 안전 여백 */
+      };
+    }
+    var F = resp();
+    function cx(cssPx) { return cssPx / K; }
+
+    /* ── 실제 동영상 클립 (assets/cinema/<key>.mp4 · 무음 루프 · iOS 인라인) ── */
+    var VIDS = {}, VBAD = {}, VACTIVE = {}, vidSig = "";
+    function vid(key) {
+      if (VIDS[key]) return VIDS[key];
+      if (VBAD[key]) return null;
+      var v;
+      try { v = document.createElement("video"); } catch (e) { VBAD[key] = 1; return null; }
+      if (!v || !v.canPlayType) { VBAD[key] = 1; return null; }
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      v.preload = "auto";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      v.setAttribute("crossorigin", "anonymous"); v.setAttribute("aria-hidden", "true");
+      v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1";
+      v.addEventListener("error", function () { VBAD[key] = 1; });
+      v.src = ART + key + ".mp4";
+      try { document.body.appendChild(v); } catch (e) { }
+      VIDS[key] = v;
+      return v;
+    }
+    function videoReady(v) { return !!(v && v.readyState >= 2 && v.videoWidth > 0); }
 
     /* 그레인 타일 2장 */
     var grainCv = [], grainPat = [];
@@ -1275,7 +1336,9 @@ window.SajuCinema = (function () {
 
     /* ── 스틸 한 장 + 그레이딩 ────────────────────────── */
     function drawStill(ctx, key, act, p, t, phase) {
-      var im = art(key);
+      var vv = VIDS[key];
+      var useV = videoReady(vv);
+      var im = useV ? vv : art(key);
       var cam = camOf(key, act, p, t, phase);
       var cw = W, chh = PICT;
       if (!im) {
@@ -1284,7 +1347,8 @@ window.SajuCinema = (function () {
         ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
         return;
       }
-      var iw = im.naturalWidth || 1600, ih = im.naturalHeight || 900;
+      var iw = useV ? vv.videoWidth : (im.naturalWidth || 1600);
+      var ih = useV ? vv.videoHeight : (im.naturalHeight || 900);
       var base = Math.max(cw / iw, chh / ih);
       var sc = base * cam.zoom;
       var dw = iw * sc, dh = ih * sc;
@@ -1446,13 +1510,14 @@ window.SajuCinema = (function () {
       if (w === "clear" || w === "blossom") drawLight(ctx, act, t, 1);
       else drawLight(ctx, act, t, 0.55);
       particles(ctx, act.scene.particle, t, dens || 1);
-      /* 비네트 + 아래쪽 어둠 */
-      ctx.globalAlpha = 0.92;
+      /* 비네트 + 아래쪽 어둠 (항상 깔리는 어둠은 낮추고, 자막 스크림이 자막 두께에 맞춰 진해진다) */
+      ctx.globalAlpha = 0.86;
       ctx.drawImage(vigCv, 0, 0);
-      var bg = ctx.createLinearGradient(0, PICT * 0.62, 0, PICT);
+      var bgTop = PICT * 0.76;
+      var bg = ctx.createLinearGradient(0, bgTop, 0, PICT);
       bg.addColorStop(0, "rgba(4,5,9,0)");
-      bg.addColorStop(1, "rgba(4,5,9,.42)");
-      ctx.fillStyle = bg; ctx.fillRect(0, PICT * 0.62, W, PICT * 0.38);
+      bg.addColorStop(1, "rgba(4,5,9,.24)");
+      ctx.fillStyle = bg; ctx.fillRect(0, bgTop, W, PICT - bgTop);
       ctx.globalAlpha = 1;
     }
 
@@ -1530,7 +1595,8 @@ window.SajuCinema = (function () {
     }
 
     function drawMark(st) {
-      ls(g, "五 幕", W - 74, PB + 42, 9, 2.4, "rgba(255,255,255,.30)", 1);
+      var padR = cx(F.padX);
+      ls(g, "五 幕", W - padR, PB + (H - PB) * 0.62, cx(F.mark), 2.0, "rgba(255,255,255,.30)", 1, SANS, 500, "right");
       var pct = clamp(now / TOTAL, 0, 1);
       g.fillStyle = "rgba(255,255,255,.12)";
       g.fillRect(0, H - 2.4, W, 1.2);
@@ -1541,20 +1607,27 @@ window.SajuCinema = (function () {
     /* 상단 슬레이트 — 이 장면이 몇 살·어느 대운인지 계속 보인다 */
     function drawSlate(p, act, i) {
       var a = smooth(clamp(p / 0.06, 0, 1));
-      var sz = 10 * Math.min(TS, 1.9);
+      var sz = cx(F.slate);
+      var padL = cx(F.padX);
+      var compact = CSSW < 430;
       var prefix = EN
-        ? "ACT " + romanOf(i) + "  ·  " + act.ageFrom + "–" + act.ageTo + (TS > 1.9 ? "" : "  ·  " + (act.godNameEn || act.godName || "") + " " + (act.han || ""))
-        : "ACT " + romanOf(i) + "  ·  " + act.ageFrom + "–" + act.ageTo + "세" + (TS > 1.9 ? "" : "  ·  " + (act.gs || "") + " " + (act.han || ""));
-      ls(g, prefix, act.now ? 44 : 34, PT - 24, sz, 2.0, "rgba(255,255,255,.62)", a, SANS, 500, "left");
-      var right = EN ? (act.periodEn || "") : (act.period || "");
-      if (right && TS < 1.7) text(g, right, W - 44, PT - 24, sz * 1.05, "rgba(255,255,255,.42)", a, SANS, 500, "right");
+        ? "ACT " + romanOf(i) + "  ·  " + act.ageFrom + "–" + act.ageTo + (compact ? "" : "  ·  " + (act.godNameEn || act.godName || "") + " " + (act.han || ""))
+        : "ACT " + romanOf(i) + "  ·  " + act.ageFrom + "–" + act.ageTo + "세" + (compact ? "" : "  ·  " + (act.gs || "") + " " + (act.han || ""));
+      var sy = PT - (PT - sz) / 2;
       if (act.now) {
+        var r = clamp(cx(2.4), 2.6, 5.5);
+        var tx0 = padL + r * 2 + cx(4);
+        ls(g, prefix, tx0, sy, sz, 1.8, "rgba(255,255,255,.62)", a, SANS, 500, "left");
         g.save();
         g.globalAlpha = a;
         g.fillStyle = "rgba(214,64,48,.9)";
-        g.beginPath(); g.arc(30, PT - 27, 2.6, 0, 6.2832); g.fill();
+        g.beginPath(); g.arc(padL + r, sy - sz * 0.34, r, 0, 6.2832); g.fill();
         g.restore();
+      } else {
+        ls(g, prefix, padL, sy, sz, 1.8, "rgba(255,255,255,.62)", a, SANS, 500, "left");
       }
+      var right = EN ? (act.periodEn || "") : (act.period || "");
+      if (right && CSSW >= 540) text(g, right, W - padL, sy, sz * 1.02, "rgba(255,255,255,.42)", a, SANS, 500, "right");
     }
 
     /* 타이틀 카드 — 제목 + 나이·연도·대운 + 일·돈·인연·기운 */
@@ -1572,7 +1645,7 @@ window.SajuCinema = (function () {
       g.restore();
 
       var rise = (1 - easeOut(clamp(p / 0.14, 0, 1))) * 8;
-      var ksz = 9.4 * Math.min(TS, 1.45);
+      var ksz = cx(F.kicker);
       ls(g, "ACT " + romanOf(i) + "   ·   " + (EN ? (act.periodEn || "") : (act.period || "")), W / 2, PT + 84 + rise, ksz, 3.0, "rgba(255,255,255,.66)", a);
       g.save();
       g.globalAlpha = a * 0.6; g.fillStyle = "rgba(240,226,200,.7)";
@@ -1581,48 +1654,54 @@ window.SajuCinema = (function () {
       g.restore();
 
       var title = EN ? (act.titleEn || act.title || "") : (act.title || "");
-      var tb = fitBlock(g, title, 27 * Math.min(TS, 1.5), SERIF, 500, W - 130 * TS, 2, 15);
+      var tMax = W - 2 * cx(F.padX + 8);
+      var tb = fitBlock(g, title, cx(F.title), SERIF, 500, tMax, 2, cx(F.title * 0.82));
+      if (tb.lines.length === 2) {
+        var bal = splitBal(g, title, tb.size, SERIF, 500, tMax);
+        if (bal) tb = { size: tb.size, lines: bal };
+      }
       var ty = PT + 138 + rise;
       for (var k = 0; k < tb.lines.length; k++) {
         text(g, tb.lines[k], W / 2, ty + k * (tb.size * 1.22), tb.size, "#fdf6e8", a);
       }
-      var subY = ty + (tb.lines.length - 1) * (tb.size * 1.22) + 24 * Math.min(TS, 1.4);
-      var ssz = 11.4 * Math.min(TS, 2.8);
-      var sb = fitBlock(g, EN ? (act.cardSubEn || "") : (act.cardSub || ""), ssz, SANS, 500, W - 26 * TS, 2, ssz * 0.72);
+      var subY = ty + (tb.lines.length - 1) * (tb.size * 1.22) + cx(F.cardSub * 1.9);
+      var ssz = cx(F.cardSub);
+      var sb = fitBlock(g, EN ? (act.cardSubEn || "") : (act.cardSub || ""), ssz, SANS, 500, W - 2 * cx(F.padX + 2), 2, ssz * 0.78);
       for (var si = 0; si < sb.lines.length; si++) {
         text(g, sb.lines[si], W / 2, subY + si * sb.size * 1.4, sb.size, "rgba(255,255,255,.74)", a * 0.95, SANS, 500);
       }
       subY = subY + (sb.lines.length - 1) * sb.size * 1.4;
 
-      /* 4열 스트립: 일 / 돈 / 인연 / 기운 (좁은 화면에서는 자막 크기를 위해 생략) */
-      if (TS > 1.62) return;
+      /* 4열 스트립: 일 / 돈 / 인연 / 기운 (좁은 화면에서는 자막 가독성을 위해 생략) */
+      if (CSSW < 620) return;
       var cols = EN
         ? [["WORK", act.strip.workEn], ["MONEY", act.strip.moneyEn], ["LOVE", act.strip.loveEn], ["ELEMENT", act.strip.elEn]]
         : [["일", act.strip.work], ["돈", act.strip.money], ["인연", act.strip.love], ["기운", act.strip.el]];
-      var top = subY + 30;
+      var top = subY + cx(F.cardSub * 1.8);
       var colW = (W - 300) / 4, x0 = 150;
       g.save();
-      g.globalAlpha = a * 0.34;
-      var pg2 = g.createLinearGradient(0, top - 20, 0, top + 44);
+      g.globalAlpha = a * 0.32;
+      var pg2 = g.createLinearGradient(0, top - 24, 0, top + 48);
       pg2.addColorStop(0, "rgba(4,5,9,0)");
-      pg2.addColorStop(0.35, "rgba(4,5,9,.55)");
+      pg2.addColorStop(0.35, "rgba(4,5,9,.5)");
       pg2.addColorStop(1, "rgba(4,5,9,0)");
-      g.fillStyle = pg2; g.fillRect(0, top - 20, W, 64);
+      g.fillStyle = pg2; g.fillRect(0, top - 24, W, 76);
       g.globalAlpha = a * 0.42;
       g.fillStyle = "rgba(255,255,255,.5)";
       g.fillRect(x0 - 10, top - 12, W - 2 * x0 + 20, 0.6);
       g.restore();
+      var lsz = cx(F.stripK), vsz = cx(F.stripV);
       for (var ci = 0; ci < 4; ci++) {
-        var cx = x0 + colW * ci + colW / 2;
-        ls(g, cols[ci][0], cx, top + 6, 8.2, 2.6, "rgba(255,255,255,.44)", a);
-        var vb = fitBlock(g, cols[ci][1] || "", 11, SANS, 500, colW - 22, 2, 9);
+        var cxx = x0 + colW * ci + colW / 2;
+        ls(g, cols[ci][0], cxx, top + lsz * 0.7, lsz, 2.2, "rgba(255,255,255,.44)", a);
+        var vb = fitBlock(g, cols[ci][1] || "", vsz, SANS, 500, colW - 22, 2, vsz * 0.86);
         for (var vi = 0; vi < vb.lines.length; vi++) {
-          text(g, vb.lines[vi], cx, top + 24 + vi * (vb.size * 1.42), vb.size, "rgba(255,252,244,.92)", a * 0.96, SANS, 500);
+          text(g, vb.lines[vi], cxx, top + lsz * 0.7 + vsz * 1.25 + vi * (vb.size * 1.42), vb.size, "rgba(255,252,244,.92)", a * 0.96, SANS, 500);
         }
       }
     }
 
-    /* 자막 — 3줄 */
+    /* 자막 — 최대 2줄 · 화면 폭 비례 크기 · 안전 여백 · 자막 두께에 맞춘 스크림 */
     function drawSubs(p, act) {
       var lines = EN ? (act.linesEn && act.linesEn.length ? act.linesEn : act.lines) : (act.lines || []);
       var slot = -1, k = 0;
@@ -1636,23 +1715,41 @@ window.SajuCinema = (function () {
       if (a <= 0.002) return;
       var dy = (1 - smooth(clamp(k / 0.18, 0, 1))) * 3.4;
 
-      var scrim = g.createLinearGradient(0, PB - 104, 0, PB);
-      scrim.addColorStop(0, "rgba(4,5,9,0)");
-      scrim.addColorStop(0.6, "rgba(4,5,9,.30)");
-      scrim.addColorStop(1, "rgba(4,5,9,.55)");
-      g.fillStyle = scrim; g.fillRect(0, PB - 104, W, 104);
+      var padX = cx(F.padX);
+      var maxW = W - 2 * padX;
+      /* 2줄을 넘으면 문장을 자르지 않고 크기를 줄여 맞춘다 */
+      var fsz = cx(F.sub), fmin = cx(9.2), out = [];
+      for (var guard = 0; guard < 60; guard++) {
+        out = wrap(g, str, fsz, SERIF, 500, maxW);
+        if (out.length <= 2 || fsz <= fmin) break;
+        fsz -= cx(0.35);
+      }
+      if (out.length > 2) out = out.slice(0, 2);
+      var lh = fsz * 1.34;
+      var padB = cx(F.padBottom);
+      var lastBase = PB - padB;
+      var firstBase = lastBase - (out.length - 1) * lh;
+      var blockTop = firstBase - fsz * 0.95;
 
-      var fb = fitBlock(g, str, 20 * TS, SERIF, 500, W - 46 * TS, 2, 14 * TS);
+      /* 스크림: 자막 두께에 맞춰 시작점을 정하고 사진 높이의 36% 를 넘지 않는다 */
+      var extra = cx(clamp(CSSW * 0.045, 10, 26));
+      var scrimH = Math.min(PICT * 0.36, Math.max(cx(36), PB - blockTop + extra));
+      var sy0 = PB - scrimH;
+      var scrim = g.createLinearGradient(0, sy0, 0, PB);
+      scrim.addColorStop(0, "rgba(4,5,9,0)");
+      scrim.addColorStop(0.5, "rgba(4,5,9,.24)");
+      scrim.addColorStop(1, "rgba(4,5,9,.56)");
+      g.fillStyle = scrim; g.fillRect(0, sy0, W, scrimH);
+
       g.save();
       g.globalAlpha = a;
-      g.shadowColor = "rgba(0,0,0,.9)";
-      g.shadowBlur = 8; g.shadowOffsetY = 1.2;
+      g.shadowColor = "rgba(0,0,0,.92)";
+      g.shadowBlur = clamp(cx(2.2), 5, 12); g.shadowOffsetY = 1.2;
       g.textAlign = "center"; g.textBaseline = "alphabetic";
-      setFont(g, fb.size, SERIF, 500);
-      g.fillStyle = slot === 2 ? "rgba(255,250,240,.9)" : "rgba(255,252,245,.97)";
-      var baseY = PB - 22 - (fb.lines.length - 1) * fb.size * 1.36 + dy;
-      for (var i = 0; i < fb.lines.length; i++) {
-        g.fillText(fb.lines[i], W / 2, baseY + i * fb.size * 1.36);
+      setFont(g, fsz, SERIF, 500);
+      g.fillStyle = slot === 2 ? "rgba(255,250,240,.92)" : "rgba(255,252,245,.97)";
+      for (var i = 0; i < out.length; i++) {
+        g.fillText(out[i], W / 2, firstBase + i * lh + dy);
       }
       g.restore();
     }
@@ -1664,18 +1761,21 @@ window.SajuCinema = (function () {
       var a3 = smooth(clamp((p - 0.34) / 0.2, 0, 1));
       var a4 = smooth(clamp((p - 0.52) / 0.22, 0, 1));
       var out = 1 - smooth(clamp((p - 0.88) / 0.12, 0, 1));
-      ls(g, EN ? (it.kickerEn || "") : (it.kicker || ""), W / 2, PT + 60, 9.4 * Math.min(TS, 1.5), 3.4, "rgba(255,255,255,.66)", a1 * out);
+      ls(g, EN ? (it.kickerEn || "") : (it.kicker || ""), W / 2, PT + 60, cx(F.kicker * 1.02), 3.0, "rgba(255,255,255,.66)", a1 * out);
       g.save();
       g.globalAlpha = a1 * out * 0.55; g.fillStyle = "#e8dcc6";
       g.fillRect(W / 2 - 62 * easeOut(a1), PT + 70, 124 * easeOut(a1), 0.8);
       g.restore();
-      var tb = fitBlock(g, EN ? (it.titleEn || "") : (it.title || data.name || ""), 40 * Math.min(TS, 1.5), SERIF, 500, W - 90 * TS, 2, 18);
+      var itMax = W - 2 * cx(F.padX + 14);
+      var itTitle = EN ? (it.titleEn || "") : (it.title || data.name || "");
+      var tb = fitBlock(g, itTitle, cx(F.introTitle), SERIF, 500, itMax, 2, cx(F.introTitle * 0.68));
+      if (tb.lines.length === 2) { var ibl = splitBal(g, itTitle, tb.size, SERIF, 500, itMax); if (ibl) tb = { size: tb.size, lines: ibl }; }
       for (var i = 0; i < tb.lines.length; i++) {
         text(g, tb.lines[i], W / 2, PT + 132 + i * tb.size * 1.16, tb.size, "#fdf6e8", a2 * out);
       }
-      var my = PT + 132 + (tb.lines.length - 1) * tb.size * 1.16 + 20 + 22 * Math.min(TS, 1.4);
-      text(g, EN ? (it.metaEn || "") : (it.meta || data.subtitle || ""), W / 2, my, 11.6 * Math.min(TS, 1.5), "rgba(255,255,255,.84)", a3 * out, SANS, 500);
-      if (it.foot) text(g, EN ? (it.footEn || it.foot) : it.foot, W / 2, my + 30 * Math.min(TS, 1.5), 10.6 * Math.min(TS, 1.5), "rgba(255,255,255,.48)", a4 * out * 0.95, SANS, 500);
+      var my = PT + 132 + (tb.lines.length - 1) * tb.size * 1.16 + cx(F.introMeta * 2.0);
+      text(g, EN ? (it.metaEn || "") : (it.meta || data.subtitle || ""), W / 2, my, cx(F.introMeta), "rgba(255,255,255,.84)", a3 * out, SANS, 500);
+      if (it.foot) text(g, EN ? (it.footEn || it.foot) : it.foot, W / 2, my + cx(F.introMeta * 2.2), cx(F.introMeta * 0.93), "rgba(255,255,255,.48)", a4 * out * 0.95, SANS, 500);
     }
 
     function drawOutro(p, act) {
@@ -1692,25 +1792,99 @@ window.SajuCinema = (function () {
       og.addColorStop(1, "rgba(4,5,9,0)");
       g.fillStyle = og; g.fillRect(0, PT + 24, W, 276);
       g.restore();
-      ls(g, EN ? (o.kickerEn || "") : (o.kicker || ""), W / 2, PT + 58, 9.2 * Math.min(TS, 1.5), 3.2, "rgba(255,255,255,.55)", a1);
-      var tb = fitBlock(g, EN ? (o.titleEn || o.title || "") : (o.title || ""), 30 * Math.min(TS, 1.5), SERIF, 500, W - 100 * TS, 2, 16);
+      var kRel = 58;
+      ls(g, EN ? (o.kickerEn || "") : (o.kicker || ""), W / 2, PT + kRel, cx(F.kicker * 0.98), 3.0, "rgba(255,255,255,.55)", a1);
+      var otMax = W - 2 * cx(F.padX + 16);
+      var otTitle = EN ? (o.titleEn || o.title || "") : (o.title || "");
+      var tb = fitBlock(g, otTitle, cx(F.outroTitle), SERIF, 500, otMax, 2, cx(F.outroTitle * 0.7));
+      if (tb.lines.length === 2) { var obl = splitBal(g, otTitle, tb.size, SERIF, 500, otMax); if (obl) tb = { size: tb.size, lines: obl }; }
+      /* 제목 윗선이 키커와 겹치지 않도록 글자 크기만큼 아래에서 시작한다 */
+      var tRel = Math.max(104, kRel + tb.size * 1.05);
       for (var i = 0; i < tb.lines.length; i++) {
-        text(g, tb.lines[i], W / 2, PT + 104 + i * tb.size * 1.2, tb.size, "#fdf6e8", a2);
+        text(g, tb.lines[i], W / 2, PT + tRel + i * tb.size * 1.2, tb.size, "#fdf6e8", a2);
       }
+      var titleBot = tRel + (tb.lines.length - 1) * tb.size * 1.2;
       g.save();
       g.globalAlpha = a2 * 0.5; g.fillStyle = "rgba(240,226,200,.7)";
-      g.fillRect(W / 2 - 34, PT + 114 + (tb.lines.length - 1) * tb.size * 1.2, 68, 0.7);
+      g.fillRect(W / 2 - 34, PT + titleBot + tb.size * 0.42, 68, 0.7);
       g.restore();
       var lines = (EN ? o.linesEn : o.lines) || o.lines || [];
-      var y0 = PT + 168 + (tb.lines.length - 1) * tb.size * 1.2;
+      var lsz = cx(F.outroLine);
+      var step = Math.max(46, lsz * 2.35);
+      var y0 = PT + titleBot + Math.max(64, cx(F.outroLine * 3.0));
       for (var j = 0; j < lines.length; j++) {
         var aa = smooth(clamp((p - (0.34 + j * 0.08)) / 0.2, 0, 1));
-        var lb = fitBlock(g, lines[j], 12.4 * Math.min(TS, 1.7), SANS, 500, W - 70 * TS, 2, 9 * TS);
+        var lb = fitBlock(g, lines[j], lsz, SANS, 500, W - 2 * cx(F.padX + 4), 2, lsz * 0.8);
         for (var li = 0; li < lb.lines.length; li++) {
-          text(g, lb.lines[li], W / 2, y0 + j * 46 + li * lb.size * 1.45, lb.size, "rgba(255,252,244,.86)", aa, SANS, 500);
+          text(g, lb.lines[li], W / 2, y0 + j * step + li * lb.size * 1.45, lb.size, "rgba(255,252,244,.86)", aa, SANS, 500);
         }
       }
-      if (o.foot && TS < 1.8) text(g, EN ? (o.footEn || o.foot) : o.foot, W / 2, PB - 22, 10.4 * Math.min(TS, 1.4), "rgba(255,255,255,.5)", a4, SANS, 500);
+      if (o.foot && CSSW >= 620) text(g, EN ? (o.footEn || o.foot) : o.foot, W / 2, PB - cx(F.padBottom), cx(F.outroLine * 0.86), "rgba(255,255,255,.5)", a4, SANS, 500);
+    }
+
+    /* ── 실제 동영상 제어 ─────────────────────────────── */
+    function vidKeyOf(act) { return (act && act.scene && act.scene.art) || "garden"; }
+    function activeVidKeys() {
+      var st = stateAt(now), ks = [];
+      if (st.phase === "intro") ks.push("intro");
+      else if (st.phase === "outro") ks.push("outro");
+      else {
+        ks.push(vidKeyOf(acts[st.i]));
+        var xf = (now - xfStart) / XF;
+        if (prevIdx >= 0 && xf < 1) ks.push(vidKeyOf(acts[prevIdx]));
+      }
+      return ks;
+    }
+    function startVid(k) {
+      var v = VIDS[k] || vid(k);
+      if (!v) return;
+      if (!v.paused) return;
+      try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { }); } catch (e) { }
+    }
+    function pauseVid(k) { var v = VIDS[k]; if (v && !v.paused) { try { v.pause(); } catch (e) { } } }
+    function syncVideos(force) {
+      if (force) vidSig = "";
+      var ks = activeVidKeys();
+      var sig = ks.join(",") + (playing ? "|p" : "|s");
+      var i, k;
+      /* 다음 막 클립을 미리 받아 둔다 */
+      var st = stateAt(now), next = null;
+      if (st.phase === "intro") next = vidKeyOf(acts[0]);
+      else if (st.phase === "act" && st.i + 1 < ACTS) next = vidKeyOf(acts[st.i + 1]);
+      if (next) vid(next);
+      if (sig === vidSig) return;
+      vidSig = sig;
+      for (k in VIDS) {
+        if (!VIDS[k]) continue;
+        var on = ks.indexOf(k) >= 0;
+        if (on && playing) {
+          if (!VACTIVE[k]) { VACTIVE[k] = 1; try { VIDS[k].currentTime = 0; } catch (e) { } }
+          startVid(k);
+        } else if (on) {
+          VACTIVE[k] = 1;
+        } else {
+          VACTIVE[k] = 0;
+          pauseVid(k);
+        }
+      }
+      for (i = 0; i < ks.length; i++) {
+        if (!VIDS[ks[i]]) {
+          vid(ks[i]);
+          if (playing) { VACTIVE[ks[i]] = 1; startVid(ks[i]); }
+        } else if (playing && ks[i]) startVid(ks[i]);
+      }
+    }
+    function pauseAllVideos() {
+      for (var k in VIDS) if (VIDS[k]) pauseVid(k);
+      vidSig = "";
+    }
+    function resetActiveVideos() {
+      VACTIVE = {}; vidSig = "";
+      var ks = activeVidKeys();
+      for (var i = 0; i < ks.length; i++) {
+        var v = VIDS[ks[i]] || vid(ks[i]);
+        if (v) { try { v.currentTime = 0; } catch (e) { } }
+      }
     }
 
     /* ── 재생 상태 ────────────────────────────────────── */
@@ -1722,6 +1896,7 @@ window.SajuCinema = (function () {
       Array.prototype.forEach.call(chBox.children, function (c, i) { c.classList.toggle("is-on", i === cur); });
       var stage = st.phase === "outro" ? "outro" : (st.phase === "intro" ? "intro" : st.i);
       if (stage !== lastStage) { lastStage = stage; score.setStage(stage); }
+      syncVideos(false);
     }
     function loop(ts) {
       if (!playing || destroyed) return;
@@ -1741,12 +1916,14 @@ window.SajuCinema = (function () {
     function stageAt(tm) { var s = stateAt(tm); return s.phase === "outro" ? "outro" : (s.phase === "intro" ? "intro" : s.i); }
     function play() {
       if (playing) return;
-      if (now >= TOTAL) { now = 0; prevIdx = -1; }
+      if (now >= TOTAL) { now = 0; prevIdx = -1; VACTIVE = {}; }
       playing = true; lastTs = 0;
       bigPlay.classList.add("is-hidden");
       bigPlay.classList.remove("is-end");
       var tb = host.querySelector('[data-act="toggle"]');
       if (tb) tb.textContent = EN ? "❚❚ Pause" : "❚❚ 일시정지";
+      /* 사용자 제스처(click/touchend) 안에서 동기적으로 동영상 재생도 시작한다 — iOS Safari 자동재생 차단 대응 */
+      syncVideos(true);
       if (wantsSound) {
         score.unlock();
         score.setStage(stageAt(now));
@@ -1759,6 +1936,7 @@ window.SajuCinema = (function () {
       playing = false;
       cancelAnimationFrame(raf);
       try { score.stop(); } catch (e) { }
+      pauseAllVideos();
       bigPlay.classList.remove("is-hidden");
       bigPlay.querySelector(".cn-bp-ico").textContent = now >= TOTAL - 0.2 ? "↺" : "▶";
       bigPlay.classList.toggle("is-end", now >= TOTAL - 0.2);
@@ -1769,7 +1947,9 @@ window.SajuCinema = (function () {
       now = clamp(t, 0, TOTAL);
       prevIdx = -1;
       lastStage = -2;
+      resetActiveVideos();
       drawFrame(); render();
+      syncVideos(true);
     }
 
     acts.forEach(function (a, i) {
@@ -1820,6 +2000,7 @@ window.SajuCinema = (function () {
     function firstGesture() {
       score.unlock();
       if (wantsSound && playing) { score.start(); soundLabel(true); }
+      if (playing) syncVideos(true);
       document.removeEventListener("pointerdown", firstGesture, true);
       document.removeEventListener("touchend", firstGesture, true);
       document.removeEventListener("keydown", firstGesture, true);
@@ -1873,7 +2054,7 @@ window.SajuCinema = (function () {
       var bh = Math.round(bw * H / W);
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
       S = cv.width / W;
-      TS = clamp(960 / cssW, 1, 2.3);
+      CSSW = cssW; K = cssW / W; F = resp();
       drawFrame(); render();
     }
     var rf = 0;
@@ -1909,6 +2090,22 @@ window.SajuCinema = (function () {
         d.want = wantsSound;
         return d;
       },
+      videos: function () {
+        var out = [];
+        for (var k in VIDS) if (VIDS[k]) {
+          var vv = VIDS[k];
+          out.push({
+            key: k, src: vv.currentSrc || vv.src, paused: vv.paused,
+            currentTime: Math.round(vv.currentTime * 1000) / 1000, readyState: vv.readyState,
+            videoWidth: vv.videoWidth, videoHeight: vv.videoHeight,
+            error: vv.error ? vv.error.code : 0, active: !!VACTIVE[k]
+          });
+        }
+        return out;
+      },
+      layout: function () {
+        return { cssW: CSSW, k: K, font: F };
+      },
       scenes: function () {
         return acts.map(function (a) {
           return {
@@ -1936,6 +2133,10 @@ window.SajuCinema = (function () {
         try { if (rec && rec.state !== "inactive") { rec.onstop = null; rec.stop(); } } catch (e) { }
         rec = null;
         try { score.dispose(); } catch (e) { }
+        for (var vk in VIDS) {
+          try { if (VIDS[vk]) { VIDS[vk].pause(); VIDS[vk].removeAttribute("src"); VIDS[vk].load(); if (VIDS[vk].remove) VIDS[vk].remove(); } } catch (e) { }
+        }
+        VIDS = {}; VACTIVE = {}; vidSig = "";
         if (currentInstance === api) currentInstance = null;
         try { if (window.__sajuCinema === api) window.__sajuCinema = null; } catch (e) { }
         try { if (host.__cinema === api) host.__cinema = null; } catch (e) { }
