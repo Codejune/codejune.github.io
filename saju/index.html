@@ -1045,11 +1045,14 @@ window.SajuCinema = (function () {
         a.muted = muted; a.volume = 0;
         try {
           var p = a.play();
-          if (p && p.then) p.then(function (el, kk) {
-            return function () {
-              if (kk !== cur || !want || muted) { try { el.pause(); el.currentTime = 0; el.volume = 0; } catch (e) { } }
-            };
-          }(a, k));
+          if (p && p.then) {
+            var pr = p.then(function (el, kk) {
+              return function () {
+                if (kk !== cur || !want || muted) { try { el.pause(); el.currentTime = 0; el.volume = 0; } catch (e) { } }
+              };
+            }(a, k));
+            if (pr && pr.catch) pr.catch(function () { lastErr = "blocked:" + k; });
+          }
         } catch (e) { lastErr = "prime:" + k; }
       }
       return ok ? "ost" : "synth";
