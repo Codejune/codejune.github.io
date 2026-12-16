@@ -2978,7 +2978,12 @@ window.SajuCinema = (function () {
       var w = 46 * ease(clamp(p / 0.10, 0, 1));
       g.fillRect(W / 2 - w / 2, PT + 98 + rise, w, 0.7);
       g.restore();
-      textC(g, act.title || "", W / 2, PT + 138 + rise, 26, "#fdf7ea", a);
+      /* 긴 제목(특히 영문)은 프레임 밖으로 넘치지 않게 폭에 맞춰 줄인다 */
+      var tSize = 26, tStr = act.title || "";
+      g.save(); font(g, tSize, SERIF, 500);
+      while (tSize > 15 && g.measureText(tStr).width > W - 96) { tSize -= 1; font(g, tSize, SERIF, 500); }
+      g.restore();
+      textC(g, tStr, W / 2, PT + 138 + rise, tSize, "#fdf7ea", a);
       label(g, act.cardSub || "", W / 2, PT + 158 + rise, 8.8, 2.2, "rgba(255,255,255,.66)", a * 0.95);
       if (act.sceneMeta) label(g, act.sceneMeta, W / 2, PT + 178 + rise, 8.2, 2.4, "rgba(255,255,255,.40)", a * 0.9);
     }
