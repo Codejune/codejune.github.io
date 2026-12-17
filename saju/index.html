@@ -676,28 +676,35 @@ window.SajuCinema = (function () {
        iOS 첫 제스처 잠금 해제 포함.
      ===================================================================== */
 
-  var W = 960, H = 540;
-  var PICT = 402;                       /* 960 / 2.39 */
+  var W = 1280, H = 720;                /* HD 캔버스 — 720p 클립이 뭉개지지 않는 논리 해상도 */
+  var PICT = 536;                       /* 1280 / 2.39 ≈ 535.6 */
+  var PXS = W / 960;                    /* 960 기준으로 잡아 둔 픽셀값 보정 계수 */
+  var PU = 536 / 402;                   /* 402px 화면 기준으로 잡아 둔 세로 위치 보정 계수 */
   var PT = (H - PICT) / 2, PB = PT + PICT;
   var INTRO = 7.6, ACT_LEN = 14.4, XF = 1.3, OUTRO = 11.0, ACTS = 5;
   var OUTRO_START = INTRO + ACT_LEN * ACTS;
   var TOTAL = OUTRO_START + OUTRO;
 
   var ART = "assets/cinema/";
-  var ARTS = ["school", "studio", "tower", "lake", "mountain", "garden", "sea", "intro", "outro"];
-  /* 스틸 안에서 인물이 있는 자리 (카메라가 그쪽으로 기운다) */
+  var ARTS = ["school", "forest", "garden", "sunset", "neon", "studio", "field", "hanok", "canyon",
+    "mountain", "bridge", "lake", "sea", "tower", "nightsea", "intro", "outro"];
+  /* 화면 안에서 카메라가 기우는 자리 — 풍경의 주인공(능선·빛·구조물) 쪽 */
   var FOCUS = {
-    school: { x: 0.70, y: 0.58 }, studio: { x: 0.72, y: 0.52 }, tower: { x: 0.21, y: 0.62 },
-    lake: { x: 0.76, y: 0.56 }, mountain: { x: 0.19, y: 0.37 }, garden: { x: 0.78, y: 0.60 },
-    sea: { x: 0.20, y: 0.58 }, intro: { x: 0.50, y: 0.66 }, outro: { x: 0.50, y: 0.58 }
+    school: { x: 0.66, y: 0.60 }, forest: { x: 0.58, y: 0.62 }, garden: { x: 0.56, y: 0.60 },
+    sunset: { x: 0.52, y: 0.46 }, neon: { x: 0.52, y: 0.58 }, studio: { x: 0.62, y: 0.56 },
+    field: { x: 0.52, y: 0.55 }, hanok: { x: 0.55, y: 0.58 }, canyon: { x: 0.52, y: 0.45 },
+    mountain: { x: 0.52, y: 0.42 }, bridge: { x: 0.56, y: 0.58 }, lake: { x: 0.58, y: 0.56 },
+    sea: { x: 0.36, y: 0.50 }, tower: { x: 0.55, y: 0.62 }, nightsea: { x: 0.52, y: 0.50 },
+    intro: { x: 0.50, y: 0.60 }, outro: { x: 0.50, y: 0.56 }
   };
+  /* 톤 그레이딩 — HD 영상의 결이 살아나도록 어두운 곱하기·그레인을 크게 낮췄다 */
   var GRADE = {
-    dawn:      { mul: "#3b3450", mulA: 0.22, scr: "#8a6f8f", scrA: 0.12, lift: 0.03 },
-    morning:   { mul: "#3a4048", mulA: 0.14, scr: "#9a9a80", scrA: 0.08, lift: 0.05 },
-    afternoon: { mul: "#463a30", mulA: 0.15, scr: "#b08a55", scrA: 0.11, lift: 0.05 },
-    dusk:      { mul: "#3b2e3c", mulA: 0.22, scr: "#b06a3a", scrA: 0.15, lift: 0.02 },
-    sunset:    { mul: "#3a2a2e", mulA: 0.24, scr: "#c46a32", scrA: 0.17, lift: 0.01 },
-    night:     { mul: "#16233f", mulA: 0.28, scr: "#2c4776", scrA: 0.20, lift: 0.02 }
+    dawn:      { mul: "#3b3450", mulA: 0.10, scr: "#8a6f8f", scrA: 0.08, lift: 0.03 },
+    morning:   { mul: "#3a4048", mulA: 0.06, scr: "#9a9a80", scrA: 0.05, lift: 0.05 },
+    afternoon: { mul: "#463a30", mulA: 0.06, scr: "#b08a55", scrA: 0.06, lift: 0.04 },
+    dusk:      { mul: "#3b2e3c", mulA: 0.10, scr: "#b06a3a", scrA: 0.10, lift: 0.02 },
+    sunset:    { mul: "#3a2a2e", mulA: 0.10, scr: "#c46a32", scrA: 0.11, lift: 0.01 },
+    night:     { mul: "#16233f", mulA: 0.13, scr: "#2c4776", scrA: 0.10, lift: 0.02 }
   };
   var EL_TINT = { 목: "#6f9a62", 화: "#c4743a", 토: "#a98b52", 금: "#b9c2cf", 수: "#5a7fa6" };
   var LIGHT = {
@@ -1501,8 +1508,8 @@ window.SajuCinema = (function () {
       var c = mk(W, PICT), x = c.getContext("2d");
       var vg = x.createRadialGradient(W / 2, PICT * 0.46, PICT * 0.16, W / 2, PICT * 0.5, PICT * 0.92);
       vg.addColorStop(0, "rgba(0,0,0,0)");
-      vg.addColorStop(0.58, "rgba(0,0,0,.08)");
-      vg.addColorStop(1, "rgba(0,0,0,.52)");
+      vg.addColorStop(0.58, "rgba(0,0,0,.05)");
+      vg.addColorStop(1, "rgba(0,0,0,.34)");
       x.fillStyle = vg; x.fillRect(0, 0, W, PICT);
       return c;
     })();
@@ -1587,25 +1594,21 @@ window.SajuCinema = (function () {
       ctx.globalAlpha = grd.mulA;
       ctx.fillStyle = grd.mul; ctx.fillRect(0, 0, W, PICT);
       ctx.globalCompositeOperation = "screen";
-      ctx.globalAlpha = grd.scrA * 0.62;
+      ctx.globalAlpha = grd.scrA * 0.8;
       ctx.fillStyle = grd.scr; ctx.fillRect(0, 0, W, PICT);
+      /* 대비 살짝 — HD 영상이 납작해지지 않게 */
       ctx.globalCompositeOperation = "overlay";
-      ctx.globalAlpha = 0.16;
+      ctx.globalAlpha = 0.07;
       ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, W, PICT);
-      /* 오행 색 */
+      /* 오행 색은 결만 남긴다 */
       ctx.globalCompositeOperation = "soft-light";
-      ctx.globalAlpha = 0.16;
+      ctx.globalAlpha = 0.10;
       ctx.fillStyle = EL_TINT[act.scene.el] || "#b9a37a";
       ctx.fillRect(0, 0, W, PICT);
-      /* 어두운 스틸을 살리는 바닥광 */
-      ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.22;
-      ctx.fillStyle = "#0b1018";
-      ctx.fillRect(0, 0, W, PICT);
-      /* 하늘·땅 방향광 */
+      /* 하늘 방향광 */
       ctx.globalCompositeOperation = "screen";
       var lg = ctx.createLinearGradient(0, 0, 0, PICT);
-      lg.addColorStop(0, "rgba(255,236,206," + (0.09 + grd.lift) + ")");
+      lg.addColorStop(0, "rgba(255,236,206," + (0.05 + grd.lift * 0.5) + ")");
       lg.addColorStop(0.42, "rgba(255,236,206,0)");
       lg.addColorStop(1, "rgba(0,0,0,0)");
       ctx.globalAlpha = 1; ctx.fillStyle = lg; ctx.fillRect(0, 0, W, PICT);
@@ -1633,7 +1636,7 @@ window.SajuCinema = (function () {
       sgr.addColorStop(0.58, "rgba(150,200,255," + (0.05 * alpha) + ")");
       sgr.addColorStop(1, "rgba(120,180,255,0)");
       ctx.fillStyle = sgr;
-      ctx.fillRect(x - sw / 2, y - 1.4, sw, 2.8);
+      ctx.fillRect(x - sw / 2, y - 1.4 * PXS, sw, 2.8 * PXS);
       ctx.restore();
     }
     function drawHaze(ctx, t, alpha) {
@@ -1656,12 +1659,12 @@ window.SajuCinema = (function () {
       var n, i, x, y, a;
       if (kind === "rain") {
         n = Math.round(120 * dens);
-        ctx.save(); ctx.strokeStyle = "rgba(214,226,244,.36)"; ctx.lineWidth = 1.1;
+        ctx.save(); ctx.strokeStyle = "rgba(214,226,244,.36)"; ctx.lineWidth = 1.1 * PXS;
         for (i = 0; i < n; i++) {
           var sp = 620 + rnd(i) * 420;
           x = (rnd(i * 3.1) * W + t * 70) % (W + 120) - 60;
           y = (rnd(i * 7.7) * PICT + t * sp) % (PICT + 90) - 45;
-          var len = 12 + rnd(i * 5.3) * 20;
+          var len = (12 + rnd(i * 5.3) * 20) * PXS;
           ctx.globalAlpha = 0.22 + rnd(i * 2.3) * 0.3;
           ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - len * 0.22, y + len); ctx.stroke();
         }
@@ -1674,7 +1677,7 @@ window.SajuCinema = (function () {
         for (i = 0; i < n; i++) {
           x = (rnd(i * 3.7) * W + Math.sin(t * 0.5 + i) * 26) % W;
           y = (rnd(i * 9.1) * PICT + t * (26 + rnd(i) * 40)) % (PICT + 40) - 20;
-          var r = 0.7 + rnd(i * 1.7) * 1.6;
+          var r = (0.7 + rnd(i * 1.7) * 1.6) * PXS;
           ctx.globalAlpha = 0.22 + rnd(i * 4.4) * 0.42;
           ctx.fillStyle = "#eef3fb";
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
@@ -1689,7 +1692,7 @@ window.SajuCinema = (function () {
           var ph = rnd(i * 3.3) * 6.2832;
           x = (rnd(i * 2.9) * W + Math.sin(t * 0.7 + ph) * 46 + t * 14) % (W + 40) - 20;
           y = (rnd(i * 8.1) * PICT + t * (22 + rnd(i) * 30)) % (PICT + 40) - 20;
-          var s = 2.4 + rnd(i * 5.9) * 2.6;
+          var s = (2.4 + rnd(i * 5.9) * 2.6) * PXS;
           ctx.save();
           ctx.translate(x, y); ctx.rotate(t * 0.9 + ph);
           ctx.globalAlpha = 0.34 + rnd(i * 1.3) * 0.4;
@@ -1710,14 +1713,14 @@ window.SajuCinema = (function () {
           x = (rnd(i * 2.1) * W + Math.sin(t * (0.3 + rnd(i) * 0.4) + pph) * 40) % W;
           y = (rnd(i * 6.6) * PICT + t * (8 + rnd(i) * 16) * (rise < 0 ? -1 : 1) * rise * -1) % PICT;
           if (y < 0) y += PICT;
-          var rr = kind === "firefly" ? 1.1 + rnd(i) * 0.8 : 0.5 + rnd(i) * 0.7;
+          var rr = (kind === "firefly" ? 1.1 + rnd(i) * 0.8 : 0.5 + rnd(i) * 0.7) * PXS;
           var pulse = kind === "firefly" ? (0.45 + 0.55 * Math.abs(Math.sin(t * 1.3 + pph))) : (0.55 + 0.45 * Math.sin(t * 2 + pph));
           var col = kind === "ember" ? "255,150,80" : kind === "firefly" ? "190,255,170" : kind === "gold" ? "255,224,170" : "220,216,206";
-          var rad = ctx.createRadialGradient(x, y, 0, x, y, rr * 5);
+          var rad = ctx.createRadialGradient(x, y, 0, x, y, rr * 5 * PXS);
           rad.addColorStop(0, "rgba(" + col + "," + (0.34 * pulse) + ")");
           rad.addColorStop(1, "rgba(" + col + ",0)");
           ctx.fillStyle = rad;
-          ctx.beginPath(); ctx.arc(x, y, rr * 6, 0, 6.2832); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, rr * 6 * PXS, 0, 6.2832); ctx.fill();
         }
         ctx.restore();
       }
@@ -1734,7 +1737,7 @@ window.SajuCinema = (function () {
       else drawLight(ctx, act, t, 0.55);
       particles(ctx, act.scene.particle, t, dens || 1);
       /* 비네트 + 아래쪽 어둠 (항상 깔리는 어둠은 낮추고, 자막 스크림이 자막 두께에 맞춰 진해진다) */
-      ctx.globalAlpha = 0.86;
+      ctx.globalAlpha = 0.6;
       ctx.drawImage(vigCv, 0, 0);
       var bgTop = PICT * 0.76;
       var bg = ctx.createLinearGradient(0, bgTop, 0, PICT);
@@ -1777,10 +1780,10 @@ window.SajuCinema = (function () {
       }
 
       if (st.phase === "intro") {
-        g.fillStyle = "rgba(5,6,10," + (0.52 - 0.28 * smooth(clamp((st.p - 0.82) / 0.18, 0, 1))).toFixed(3) + ")";
+        g.fillStyle = "rgba(5,6,10," + (0.34 - 0.2 * smooth(clamp((st.p - 0.82) / 0.18, 0, 1))).toFixed(3) + ")";
         g.fillRect(0, PT, W, PICT);
       } else if (st.phase === "outro") {
-        g.fillStyle = "rgba(5,6,10," + (0.26 + 0.52 * smooth(st.p)).toFixed(2) + ")";
+        g.fillStyle = "rgba(5,6,10," + (0.18 + 0.52 * smooth(st.p)).toFixed(2) + ")";
         g.fillRect(0, PT, W, PICT);
       } else if (inXf) {
         /* 크로스페이드 순간의 부드러운 빛 번짐 */
@@ -1791,7 +1794,7 @@ window.SajuCinema = (function () {
       /* 필름 그레인 + 미세한 위빙 */
       g.setTransform(S, 0, 0, S, 0, 0);
       g.globalCompositeOperation = "overlay";
-      g.globalAlpha = 0.062;
+      g.globalAlpha = 0.03;
       var ti = Math.floor(now * 24) % 2;
       if (!grainPat[ti]) { try { grainPat[ti] = g.createPattern(grainCv[ti], "repeat"); } catch (e) { grainPat[ti] = null; } }
       if (grainPat[ti]) {
@@ -1874,11 +1877,11 @@ window.SajuCinema = (function () {
 
       var rise = (1 - easeOut(clamp(p / 0.14, 0, 1))) * 8;
       var ksz = cx(F.kicker);
-      ls(g, "ACT " + romanOf(i) + "   ·   " + (EN ? (act.periodEn || "") : (act.period || "")), W / 2, PT + 84 + rise, ksz, 3.0, "rgba(255,255,255,.66)", a);
+      ls(g, "ACT " + romanOf(i) + "   ·   " + (EN ? (act.periodEn || "") : (act.period || "")), W / 2, PT + 84 * PU + rise, ksz, 3.0, "rgba(255,255,255,.66)", a);
       g.save();
       g.globalAlpha = a * 0.6; g.fillStyle = "rgba(240,226,200,.7)";
-      var lw = 44 * easeOut(clamp(p / 0.12, 0, 1));
-      g.fillRect(W / 2 - lw / 2, PT + 96 + rise, lw, 0.8);
+      var lw = 44 * PU * easeOut(clamp(p / 0.12, 0, 1));
+      g.fillRect(W / 2 - lw / 2, PT + 96 * PU + rise, lw, 0.8);
       g.restore();
 
       var title = EN ? (act.titleEn || act.title || "") : (act.title || "");
@@ -1888,7 +1891,7 @@ window.SajuCinema = (function () {
         var bal = splitBal(g, title, tb.size, SERIF, 500, tMax);
         if (bal) tb = { size: tb.size, lines: bal };
       }
-      var ty = PT + 138 + rise;
+      var ty = PT + 138 * PU + rise;
       for (var k = 0; k < tb.lines.length; k++) {
         text(g, tb.lines[k], W / 2, ty + k * (tb.size * 1.22), tb.size, "#fdf6e8", a);
       }
@@ -1941,7 +1944,7 @@ window.SajuCinema = (function () {
       if (!str) return;
       var a = smooth(clamp(k / 0.1, 0, 1)) * (1 - smooth(clamp((k - 0.87) / 0.13, 0, 1)));
       if (a <= 0.002) return;
-      var dy = (1 - smooth(clamp(k / 0.18, 0, 1))) * 3.4;
+      var dy = (1 - smooth(clamp(k / 0.18, 0, 1))) * 2.8;
 
       var padX = cx(F.padX);
       var maxW = W - 2 * padX;
@@ -1989,19 +1992,19 @@ window.SajuCinema = (function () {
       var a3 = smooth(clamp((p - 0.34) / 0.2, 0, 1));
       var a4 = smooth(clamp((p - 0.52) / 0.22, 0, 1));
       var out = 1 - smooth(clamp((p - 0.88) / 0.12, 0, 1));
-      ls(g, EN ? (it.kickerEn || "") : (it.kicker || ""), W / 2, PT + 60, cx(F.kicker * 1.02), 3.0, "rgba(255,255,255,.66)", a1 * out);
+      ls(g, EN ? (it.kickerEn || "") : (it.kicker || ""), W / 2, PT + 60 * PU, cx(F.kicker * 1.02), 3.0, "rgba(255,255,255,.66)", a1 * out);
       g.save();
       g.globalAlpha = a1 * out * 0.55; g.fillStyle = "#e8dcc6";
-      g.fillRect(W / 2 - 62 * easeOut(a1), PT + 70, 124 * easeOut(a1), 0.8);
+      g.fillRect(W / 2 - 62 * PU * easeOut(a1), PT + 70 * PU, 124 * PU * easeOut(a1), 0.8);
       g.restore();
       var itMax = W - 2 * cx(F.padX + 14);
       var itTitle = EN ? (it.titleEn || "") : (it.title || data.name || "");
       var tb = fitBlock(g, itTitle, cx(F.introTitle), SERIF, 500, itMax, 2, cx(F.introTitle * 0.68));
       if (tb.lines.length === 2) { var ibl = splitBal(g, itTitle, tb.size, SERIF, 500, itMax); if (ibl) tb = { size: tb.size, lines: ibl }; }
       for (var i = 0; i < tb.lines.length; i++) {
-        text(g, tb.lines[i], W / 2, PT + 132 + i * tb.size * 1.16, tb.size, "#fdf6e8", a2 * out);
+        text(g, tb.lines[i], W / 2, PT + 132 * PU + i * tb.size * 1.16, tb.size, "#fdf6e8", a2 * out);
       }
-      var my = PT + 132 + (tb.lines.length - 1) * tb.size * 1.16 + cx(F.introMeta * 2.0);
+      var my = PT + 132 * PU + (tb.lines.length - 1) * tb.size * 1.16 + cx(F.introMeta * 2.0);
       text(g, EN ? (it.metaEn || "") : (it.meta || data.subtitle || ""), W / 2, my, cx(F.introMeta), "rgba(255,255,255,.84)", a3 * out, SANS, 500);
       if (it.foot) text(g, EN ? (it.footEn || it.foot) : it.foot, W / 2, my + cx(F.introMeta * 2.2), cx(F.introMeta * 0.93), "rgba(255,255,255,.48)", a4 * out * 0.95, SANS, 500);
     }
@@ -2014,32 +2017,32 @@ window.SajuCinema = (function () {
       var a4 = smooth(clamp((p - 0.62) / 0.24, 0, 1));
       g.save();
       g.globalAlpha = a1 * 0.5;
-      var og = g.createLinearGradient(0, PT + 24, 0, PT + 300);
+      var og = g.createLinearGradient(0, PT + 24 * PU, 0, PT + 300 * PU);
       og.addColorStop(0, "rgba(4,5,9,.55)");
       og.addColorStop(0.55, "rgba(4,5,9,.38)");
       og.addColorStop(1, "rgba(4,5,9,0)");
-      g.fillStyle = og; g.fillRect(0, PT + 24, W, 276);
+      g.fillStyle = og; g.fillRect(0, PT + 24 * PU, W, 276 * PU);
       g.restore();
-      var kRel = 58;
+      var kRel = 58 * PU;
       ls(g, EN ? (o.kickerEn || "") : (o.kicker || ""), W / 2, PT + kRel, cx(F.kicker * 0.98), 3.0, "rgba(255,255,255,.55)", a1);
       var otMax = W - 2 * cx(F.padX + 16);
       var otTitle = EN ? (o.titleEn || o.title || "") : (o.title || "");
       var tb = fitBlock(g, otTitle, cx(F.outroTitle), SERIF, 500, otMax, 2, cx(F.outroTitle * 0.7));
       if (tb.lines.length === 2) { var obl = splitBal(g, otTitle, tb.size, SERIF, 500, otMax); if (obl) tb = { size: tb.size, lines: obl }; }
       /* 제목 윗선이 키커와 겹치지 않도록 글자 크기만큼 아래에서 시작한다 */
-      var tRel = Math.max(104, kRel + tb.size * 1.05);
+      var tRel = Math.max(104 * PU, kRel + tb.size * 1.05);
       for (var i = 0; i < tb.lines.length; i++) {
         text(g, tb.lines[i], W / 2, PT + tRel + i * tb.size * 1.2, tb.size, "#fdf6e8", a2);
       }
       var titleBot = tRel + (tb.lines.length - 1) * tb.size * 1.2;
       g.save();
       g.globalAlpha = a2 * 0.5; g.fillStyle = "rgba(240,226,200,.7)";
-      g.fillRect(W / 2 - 34, PT + titleBot + tb.size * 0.42, 68, 0.7);
+      g.fillRect(W / 2 - 34 * PU, PT + titleBot + tb.size * 0.42, 68 * PU, 0.7);
       g.restore();
       var lines = (EN ? o.linesEn : o.lines) || o.lines || [];
       var lsz = cx(F.outroLine);
-      var step = Math.max(46, lsz * 2.35);
-      var y0 = PT + titleBot + Math.max(64, cx(F.outroLine * 3.0));
+      var step = Math.max(46 * PU, lsz * 2.35);
+      var y0 = PT + titleBot + Math.max(64 * PU, cx(F.outroLine * 3.0));
       for (var j = 0; j < lines.length; j++) {
         var aa = smooth(clamp((p - (0.34 + j * 0.08)) / 0.2, 0, 1));
         var lb = fitBlock(g, lines[j], lsz, SANS, 500, W - 2 * cx(F.padX + 4), 2, lsz * 0.8);
@@ -2286,9 +2289,10 @@ window.SajuCinema = (function () {
     function fit() {
       if (destroyed) return;
       var r = cv.getBoundingClientRect();
-      var cssW = Math.max(260, r.width || W);
+      /* 숨은 탭에서 마운트되면 폭이 0으로 온다 — 화면 크기로 오해해 거대한 버퍼를 잡지 않도록 기준 폭을 둔다 */
+      var cssW = Math.max(260, r.width || 640);
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var bw = Math.max(360, Math.round(cssW * dpr));
+      var bw = Math.min(1920, Math.max(360, Math.round(cssW * dpr)));
       var bh = Math.round(bw * H / W);
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
       S = cv.width / W;
@@ -4001,13 +4005,21 @@ function deepMatch(partner, c){
    · 한국어 표(CN5_*)와 영어 표(EX.cinema)를 따로 두고, 한쪽 언어로만 조립한다.
    ─────────────────────────────────────────────────────────── */
 const CN_PLACE = {
-  school:   { ko: "학교 운동장", en: "the school yard" },
-  studio:   { ko: "작업실",     en: "the workshop" },
-  tower:    { ko: "도심 빌딩",   en: "the office towers" },
-  lake:     { ko: "호숫가",     en: "the lake shore" },
-  mountain: { ko: "산길",       en: "the mountain path" },
-  garden:   { ko: "오래된 정원", en: "the old garden" },
-  sea:      { ko: "부둣가",     en: "the breakwater" }
+  school:   { ko: "벚꽃길",     en: "the blossom path" },
+  forest:   { ko: "대나무 숲",   en: "the bamboo forest" },
+  garden:   { ko: "유리 온실",   en: "the greenhouse" },
+  sunset:   { ko: "노을 능선",   en: "the sunset ridge" },
+  neon:     { ko: "네온 거리",   en: "the neon street" },
+  studio:   { ko: "벽난로 방",   en: "the fireside room" },
+  field:    { ko: "가을 들판",   en: "the autumn field" },
+  hanok:    { ko: "한옥 마당",   en: "the hanok courtyard" },
+  canyon:   { ko: "붉은 협곡",   en: "the red canyon" },
+  mountain: { ko: "설산 정상",   en: "the snow summit" },
+  bridge:   { ko: "새벽 다리",   en: "the dawn bridge" },
+  lake:     { ko: "은빛 호수",   en: "the silver lake" },
+  sea:      { ko: "등대 바다",   en: "the lighthouse sea" },
+  tower:    { ko: "빗속 빌딩",   en: "the rainy towers" },
+  nightsea: { ko: "별빛 바다",   en: "the starlit sea" }
 };
 const CN_TIME = {
   dawn:      { ko: "새벽",   en: "dawn" },
@@ -4028,29 +4040,48 @@ const CN_WEATHER = {
 const CN_PARTICLE_KO = { petal: "꽃잎", ember: "불티", firefly: "반딧불", rain: "빗줄기", gold: "빛가루", snow: "눈송이", dust: "먼지" };
 const CN_PARTICLE_EN = { petal: "petals", ember: "embers", firefly: "fireflies", rain: "rain", gold: "light motes", snow: "snow", dust: "dust" };
 
-/* 무대 배치표 — 십신군 · 오행 · 일간이 무대(아트워크)를 고른다 */
+/* ── 무대 15종 — 오행마다 뚜렷이 다른 세 얼굴 ────────────────
+   목 = 벚꽃길 · 대나무 숲 · 유리 온실     화 = 노을 능선 · 네온 거리 · 벽난로 방
+   토 = 가을 들판 · 한옥 마당 · 붉은 협곡   금 = 설산 정상 · 새벽 다리 · 은빛 호수
+   수 = 등대 바다 · 빗속 빌딩 · 별빛 바다
+   무대마다 고유의 빛(시간대)과 날씨를 가진다 — 사주가 바뀌면 색과 공기까지 바뀐다. */
+const CN_STAGE_INFO = {
+  school:   { el: "목", ko: "벚꽃길",   en: "the blossom path",   times: ["morning", "afternoon"],        weather: ["blossom", "clear"] },
+  forest:   { el: "목", ko: "대나무 숲", en: "the bamboo forest",  times: ["morning", "dawn"],             weather: ["fog", "clear", "blossom"] },
+  garden:   { el: "목", ko: "유리 온실", en: "the greenhouse",     times: ["afternoon", "morning"],        weather: ["clear", "blossom"] },
+  sunset:   { el: "화", ko: "노을 능선", en: "the sunset ridge",   times: ["sunset", "dusk"],              weather: ["clear", "fog"] },
+  neon:     { el: "화", ko: "네온 거리", en: "the neon street",    times: ["night", "dusk"],               weather: ["shower", "clear"] },
+  studio:   { el: "화", ko: "벽난로 방", en: "the fireside room",  times: ["night", "dusk"],               weather: ["clear", "fog"] },
+  field:    { el: "토", ko: "가을 들판", en: "the autumn field",   times: ["dusk", "sunset", "afternoon"], weather: ["clear", "fog"] },
+  hanok:    { el: "토", ko: "한옥 마당", en: "the hanok courtyard",times: ["afternoon", "dusk"],           weather: ["clear", "fog", "snow"] },
+  canyon:   { el: "토", ko: "붉은 협곡", en: "the red canyon",     times: ["afternoon", "sunset"],         weather: ["clear", "fog"] },
+  mountain: { el: "금", ko: "설산 정상", en: "the snow summit",    times: ["dawn", "morning"],             weather: ["snow", "fog", "clear"] },
+  bridge:   { el: "금", ko: "새벽 다리", en: "the dawn bridge",    times: ["dawn", "morning"],             weather: ["fog", "clear"] },
+  lake:     { el: "금", ko: "은빛 호수", en: "the silver lake",    times: ["dawn", "dusk"],                weather: ["fog", "clear"] },
+  sea:      { el: "수", ko: "등대 바다", en: "the lighthouse sea", times: ["sunset", "morning"],           weather: ["clear", "storm"] },
+  tower:    { el: "수", ko: "빗속 빌딩", en: "the rainy towers",   times: ["night", "dusk"],               weather: ["shower", "storm", "fog"] },
+  nightsea: { el: "수", ko: "별빛 바다", en: "the starlit sea",    times: ["night", "dawn"],               weather: ["clear", "fog"] }
+};
+const CN_STAGE_ORDER = ["school", "forest", "garden", "sunset", "neon", "studio", "field", "hanok", "canyon",
+  "mountain", "bridge", "lake", "sea", "tower", "nightsea"];
+const CN_STAGE_EL = {
+  목: ["school", "forest", "garden"], 화: ["sunset", "neon", "studio"], 토: ["field", "hanok", "canyon"],
+  금: ["mountain", "bridge", "lake"], 수: ["sea", "tower", "nightsea"]
+};
+/* 십신군이 끌리는 무대 — 같은 오행 안에서 어느 얼굴을 고를지 */
 const CN_STAGE_AFF = {
-  자기: { mountain: 3.0, sea: 2.0, tower: 1.4, school: 1.0 },
-  표현: { studio: 4.0, school: 2.0, tower: 1.0, sea: 1.0 },
-  실속: { tower: 4.0, studio: 1.2, garden: 1.0, sea: 1.0 },
-  책임: { tower: 3.0, school: 3.0, garden: 1.0, studio: 1.0 },
-  통찰: { lake: 4.0, garden: 2.2, mountain: 2.0, school: 1.0 }
+  자기: { mountain: 2.6, canyon: 2.2, field: 1.6, tower: 1.4, sea: 1.2 },
+  표현: { studio: 3.0, neon: 2.8, garden: 1.8, school: 1.8, bridge: 1.2 },
+  실속: { tower: 2.8, neon: 2.2, hanok: 1.6, bridge: 1.4, field: 1.2 },
+  책임: { bridge: 2.6, tower: 2.2, hanok: 2.0, school: 1.6, canyon: 1.0 },
+  통찰: { lake: 2.8, nightsea: 2.6, mountain: 2.0, forest: 1.8, garden: 1.4 }
 };
-const CN_STEM_STAGE = ["mountain", "garden", "sea", "studio", "mountain", "garden", "tower", "studio", "sea", "lake"];
-const CN_EL_STAGE = {
-  목: { garden: 2.0, mountain: 1.2 }, 화: { tower: 1.2, sea: 1.2 },
-  토: { mountain: 1.8, garden: 1.2 }, 금: { tower: 1.2, studio: 1.2 },
-  수: { lake: 2.0, sea: 1.0 }
-};
+/* 대운 점수(길흉)가 무대의 밝기를 민다 */
+const CN_STAGE_BRIGHT = ["sunset", "garden", "field", "sea", "school"];
+const CN_STAGE_GLOOM = ["tower", "lake", "canyon", "mountain", "forest"];
 const CN_EL_TIME = { 목: "dawn", 화: "afternoon", 토: "dusk", 금: "sunset", 수: "night" };
-const CN_EL_WEATHER = {
-  목: ["blossom", "clear", "shower"], 화: ["clear", "blossom", "shower"],
-  토: ["fog", "clear", "snow"], 금: ["snow", "clear", "fog"],
-  수: ["shower", "storm", "fog"]
-};
 const CN_TIME_ORDER = ["dawn", "morning", "afternoon", "dusk", "sunset", "night"];
 const CN_BRANCH_TIME = ["night", "dawn", "dawn", "dawn", "morning", "morning", "afternoon", "afternoon", "afternoon", "sunset", "dusk", "night"];
-const CN_STAGE_ORDER = ["school", "studio", "tower", "lake", "mountain", "garden", "sea"];
 const CN_GROUP_LIST = ["자기", "표현", "실속", "책임", "통찰"];
 
 /* ── 십신 → 그 10년에 실제로 오는 것 ─────────────────────── */
@@ -4340,21 +4371,32 @@ function cinemaData(p, a) {
   const lowIdx = scores.indexOf(Math.min.apply(null, scores));
   const nextDaeunAge = (rows[4] && rows[4].d && rows[4].d.to) ? rows[4].d.to + 1 : null;
 
-  /* ── 무대(아트워크) — 십신군 · 대운 오행 · 일간 · 시지 ── */
+  /* ── 무대(아트워크) — 이 10년의 천간·지지 오행 + 용신 + 일간 + 십신군 + 길흉 ──
+     15종 중에서 고른다. 오행이 무대의 '가족'을 정하고, 십신과 길흉이 그 안의
+     세 얼굴 중 하나를 고른다. 한 편 안에서는 같은 무대를 다시 쓰지 않는다. */
   const usedStage = {};
-  const hashPick = (k) => (hash32(seedBase + "|" + k) % 1000) / 1000;
-  const elAff = (el, st, k) => ((el && CN_EL_STAGE[el] && CN_EL_STAGE[el][st]) || 0) * k;
   const hourBrEl = pl.hour ? BRANCHES[pl.hour.bi].el : null;
   const monthBrEl = BRANCHES[pl.month.bi].el;
   const dayBrEl = BRANCHES[pl.day.bi].el;
+  /* 사주마다 오행별로 끌리는 '얼굴'이 다르다 — 같은 오행이 두 번 나와도 다른 장면이 되도록 */
+  const faceBias = {};
+  Object.keys(CN_STAGE_EL).forEach(el => { faceBias[el] = CN_STAGE_EL[el][hash32(seedBase + "|face|" + el) % 3]; });
   const stageFor = rows.map((r, i) => {
     const cand = CN_STAGE_ORDER.map(st => {
-      let s = (CN_STAGE_AFF[r.grp] && CN_STAGE_AFF[r.grp][st]) || 0;
-      s += elAff(r.el, st, 1.0) + elAff(hourBrEl, st, 1.0) + elAff(monthBrEl, st, 0.8) + elAff(dayBrEl, st, 0.6);
-      s += ((hash32(seedBase + st + i + ds) % 100) / 100) * 2.4;
-      if (CN_STEM_STAGE[ds] === st) s += 2.0;
-      if (r.score > 1.1) s += (st === "garden" || st === "sea" || st === "studio") ? 1.1 : 0;
-      if (r.score < -0.25) s += (st === "mountain" || st === "lake") ? 1.0 : 0;
+      const info = CN_STAGE_INFO[st] || {};
+      let s = 0;
+      if (info.el === r.el) s += 6.0;                       /* 대운 천간 오행 */
+      if (info.el === r.elB) s += 2.4;                      /* 대운 지지 오행 */
+      if (info.el === yongEl) s += 2.4;                     /* 용신 오행 */
+      if (info.el === stemEl) s += 1.6;                     /* 일간 오행 */
+      if (info.el === hourBrEl) s += 1.0;                   /* 태어난 시 */
+      if (info.el === monthBrEl) s += 1.2;                  /* 태어난 달 */
+      if (info.el === dayBrEl) s += 0.8;
+      if (faceBias[info.el] === st) s += 1.8;              /* 이 사주가 그 오행에서 끌리는 얼굴 */
+      s += (CN_STAGE_AFF[r.grp] && CN_STAGE_AFF[r.grp][st]) || 0;
+      s += ((hash32(seedBase + st + i + ds) % 100) / 100) * 2.8;
+      if (r.score > 1.1 && CN_STAGE_BRIGHT.indexOf(st) >= 0) s += 1.2;
+      if (r.score < -0.25 && CN_STAGE_GLOOM.indexOf(st) >= 0) s += 1.1;
       if (usedStage[st]) s -= 9;
       return { st, s };
     }).sort((x, y) => y.s - x.s);
@@ -4363,42 +4405,40 @@ function cinemaData(p, a) {
     return pick;
   });
 
-  /* ── 시간대 · 날씨 — 사주마다 다르게, 한 편에서 겹치지 않게 ── */
+  /* ── 시간대 · 날씨 — 무대가 가진 고유의 빛이 먼저, 대운의 길흉이 공기를 민다 ── */
   const timeFor = [], weatherFor = [];
   const usedTime = {}, usedW = {}, usedPair = {};
   rows.forEach((r, i) => {
-    const base = (i === 0 && hourTime) ? hourTime : CN_EL_TIME[r.el] || "afternoon";
-    const idx = CN_TIME_ORDER.indexOf(base);
-    const shift = r.score > 1.15 ? 1 : r.score < -0.35 ? -1 : 0;
-    const rot = hash32(seedBase + "|tm|" + i) % 6;
+    const info = CN_STAGE_INFO[stageFor[i]] || {};
+    const opts = (info.times && info.times.length) ? info.times : [CN_EL_TIME[r.el] || "afternoon"];
+    const rot = hash32(seedBase + "|tm|" + i) % opts.length;
     let t = null;
-    for (let k = 0; k < 6; k++) {
-      const cand = CN_TIME_ORDER[(idx + shift + rot + k) % 6];
+    for (let k = 0; k < opts.length; k++) {
+      const cand = opts[(rot + k) % opts.length];
       if (!usedTime[cand]) { t = cand; break; }
     }
-    if (!t) t = CN_TIME_ORDER[(idx + rot) % 6];
+    if (!t) t = opts[rot];
     usedTime[t] = 1;
     timeFor.push(t);
   });
   rows.forEach((r, i) => {
-    let cand = (CN_EL_WEATHER[r.el] || ["clear"]).slice();
-    if (r.score < -0.45) cand = ["storm", "shower", "fog"].concat(cand);
-    if (r.score > 1.25) cand = ["clear", "blossom"].concat(cand);
-    if (stageFor[i] === "sea" || stageFor[i] === "lake") cand = cand.concat(["fog"]);
-    if (stageFor[i] === "mountain") cand = cand.concat(["snow", "fog"]);
-    if (stageFor[i] === "studio" || stageFor[i] === "tower") cand = cand.filter(x => x !== "blossom");
-    if (!cand.length) cand = ["clear"];
-    const start = hash32(seedBase + "|w|" + i) % cand.length;
+    const info = CN_STAGE_INFO[stageFor[i]] || {};
+    const list = (info.weather && info.weather.length) ? info.weather : ["clear"];
+    let pool = list.slice();
+    if (r.score < -0.45) {
+      const bad = ["storm", "shower", "fog"].filter(x => list.indexOf(x) >= 0);
+      if (bad.length) pool = bad;
+    } else if (r.score > 1.25) {
+      const good = ["clear", "blossom"].filter(x => list.indexOf(x) >= 0);
+      if (good.length) pool = good;
+    }
+    const start = hash32(seedBase + "|w|" + i) % pool.length;
     let w = null;
-    for (let k = 0; k < cand.length; k++) {
-      const c = cand[(start + k) % cand.length];
+    for (let k = 0; k < pool.length; k++) {
+      const c = pool[(start + k) % pool.length];
       if (!usedPair[timeFor[i] + ":" + c] && !usedW[c]) { w = c; break; }
     }
-    if (!w) for (let k = 0; k < cand.length; k++) {
-      const c = cand[(start + k) % cand.length];
-      if (!usedPair[timeFor[i] + ":" + c]) { w = c; break; }
-    }
-    if (!w) w = cand[start];
+    if (!w) w = pool[start];
     usedPair[timeFor[i] + ":" + w] = 1;
     usedW[w] = 1;
     weatherFor.push(w);
@@ -4406,12 +4446,16 @@ function cinemaData(p, a) {
 
   /* ── 파티클 · 카메라 ──────────────────────────────────── */
   const particleFor = weatherFor.map((w, i) => {
+    const st = stageFor[i], info = CN_STAGE_INFO[st] || {};
     if (w === "blossom") return "petal";
     if (w === "shower" || w === "storm") return "rain";
     if (w === "snow") return "snow";
     if (w === "fog") return "dust";
+    if (st === "nightsea") return "firefly";           /* 별이 떨리는 물빛 */
+    if (st === "neon") return "gold";                  /* 젖은 거리의 보케 */
+    if (st === "field" || st === "hanok") return "dust";
     if (timeFor[i] === "night") return "firefly";
-    if (rows[i].el === "화") return "ember";
+    if (rows[i].el === "화" || info.el === "화") return "ember";
     return (hash32(seedBase + "|pt|" + i) % 2) ? "gold" : "dust";
   });
   const CAMS = ["push", "pan", "slowzoom", "rack", "drift"];
@@ -4512,7 +4556,7 @@ function cinemaData(p, a) {
       elLine: elLineKo, elLineEn: elLineEn,
       sceneMeta: `${place.ko} · ${time.ko} · ${weather.ko} · ${CN_PARTICLE_KO[particleFor[i]]}`,
       sceneMetaEn: `${EPLACE[stage] || place.en} · ${ETIME[tm] || time.en} · ${EW[w] || weather.en} · ${EPART[particleFor[i]] || ""}`,
-      theme: (w === "shower" || w === "storm") ? "rain" : tm === "night" ? "stars" : (stage === "tower" || stage === "studio") ? "city" : (tm === "sunset" || tm === "dusk") ? "sunset" : "spring",
+      theme: (w === "shower" || w === "storm") ? "rain" : tm === "night" ? "stars" : (stage === "tower" || stage === "studio" || stage === "neon" || stage === "bridge") ? "city" : (tm === "sunset" || tm === "dusk") ? "sunset" : "spring",
       scene: {
         art: stage, time: tm, weather: w, particle: particleFor[i], camera: camFor[i],
         el: r.el, score: r.score, good, child: i === 0

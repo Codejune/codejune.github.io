@@ -727,8 +727,11 @@ window.SAJU_EN.cinema = {
     "편인": "Insight", "정인": "Learning" },
   strengthType: { "신강": "Strong", "중화": "Balanced", "신약": "Light" },
   place: {
-    school: "the school yard", studio: "the workshop", tower: "the office towers",
-    lake: "the lake shore", mountain: "the mountain path", garden: "the old garden", sea: "the breakwater"
+    school: "the blossom path", forest: "the bamboo forest", garden: "the greenhouse",
+    sunset: "the sunset ridge", neon: "the neon street", studio: "the fireside room",
+    field: "the autumn field", hanok: "the hanok courtyard", canyon: "the red canyon",
+    mountain: "the snow summit", bridge: "the dawn bridge", lake: "the silver lake",
+    sea: "the lighthouse sea", tower: "the rainy towers", nightsea: "the starlit sea"
   },
   time: { dawn: "dawn", morning: "morning", afternoon: "afternoon", dusk: "dusk", sunset: "sunset", night: "night" },
   weather: { clear: "clear", blossom: "blossom", fog: "fog", shower: "a shower", storm: "a storm", snow: "snow" },
