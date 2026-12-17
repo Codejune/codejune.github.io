@@ -20,14 +20,16 @@
 """
 import argparse
 import email.utils
+import http.client
 import json
 import os
+import random
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -54,19 +56,85 @@ if os.environ.get("REALESTATE_INSECURE_TLS") == "1":
     CTX.check_hostname = False
     CTX.verify_mode = ssl.CERT_NONE
 
+DEFAULT_TIMEOUT = 10      # 요청 1건이 붙잡을 수 있는 최대 시간(초)
 
 # ---------------------------------------------------------------- helpers
-def _get(url, timeout=25, retries=2):
+# R-ONE·구글뉴스 모두 호스트당 연결 하나를 스레드별로 재사용한다.
+# 요청마다 TLS 핸드셰이크를 다시 하면 488건에서 수 분이 그냥 사라진다.
+_TLS = threading.local()
+_SKIP_AFTER = None        # 소프트 데드라인 (time.time()) — 넘으면 신규 요청을 건너뛴다
+_SKIP_LOGGED = False
+
+
+def set_deadline(seconds):
+    """네트워크 단계 전체에 걸리는 소프트 데드라인. 넘으면 남은 요청은 즉시 포기한다."""
+    global _SKIP_AFTER
+    _SKIP_AFTER = time.time() + seconds if seconds and seconds > 0 else None
+
+
+def out_of_time():
+    """데드라인을 넘겼으면 True (한 번만 경고)."""
+    global _SKIP_LOGGED
+    if _SKIP_AFTER is None or time.time() < _SKIP_AFTER:
+        return False
+    if not _SKIP_LOGGED:
+        print("  ! 소프트 데드라인 초과 — 남은 네트워크 요청은 건너뜁니다", file=sys.stderr, flush=True)
+        _SKIP_LOGGED = True
+    return True
+
+
+def _conns():
+    conns = getattr(_TLS, "conns", None)
+    if conns is None:
+        conns = _TLS.conns = {}
+    return conns
+
+
+def _drop(host):
+    conn = _conns().pop(host, None)
+    if conn is not None:
+        try:
+            conn.close()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def _get(url, timeout=DEFAULT_TIMEOUT, retries=2, _redirects=3):
+    """GET → bytes. 스레드별 keep-alive 연결 + 짧은 재시도(백오프)."""
+    parts = urllib.parse.urlsplit(url)
+    host = parts.netloc
+    path = parts.path + (("?" + parts.query) if parts.query else "")
+    headers = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"}
     last = None
     for attempt in range(retries + 1):
-        req = urllib.request.Request(url, headers={"User-Agent": UA,
-                                                   "Accept-Language": "ko-KR,ko;q=0.9"})
+        if out_of_time():
+            raise TimeoutError("soft deadline")
+        conn = _conns().get(host)
         try:
-            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as res:
-                return res.read()
+            if conn is None:
+                conn = http.client.HTTPSConnection(host, timeout=timeout, context=CTX)
+                _conns()[host] = conn
+            else:
+                conn.timeout = timeout
+                if conn.sock is not None:
+                    conn.sock.settimeout(timeout)
+            conn.request("GET", path, headers=headers)
+            res = conn.getresponse()
+            body = res.read()
+            if res.status in (301, 302, 303, 307, 308) and res.getheader("Location"):
+                _drop(host)
+                if _redirects <= 0:
+                    raise IOError("too many redirects")
+                return _get(urllib.parse.urljoin(url, res.getheader("Location")),
+                            timeout=timeout, retries=retries, _redirects=_redirects - 1)
+            if res.status >= 400:
+                raise IOError(f"HTTP {res.status}")
+            return body
         except Exception as exc:  # noqa: BLE001 - 네트워크는 재시도 후 포기
             last = exc
-            time.sleep(0.6 * (attempt + 1))
+            _drop(host)
+            if attempt < retries:
+                time.sleep(0.2 * (attempt + 1) + random.random() * 0.2)
     raise last
 
 
@@ -83,13 +151,13 @@ def fmt_date(dt):
     return dt.strftime("%Y-%m-%d")
 
 
-def rone(tbl, cycle, cls, start, end=None):
+def rone(tbl, cycle, cls, start, end=None, timeout=DEFAULT_TIMEOUT, retries=2):
     params = {"STATBL_ID": tbl, "DTACYCLE_CD": cycle, "CLS_ID": cls,
               "START_WRTTIME": start, "Type": "json"}
     if end:
         params["END_WRTTIME"] = end
     url = RONE + "?" + urllib.parse.urlencode(params)
-    raw = _get(url)
+    raw = _get(url, timeout=timeout, retries=retries)
     data = json.loads(raw.decode("utf-8"))
     if "RESULT" in data:
         return []
@@ -99,20 +167,6 @@ def rone(tbl, cycle, cls, start, end=None):
         return []
 
 
-def anchor_value(entry, code, tbl, anchor_week):
-    """기준 주(anchorWeek)의 지수 값 — 시계열에 있으면 재사용, 없으면 1회 조회."""
-    for point in entry.get("series") or []:
-        if point["week"] == anchor_week:
-            return point["value"]
-    try:
-        rows = rone(tbl, "WK", code, anchor_week)
-    except Exception:  # noqa: BLE001
-        return None
-    for row in rows:
-        if row["WRTTIME_IDTFR_ID"] == anchor_week:
-            return float(row["DTA_VAL"])
-    return None
-
 
 def pct_change(now, before):
     if not before:
@@ -121,7 +175,30 @@ def pct_change(now, before):
 
 
 # ---------------------------------------------------------------- index
-def load_index(region, today):
+def anchor_of(series, code, tbl, anchor_week):
+    """기준 주(anchorWeek)의 지수 값 — 받아 둔 시계열에 있으면 재사용, 없으면 1회 조회.
+
+    이 조회는 지역별 워커(병렬) 안에서만 일어난다. 예전에는 data.json을 쓰는
+    단일 루프에서 지역마다 2건씩 순차 요청을 날려 그것만으로도 수 분이 걸렸다.
+    """
+    if not anchor_week:
+        return None
+    for point in series:
+        if point["week"] == anchor_week:
+            return point["value"]
+    if out_of_time():
+        return None
+    try:
+        rows = rone(tbl, "WK", code, anchor_week, retries=1)
+    except Exception:  # noqa: BLE001
+        return None
+    for row in rows:
+        if row["WRTTIME_IDTFR_ID"] == anchor_week:
+            return round(float(row["DTA_VAL"]), 4)
+    return None
+
+
+def load_index(region, today, anchor_week=None):
     """지역 하나의 주간 매매·전세 지수 → 최근 두 주 변화와 1년 전 값."""
     code = region["rebCode"]
     start_recent = week_id(week_shift(today, 4))
@@ -134,7 +211,7 @@ def load_index(region, today):
             yearago = [{"week": r["WRTTIME_IDTFR_ID"], "date": r["WRTTIME_DESC"],
                         "value": round(float(r["DTA_VAL"]), 4)} for r in yearago]
         except Exception as exc:  # noqa: BLE001
-            print(f"  ! index {region['name']} {key}: {exc}", file=sys.stderr)
+            print(f"  ! index {region['name']} {key}: {exc}", file=sys.stderr, flush=True)
             recent, yearago = [], []
         series = [{"week": r["WRTTIME_IDTFR_ID"], "date": r["WRTTIME_DESC"],
                    "value": round(float(r["DTA_VAL"]), 4)} for r in recent]
@@ -151,6 +228,7 @@ def load_index(region, today):
             "weekChange": pct_change(latest["value"], prev["value"]) if prev else None,
             "yearAgo": yearago[0]["value"] if yearago else None,
             "yearAgoDate": yearago[0]["date"] if yearago else None,
+            "anchorValue": anchor_of(series, code, tbl, anchor_week),
         }
         entry["yearChange"] = pct_change(latest["value"], entry["yearAgo"]) if entry["yearAgo"] else None
         if base and base["week"] == latest["week"]:
@@ -160,27 +238,29 @@ def load_index(region, today):
 
 
 # ---------------------------------------------------------------- prices
+def province_price_row(name, code, today):
+    """시도 하나의 월간 아파트 평균가(만원/㎡) — 전세가율 KPI용."""
+    start = f"{today.year}{max(today.month - 4, 1):02d}"
+    row = {"sale": None, "jeonse": None, "asOf": None}
+    for key, tbl in (("sale", SALE_PRICE), ("jeonse", JEONSE_PRICE)):
+        try:
+            rows = rone(tbl, "MM", code, start)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! price {name} {key}: {exc}", file=sys.stderr, flush=True)
+            rows = []
+        if rows:
+            last = rows[-1]
+            row[key] = round(float(last["DTA_VAL"]), 2)
+            row["asOf"] = last["WRTTIME_DESC"]
+    if row["sale"] and row["jeonse"]:
+        row["ratio"] = round(row["jeonse"] / row["sale"] * 100, 1)
+    return name, row
+
+
 def province_prices(today):
     """시도 월간 아파트 평균가(만원/㎡) — 전세가율 KPI용."""
     codes = {"전국": "500001", "서울": "500004", "경기": "500012", "인천": "500007"}
-    start = f"{today.year}{max(today.month - 4, 1):02d}"
-    result = {}
-    for name, code in codes.items():
-        row = {"sale": None, "jeonse": None, "asOf": None}
-        for key, tbl in (("sale", SALE_PRICE), ("jeonse", JEONSE_PRICE)):
-            try:
-                rows = rone(tbl, "MM", code, start)
-            except Exception as exc:  # noqa: BLE001
-                print(f"  ! price {name} {key}: {exc}", file=sys.stderr)
-                rows = []
-            if rows:
-                last = rows[-1]
-                row[key] = round(float(last["DTA_VAL"]), 2)
-                row["asOf"] = last["WRTTIME_DESC"]
-        if row["sale"] and row["jeonse"]:
-            row["ratio"] = round(row["jeonse"] / row["sale"] * 100, 1)
-        result[name] = row
-    return result
+    return dict(province_price_row(name, code, today) for name, code in codes.items())
 
 
 def molit_prices(region, today, api_key):
@@ -197,7 +277,7 @@ def molit_prices(region, today, api_key):
                    "&LAWD_CD=" + lawd + "&DEAL_YMD=" + dt.strftime("%Y%m") +
                    "&numOfRows=999&pageNo=1&_type=json")
             try:
-                data = json.loads(_get(url).decode("utf-8"))
+                data = json.loads(_get(url, retries=1).decode("utf-8"))
                 items = data["response"]["body"]["items"]["item"]
             except Exception:  # noqa: BLE001
                 continue
@@ -234,10 +314,10 @@ def news_query(query, days=7):
     url = (f"https://news.google.com/rss/search?q={q}"
            "&hl=ko&gl=KR&ceid=KR:ko")
     try:
-        raw = _get(url, timeout=20)
+        raw = _get(url, timeout=DEFAULT_TIMEOUT, retries=1)
         root = ET.fromstring(raw)
     except Exception as exc:  # noqa: BLE001
-        print(f"  ! news '{query}': {exc}", file=sys.stderr)
+        print(f"  ! news '{query}': {exc}", file=sys.stderr, flush=True)
         return []
     items = []
     for node in root.iter("item"):
@@ -293,11 +373,16 @@ def subscription_type(title):
     return "청약"
 
 
-def collect_subscriptions(anchors, days=21):
-    """청약·분양·공공임대 공고를 구글뉴스 RSS에서 모아 지역·유형을 붙인다."""
-    items = []
-    for q in SUB_QUERIES:
-        items.extend(news_query(q, days=days))
+def collect_subscriptions(anchors, days=21, items=None):
+    """청약·분양·공공임대 공고를 구글뉴스 RSS에서 모아 지역·유형을 붙인다.
+
+    items 를 주면 이미 받아 둔 기사 목록을 가공만 한다(중복 요청 금지).
+    """
+    if items is None:
+        items = []
+        with ThreadPoolExecutor(max_workers=len(SUB_QUERIES)) as pool:
+            for batch in pool.map(lambda q: news_query(q, days=days), SUB_QUERIES):
+                items.extend(batch)
     names = sorted({r["name"] for r in anchors}, key=len, reverse=True)
     area_of = {r["name"]: r.get("area", "") for r in anchors}
     # '청약 일정 총정리' 같은 자동 요약 글은 공고가 아니므로 뺀다.
@@ -345,11 +430,11 @@ def applyhome_api(api_key):
     url = ("https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail"
            f"?page=1&perPage=40&serviceKey={urllib.parse.quote(api_key)}")
     try:
-        raw = _get(url, timeout=20)
+        raw = _get(url, retries=1)
         data = json.loads(raw.decode("utf-8"))
         rows = data.get("data") or []
     except Exception as exc:  # noqa: BLE001
-        print(f"  ! applyhome api: {exc}", file=sys.stderr)
+        print(f"  ! applyhome api: {exc}", file=sys.stderr, flush=True)
         return []
     out = []
     for row in rows:
@@ -498,7 +583,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-news", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=16,
+                    help="지수·시세 병렬 워커 (기본 16, 8~16 권장)")
+    ap.add_argument("--news-workers", type=int, default=8,
+                    help="뉴스 RSS 병렬 워커 (구글 쪽 과부하 방지를 위해 낮게)")
+    ap.add_argument("--deadline", type=float, default=240,
+                    help="네트워크 단계 소프트 데드라인(초). 넘으면 남은 요청은 건너뛴다")
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="지수 확보가 반도 안 돼도 data.json을 갱신(기본은 기존 파일 보존)")
     ap.add_argument("--out", default=OUT_PATH)
     ap.add_argument("--news-cache-hours", type=float, default=0,
                     help="이 시간 안에 받은 뉴스 캐시를 재사용 (기본 0=항상 새로)")
@@ -506,6 +598,7 @@ def main():
 
     started = time.time()
     today = datetime.now(KST)
+    set_deadline(args.deadline)
     with open(ANCHORS_PATH, encoding="utf-8") as fp:
         anchor_meta = json.load(fp)
     local_map = {}
@@ -532,42 +625,58 @@ def main():
             props = feat["properties"]
             centers[props["code"]] = props["center"]
 
-    print(f"[1/4] 주간 지수 {len(anchors)}개 지역 …")
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        indexes = list(pool.map(lambda r: load_index(r, today), anchors))
-
-    print("[2/4] 시도 평균가 …")
-    try:
-        provinces = province_prices(today)
-    except Exception as exc:  # noqa: BLE001
-        print(f"  ! province prices: {exc}", file=sys.stderr)
-        provinces = {}
-
+    # [1~2] 모든 R-ONE 조회(지역 지수 · 기준주 값 · 시도 평균가 · 광역 지수)를
+    # 한 번에 병렬로 던진다. 예전에는 지역→시도→광역을 차례로 돌면서
+    # 수백 건을 사실상 순차로 기다렸다.
+    anchor_week = anchor_meta.get("anchorWeek")
     metro_targets = [("서울", 50008), ("경기", 50016), ("인천", 50124),
                      ("부산", 50025), ("수도권", 50002)]
-    metros = {}
-    for name, code in metro_targets:
-        try:
-            idx = load_index({"name": name, "rebCode": code}, today)
-        except Exception as exc:  # noqa: BLE001
-            print(f"  ! metro {name}: {exc}", file=sys.stderr)
-            continue
-        sale, jeon = idx.get("sale", {}), idx.get("jeonse", {})
-        metros[name] = {
-            "week": sale.get("weekChange"),
-            "weekJeonse": jeon.get("weekChange"),
-            "year": sale.get("yearChange"),
-            "indexDate": sale.get("date"),
-        }
+    province_codes = {"전국": "500001", "서울": "500004", "경기": "500012", "인천": "500007"}
+
+    print(f"[1/4] 주간 지수 {len(anchors)}개 지역 + 시도 평균가 (워커 {args.workers}) …", flush=True)
+    phase = time.time()
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        index_futs = [pool.submit(load_index, r, today, anchor_week) for r in anchors]
+        province_futs = {pool.submit(province_price_row, name, code, today)
+                         for name, code in province_codes.items()}
+        metro_futs = {name: pool.submit(load_index, {"name": name, "rebCode": code}, today, None)
+                      for name, code in metro_targets}
+        indexes = [f.result() for f in index_futs]
+        provinces = {}
+        for fut in province_futs:
+            try:
+                name, row = fut.result()
+                provinces[name] = row
+            except Exception as exc:  # noqa: BLE001
+                print(f"  ! province prices: {exc}", file=sys.stderr, flush=True)
+        metros = {}
+        for name, fut in metro_futs.items():
+            try:
+                idx = fut.result()
+            except Exception as exc:  # noqa: BLE001
+                print(f"  ! metro {name}: {exc}", file=sys.stderr, flush=True)
+                continue
+            sale, jeon = idx.get("sale", {}), idx.get("jeonse", {})
+            metros[name] = {
+                "week": sale.get("weekChange"),
+                "weekJeonse": jeon.get("weekChange"),
+                "year": sale.get("yearChange"),
+                "indexDate": sale.get("date"),
+            }
+    index_ok = sum(1 for idx in indexes if idx.get("sale", {}).get("week") is not None)
+    print(f"[2/4] 지수 {index_ok}/{len(anchors)}개 지역 확보 · {time.time() - phase:.1f}s", flush=True)
 
     if api_key:
-        print("[2b] 국토부 실거래가 갱신 …")
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        print("[2b] 국토부 실거래가 갱신 …", flush=True)
+        phase = time.time()
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
             molit = list(pool.map(lambda r: molit_prices(r, today, api_key), anchors))
+        print(f"  국토부 완료 · {time.time() - phase:.1f}s", flush=True)
     else:
         molit = [None] * len(anchors)
 
-    print("[3/4] 뉴스 수집 …")
+    print("[3/4] 뉴스 수집 …", flush=True)
+    phase = time.time()
     articles = []
     cache_path = os.path.join(ROOT, "scripts", ".cache", "news.json")
     cache_ok = False
@@ -577,22 +686,30 @@ def main():
             with open(cache_path, encoding="utf-8") as fp:
                 articles = json.load(fp)
             cache_ok = True
-            print(f"  캐시 사용 ({age_h:.1f}h 전, {len(articles)}건)")
-    if not args.no_news and not cache_ok:
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            batches = list(pool.map(news_query, GENERAL_QUERIES))
-        for batch in batches:
-            articles.extend(batch)
-        if args.limit == 0:
-            region_queries = [f"{r['name']} 아파트" for r in anchors]
-            with ThreadPoolExecutor(max_workers=4) as pool:
-                batches = list(pool.map(news_query, region_queries))
-            for batch in batches:
+            print(f"  캐시 사용 ({age_h:.1f}h 전, {len(articles)}건)", flush=True)
+    sub_items = []
+    if not args.no_news:
+        # 일반 키워드 · 지역별 · 청약/분양 쿼리를 한 풀에서 한 번만 받는다
+        # (예전에는 청약 쿼리를 별도로 다시 8건 순차 요청했다).
+        jobs = []
+        if not cache_ok:
+            jobs += [("general", q) for q in GENERAL_QUERIES]
+            if args.limit == 0:
+                jobs += [("region", f"{r['name']} 아파트") for r in anchors]
+        jobs += [("sub", q) for q in SUB_QUERIES]
+        with ThreadPoolExecutor(max_workers=args.news_workers) as pool:
+            batches = list(pool.map(lambda job: (job[0], news_query(job[1], days=21 if job[0] == "sub" else 7)),
+                                    jobs))
+        for kind, batch in batches:
+            if kind == "sub":
+                sub_items.extend(batch)
+            elif not cache_ok:
                 articles.extend(batch)
-        if articles:
+        if articles and not cache_ok:
             os.makedirs(os.path.dirname(cache_path), exist_ok=True)
             with open(cache_path, "w", encoding="utf-8") as fp:
                 json.dump(articles, fp, ensure_ascii=False)
+    print(f"  RSS {len(articles)}건 · {time.time() - phase:.1f}s", flush=True)
 
     seen = {}
     for art in articles:
@@ -604,7 +721,7 @@ def main():
     # 실시간 뉴스 피드에도 지역 뉴스와 같은 부동산 키워드 필터를 적용한다.
     # (야구·법원·지자체 행사처럼 지역명만 걸린 기사가 상단에 섞이던 문제)
     relevant_articles = [a for a in articles if is_relevant(a["title"])]
-    print(f"  부동산 기사 {len(relevant_articles)}건 / 수집 {len(articles)}건")
+    print(f"  부동산 기사 {len(relevant_articles)}건 / 수집 {len(articles)}건", flush=True)
 
     region_matchers = [(region_pattern(r), r) for r in anchors]
     region_news = {r["id"]: [] for r in anchors}
@@ -619,24 +736,26 @@ def main():
                                "ts": art["ts"],
                                "tags": boost_tags(art["title"])})
 
-    print("[3b/4] 청약·분양 공고 수집 …")
+    print("[3b/4] 청약·분양 공고 수집 …", flush=True)
+    phase = time.time()
     subscriptions = []
     if not args.no_news:
         try:
             subscriptions = applyhome_api(os.environ.get("DATA_GO_KR_API_KEY"))
         except Exception as exc:  # noqa: BLE001
-            print(f"  ! applyhome: {exc}", file=sys.stderr)
+            print(f"  ! applyhome: {exc}", file=sys.stderr, flush=True)
             subscriptions = []
         try:
-            subscriptions += collect_subscriptions(anchors)
+            subscriptions += collect_subscriptions(anchors, items=sub_items)
         except Exception as exc:  # noqa: BLE001
-            print(f"  ! subscriptions: {exc}", file=sys.stderr)
+            print(f"  ! subscriptions: {exc}", file=sys.stderr, flush=True)
         # id 중복 제거
         seen_sub = set()
         subscriptions = [x for x in subscriptions if not (x["id"] in seen_sub or seen_sub.add(x["id"]))][:40]
-        print(f"  청약·분양 {len(subscriptions)}건")
+        print(f"  청약·분양 {len(subscriptions)}건 · {time.time() - phase:.1f}s", flush=True)
 
-    print("[4/4] data.json 작성 …")
+    print("[4/4] data.json 작성 …", flush=True)
+    phase = time.time()
     regions_out = []
     for region, idx, mol in zip(anchors, indexes, molit):
         sale, jeonse = idx.get("sale", {}), idx.get("jeonse", {})
@@ -645,14 +764,15 @@ def main():
         price_basis = "참고 시세 · 부동산원 주간지수 반영"
 
         # 기준 시점(anchorWeek) 대비 지수 변동을 가격에 반영
+        # (기준주 값은 지수 수집 단계에서 지역별로 미리 받아 두었다 — 추가 요청 없음)
         if sale.get("value"):
-            base_val = anchor_value(sale, region["rebCode"], SALE_IDX, anchor_meta["anchorWeek"])
+            base_val = sale.get("anchorValue")
             if base_val:
                 deal = round(deal * sale["value"] / base_val / 100) * 100
                 price_basis = (f"참고 시세 · {anchor_meta['anchorDate']} 기준값에 "
                                f"부동산원 주간지수 변동 반영")
         if jeonse.get("value"):
-            base_val = anchor_value(jeonse, region["rebCode"], JEONSE_IDX, anchor_meta["anchorWeek"])
+            base_val = jeonse.get("anchorValue")
             if base_val:
                 jeon = round(jeon * jeonse["value"] / base_val / 100) * 100
 
@@ -863,13 +983,20 @@ def main():
     }
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    # 서버가 통째로 죽은 날에 직전 정상본을 반쪽짜리로 덮어쓰지 않는다.
+    coverage = payload["stats"]["indexRegions"] / max(len(regions_out), 1)
+    if len(regions_out) >= 20 and coverage < 0.5 and not args.allow_partial:
+        print(f"! 지수 확보 {payload['stats']['indexRegions']}/{len(regions_out)} "
+              f"({coverage:.0%}) — 절반 미만이라 {args.out} 을 그대로 둡니다 "
+              f"(--allow-partial 로 강제 갱신)", file=sys.stderr, flush=True)
+        sys.exit(1)
     with open(args.out, "w", encoding="utf-8") as fp:
         # 브라우저가 바로 내려받는 파일이라 공백 없이 저장한다 (2.0MB → 1.5MB)
         json.dump(payload, fp, ensure_ascii=False, separators=(",", ":"))
     kb = os.path.getsize(args.out) / 1024
     print(f"✓ {args.out} ({kb:.0f}KB) 지역 {len(regions_out)} · 부동산 기사 {len(relevant_articles)} · "
-          f"{payload['stats']['elapsedSec']}s")
-    print("  " + " / ".join(summary_points))
+          f"{payload['stats']['elapsedSec']}s", flush=True)
+    print("  " + " / ".join(summary_points), flush=True)
 
 
 if __name__ == "__main__":
