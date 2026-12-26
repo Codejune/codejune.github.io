@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ms-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){};try{var l=(location.search.match(/[?&]lang=(ko|en)/)||[])[1]||localStorage.getItem('ms-lang')||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en');document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);if(l==='en')document.documentElement.setAttribute('data-lang-hold','');}catch(e){}</script>
+<title>퇴직금 계산 공식과 퇴직소득세·IRP 절세 방법 | 머니셈 가이드</title>
+<meta name="description" content="평균임금으로 퇴직금을 계산하는 공식, 근속연수 공제와 환산급여 공제로 퇴직소득세를 계산하는 순서, IRP로 받아 세금을 줄이는 방법을 예시로 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="머니셈">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-8915416445618165" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8915416445618165" crossorigin="anonymous"></script>
+<meta name="google-site-verification" content="z5Xfq60LTEFOsSUrrZ8C77ppZciLoR0RjsXPi2DXe_8" />
+<link rel="canonical" href="https://codejune.github.io/guides/severance-irp/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니셈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금 계산 공식과 퇴직소득세·IRP 절세 방법">
+<meta property="og:description" content="평균임금으로 퇴직금을 계산하는 공식, 근속연수 공제와 환산급여 공제로 퇴직소득세를 계산하는 순서, IRP로 받아 세금을 줄이는 방법을 예시로 정리했습니다.">
+<meta property="og:url" content="https://codejune.github.io/guides/severance-irp/">
+<meta property="og:image" content="https://codejune.github.io/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니셈 — 영수증과 책, 동전, 달을 그린 일러스트">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T14:30:00+09:00">
+<meta property="article:section" content="금융·세금">
+<meta property="article:author" content="머니셈 편집부">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금 계산 공식과 퇴직소득세·IRP 절세 방법">
+<meta name="twitter:description" content="평균임금으로 퇴직금을 계산하는 공식, 근속연수 공제와 환산급여 공제로 퇴직소득세를 계산하는 순서, IRP로 받아 세금을 줄이는 방법을 예시로 정리했습니다.">
+<meta name="twitter:image" content="https://codejune.github.io/assets/img/og-home.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://codejune.github.io/guides/severance-irp/#article",
+      "headline": "퇴직금 계산 공식과 퇴직소득세·IRP 절세 방법",
+      "name": "퇴직금 계산 공식과 퇴직소득세·IRP 절세 방법 | 머니셈 가이드",
+      "description": "평균임금으로 퇴직금을 계산하는 공식, 근속연수 공제와 환산급여 공제로 퇴직소득세를 계산하는 순서, IRP로 받아 세금을 줄이는 방법을 예시로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-26T09:00:00+09:00",
+      "dateModified": "2026-12-26T14:30:00+09:00",
+      "articleSection": "금융·세금",
+      "wordCount": 1897,
+      "author": {
+        "@type": "Organization",
+        "name": "머니셈 편집부",
+        "url": "https://codejune.github.io/finance-calc/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "머니셈",
+        "url": "https://codejune.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://codejune.github.io/assets/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://codejune.github.io/guides/severance-irp/"
+      },
+      "image": "https://codejune.github.io/assets/img/og-home.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://codejune.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://codejune.github.io/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "퇴직금·퇴직소득세·IRP 절세",
+          "item": "https://codejune.github.io/guides/severance-irp/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://codejune.github.io/guides/severance-irp/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "퇴직금에 세금이 얼마나 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근속연수가 길수록 공제가 커서 대략 1~3% 수준인 경우가 많습니다. 다만 퇴직금이 클수록 환산급여가 커져 세율이 올라갑니다. 위 표처럼 5,000만원·10년이면 약 74만 8,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금을 IRP로 받으면 바로 쓸 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IRP는 55세 전에는 법정 사유가 아니면 인출이 안 됩니다. 당장 쓸 돈이 필요하면 중도인출 사유에 해당하는지, 퇴직금 일부를 세금을 내고 받을 수 있는지 IRP 취급 은행에 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1년 미만 근무자는 퇴직금이 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 계속 근로기간이 1년 이상이고 주 15시간 이상이어야 퇴직금 대상입니다. 수습 기간도 근로기간에 포함됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<header class="ms-header">
+  <div class="ms-inner">
+    <a class="ms-brand" href="/" aria-label="머니셈 홈">
+      <span class="ms-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h10.5M4 17.5h6.5"/></svg></span>
+      <span>머니셈</span>
+    </a>
+    <nav class="ms-nav" aria-label="주요 메뉴">
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-finance">금융·세금<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-finance" role="group" aria-label="금융·세금">
+          <ul><li><a href="/finance-calc/salary.html"><b>연봉 실수령액</b><span>세금·4대보험 뺀 월 급여</span></a></li><li><a href="/finance-calc/yearend.html"><b>연말정산 환급액</b><span>카드·월세·연금으로 환급액</span></a></li><li><a href="/finance-calc/loan.html"><b>대출 이자</b><span>상환 방식별 월 상환액 비교</span></a></li><li><a href="/finance-calc/severance.html"><b>퇴직금</b><span>평균임금과 퇴직소득세</span></a></li><li><a href="/allowance/"><b>알바 실수령액</b><span>주휴수당·공제 후 시급</span></a></li></ul>
+          <a class="ms-pop-all" href="/finance-calc/">금융 계산기 전체<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-property">부동산·청약<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-property" role="group" aria-label="부동산·청약">
+          <ul><li><a href="/realestate/"><b>시세 지도</b><span>수도권 매매·전세·월세 한눈에</span></a></li><li><a href="/realestate/#jeonse-check"><b>전세사기 위험 진단</b><span>보증금·근저당으로 위험도</span></a></li><li><a href="/realestate/#afford"><b>매수 가능 지역</b><span>보유 현금과 목적별 필터</span></a></li></ul>
+          <a class="ms-pop-all" href="/realestate/">부동산 지도 열기<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-relation">관계·사주<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-relation" role="group" aria-label="관계·사주">
+          <ul><li><a href="/saju/"><b>사주·궁합</b><span>원국·오행·오늘의 운</span></a></li><li><a href="/kakao-recap/"><b>카톡 대화 분석</b><span>선톡·답장·애정 표현 비교</span></a></li></ul>
+          <a class="ms-pop-all" href="/saju/">사주 리포트 열기<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ms-menu" data-menu>
+        <button class="ms-menu-btn" type="button" aria-expanded="false" aria-controls="mm-tools">생활도구<svg class="ms-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ms-pop" id="mm-tools" role="group" aria-label="생활도구">
+          <ul><li><a href="/roulette/"><b>오늘 뭐 먹지</b><span>룰렛·밸런스 게임·뽑기</span></a></li><li><a href="/dday/"><b>D-day 계산</b><span>기념일·시험일까지</span></a></li><li><a href="/text-counter/"><b>글자수 세기</b><span>공백·바이트·원고지</span></a></li></ul>
+          <a class="ms-pop-all" href="/roulette/">생활 도구 모아보기<span class="ms-next-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="ms-lang" role="group" aria-label="언어 선택 / Language"><button class="ms-lang-btn is-on" type="button" data-ms-lang="ko" aria-pressed="true">KO</button><button class="ms-lang-btn" type="button" data-ms-lang="en" aria-pressed="false">EN</button></div>
+    <button class="ms-theme" type="button" data-ms-theme aria-label="다크 모드로 바꾸기" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg></button>
+    <button class="ms-burger" type="button" data-ms-burger aria-expanded="false" aria-controls="ms-drawer" aria-label="전체 메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="ms-scrim" aria-hidden="true"></div>
+<aside class="ms-drawer" id="ms-drawer" aria-label="전체 메뉴">
+  <div class="ms-drawer-head">
+    <b>전체 메뉴</b>
+    <button class="ms-drawer-close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ms-drawer-body">
+    <h3>금융·세금</h3>
+    <ul><li><a href="/finance-calc/salary.html">연봉 실수령액</a></li><li><a href="/finance-calc/yearend.html">연말정산 환급액</a></li><li><a href="/finance-calc/loan.html">대출 이자</a></li><li><a href="/finance-calc/severance.html">퇴직금</a></li><li><a href="/allowance/">알바 실수령액</a></li></ul>
+    <h3>부동산·청약</h3>
+    <ul><li><a href="/realestate/">시세 지도</a></li><li><a href="/realestate/#jeonse-check">전세사기 위험 진단</a></li><li><a href="/realestate/#afford">매수 가능 지역</a></li></ul>
+    <h3>관계·사주</h3>
+    <ul><li><a href="/saju/">사주·궁합</a></li><li><a href="/kakao-recap/">카톡 대화 분석</a></li></ul>
+    <h3>생활도구</h3>
+    <ul><li><a href="/roulette/">오늘 뭐 먹지</a></li><li><a href="/dday/">D-day 계산</a></li><li><a href="/text-counter/">글자수 세기</a></li></ul>
+  </div>
+  <div class="ms-drawer-foot"><a class="ms-chip" href="/">전체 도구 보기</a></div>
+</aside>
+
+<main id="main">
+  <div class="ms-inner">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true"> / </span><a href="/guides/">가이드</a><span aria-hidden="true"> / </span><span aria-current="page">퇴직금·퇴직소득세·IRP 절세</span></nav>
+    <div class="guide-layout">
+      <article class="guide">
+        <header class="guide-head">
+          <p class="eyebrow">가이드 · 금융·세금</p>
+          <h1>퇴직금 계산 공식과 퇴직소득세·IRP 절세 방법</h1>
+          <p class="guide-lead">퇴직금은 마지막 3개월 급여로 정해지고, 세금은 근속연수로 나눠 계산합니다. 공식을 알면 이직·퇴직 전에 받을 금액과 세금을 미리 가늠할 수 있습니다.</p>
+          <p class="guide-meta"><span>머니셈 편집부</span><span>업데이트 <time datetime="2026-12-26">2026. 12. 26</time></span><span>읽는 시간 약 8분</span></p>
+        </header>
+
+        <nav class="guide-toc" aria-label="목차">
+          <b>목차</b>
+          <ol>
+        <li><a href="#formula">퇴직금 공식: 마지막 3개월이 기준</a></li>
+        <li><a href="#tax">퇴직소득세: 근속연수로 나눠 낮은 세율을 적용</a></li>
+        <li><a href="#irp">IRP로 받으면 세금이 달라진다</a></li>
+        <li><a href="#tips">퇴직 전에 확인할 것</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </nav>
+
+        <div class="guide-body">
+<h2 id="formula">퇴직금 공식: 마지막 3개월이 기준</h2>
+<div class="g-formula">퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</div>
+<p>1일 평균임금은 퇴직하기 전 3개월 동안 받은 임금총액을 그 기간의 달력일수(91~92일)로 나눈 값입니다. 상여금과 연차수당도 포함됩니다. 1년 이상 근무하고 주 15시간 이상 일했다면 퇴직금을 받을 수 있습니다.</p>
+<p>예를 들어 최근 3개월 총급여가 1,200만원이라면 1일 평균임금은 1,200만원 ÷ 91일 = 131,868원입니다. 이 사람이 5년(1,826일) 일하고 퇴직하면 131,868원 × 30일 × 5년 = <strong>19,780,220원</strong>이 퇴직금입니다.</p>
+<ul>
+  <li>평균임금이 통상임금(기본급 기준)보다 낮으면 통상임금으로 계산합니다.</li>
+  <li>상여금은 3개월 안에 지급된 분은 전액, 연 1회 이상 지급하는 상여금은 연간 지급액의 3/12을 포함합니다.</li>
+  <li>퇴직금은 퇴직일부터 14일 안에 지급해야 하고, 늦어지면 지연이자(연 20%)를 청구할 수 있습니다.</li>
+</ul>
+
+<h2 id="tax">퇴직소득세: 근속연수로 나눠 낮은 세율을 적용</h2>
+<p>퇴직금은 한 해에 몰려 받지만, 근속연수로 나눈 연평균 소득에 세율을 적용하는 구조입니다. 순서는 이렇습니다.</p>
+<ol>
+  <li><strong>근속연수 공제</strong>: 1년 100만원, 5년 500만원, 10년 1,500만원, 20년 4,000만원, 20년 초과는 연 300만원씩 더합니다.</li>
+  <li><strong>환산급여</strong> = (퇴직금 − 근속연수 공제) ÷ 근속연수 × 12</li>
+  <li><strong>환산급여 공제</strong>: 800만원 이하 100%, 800만~7,000만원 60%, 7,000만~1억원 55%, 1억~3억원 45%, 3억원 초과 35%</li>
+  <li><strong>퇴직소득 산출세액</strong> = (환산급여 − 환산급여 공제) × 기본세율 × 1/12 × 근속연수</li>
+  <li><strong>지방소득세</strong> = 산출세액의 10%</li>
+</ol>
+<p>앞의 예(퇴직금 1,978만원, 근속 5년)로 계산해 보면, 근속연수 공제 500만원을 뺀 1,478만원을 5년으로 나눠 12를 곱한 환산급여는 3,547만원입니다. 여기서 환산급여 공제 2,448만원을 빼면 과세표준 1,099만원, 6% 세율로 65만 9,000원, 이를 1/12 × 5년으로 되돌리면 소득세 27만 5,000원과 지방소득세 2만 7,000원, 합계 <strong>약 30만 2,000원</strong>입니다. 실수령액은 1,947만 8,000원입니다.</p>
+<div class="table-wrap"><table>
+<caption>퇴직금 규모별 퇴직소득세(근속연수 기준)</caption>
+<thead><tr><th class="num">퇴직금</th><th class="num">근속연수</th><th class="num">퇴직소득세(지방세 포함)</th><th class="num">실수령액</th></tr></thead>
+<tbody>
+<tr><td class="num">1,000만원</td><td class="num">3년</td><td class="num">13만 2,000원</td><td class="num">986만 8,000원</td></tr>
+<tr><td class="num">1,978만원</td><td class="num">5년</td><td class="num">30만 2,000원</td><td class="num">1,947만 8,000원</td></tr>
+<tr><td class="num">3,000만원</td><td class="num">5년</td><td class="num">85만 2,500원</td><td class="num">2,914만 7,500원</td></tr>
+<tr><td class="num">5,000만원</td><td class="num">10년</td><td class="num">74만 8,000원</td><td class="num">4,925만 2,000원</td></tr>
+</tbody></table></div>
+
+<h2 id="irp">IRP로 받으면 세금이 달라진다</h2>
+<p>2023년 4월 14일 이후 퇴직한 근로자의 퇴직금은 개인형 퇴직연금(IRP) 계좌로 받는 것이 의무입니다. IRP로 옮기면 당장 퇴직소득세를 내지 않습니다.</p>
+<ul>
+  <li><strong>과세이연</strong>: 퇴직소득세를 55세 이후 연금으로 받을 때까지 미룹니다. 그동안 운용 수익에도 세금이 붙지 않습니다.</li>
+  <li><strong>세금 감면</strong>: 55세 이후 연금으로 받으면 퇴직소득세의 30%, 10년을 넘겨 나눠 받으면 40%를 줄여 줍니다.</li>
+  <li><strong>세액공제</strong>: IRP에 낸 돈은 연금저축과 합쳐 연 900만원까지 세액공제(총급여 5,500만원 이하 15%, 초과 12%)됩니다.</li>
+  <li><strong>유의</strong>: 55세 전에는 무주택자의 전세보증금·요양·6개월 이상 실업·파산 같은 법정 사유가 아니면 중도인출이 안 됩니다. 중도해지하면 그동안 받은 세액공제를 반환하고 기타소득세 16.5%를 냅니다.</li>
+</ul>
+<div class="g-note">퇴직금을 IRP로 받으면 계좌 하나에 퇴직금과 개인이 넣은 납입금이 함께 운용됩니다. 55세 전에 급하게 쓸 계획이라면 세금·중도인출 제한을 먼저 확인하고, 급한 자금과 IRP는 분리해 두세요.</div>
+
+<h2 id="tips">퇴직 전에 확인할 것</h2>
+<ul>
+  <li><strong>평균임금 산정 기간</strong>: 퇴직 전 3개월에 상여·성과급·연차수당이 몰렸다면 퇴직 시점을 조정해 볼 수 있습니다(회사 규정과 협의 필요).</li>
+  <li><strong>중간정산</strong>: 주택 구입·임차, 요양, 6개월 이상 휴직 등 법정 사유가 아니면 중간정산할 수 없습니다.</li>
+  <li><strong>퇴직급여 미지급</strong>: 내용증명을 보내고, 그래도 받지 못하면 고용노동부 진정이나 법원의 지급명령을 이용할 수 있습니다.</li>
+  <li><strong>계좌 구분</strong>: 퇴직금을 받은 IRP와 새 직장의 퇴직연금(DC형) 계좌를 구분해 두면 수령·운용 내역이 섞이지 않습니다.</li>
+</ul>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<dl class="qa">
+  <dt>퇴직금에 세금이 얼마나 붙나요?</dt>
+  <dd>근속연수가 길수록 공제가 커서 대략 1~3% 수준인 경우가 많습니다. 다만 퇴직금이 클수록 환산급여가 커져 세율이 올라갑니다. 위 표처럼 5,000만원·10년이면 약 74만 8,000원입니다.</dd>
+  <dt>퇴직금을 IRP로 받으면 바로 쓸 수 없나요?</dt>
+  <dd>IRP는 55세 전에는 법정 사유가 아니면 인출이 안 됩니다. 당장 쓸 돈이 필요하면 중도인출 사유에 해당하는지, 퇴직금 일부를 세금을 내고 받을 수 있는지 IRP 취급 은행에 확인하세요.</dd>
+  <dt>1년 미만 근무자는 퇴직금이 없나요?</dt>
+  <dd>네. 계속 근로기간이 1년 이상이고 주 15시간 이상이어야 퇴직금 대상입니다. 수습 기간도 근로기간에 포함됩니다.</dd>
+</dl>
+
+        </div>
+
+        <section class="guide-cta" aria-labelledby="cta-title">
+          <h2 id="cta-title">직접 계산해 보기</h2>
+          <div class="guide-cta-list">
+        <a href="/finance-calc/severance.html"><span><b>퇴직금 계산기</b><span>평균임금·퇴직금·퇴직소득세·실수령액 계산</span></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
+          </div>
+        </section>
+
+        <nav class="guide-related" aria-labelledby="rel-title">
+          <h2 id="rel-title">관련 가이드</h2>
+          <ul class="idx">
+        <li><a href="/guides/salary-take-home/"><span class="idx-name">2026년 연봉 실수령액, 공제 항목부터 계산한다</span><span class="idx-desc">4대보험 요율과 소득세 구간, 연봉 3,000만~1억원 예시. 연봉 협상 전에 알아야 할 공제 구조.</span><span class="idx-meta">7분</span><span class="idx-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li>
+        <li><a href="/guides/year-end-tax/"><span class="idx-name">2026년 귀속 연말정산, 달라진 공제부터 챙긴다</span><span class="idx-desc">카드 공제 한도 확대, 주말부부 월세 공제, 연금저축·IRP 900만원 전략과 환급 예시.</span><span class="idx-meta">8분</span><span class="idx-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li>
+        <li><a href="/guides/monthly-budget/"><span class="idx-name">직장인·1인 가구 월간 고정지출 점검과 비상금 설계</span><span class="idx-desc">고정지출 분류, 50/30/20과 고정비 50% 기준, 월 287만원 예시 예산, 비상금 3~6개월치 만드는 순서.</span><span class="idx-meta">8분</span><span class="idx-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a></li>
+          </ul>
+        </nav>
+
+        <p class="guide-disclaimer">이 글은 머니셈 편집부가 2026년 12월 26일 기준 법령·공공기관 자료를 확인해 작성했습니다. 세금·대출·임대차 조건은 개인 상황과 제도 변경에 따라 달라질 수 있으니, 중요한 결정 전에는 국세청 홈택스·금융기관·관계 기관 안내를 확인하세요. 운영과 면책 안내는 <a href="/finance-calc/about.html">사이트 소개</a>, 이용 조건은 <a href="/finance-calc/terms.html">이용약관</a>에 있습니다.</p>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="ms-footer">
+  <div class="ms-inner">
+    <div class="ms-foot-top">
+      <div class="ms-foot-brand">머니셈<span>돈과 결정을 대신 계산하는 생활 도구</span></div>
+      <ul class="ms-foot-links">
+        <li><a href="/">전체 도구</a></li><li><a href="/finance-calc/">금융·세금</a></li><li><a href="/realestate/">부동산·청약</a></li><li><a href="/saju/">관계·사주</a></li><li><a href="/roulette/">생활도구</a></li>
+        <li><a href="/guides/">가이드</a></li>
+        <li><a href="/finance-calc/about.html">사이트 소개</a></li>
+        <li><a href="/finance-calc/privacy.html">개인정보처리방침</a></li>
+        <li><a href="/finance-calc/terms.html">이용약관</a></li>
+        <li><a href="/finance-calc/contact.html">문의</a></li>
+      </ul>
+    </div>
+    <div class="ms-foot-legal">
+      <p>© 2026 머니셈. 계산·분석 결과는 참고용이며 법적 효력이 없습니다.</p>
+      <p>문의 <a href="mailto:kbj9704@gmail.com">kbj9704@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/i18n/core.js" defer></script>
+<script src="/assets/i18n/extra.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

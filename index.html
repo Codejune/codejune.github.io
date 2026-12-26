@@ -107,6 +107,11 @@
     .cat-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .cat-body { padding: 14px 16px 16px; }
   }
+  .home-guide-link { margin: 20px 0 0; font-size: 0.875rem; }
+  .home-guide-link a { color: var(--text-3); text-decoration: none; }
+  .home-guide-link a:hover { color: var(--accent); text-decoration: underline; }
+  .home-guide-link span { display: inline-block; margin: 0 2px; transition: transform 160ms var(--ms-ease-out); }
+  .home-guide-link a:hover span { transform: translateX(2px); }
 </style>
 </head>
 <body>
@@ -230,6 +235,8 @@
       </div>
     </section>
 
+    <p class="home-guide-link"><a href="/guides/">가이드 읽기 <span aria-hidden="true">→</span> 2026년 연봉 실수령액·연말정산·전세사기 예방 정리</a></p>
+
     <div class="more-block">
       <details>
         <summary>머니셈 소개 · 자주 묻는 질문</summary>
@@ -280,8 +287,11 @@
         <li><a href="/realestate/">부동산·청약</a></li>
         <li><a href="/saju/">관계·사주</a></li>
         <li><a href="/roulette/">생활도구</a></li>
+        <li><a href="/guides/">가이드</a></li>
         <li><a href="/finance-calc/about.html">사이트 소개</a></li>
         <li><a href="/finance-calc/privacy.html">개인정보처리방침</a></li>
+        <li><a href="/finance-calc/terms.html">이용약관</a></li>
+        <li><a href="/finance-calc/contact.html">문의</a></li>
       </ul>
     </div>
     <div class="ms-foot-legal">
